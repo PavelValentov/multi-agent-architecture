@@ -53,6 +53,8 @@ Primary documents inspected:
 - [Agent Situation research draft](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/papers/agent-situation/PAPER.md).
 - [Contract Checks study](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/studies/contract-profile-conformance/STUDY.md).
 - [Context Controls study](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/studies/agent-situation-controls/STUDY.md).
+- [Admission-observation diagnostic reader](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/tools/check_kc_admission_observation.py).
+- [Synthetic admission-observation fixture generator](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/tools/kc_admission_observation_fixture.py).
 
 **Supports:** nine logical contract groups; explicit profiles and readers;
 preserved conditions, dependencies and uncertainty; separation of immutable
@@ -65,6 +67,13 @@ comparator tie. They do not establish authenticated production authority,
 general performance superiority or cost savings. The historical seven-kind
 Variant A source was not recovered in the inspected public snapshot; its
 preservation is a historical design constraint, not a new upstream schema claim.
+
+**R1.2 source follow-up:** the diagnostic reader specifies separate canonical
+body/manifest halves, strict object JSON without floats, exact sorted compact
+ASCII serialization, and body-then-manifest hashing. This is evidence of that
+diagnostic format, not independently verified producer behavior or a universal
+canonicalization rule. The [agreement draft](integration/producer-reader-agreement.md)
+records the representation mapping and producer evidence still needed.
 
 ## S03
 
@@ -87,6 +96,14 @@ profile treatment rather than being adopted as a universal default.
 production deployment. Synthetic authority checks do not supply live grants or
 an effect-time revocation fence. The contract-bound task path's refusal says
 nothing by itself about unrelated commands.
+
+**R1.1 source follow-up:** the selected canonical preimage, model projection and
+top-level tool policy are consumed separately by the core reader. The
+[inspection guide](integration/contract-binding.md) documents the resulting
+binding gap and additional file-loader declaration check. The
+[local component result](progress/R1.1-2026-12-01.md) reproduces the bounded
+interpretation on synthetic inputs; it does not establish native execution or
+an admitted task.
 
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),

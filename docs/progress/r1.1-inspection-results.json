@@ -1,0 +1,175 @@
+{
+  "evidence_class": "local component execution with synthetic inputs",
+  "expected_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+  "live_integration_executed": false,
+  "native_rust_executed": false,
+  "python_version": "3.12.14",
+  "recorded_date": "2026-12-01",
+  "records": [
+    {
+      "command": [
+        "python3",
+        "scripts/inspect_kc2_binding.py",
+        "--document",
+        "examples/contract-inspection/original.json",
+        "--expected-digest",
+        "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c"
+      ],
+      "exit_code": 0,
+      "fixture": "examples/contract-inspection/original.json",
+      "fixture_sha256": "97d3765531432ed1b2cd31afbce96a1fa0f4a8e68634ce60c2331d40fbe9be55",
+      "report": {
+        "byte_integrity": {
+          "computed_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "expected_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "preimage": "canonical_bytes",
+          "status": "pass"
+        },
+        "execution_authority": "not_assessed",
+        "findings": [
+          {
+            "code": "TOOLS_BINDING_NOT_ESTABLISHED",
+            "detail": "The separately read tool policy has no established binding to the checked preimage in this inspection."
+          },
+          {
+            "code": "PROJECTION_BYTES_EQUAL_ONLY",
+            "detail": "The nonempty string projection equals the checked bytes. Equality does not establish profile semantics, provenance, or authorization."
+          },
+          {
+            "code": "INSPECTION_SCOPE_LIMIT",
+            "detail": "Only pinned core byte and tool semantics were inspected. No file-loader admission, profile compatibility, task readiness, authority, or runtime execution is established."
+          }
+        ],
+        "inspection_scope": "pinned-core-contract-inspection",
+        "inspection_status": "completed",
+        "live_effects_performed": false,
+        "profile_compatibility": "not_established",
+        "projection": {
+          "binding": "byte_equal",
+          "kind": "string"
+        },
+        "reader_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "source_digest_match": "pass",
+        "task_readiness": "not_observed",
+        "tools": {
+          "allow": [
+            "read"
+          ],
+          "binding": "not_established",
+          "source": "contract"
+        }
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/inspect_kc2_binding.py",
+        "--document",
+        "examples/contract-inspection/changed-policy.json",
+        "--expected-digest",
+        "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c"
+      ],
+      "exit_code": 0,
+      "fixture": "examples/contract-inspection/changed-policy.json",
+      "fixture_sha256": "15c293fc405ad3923ad077d16e047ff44913e43da20b5d441826400983172a03",
+      "report": {
+        "byte_integrity": {
+          "computed_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "expected_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "preimage": "canonical_bytes",
+          "status": "pass"
+        },
+        "execution_authority": "not_assessed",
+        "findings": [
+          {
+            "code": "TOOLS_BINDING_NOT_ESTABLISHED",
+            "detail": "The separately read tool policy has no established binding to the checked preimage in this inspection."
+          },
+          {
+            "code": "PROJECTION_BYTES_EQUAL_ONLY",
+            "detail": "The nonempty string projection equals the checked bytes. Equality does not establish profile semantics, provenance, or authorization."
+          },
+          {
+            "code": "INSPECTION_SCOPE_LIMIT",
+            "detail": "Only pinned core byte and tool semantics were inspected. No file-loader admission, profile compatibility, task readiness, authority, or runtime execution is established."
+          }
+        ],
+        "inspection_scope": "pinned-core-contract-inspection",
+        "inspection_status": "completed",
+        "live_effects_performed": false,
+        "profile_compatibility": "not_established",
+        "projection": {
+          "binding": "byte_equal",
+          "kind": "string"
+        },
+        "reader_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "source_digest_match": "pass",
+        "task_readiness": "not_observed",
+        "tools": {
+          "allow": [
+            "bash",
+            "read"
+          ],
+          "binding": "not_established",
+          "source": "contract"
+        }
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/inspect_kc2_binding.py",
+        "--document",
+        "examples/contract-inspection/changed-projection.json",
+        "--expected-digest",
+        "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c"
+      ],
+      "exit_code": 0,
+      "fixture": "examples/contract-inspection/changed-projection.json",
+      "fixture_sha256": "63c3256227bb189570812fa9a275d9bc6e7fe074b03da8504854569ec1b42752",
+      "report": {
+        "byte_integrity": {
+          "computed_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "expected_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "preimage": "canonical_bytes",
+          "status": "pass"
+        },
+        "execution_authority": "not_assessed",
+        "findings": [
+          {
+            "code": "TOOLS_BINDING_NOT_ESTABLISHED",
+            "detail": "The separately read tool policy has no established binding to the checked preimage in this inspection."
+          },
+          {
+            "code": "PROJECTION_BINDING_NOT_ESTABLISHED",
+            "detail": "Binding the separately supplied projection to the checked bytes requires evidence outside this inspection."
+          },
+          {
+            "code": "INSPECTION_SCOPE_LIMIT",
+            "detail": "Only pinned core byte and tool semantics were inspected. No file-loader admission, profile compatibility, task readiness, authority, or runtime execution is established."
+          }
+        ],
+        "inspection_scope": "pinned-core-contract-inspection",
+        "inspection_status": "completed",
+        "live_effects_performed": false,
+        "profile_compatibility": "not_established",
+        "projection": {
+          "binding": "not_established",
+          "kind": "string"
+        },
+        "reader_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "source_digest_match": "pass",
+        "task_readiness": "not_observed",
+        "tools": {
+          "allow": [
+            "read"
+          ],
+          "binding": "not_established",
+          "source": "contract"
+        }
+      }
+    }
+  ],
+  "tool": "scripts/inspect_kc2_binding.py",
+  "tool_sha256": "0daf835a96f76f49278c3690ec4d363adaad58667795062ccbcc9915a05b1987"
+}

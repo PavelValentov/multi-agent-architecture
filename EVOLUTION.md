@@ -7,6 +7,9 @@ Knowledge Contract informed agent system. It describes work to be implemented
 and evaluated in the owning components. Updating this repository does not
 implement that work or certify an Arcanada deployment.
 
+**Execution tracker:** [ROADMAP.md](ROADMAP.md) records work items, status and
+completion evidence. The stages below retain their rationale and exit conditions.
+
 The [April study](docs/archive/2026-04/README.md) remains available through its
 original Git revision. Its source-specific counts, heuristics, and claims of
 verification belong to that historical snapshot. The public repository did not

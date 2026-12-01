@@ -3,15 +3,18 @@
 ## Start here
 
 1. Read [README.md](README.md) for the current scope.
-2. Read [ARCHITECTURE.md](ARCHITECTURE.md), the [evidence register](docs/EVIDENCE.md)
+2. Read [ROADMAP.md](ROADMAP.md) for the current step and its prerequisites.
+3. Read [ARCHITECTURE.md](ARCHITECTURE.md), the [evidence register](docs/EVIDENCE.md)
    and the [latest review](docs/REVIEW-2026-12-01.md) before changing design claims.
-3. For ecosystem claims, inspect the relevant public source and revision named
+4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
-4. Review the diff and run the documented checks before publishing.
+5. Review the diff and run the documented checks before publishing. Update the
+   roadmap only to the extent demonstrated by the recorded evidence.
 
 ## Scope and language
 
-This is an English-language public reference architecture and evaluation plan.
+This is an English-language public reference architecture, evaluation plan and
+collection of bounded diagnostic tools.
 It is not an implementation of Knowledge Contract, an agent runtime, a new
 ecosystem-wide protocol or a record of production deployment.
 
@@ -62,13 +65,17 @@ Run:
 
 ```bash
 python3 scripts/check_docs.py
+python3 -m unittest discover -s tests -v
 git diff --check
 ```
 
 The checker covers local links, anchors, source references, fences and basic
 Mermaid hygiene. It does not parse/render Mermaid or contact external sites.
 Use an actual Mermaid parser/renderer when changing diagrams. Report
-documentation checks separately from runtime or deployment verification.
+documentation checks and local component tests separately from native runtime
+or deployment verification. For the current contract inspector, preserve the
+distinction between byte integrity, policy/projection binding, profile agreement,
+task readiness and authority.
 
 Do not manufacture executable schemas or tests merely to make a conceptual
 document look implemented. Add a runtime example only with a clear purpose,

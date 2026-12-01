@@ -99,6 +99,7 @@ not implement an agent runtime or certify an ecosystem deployment.
 ### Documentation map
 
 - `README.md` — Scope, current status and reading guide.
+- `ROADMAP.md` — Ordered work, prerequisites and completion evidence.
 - `ARCHITECTURE.md` and `DIAGRAMS.md` — Current reference design.
 - `EVOLUTION.md` and `EVOLUTION-DIAGRAM.md` — Decisions and implementation gates.
 - `docs/KNOWLEDGE-CONTRACT.md` — Contract Core, profiles and compatibility.
@@ -106,8 +107,11 @@ not implement an agent runtime or certify an ecosystem deployment.
 - `docs/AUTONOMY.md` and `docs/EVALUATION.md` — Delegation and measurement.
 - `docs/EVIDENCE.md` — Pinned public sources and claim limits.
 - `docs/REVIEW-2026-12-01.md` — Review findings and decisions.
+- `docs/integration/` — Contract-reader inspection and producer/reader agreement draft.
+- `docs/progress/` — Dated component observations and their evidence limits.
 - `docs/archive/2026-04/README.md` — Exact links to the historical study.
 - `scripts/check_docs.py` — Documentation integrity checks, not runtime tests.
+- `scripts/inspect_kc2_binding.py` — Bounded diagnostic, not runtime admission.
 
 ### Publication boundaries
 

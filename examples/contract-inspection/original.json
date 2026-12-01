@@ -1,0 +1,10 @@
+{
+  "digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+  "canonical_bytes": "Inspect the pinned public architecture sources.",
+  "projection": "Inspect the pinned public architecture sources.",
+  "tools": {
+    "allow": [
+      "read"
+    ]
+  }
+}

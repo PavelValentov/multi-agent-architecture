@@ -4,8 +4,21 @@
 and completed with evidence.**
 
 Revised **1 December 2026**, informed by the public Knowledge Contract and
-Arcanada Agent System sources. This repository contains an architectural design
-and evaluation plan. It is not an orchestration framework or a deployment claim.
+Arcanada Agent System sources. This repository contains an architectural design,
+an evaluation plan and bounded diagnostic tooling. It is not an orchestration
+framework or a deployment claim.
+
+## Active roadmap
+
+Follow [ROADMAP.md](ROADMAP.md) for the ordered work items, current status,
+acceptance evidence and next executable step. R0 and the R1.1 contract-reader
+inspection are accepted within their documented scope. The next step, R1.2, has
+a concrete draft agreement; acceptance needs actual producer evidence. The first
+integrated task also depends on R1.3 task-run authority.
+
+See the [R1.1 result](docs/progress/R1.1-2026-12-01.md) and the
+[producer/reader agreement draft](docs/integration/producer-reader-agreement.md).
+Local component results remain separate from live integration evidence.
 
 ## What changed
 
@@ -50,10 +63,13 @@ replace that state. The April study is preserved through
 
 | Document | Purpose |
 | --- | --- |
+| [ROADMAP.md](ROADMAP.md) | Current work, dependencies and completion evidence |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Responsibilities, identities, dispatch boundary, recovery, resources and acceptance |
 | [DIAGRAMS.md](DIAGRAMS.md) | Five focused diagrams of the current reference design |
 | [Knowledge Contract](docs/KNOWLEDGE-CONTRACT.md) | Current Core, profiles, context assembly, compatibility and preserved historical constraints |
 | [Arcanada integration](docs/ARCANADA.md) | Existing component responsibilities and source-verified implementation limits |
+| [Contract binding inspection](docs/integration/contract-binding.md) | Executable byte-integrity inspection and its policy/projection limits |
+| [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Autonomy](docs/AUTONOMY.md) | Delegation, lifetime, revocation, recovery and the authored L5–L7 taxonomy |
 | [Evaluation](docs/EVALUATION.md) | Comparators, acceptance, full-cost accounting, adverse cases and research holds |
 | [EVOLUTION.md](EVOLUTION.md) | Retained decisions, necessary corrections and implementation gates |
@@ -70,7 +86,7 @@ The following describes inspected public sources, not a production audit:
 | Knowledge Contract Core, edition 1.1 | Nine logical groups, profile requirements, provenance and admission obligations | No universal full-contract wire format or deployed runtime is implied |
 | Arcanada Agent System, inspected source revision | A fused capability boundary and explicit task-readiness/authority checks | The shipped contract-bound task-run authority provider is unavailable at this revision |
 | Knowledge Contract research studies | Finite controls and recorded limitations, including adverse results | They do not establish general agent-performance or monetary gains |
-| This repository | An updated reference design and documented verification procedure | No end-to-end ecosystem experiment or deployment was performed here |
+| This repository | An updated reference design, a source-pinned inspector and component tests | No end-to-end ecosystem experiment or deployment was performed here |
 
 Sources and exact revisions: [S02](docs/EVIDENCE.md#s02),
 [S03](docs/EVIDENCE.md#s03). Component readiness should be updated only when new
@@ -93,19 +109,38 @@ requires its own source and compatibility record.
 See the [evaluation plan](docs/EVALUATION.md). Numerical savings from outside
 papers or vendor examples are not targets or achievements of this repository.
 
-## Documentation checks
+## Run the diagnostic
+
+The read-only inspector shows which bytes the pinned Agent System core checks
+and whether the model projection or tool policy is bound by that inspection:
+
+```bash
+python3 scripts/inspect_kc2_binding.py \
+  --document examples/contract-inspection/original.json \
+  --expected-digest sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c
+```
+
+Exit 0 means the supplied expected digest matches the selected preimage. It does
+not mean profile compatibility, task readiness or execution permission. The
+[paired synthetic examples](examples/contract-inspection/README.md) demonstrate
+why matching bytes alone do not establish projection or policy binding.
+
+## Repository checks
 
 Run with Python 3.10 or later, without third-party dependencies:
 
 ```bash
 python3 scripts/check_docs.py
+python3 -m unittest discover -s tests -v
 git diff --check
 ```
 
 The checker verifies local Markdown links and heading anchors, source-reference
 links, balanced fences and basic Mermaid-block hygiene. It does not execute the
 architecture, prove external source freshness or replace Mermaid rendering.
-No CI runner or production service is provisioned by this documentation update.
+The tests exercise the local Python inspector; they do not run the native Rust
+implementation or a live Arcanada task. No CI runner or production service is
+provisioned by these changes.
 
 ## Contributing and licensing
 
