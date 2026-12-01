@@ -1,0 +1,88 @@
+# Arcanada integration map
+
+**Reviewed:** 1 December 2026. **Status:** proposed responsibility mapping with source-level observations, not certification of an end-to-end deployment. See [S02](EVIDENCE.md#s02) for Knowledge Contract and [S03](EVIDENCE.md#s03) for the inspected Agent System revision.
+
+The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
+
+## 1. Responsibilities and evidence status
+
+| Component | Responsibility in this reference design | Evidence inspected and its limit |
+| --- | --- | --- |
+| Knowledge Contract | Bind knowledge to a particular use, conditions, dependencies, representation and assessment; expose explicit admission obligations | Public edition 1.1 specifications and finite studies were inspected. They explicitly do not declare a universal full-contract wire format or deployed admission runtime. [Contract Core](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/specifications/knowledge-contract-core/SPECIFICATION.md) |
+| Agent Arcana / Arcanada Agent System | Run agent turns, invoke models and enforce tool execution through an accountable runtime | Public Rust source and documentation provide concrete implementation evidence for the capability boundary and task-run admission port. Full contract-bound work execution remains blocked by the unavailable shipped authority provider. [Task-run boundary](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/how-to/run-work-item-under-kc2-contract.md) |
+| Scrutator | Retrieve and fetch candidate knowledge with source and index identity | The public README documents hybrid retrieval, exact fetch and integrity metadata. It explicitly says a trust-class hint does not authorize execution, and the fetch `stale` field does not check the live source. Source documentation was inspected; no live retrieval or freshness probe was run for this audit. [Scrutator source](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md) |
+| Muneral | Maintain Work Items, assignments, requirements/dependencies, readiness and auditable task transitions | Public documentation identifies task and readiness as separate API questions. An absent dependency field in a task response is not an empty dependency graph. No production readiness request or task mutation was made for this audit. [Muneral source](https://github.com/Arcanada-one/muneral/blob/fee3b63ac131f5dba68e5a5100923b3fcbacc956/README.md) |
+| Model Connector | Normalize provider/model invocation and return usage and execution observations | Its public README documents a unified service and provider/CLI adapters. The integration still needs the exact supported capability, configuration and response contract for the chosen adapter; this audit did not benchmark providers or revalidate the live model catalogue. [Model Connector source](https://github.com/Arcanada-one/model-connector/blob/d2d2e80430e121286fd3d7f6a517f29b63645bb1/README.md) |
+| Prompt Assembly | Compile admitted knowledge and task state into a model-specific bounded context, with provenance and declared omissions | This is the proposed responsibility here. No public implementation contract or adapter was independently verified in this audit. Apply [Context Package](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/specifications/context-package/SPECIFICATION.md) obligations rather than assuming a deployed compiler conforms |
+| Datarim | Structure requirements, planning, implementation, QA, compliance and reflection, with proportional workflow depth | Public documentation describes the workflow and separates JEV routing advice from permission and verification. It is evidence of the documented process, not a measurement that every consumer task followed it or succeeded. [Datarim source](https://github.com/Arcanada-one/datarim/blob/f20640ee602637bd3213ff85915a3678c8e1511e/README.md) |
+
+“Agent Arcana” names the runtime responsibility in this mapping; the inspected concrete implementation is the `arcana-agent-system` repository. This document does not infer another deployed orchestrator from the broader name. A task tracker, retrieval service, model router and agent runtime retain different authority boundaries even when one user flow connects them.
+
+## 2. Integration sequence
+
+The following sequence is a **proposed composition**, not a report of a completed live run:
+
+1. Obtain a Work Item and pin the task and requirements revisions. Ask the owning service for dependency readiness explicitly.
+2. Retrieve task-relevant candidates. Retain their source revisions, observed index identity and retrieval limits.
+3. Resolve a task-specific knowledge package under an explicit profile. Preserve constraints, required dependencies, applicability and unresolved obligations.
+4. Compile the recipient's context within its budget. Record required content, omissions and the mapping to model-facing instructions.
+5. Select a suitable worker, model and tool surface. Routing advice is constrained by demonstrated capabilities, current policy and resource limits.
+6. Establish task-run authority and current effect permission for the actual actor, environment and requested operation.
+7. Execute through the runtime's enforced tool boundary. Preserve attempt identity, cost, effects and ambiguous outcomes.
+8. Assess the delivered output against the pinned criteria. Update the Work Item through the supported transition surface and retain the evidence.
+9. Propose reusable improvements with their conditions and provenance. Assess them before promoting a shared rule or artifact.
+
+The Knowledge Contract [delivery requirements](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/appendices/api-integration/APPENDIX.md#3-contract-delivery-requirements) require explicit request binding and distinguish knowledge delivery from execution acceptance. The current Agent System [work-item guide](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/how-to/run-work-item-under-kc2-contract.md) separately documents digest, readiness and authority checks. A successful early step is not evidence that the later steps completed.
+
+## 3. Observed runtime boundaries
+
+### Implemented capability enforcement
+
+At Agent System revision `6df7a605e608c68e031e5d11323b29e70058c4bf`, the public [capability-boundary explanation](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/explanation/capability-execution-boundary.md) describes one owned execution boundary that combines permission evaluation, final payload validation, decision audit, tool invocation and result audit. The authorized payload is the payload executed; post-cascade hooks cannot replace it.
+
+The documented failure behavior is concrete: an all-defer permission cascade denies, failure to persist the decision prevents the tool effect, and failure to persist the result closes the executor to subsequent attempts. This is a local enforcement design. It does not make a remote service effect and a local audit write one atomic distributed transaction. An external timeout still needs reconciliation under the operation's own repeat policy.
+
+### Task-run authority remains unavailable
+
+The shipped contract-bound work-item path has an explicit missing production prerequisite. Its [guide](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/how-to/run-work-item-under-kc2-contract.md#current-authority-limitation) and [authority implementation](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/crates/core/src/contract_authority.rs) identify the default provider as unavailable. A valid contract-bound request therefore refuses with `CONTRACT_AUTHORITY_UNAVAILABLE` before constructing the model client.
+
+The port checks such matters as task/project/subject binding, authenticated issuer standing, issuer independence and current authority generation. Synthetic providers can exercise those predicates. They do not supply a live grant, authenticate a real issuer, establish transitive lineage in production, or create an effect-time revocation fence. A local contract file, digest match or knowledge-reader credential cannot stand in for this missing instrument.
+
+This is a limit of that contract-bound path, not a claim that all other Agent System commands are unusable. The source [README](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/README.md) documents other commands and their separate limitations. This audit did not execute them against production.
+
+### Legacy tool fallback needs explicit treatment
+
+The inspected [contract-binding implementation](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/crates/core/src/contract.rs) hashes the declared canonical preimage, then reads an optional top-level tool list. An explicit empty list allows no tools. When the list is absent, the current fallback allows `read`, `grep`, `write` and `edit`, and records the fallback's origin. The [guide](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/how-to/run-work-item-under-kc2-contract.md#tool-restrictions) documents that distinction.
+
+This is an observed compatibility behavior, not the desired universal rule for missing permissions. The reference architecture requires an explicit profile to establish which policy fields are mandatory and how enforcement policy and the model-facing projection bind to the verified content. Missing required semantics stay unresolved. The unavailable authority provider remains a separate gate; the fallback alone does not enable a live contract-bound task.
+
+Previously discussed profile names or later draft payloads must not be presented as this merged implementation without their own inspected source revision. This audit does not establish an automatic conversion between an ontology profile and an execution-tool profile.
+
+### Source inspection does not establish deployment
+
+The inspected Agent System README distinguishes its released binary from newer source and documents limitations of command confinement. The KC publication likewise separates source inclusion, website publication, index admission and runtime authority. This integration map inherits those distinctions. A repository merge, successful isolated test, healthy endpoint or retrieved document establishes only its own observed scope. [Agent System status and limitations](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/README.md) · [Publication Interfaces](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/appendices/api-integration/APPENDIX.md).
+
+## 4. Changes proposed for the integration
+
+These are engineering recommendations from this architecture review, not changes made to the component repositories:
+
+| Proposed change | Evidence needed before describing the path as working |
+| --- | --- |
+| Publish the producer/consumer profile agreement | Exact profile identifiers and revisions; required fields; unknown-extension behavior; mappings and semantic losses |
+| Bind knowledge, projection and enforcement policy to the same admitted revision | Positive case plus altered projection, altered policy and missing-required-field refusals |
+| Supply the purpose-correct task-run authority adapter | Authenticated actor and issuer bindings, scope checks, revocation/current-generation evidence and a real permitted task run |
+| Keep readiness separate from authority | A blocked dependency, an unknown readiness response, and a ready-but-unauthorized task each stop at the correct boundary |
+| Maintain situation state across resumption | A changed task, expired source, changed actor and delayed observation invalidate the affected prior decisions |
+| Reconcile effects before retry | A dispatched operation with a lost response is read back or otherwise resolved without duplicate effects |
+| Bind acceptance to actual output | An exit-success run with an invalid output remains unaccepted; evidence names the actual task, requirements, attempt and output |
+| Evaluate routing and coordination choices | A registered comparison with a strong simple baseline, independent acceptance, complete cost accounting and reported adverse results |
+
+These checks belong in the owning implementations and their existing review processes. This documentation revision creates neither live credentials nor authority instruments, deploys no service and changes no task state. The goal is a verifiable integration contract and a small measured path through existing components.
+
+## 5. Public evidence and disclosure
+
+The mapping relies on pinned public source and clearly marked proposals. The supplementary component snapshots inspected were Scrutator `9e9df91e7241ffb7710100de3df33fd863d49f1e`, Muneral `fee3b63ac131f5dba68e5a5100923b3fcbacc956`, Model Connector `d2d2e80430e121286fd3d7f6a517f29b63645bb1`, and Datarim `f20640ee602637bd3213ff85915a3678c8e1511e`; their exact README links appear in the responsibility table.
+
+No private deployment record is needed to read this design. Public documentation should contain the interface responsibilities, assumptions and measured limits required to assess a claim. Private operational data and inaccessible internal references cannot substitute for that evidence.
+
+Related: [Knowledge Contract model and invariants](KNOWLEDGE-CONTRACT.md) · [Reference architecture](../ARCHITECTURE.md).

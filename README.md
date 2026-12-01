@@ -1,149 +1,118 @@
-# Multi-Agent Orchestration Architecture
+# Multi-Agent Architecture
 
-> Architectural blueprint of a production-grade multi-agent AI system — 14 diagrams documenting the current architecture, plus 8 evolutionary proposals with 3 additional diagrams.
+**A reference architecture for work guided by knowledge, bounded by authority,
+and completed with evidence.**
 
-## What Is This?
+Revised **1 December 2026**, informed by the public Knowledge Contract and
+Arcanada Agent System sources. This repository contains an architectural design
+and evaluation plan. It is not an orchestration framework or a deployment claim.
 
-This repository documents the **architecture and design patterns** behind a production multi-agent system, extracted through careful analysis of real source code. All application-specific references have been removed — what remains is a **reusable conceptual reference** for building multi-agent systems on any stack.
+## What changed
 
-The second part proposes **evolutionary improvements** — concrete gaps identified in the architecture with concrete solutions. Every proposal builds on existing patterns without breaking them.
+The April 2026 edition studied one agent runtime and proposed improvements to
+its loops, tools, concurrency and memory. Those remain useful implementation
+topics, but they do not answer the larger questions: which knowledge applies,
+who may act, how work survives interruption, and what proves the result.
 
-This is **not** a framework, SDK, or runnable code. It's an architectural study.
+The current design starts with a work item and separates four responsibilities:
 
-## Why This Matters
+| Responsibility | Question |
+| --- | --- |
+| Knowledge | What knowledge, constraints, dependencies and evidence apply to this task? |
+| Control | Who may decide and act, on which resources, within which limits? |
+| Execution | How will the plan run, recover and account for external effects? |
+| Assurance | Does the exact delivered result satisfy the accepted criteria? |
 
-Most "multi-agent frameworks" are just agents calling agents in messy loops. This architecture represents something closer to **distributed systems engineering for AI**:
+Durable state connects them. An agent transcript or compacted memory does not
+replace that state. The April study is preserved through
+[commit-pinned historical links](docs/archive/2026-04/README.md), and the
+[review record](docs/REVIEW-2026-12-01.md) explains the corrections.
 
-- Real concurrency control with in-process semaphores
-- Dependency-aware task management with 7 task types
-- Generator-based streaming for zero-blocking pipelines
-- Prompt cache sharing across agent forks (significant token savings)
-- 27 hook events for extensibility
-- 7 MCP transports for tool integration
-- 5 context compaction strategies
-- Multi-worker orchestration with 4-phase coordination
+## Core decisions
 
-## Documents
+- **Knowledge Contract is distinct from a prompt and an execution grant.**
+  Applicability, profile compatibility, task readiness, authority and acceptance
+  are separately checked.
+- **A team is a strategy, not a prerequisite.** Choose a deterministic procedure,
+  one agent, a fixed workflow or a changing team according to the task and evidence.
+- **Agent identity, role, model and capability are different things.** Selecting
+  a skill or discovering a tool does not authorize its use.
+- **Autonomy means bounded decision rights.** Existing delegation allows work to
+  continue without repeated confirmation; broader scope needs legitimate authority.
+- **External effects need durable accounting.** Denied actions stay denied;
+  unknown outcomes require reconciliation rather than blind retries.
+- **Acceptance concerns the result.** Completion messages, passing schemas and
+  a second model's agreement are insufficient on their own.
+- **Optimization follows a measured baseline.** Code Mode, adaptive handoffs,
+  model routing and more agents must justify their complete cost and failure modes.
 
-| File | Description |
-|------|-------------|
-| [ARCHITECTURE.md](ARCHITECTURE.md) | Full architectural description (15 sections) |
-| [DIAGRAMS.md](DIAGRAMS.md) | 14 Mermaid diagrams — current architecture |
-| [EVOLUTION.md](EVOLUTION.md) | 8 improvement proposals + cross-cutting concerns |
-| [EVOLUTION-DIAGRAM.md](EVOLUTION-DIAGRAM.md) | 3 Mermaid diagrams — proposed evolution by phase |
+## Read the design
 
-## Architecture Overview
+| Document | Purpose |
+| --- | --- |
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Responsibilities, identities, dispatch boundary, recovery, resources and acceptance |
+| [DIAGRAMS.md](DIAGRAMS.md) | Five focused diagrams of the current reference design |
+| [Knowledge Contract](docs/KNOWLEDGE-CONTRACT.md) | Current Core, profiles, context assembly, compatibility and preserved historical constraints |
+| [Arcanada integration](docs/ARCANADA.md) | Existing component responsibilities and source-verified implementation limits |
+| [Autonomy](docs/AUTONOMY.md) | Delegation, lifetime, revocation, recovery and the authored L5–L7 taxonomy |
+| [Evaluation](docs/EVALUATION.md) | Comparators, acceptance, full-cost accounting, adverse cases and research holds |
+| [EVOLUTION.md](EVOLUTION.md) | Retained decisions, necessary corrections and implementation gates |
+| [EVOLUTION-DIAGRAM.md](EVOLUTION-DIAGRAM.md) | Adoption, reconciliation and learning diagrams |
+| [Evidence register](docs/EVIDENCE.md) | Public source revisions, what each supports and what it does not establish |
+| [Review record](docs/REVIEW-2026-12-01.md) | Repository audit, design decisions and unresolved evidence |
 
+## What has actually been established
+
+The following describes inspected public sources, not a production audit:
+
+| Evidence | Established scope | Important limit |
+| --- | --- | --- |
+| Knowledge Contract Core, edition 1.1 | Nine logical groups, profile requirements, provenance and admission obligations | No universal full-contract wire format or deployed runtime is implied |
+| Arcanada Agent System, inspected source revision | A fused capability boundary and explicit task-readiness/authority checks | The shipped contract-bound task-run authority provider is unavailable at this revision |
+| Knowledge Contract research studies | Finite controls and recorded limitations, including adverse results | They do not establish general agent-performance or monetary gains |
+| This repository | An updated reference design and documented verification procedure | No end-to-end ecosystem experiment or deployment was performed here |
+
+Sources and exact revisions: [S02](docs/EVIDENCE.md#s02),
+[S03](docs/EVIDENCE.md#s03). Component readiness should be updated only when new
+evidence supports the specific path being claimed.
+
+The historical seven-kind Variant A ontology is not silently replaced by the
+Core's nine logical groups. They describe different dimensions, and a migration
+requires its own source and compatibility record.
+
+## How to use this repository
+
+1. Read the architecture and decide which responsibilities your system already owns.
+2. Identify actual knowledge profiles, authority providers, effect adapters and
+   result checks. Mark missing pieces explicitly.
+3. Implement a bounded path and exercise interruption, revocation, duplicate
+   delivery, stale evidence and unknown external effects.
+4. Compare more elaborate strategies against a simpler baseline on accepted
+   outcomes, total cost and latency.
+
+See the [evaluation plan](docs/EVALUATION.md). Numerical savings from outside
+papers or vendor examples are not targets or achievements of this repository.
+
+## Documentation checks
+
+Run with Python 3.10 or later, without third-party dependencies:
+
+```bash
+python3 scripts/check_docs.py
+git diff --check
 ```
-CLI Entry
-  -> Session Initializer
-    -> Query Engine (session state machine)
-      -> Conversation Turn Loop (async generator)
-        -> Tool Orchestration (parallel/serial execution)
-          -> Agent Spawner -> Forked Query Engine (recursive)
-          -> Shell, File I/O, Web, MCP tools...
-        -> Compaction Engine (5 strategies)
-        -> Cost Tracking
-    -> Central State Store (tasks, agents, MCP, plugins)
-    -> Permission System (7 modes, triple validation)
-    -> Plugin & Hook System (27 events)
-    -> MCP Client (7 transports)
-    -> Terminal UI (React-based renderer)
-```
 
-## Key Architectural Patterns
+The checker verifies local Markdown links and heading anchors, source-reference
+links, balanced fences and basic Mermaid-block hygiene. It does not execute the
+architecture, prove external source freshness or replace Mermaid rendering.
+No CI runner or production service is provisioned by this documentation update.
 
-### 1. Generator-Based Streaming
-The entire conversation pipeline is built on `AsyncGenerator`, yielding events in real-time. This enables incremental UI rendering, streaming tool execution, and progressive result delivery without blocking.
+## Contributing and licensing
 
-### 2. Prompt Cache Sharing
-When spawning subagents, the system freezes **Cache-Safe Parameters** (system prompt, user context, tool definitions) and passes them identically to children. This allows the LLM API cache to be reused, saving significant tokens on the shared prefix.
+Read [AGENTS.md](AGENTS.md) before editing. Distinguish observations from proposed
+requirements, cite public sources with revisions, preserve negative evidence and
+avoid copying private operational material into this public repository.
 
-### 3. In-Process Concurrency Control
-Tool calls are partitioned by concurrency safety: read-only tools run in parallel (up to 10), destructive tools execute serially. No external message queues needed — just a semaphore and batch partitioning.
-
-### 4. Coordinator Mode
-A multi-worker orchestrator that operates in 4 phases:
-1. **Research** — Parallel workers explore the codebase
-2. **Synthesis** — Coordinator reads findings, forms a plan
-3. **Implementation** — Workers execute the plan
-4. **Verification** — Workers run tests and typechecks
-
-Workers communicate via task notifications and can be continued (SendMessage) or killed (TaskStop).
-
-### 5. 5 Agent Execution Paths
-- **Synchronous** — Inline, blocking execution
-- **Background** — Async task with streaming output
-- **Git Worktree** — Isolated branch + working directory
-- **Remote** — Execution in a cloud environment
-- **Teammate** — Named agent in a shared team
-
-### 6. 27 Hook Events
-Extensibility through 8 categories of hooks: Lifecycle, Tool, Permission, Agent, Compaction, Input, System, and Worktree events.
-
-### 7. 5 Compaction Strategies
-Context window management through: History Snip, Microcompact, Auto-Compact, Context Collapse, and Session Memory Compact.
-
-## Proposed Evolution
-
-The [EVOLUTION.md](EVOLUTION.md) document identifies 8 areas where the architecture can be strengthened, with concrete solutions for each:
-
-| # | Area | Key Proposal |
-|---|------|-------------|
-| 1 | **Resilience** | Circuit breaker, agent failure classification (TRANSIENT/PERSISTENT/FATAL), MCP graceful degradation |
-| 2 | **Budget** | Hierarchical budgets (session → coordinator → workers), cache-aware model routing |
-| 3 | **Coordinator** | Verification feedback loops, dependency-aware task scheduling, structured scratchpad |
-| 4 | **Communication** | Request-response overlay via correlationId, structured triage protocol |
-| 5 | **Observability** | Distributed tracing via createSubagentContext, extended transcripts, metrics with baselines |
-| 6 | **Concurrency** | Adaptive semaphore (2–20), latency-based slot weights |
-| 7 | **Strategy Memory** | Execution pattern index as extension of Session Memory Compact |
-| 8 | **Security** | Structured audit log, task-type-aware quotas, auto secret detection |
-
-Plus cross-cutting: compaction awareness for new mechanisms, 4 new hook events (27 → 31), and incremental migration paths.
-
-See [EVOLUTION-DIAGRAM.md](EVOLUTION-DIAGRAM.md) for 3 visual diagrams organized by implementation phase.
-
-## Diagrams
-
-The [DIAGRAMS.md](DIAGRAMS.md) file contains 14 Mermaid diagrams of the current architecture:
-
-1. **High-Level System Architecture** — All modules and connections
-2. **Query Loop Lifecycle** — Conversation turn sequence
-3. **Agent Spawning Flow** — 5 execution paths
-4. **Coordinator Mode** — Multi-worker orchestration phases
-5. **Tool Registry & Dispatch** — 50+ tools, execution pipeline
-6. **Permission System** — 7 modes, rule priority flowchart
-7. **State Management** — Central store, contexts, persistence
-8. **MCP Integration** — 7 transports, tool marshaling
-9. **Plugin & Hook System** — 27 events by category
-10. **Compaction Strategies** — 5 context management approaches
-11. **Bridge / Remote Architecture** — WebSocket remote execution
-12. **Message Type Hierarchy** — Class diagram of all message types
-13. **Agent Communication System** — Mailbox, notifications, routing
-14. **Prompt Cache Sharing** — Cache optimization architecture
-
-The [EVOLUTION-DIAGRAM.md](EVOLUTION-DIAGRAM.md) file adds 3 diagrams for the proposed improvements:
-
-1. **Resilience & Budget** (Phase 1) — Circuit breaker, failure recovery, hierarchical budgets
-2. **Coordinator & Communication** (Phase 2) — Feedback loops, task DAG, request-response
-3. **Observability, Security & Optimization** (Phases 3-4) — Tracing, audit, adaptive concurrency
-
-## Verified Facts
-
-All architectural claims in this repository have been verified against real source code:
-
-- **27** hook events across 8 categories
-- **5** compaction strategies (including Context Collapse and Session Memory in separate services)
-- **7** permission modes (including bubble — parent delegation)
-- **7** MCP transports (including SSE-IDE and Managed Proxy)
-- **5** agent execution paths (including Teammate spawning)
-- **50+** tools with in-process concurrency control
-- Conversation loop uses **streaming detection** of tool_use blocks (not stop_reason)
-
-## License
-
-This is an architectural study for educational and research purposes. The patterns described are general software engineering concepts. No proprietary code is included.
-
-## Contributing
-
-Found an inaccuracy? Have additional insights? Want to add patterns from your own experience? Open an issue or PR.
+This repository currently has no explicit redistribution license. The previous
+educational-purpose paragraph was not a license grant. This revision does not
+assign new licensing terms or inherit the licenses of cited projects.

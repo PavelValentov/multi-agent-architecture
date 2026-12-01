@@ -1,245 +1,104 @@
-# Architecture Evolution — Diagrams
+# Evolution diagrams
 
-> Visual overview of proposed improvements. See [EVOLUTION.md](EVOLUTION.md) for full descriptions.
+**Review date: 1 December 2026. Status: proposed implementation and evaluation paths.**
 
-## How to Read
+These diagrams summarize the gates in [EVOLUTION.md](EVOLUTION.md). They show
+required evidence and decision points; they do not claim that the depicted
+runtime integration exists. Historical diagrams remain available in the
+[April source index](docs/archive/2026-04/README.md).
 
-- **Green borders** (`#00e676`) — New components proposed in this evolution
-- **Default elements** — Existing architecture (unchanged)
-- **Dashed arrows** (⇢) — New interactions proposed
-- **Solid arrows** (→) — Existing dependencies
+## 1. Dependencies between implementation gates
 
-### Affected Existing Diagrams
-
-| Proposal | Affects DIAGRAMS.md |
-|----------|-------------------|
-| Resilience Layer | Diagram 2 (Query Loop), Diagram 8 (MCP) |
-| Budget & Resource Management | Diagram 1 (Overview), Diagram 3 (Agent Spawning) |
-| Coordinator Evolution | Diagram 4 (Coordinator) |
-| Communication Maturity | Diagram 13 (Agent Communication) |
-| Observability Stack | Diagram 1 (Overview), Diagram 7 (State) |
-| Adaptive Concurrency | Diagram 5 (Tool Registry) |
-| Agent Strategy Memory | Diagram 10 (Compaction) |
-| Security Hardening | Diagram 6 (Permissions), Diagram 9 (Hooks) |
-
----
-
-## Diagram 1. Resilience & Budget (Phase 1)
+Durable task identity, current authority, and acceptance evidence must be
+established before optimizing coordination. Recovery and concurrency checks
+address different failure modes; both feed the evaluation baseline.
 
 ```mermaid
-graph TB
-    subgraph Existing["Existing Core"]
-        QE["Query Engine"]
-        QL["Turn Loop"]
-        API["API Client"]
-        AGENT_SPAWN["Agent Spawner"]
-        COORD["Coordinator"]
-        MCP["MCP Client<br/>Connection Manager"]
-        TASKS["Task Management<br/>outputFile + outputOffset"]
-        ANALYTICS["Analytics & Telemetry"]
-        COMPACT["Compaction Engine"]
-    end
-
-    subgraph Resilience["Resilience Layer"]
-        CB["Circuit Breaker<br/>CLOSED → OPEN → HALF_OPEN<br/>Per API endpoint, session-shared"]
-        AFR["Agent Failure Recovery<br/>TRANSIENT → retry via SendMessage<br/>PERSISTENT → new worker + context<br/>FATAL → mark failed, replan<br/>DREAM → no retry, optional"]
-        MCP_DEG["MCP Graceful Degradation<br/>CONNECTED → DEGRADED → OFFLINE<br/>Exponential backoff 1s→60s<br/>Tool state transitions"]
-        FAIL_NOTIF["Structured Failure Notifications<br/>failure-type, completed-steps,<br/>last-output-offset, error-context<br/>Extends existing outputFile"]
-    end
-
-    subgraph Budget["Budget & Resource Management"]
-        HIER["Hierarchical Budget<br/>Session → Coordinator → Workers<br/>softLimit / hardLimit<br/>Reserve pool for retries"]
-        INHERIT["Budget Inheritance<br/>max(minChildBudget, parent×0.3)<br/>Depth guard at level 5<br/>Unused returns to reserve"]
-        ROUTE["Cache-Aware Model Routing<br/>effectiveCost = tokens × (1-cacheHitRate)<br/>Route: opus → sonnet → haiku<br/>Refuse spawns below floor"]
-    end
-
-    QL -->|"API calls"| API
-    QL -.->|"wraps with"| CB
-    CB -.->|"state shared"| API
-    COORD -.->|"classifies failures"| AFR
-    AFR -.->|"reads partial"| TASKS
-    MCP -.->|"state transitions"| MCP_DEG
-    AFR -.->|"extends"| FAIL_NOTIF
-    AGENT_SPAWN -.->|"allocates"| HIER
-    HIER -.->|"child budget"| INHERIT
-    INHERIT -.-> AGENT_SPAWN
-    HIER -.->|"selects model"| ROUTE
-    HIER -.->|"emits events"| ANALYTICS
-    COMPACT -.->|"preserves"| HIER
-
-    style Existing stroke:#888,stroke-width:2px
-    style Resilience stroke:#00e676,stroke-width:3px
-    style Budget stroke:#00e676,stroke-width:3px
-    style CB stroke:#00e676,stroke-width:2px
-    style AFR stroke:#00e676,stroke-width:2px
-    style MCP_DEG stroke:#00e676,stroke-width:2px
-    style FAIL_NOTIF stroke:#00e676,stroke-width:2px
-    style HIER stroke:#00e676,stroke-width:2px
-    style INHERIT stroke:#00e676,stroke-width:2px
-    style ROUTE stroke:#00e676,stroke-width:2px
+flowchart TD
+    BASE["Documented baseline"] --> TASK["One authorized task"]
+    TASK --> RECOVERY["Recovery and revocation"]
+    TASK --> ACCEPT["Independent acceptance"]
+    RECOVERY --> PARALLEL["Bounded parallel work"]
+    ACCEPT --> PARALLEL
+    PARALLEL --> EVAL{"Measured benefit?"}
+    EVAL -->|"Supported"| ADOPT["Adopt within tested scope"]
+    EVAL -->|"Unresolved"| KEEP["Retain simple baseline"]
+    ADOPT --> MONITOR["Monitor accepted outcomes"]
+    KEEP --> MONITOR
+    MONITOR -->|"Regression or scope change"| TASK
 ```
 
----
+Adoption is conditional on preserved authority and quality constraints. A
+faster or cheaper candidate with unacceptable results does not pass the gate.
+See [evaluation](docs/EVALUATION.md).
 
-## Diagram 2. Coordinator & Communication (Phase 2)
+## 2. Failure handling depends on the known effect
+
+Failure classification must include what the target system may already have
+done. A new worker inherits the unresolved effect and the current authority
+boundary.
 
 ```mermaid
-graph TB
-    subgraph Existing["Existing Core"]
-        COORD["Coordinator<br/>4 Phases"]
-        MAILBOX["Mailbox<br/>send / poll / receive(filter)"]
-        SEND_MSG["SendMessage Tool"]
-        TASK_STOP["TaskStop Tool"]
-        WORKERS["Worker Agents"]
-    end
-
-    subgraph CoordEvo["Coordinator Evolution"]
-        FEEDBACK["Verification Feedback Loop<br/>Classify: IMPL_BUG / MISSING_REQ / TEST_ISSUE<br/>SendMessage to author or spawn new worker<br/>Configurable max cycles, budget-aware"]
-        TASK_DEP["Dependency-Aware Scheduling<br/>Coordinator-scoped only<br/>dependsOn[] per worker task<br/>Topological sort → ready queue<br/>No global Task State changes"]
-        SCRATCH["Structured Scratchpad<br/>Convention: worker-name--topic.md<br/>Header: author, timestamp, topic<br/>Coordinator reads all at synthesis"]
-        DYN_POOL["Dynamic Worker Pool<br/>Scale based on progress<br/>Bounded by: budget, circuit breaker,<br/>max_workers, pending tasks"]
-    end
-
-    subgraph CommEvo["Communication Maturity"]
-        REQ_RESP["Request-Response Overlay<br/>correlationId in messages<br/>receive(filter, timeout)<br/>Backward-compatible"]
-        TRIAGE["Structured Triage Protocol<br/>1. Check failures (non-blocking)<br/>2. Check completions<br/>3. Check progress<br/>4. Block until next message<br/>Uses existing receive(filter)"]
-    end
-
-    COORD --> WORKERS
-    COORD --> MAILBOX
-    COORD --> SEND_MSG
-    COORD --> TASK_STOP
-
-    COORD -.->|"on verification failure"| FEEDBACK
-    FEEDBACK -.->|"retry via"| SEND_MSG
-    COORD -.->|"schedules"| TASK_DEP
-    TASK_DEP -.->|"spawns when ready"| WORKERS
-    WORKERS -.->|"write findings"| SCRATCH
-    COORD -.->|"reads all"| SCRATCH
-    COORD -.->|"monitors, scales"| DYN_POOL
-    DYN_POOL -.->|"spawns"| WORKERS
-
-    MAILBOX -.->|"extends with"| REQ_RESP
-    COORD -.->|"follows"| TRIAGE
-    TRIAGE -.->|"uses"| MAILBOX
-
-    style Existing stroke:#888,stroke-width:2px
-    style CoordEvo stroke:#00e676,stroke-width:3px
-    style CommEvo stroke:#00e676,stroke-width:3px
-    style FEEDBACK stroke:#00e676,stroke-width:2px
-    style TASK_DEP stroke:#00e676,stroke-width:2px
-    style SCRATCH stroke:#00e676,stroke-width:2px
-    style DYN_POOL stroke:#00e676,stroke-width:2px
-    style REQ_RESP stroke:#00e676,stroke-width:2px
-    style TRIAGE stroke:#00e676,stroke-width:2px
+flowchart TD
+    FAILURE["Action interrupted"] --> EFFECT{"Effect known?"}
+    EFFECT -->|"Confirmed applied"| RECEIPT["Record receipt"]
+    EFFECT -->|"Confirmed absent"| AUTH{"Authority valid?"}
+    EFFECT -->|"Unknown"| RECONCILE["Reconcile with permitted reads"]
+    RECONCILE -->|"Resolved"| EFFECT
+    RECONCILE -->|"Unresolved"| HOLD["Hold affected action"]
+    AUTH -->|"No or unavailable"| BLOCK["Record authorization block"]
+    AUTH -->|"Yes"| RETRY{"Retry conditions met?"}
+    RETRY -->|"Yes"| ATTEMPT["Retry same intent"]
+    RETRY -->|"No"| HOLD
+    RECEIPT --> CONTINUE["Continue from actual state"]
+    BLOCK --> INDEPENDENT["Continue independent authorized work"]
+    HOLD --> INDEPENDENT
 ```
 
----
+Retry conditions include idempotency semantics, resource revision, remaining
+time, valid authority, and reserved capacity. Cancellation also requires
+reconciling any effect already in flight. See
+[correctness conditions](EVOLUTION.md#3-correctness-conditions).
 
-## Diagram 3. Observability, Security & Optimization (Phases 3-4)
+## 3. Execution completion and knowledge promotion
+
+A producer creates a candidate result. Acceptance evaluates the result against
+the original task criteria. Reusable knowledge follows a further review path
+with its own applicability and version requirements.
 
 ```mermaid
-graph TB
-    subgraph Existing["Existing Core"]
-        TRANSCRIPTS["Session Transcripts"]
-        CLONE["createSubagentContext()<br/>6 cloned fields"]
-        HOOKS["Hook System<br/>27 events"]
-        PERM["Permission System<br/>Triple Validation"]
-        TOOL_ORCH["Tool Orchestrator<br/>Semaphore (fixed 10)"]
-        SESSION_MEM["Session Memory Compact"]
-        ANALYTICS["Analytics & Telemetry"]
-    end
-
-    subgraph Observe["Observability Stack"]
-        TRACING["Distributed Tracing<br/>traceId per request<br/>spanId per operation<br/>7 span types"]
-        EXT_TRANSCRIPT["Extended Transcripts<br/>Add trace + events fields<br/>to existing transcript entries<br/>Backward-compatible"]
-        METRICS["Performance Metrics<br/>p50/p95/p99 by tool type<br/>Baseline after 100 ops<br/>Alert at 2x baseline"]
-    end
-
-    subgraph Security["Security Hardening"]
-        AUDIT["Permission Audit Log<br/>Structured hook event<br/>Queryable format<br/>Extends PermissionRequest/Denied"]
-        QUOTAS["Task-Type-Aware Quotas<br/>research: 500 reads, 0 writes<br/>implementation: 200/50<br/>dream: 50/0<br/>Profiles, not fixed numbers"]
-        DETECT["Auto Sensitive Data Detection<br/>Pattern: API keys, tokens, PEM<br/>Context: .env, credentials.*<br/>Runs as PostToolUse hook"]
-    end
-
-    subgraph Optimize["Optimization"]
-        ADAPTIVE["Adaptive Semaphore<br/>min:2, max:20, initial:10<br/>Source-aware 429 handling<br/>Gradual recovery"]
-        WEIGHTS["Latency-Adaptive Weights<br/>Cold start: all weight 1<br/>After profiling: weight = p95/baseline<br/>Max weight: 5, update per 50 calls"]
-        PATTERNS["Execution Pattern Index<br/>Extension of Session Memory<br/>taskPattern, workerCount, cost<br/>Per-project memory file"]
-        SCORING["Per-Pattern Agent Scoring<br/>Score per (agentType, taskPattern)<br/>Min 5 samples before active<br/>Suggestions, not overrides"]
-    end
-
-    CLONE -.->|"adds trace context"| TRACING
-    TRACING -.->|"writes to"| EXT_TRANSCRIPT
-    TRANSCRIPTS -.->|"extended with"| EXT_TRANSCRIPT
-    HOOKS -.->|"forwards events"| EXT_TRANSCRIPT
-    ANALYTICS -.->|"receives"| METRICS
-
-    PERM -.->|"emits structured"| AUDIT
-    AUDIT -.->|"new hook event"| HOOKS
-    PERM -.->|"enforces"| QUOTAS
-    HOOKS -.->|"PostToolUse"| DETECT
-
-    TOOL_ORCH -.->|"replaced by"| ADAPTIVE
-    ADAPTIVE -.->|"uses"| WEIGHTS
-    METRICS -.->|"feeds profiling"| WEIGHTS
-
-    SESSION_MEM -.->|"extracts"| PATTERNS
-    PATTERNS -.-> SCORING
-
-    style Existing stroke:#888,stroke-width:2px
-    style Observe stroke:#00e676,stroke-width:3px
-    style Security stroke:#00e676,stroke-width:3px
-    style Optimize stroke:#00e676,stroke-width:3px
-    style TRACING stroke:#00e676,stroke-width:2px
-    style EXT_TRANSCRIPT stroke:#00e676,stroke-width:2px
-    style METRICS stroke:#00e676,stroke-width:2px
-    style AUDIT stroke:#00e676,stroke-width:2px
-    style QUOTAS stroke:#00e676,stroke-width:2px
-    style DETECT stroke:#00e676,stroke-width:2px
-    style ADAPTIVE stroke:#00e676,stroke-width:2px
-    style WEIGHTS stroke:#00e676,stroke-width:2px
-    style PATTERNS stroke:#00e676,stroke-width:2px
-    style SCORING stroke:#00e676,stroke-width:2px
+flowchart TD
+    RUN["Execution completes"] --> RESULT["Candidate and evidence"]
+    RESULT --> CHECK{"Criteria satisfied?"}
+    CHECK -->|"Yes"| ACCEPTED["Accept exact result"]
+    CHECK -->|"No"| REWORK["Bounded authorized rework"]
+    CHECK -->|"Evidence missing"| UNRESOLVED["Record unresolved outcome"]
+    REWORK --> RESULT
+    REWORK -->|"Limit reached"| UNRESOLVED
+    ACCEPTED --> OBS["Record observation"]
+    UNRESOLVED --> OBS
+    OBS --> CANDIDATE["Knowledge candidate"]
+    CANDIDATE --> REVIEW{"Applicability and evaluation pass?"}
+    REVIEW -->|"Yes"| PROMOTE["Promote reviewed version"]
+    REVIEW -->|"No"| RETAIN["Retain as observation"]
 ```
 
----
+The acceptance procedure can use an objective checker, a separate reviewer, or
+the responsible owner according to the task. Promotion cannot silently add
+permissions, certify a deployment, or modify the upstream Knowledge Contract
+model. See [Knowledge Contract](docs/KNOWLEDGE-CONTRACT.md).
 
-## Implementation Priority
+## 4. What each gate establishes
 
-| Phase | Component | Depends On | Impact |
-|-------|-----------|------------|--------|
-| **1** | Budget & Resource Management | — | High: prevents runaway costs |
-| **1** | Resilience Layer | — | High: prevents cascading failures |
-| **1** | Structured Event Log | — | High: enables debugging Phase 1-2 |
-| **2** | Coordinator Feedback Loops | Budget (cycle cost) | High: handles complex tasks |
-| **2** | Task Dependency Graph | — | Medium: smarter scheduling |
-| **2** | Request-Response Overlay | — | Medium: structured coordination |
-| **2** | Structured Scratchpad (convention) | — | Low: naming convention only |
-| **3** | Distributed Tracing | Event Log (Phase 1) | Medium: cross-agent debugging |
-| **3** | Performance Metrics + Baselines | Analytics (existing) | Medium: trend analysis |
-| **3** | Permission Audit Log | Hook System (existing) | Medium: compliance |
-| **4** | Adaptive Concurrency | Metrics (Phase 3) | Medium: throughput optimization |
-| **4** | Agent Strategy Memory | Execution data (Phase 1-2) | Low-Medium: improves over time |
-| **4** | Dynamic Worker Pool | Budget + Circuit Breaker (Phase 1) | Medium: elastic scaling |
-| **4** | Latency-Adaptive Weights | Profiling data (Phase 3) | Low: fine-tuning |
+| Gate | Establishes | Evidence still required beyond it |
+|---|---|---|
+| Documentation baseline | Clear boundaries, sources, and decisions | Runtime implementation and deployed behavior |
+| Complete task | One scoped path from request to accepted result | Failure handling and other task classes |
+| Recovery and revocation | Defined failure cases handled correctly | Concurrent ownership and coordination |
+| Bounded parallel work | Shared ownership and budgets remain valid | Measured advantage over simpler execution |
+| Evaluation | A strategy's benefit within the tested scope | Continued monitoring and validation after material changes |
+| Knowledge promotion | A reviewed reusable knowledge version | Authority for each future execution |
 
-### Hook System Extensions (27 → 31 events)
-
-| New Event | Category | Source Section |
-|-----------|----------|---------------|
-| `McpServerStateChanged` | System | 1. Resilience |
-| `BudgetWarning` | System | 2. Budget |
-| `PermissionAudit` | System | 8. Security |
-| `VerificationCycleStart` | Agent | 3. Coordinator |
-
----
-
-## Legend
-
-| Symbol | Meaning |
-|--------|---------|
-| ![](https://img.shields.io/badge/proposed-00e676?style=for-the-badge) | New component (proposed improvement) |
-| ![](https://img.shields.io/badge/existing-888888?style=for-the-badge) | Existing architecture (unchanged) |
-| **Solid arrow** (→) | Existing dependency or call |
-| **Dashed arrow** (⇢) | New interaction (proposed) |
+Current source and research limitations are recorded in
+[EVIDENCE.md](docs/EVIDENCE.md). The authoritative prose for these proposed
+gates is [EVOLUTION.md](EVOLUTION.md).

@@ -1,0 +1,198 @@
+# Evidence register
+
+**Checked: 1 December 2026.** This register separates source observations from
+the design proposed in this repository. External pages may change; GitHub links
+use immutable commits where available. Reading code or documentation is not a
+claim that its tests were rerun or its deployment was inspected.
+
+## Evidence language
+
+| Label | Meaning here |
+| --- | --- |
+| Observed source | The named source at the given revision was inspected |
+| Reported result | A source reports a measurement; this audit did not reproduce the experiment |
+| Recomputed | A limited calculation was independently repeated from published inputs |
+| Reference design | A requirement or decision adopted for this repository's architecture |
+| Proposed / experiment | Work not implemented or an experiment not performed here |
+| Historical | An earlier description retained for provenance, not current authority |
+| HOLD | A claim cannot currently support adoption or quantitative conclusions |
+
+Use these meanings in prose; a label is not a replacement for the claim's scope.
+
+## S01
+
+**Source:** [April repository baseline](https://github.com/PavelValentov/multi-agent-architecture/tree/ad47edbc18b82d9a64ec4771b18ba31713619ac2).
+**Revision:** `ad47edbc18b82d9a64ec4771b18ba31713619ac2`, 6 April 2026.
+**Status:** historical source, inspected. **Checked:** 2026-12-01.
+
+All seven tracked files and the 16-commit history were inspected. The baseline
+contains an architectural study and evolution proposals, not a runnable
+orchestration implementation. Its authors reported source verification, but the
+public tree supplies no underlying reproducible source snapshot or evidence
+record for those implementation claims.
+
+This source supports the history and correction table in the
+[review](REVIEW-2026-12-01.md). It does not prove the present behavior of a
+particular vendor runtime. [Historical file index](archive/2026-04/README.md).
+
+## S02
+
+**Source:** [Knowledge Contract](https://github.com/Arcanada-one/knowledge-contract/tree/54c0a2279304f9f388aab80b309ee5df1162b330).
+**Revision:** `54c0a2279304f9f388aab80b309ee5df1162b330`, main snapshot dated 20 November 2026.
+**Status:** observed public specifications and reported finite studies.
+**Checked:** 2026-12-01.
+
+Primary documents inspected:
+
+- [Contract Core, edition 1.1](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/specifications/knowledge-contract-core/SPECIFICATION.md).
+- [Context Package](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/specifications/context-package/SPECIFICATION.md).
+- [Knowledge Operations](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/specifications/contract-family/SPECIFICATION.md).
+- [Artifact Registry](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/specifications/artifact-registry/SPECIFICATION.md).
+- [Publication and API interfaces](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/appendices/api-integration/APPENDIX.md).
+- [Compatibility record](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/appendices/source-map/APPENDIX.md#4-protocol-compatibility).
+- [Agent Situation research draft](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/papers/agent-situation/PAPER.md).
+- [Contract Checks study](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/studies/contract-profile-conformance/STUDY.md).
+- [Context Controls study](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/studies/agent-situation-controls/STUDY.md).
+
+**Supports:** nine logical contract groups; explicit profiles and readers;
+preserved conditions, dependencies and uncertainty; separation of immutable
+knowledge content, current admission and execution acceptance. Situation/context
+work supplies a research basis for provenance and invalidation of derived state.
+
+**Limits:** edition 1.1 does not declare a universal full-contract wire format or
+a deployed runtime. The finite studies preserve adverse cases and a strong
+comparator tie. They do not establish authenticated production authority,
+general performance superiority or cost savings. The historical seven-kind
+Variant A source was not recovered in the inspected public snapshot; its
+preservation is a historical design constraint, not a new upstream schema claim.
+
+## S03
+
+**Source:** [Arcanada Agent System](https://github.com/Arcanada-one/arcana-agent-system/tree/6df7a605e608c68e031e5d11323b29e70058c4bf).
+**Revision:** `6df7a605e608c68e031e5d11323b29e70058c4bf`, 28 November 2026.
+**Status:** observed public code and documentation. **Checked:** 2026-12-01.
+
+- [Capability execution boundary](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/explanation/capability-execution-boundary.md).
+- [Contract-bound work-item guide](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/how-to/run-work-item-under-kc2-contract.md).
+- [Authority provider](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/crates/core/src/contract_authority.rs).
+- [Contract binding and tool-list behavior](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/crates/core/src/contract.rs).
+
+**Supports:** a concrete fused boundary for permission, final payload validation,
+audit and dispatch; distinct digest, readiness and authority checks; explicit
+refusal when the shipped task-run authority provider is unavailable. The optional
+top-level tool list has a documented legacy fallback, which needs explicit
+profile treatment rather than being adopted as a universal default.
+
+**Limits:** source inspection did not rerun the runtime tests or verify a
+production deployment. Synthetic authority checks do not supply live grants or
+an effect-time revocation fence. The contract-bound task path's refusal says
+nothing by itself about unrelated commands.
+
+Supplementary public README snapshots support the component responsibility map:
+[Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),
+[Muneral](https://github.com/Arcanada-one/muneral/blob/fee3b63ac131f5dba68e5a5100923b3fcbacc956/README.md),
+[Model Connector](https://github.com/Arcanada-one/model-connector/blob/d2d2e80430e121286fd3d7f6a517f29b63645bb1/README.md),
+and [Datarim](https://github.com/Arcanada-one/datarim/blob/f20640ee602637bd3213ff85915a3678c8e1511e/README.md).
+No live probe of their composed integration was performed. See [ARCANADA.md](ARCANADA.md).
+
+## S04
+
+**Source:** Cloudflare, [Code Mode](https://developers.cloudflare.com/agents/tools/codemode/)
+and [How Code Mode works](https://developers.cloudflare.com/agents/tools/codemode/how-it-works/).
+**Revision:** live documentation; the latter reports an update on 12 October 2026.
+**Status:** observed documentation. **Checked:** 2026-12-01.
+
+**Supports:** separation of executor, capability connectors and durable runtime;
+composition and selective tool discovery. **Limits:** the feature is marked
+experimental. Compensation depends on connector support and is not transaction
+isolation or universal rollback. These are external design examples, not an
+Arcanada implementation claim.
+
+## S05
+
+**Source:** Anthropic, [Code execution with MCP](https://www.anthropic.com/research/code-execution-with-mcp),
+4 November 2025. **Status:** observed engineering article.
+**Checked:** 2026-12-01.
+
+**Supports:** selective tool loading, code composition and filtering intermediate
+results before they enter model context. **Limits:** example token reductions
+do not establish end-to-end savings for this architecture. Execution isolation,
+resource limits and monitoring still need implementation. No vendor percentage
+is adopted here as an Arcanada result or target.
+
+## S06
+
+**Source:** LangGraph, [Fault tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance)
+and [Persistence](https://docs.langchain.com/oss/python/langgraph/persistence).
+**Revision:** live documentation. **Status:** observed documentation.
+**Checked:** 2026-12-01.
+
+**Supports:** retries can repeat external effects; checkpointing does not make
+those effects exactly once; stable operation identities and provider-supported
+idempotency matter; missing acknowledgement requires outcome reconciliation.
+**Limits:** this is documentation for one framework. The reference design adopts
+the failure distinctions, not a dependency on LangGraph or a claim that all
+adapters provide the same guarantees.
+
+## S07
+
+**Source:** Banerjee and Chadha, [Routed Graph Handoff](https://aclanthology.org/2026.findings-emnlp.2008/),
+Findings of EMNLP 2026; [paper PDF](https://aclanthology.org/2026.findings-emnlp.2008.pdf).
+**Status:** observed paper; limited arithmetic recomputation; quantitative claims
+on **HOLD**. **Checked:** 2026-12-01.
+
+The [evaluation plan](EVALUATION.md#7-routed-graph-handoff-remains-on-hold) records
+an unreconciled table discrepancy with inputs and arithmetic. This is not an
+experimental reproduction. The adaptive-handoff hypothesis remains testable;
+its reported quantitative gains are not adopted here.
+
+## S08
+
+**Source:** Anthropic, [Building effective agents](https://www.anthropic.com/research/building-effective-agents),
+19 December 2024. **Status:** observed engineering article.
+**Checked:** 2026-12-01.
+
+**Supports:** the distinction between predefined workflows and dynamically
+directed agents, and testing simpler designs before adding complexity.
+**Limits:** the page itself notes that tooling has changed. Its tool list is not
+used as a current product comparison or a proof that one topology always wins.
+
+## S09
+
+**Source:** Anthropic, [How we built our multi-agent research system](https://www.anthropic.com/research/multi-agent-research-system),
+13 June 2025. **Status:** observed engineering report.
+**Checked:** 2026-12-01.
+
+**Supports:** task separability, context needs and coordination overhead affect
+the value of multiple agents. **Limits:** the report concerns the authors' own
+system. Its token comparisons are not a controlled Arcanada multi-agent versus
+single-agent result and are not used as a cost multiplier here.
+
+## S10
+
+**Source:** Anthropic, [Demystifying evals for AI agents](https://www.anthropic.com/research/demystifying-evals-for-ai-agents),
+9 January 2026. **Status:** observed methodology article.
+**Checked:** 2026-12-01.
+
+**Supports:** separate tasks, trials, graders, trajectories and environment
+outcomes; assess resulting state and repeated trials. **Limits:** it does not
+validate this repository's proposed experiment, establish a universally reliable
+LLM judge or mandate a particular sample size.
+
+## S11
+
+**Source:** [MCP authorization specification](https://modelcontextprotocol.io/specification/2025-11-25/basic/authorization).
+**Revision:** 2025-11-25. **Status:** observed specification.
+**Checked:** 2026-12-01.
+
+**Supports:** transport authorization has its own resource/token boundaries.
+**Limits:** the cited flow covers HTTP transports; it is not the same flow for
+stdio and is not a complete task-level authority model. Tool discovery, valid
+credentials and semantic task authorization remain different questions.
+
+## Updating a claim
+
+Update the exact source revision and the claim it supports. State whether the
+new evidence is source inspection, a rerun, an integration result or a deployment
+observation. Preserve contrary results and unresolved scope. Do not upgrade a
+whole component to “working” because one API call or one test passed.

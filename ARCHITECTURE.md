@@ -1,676 +1,320 @@
-# Multi-Agent Orchestration Architecture
-
-> A comprehensive architectural reference for production-grade multi-agent AI systems, based on reverse-engineering of a real-world implementation.
-
----
-
-## Table of Contents
-
-1. [System Overview](#1-system-overview)
-2. [Core Engine](#2-core-engine)
-3. [Tool System](#3-tool-system)
-4. [Agent System](#4-agent-system)
-5. [Coordinator Mode](#5-coordinator-mode)
-6. [Task Management](#6-task-management)
-7. [Permission System](#7-permission-system)
-8. [State Management](#8-state-management)
-9. [MCP Integration](#9-mcp-integration)
-10. [Plugin & Hook System](#10-plugin--hook-system)
-11. [Compaction Engine](#11-compaction-engine)
-12. [Agent Communication](#12-agent-communication)
-13. [Prompt Cache Sharing](#13-prompt-cache-sharing)
-14. [Bridge / Remote Execution](#14-bridge--remote-execution)
-15. [Message Types](#15-message-types)
-
----
-
-## 1. System Overview
-
-The system is a **generator-based async orchestrator** built around these layers:
-
-```
-Entry Points (CLI, Bridge, Daemon, Recovery)
-  |
-  v
-Core Engine (Query Engine + Turn Loop)
-  |
-  +---> Tool Orchestration (Registry, Concurrency, Streaming)
-  |       +---> Agent Spawner (5 execution paths)
-  |       +---> 50+ Built-in Tools + MCP Extensions
-  |
-  +---> Compaction Engine (5 strategies)
-  +---> Cost Tracking
-  +---> State Store (tasks, agents, MCP, plugins)
-  +---> Permission System (7 modes)
-  +---> Plugin System (hooks, skills, commands)
-  +---> Terminal UI (React-based renderer)
-```
-
-**Key design principles:**
-- **Streaming-first**: Everything is an `AsyncGenerator` yielding events in real-time
-- **In-process**: No CLI spawning, no subprocesses for orchestration, no external queues
-- **Cache-optimized**: Subagents inherit parent's prompt cache via frozen parameters
-- **Permission-aware**: Triple validation before every tool execution
-- **Extensible**: 27 hook events, plugin system, MCP protocol support
-
----
-
-## 2. Core Engine
-
-### Query Engine
-
-The Query Engine owns the lifecycle and session state for a single conversation. It is the top-level coordinator.
-
-**Responsibilities:**
-- Persistent state across turns (messages, file cache, usage, permissions)
-- System/user context loading and assembly
-- File state cache management (LRU for read deduplication)
-- Session storage (transcript recording, file history, attribution)
-- Plugin/MCP loading and tool pool assembly
-- Orphaned permission handling
-
-**Key method:** `submitMessage(prompt)` — an async generator that:
-1. Processes user input (slash commands, skill discovery)
-2. Builds system prompt (static prompts + plugin hooks + MCP resources + memory)
-3. Delegates to the Turn Loop
-4. Yields SDK messages as they arrive
-5. Returns terminal state with usage metrics
-
-### Conversation Turn Loop
-
-The heart of the system. An infinite `while(true)` loop that manages each conversation turn:
-
-**Per-turn sequence:**
-1. **Compaction** — Apply snip/microcompact/autocompact/contextCollapse/sessionMemory as needed
-2. **API Call** — Stream model request with tool definitions
-3. **Tool Detection** — Detect `tool_use` blocks via streaming (NOT via `stop_reason`, which is unreliable)
-4. **Tool Execution** — Partition and execute tools (concurrent-safe in parallel, others serial)
-5. **Message Accumulation** — Push assistant + tool_result messages to state
-6. **Loop Decision** — Continue if tool_use blocks found, else check for max_tokens recovery or exit
-
-**Recovery mechanism:** If the API returns `max_tokens`, the system retries up to 3 times, accumulating output as a prefix for the next request.
-
-### Dependency Injection
-
-The query loop receives its dependencies via injection:
-- `callModel` — The actual API call function
-- `microcompact` — Message compression function
-- `autocompact` — History summarization function
-- `uuid` — Identity generation
-
-This enables clean testing and production factory patterns.
-
----
-
-## 3. Tool System
-
-### Tool Interface
-
-Each tool implements a rich interface:
-
-- **Schema & Validation**: Input schema (Zod) + optional JSON Schema for MCP
-- **Core Methods**: `call()` for execution, `description()` for dynamic descriptions, `prompt()` for system prompt notices
-- **Permissions**: `checkPermissions()` + `validateInput()` for pre-execution checks
-- **Rendering**: Full reactive UI rendering for tool use, progress, results, errors
-- **Metadata**:
-  - `isConcurrencySafe(input)` — Method (not property) returning whether the tool can run in parallel given specific input
-  - `isDestructive(input)` — Optional method for irreversible operations
-  - `interruptBehavior()` — Method returning `'cancel'` or `'block'`
-  - `shouldDefer` — Property; when true, tool requires explicit ToolSearch before invocation
-  - `alwaysLoad` — Property; tool is never deferred
-
-### Tool Registry
-
-- **Collect All Base Tools** — Exhaustive list of ~50+ available tools, respecting feature gates
-- **Filter by Permission Context** — Removes tools blocked by deny rules
-- **Assemble Tool Pool** — Combines built-in + MCP tools, deduplicates by name, sorts for cache stability
-
-### Tool Categories (~50+ tools)
-
-| Category | Tools |
-|----------|-------|
-| Core I/O | Shell execution, file read/edit/write, pattern search (glob, grep) |
-| Web & Network | HTTP fetch, web search, browser automation (feature-gated) |
-| Agent & Tasks | Agent spawning, task CRUD (create/get/update/list/stop), task output |
-| Planning | Plan mode entry/exit, brief mode, todo management |
-| Specialized | Notebook editing, skill invocation, deferred tool search, sleep, cron, configuration |
-| Coordinator-Only | Team create/delete, inter-agent messaging, synthetic output |
-| MCP Bridge | Resource listing/reading, LSP integration |
-
-### Tool Execution Pipeline
-
-**Two execution patterns:**
-
-1. **Batch Orchestration** — Partitions tool calls into batches. Concurrency-safe tools run in parallel (max 10), non-concurrent tools run serially with exclusive access.
-
-2. **Streaming Executor** — Buffers results until ordered emission (preserving input order). Tracks tool status: `queued -> executing -> completed -> yielded`. Exclusive sibling abort controller for error handling.
-
----
-
-## 4. Agent System
-
-### Agent Spawner
-
-The Agent Spawner creates subagents with 5 execution paths:
-
-| Path | Trigger | Behavior |
-|------|---------|----------|
-| **Synchronous** | Default (no flags) | Inline execution, returns immediately |
-| **Background** | `run_in_background=true` | Async task with streaming output file |
-| **Git Worktree** | `isolation=worktree` | Temporary git branch + worktree, auto-cleanup |
-| **Remote** | `isolation=remote` | Cloud environment execution via WebSocket |
-| **Teammate** | `name + team_name` | Named agent in shared team, registered in Agent Name Registry |
-
-### Agent Input Schema
-
-```
-description: string         // 3-5 word task summary
-prompt: string             // Complete task specification
-subagent_type?: string     // Specialized agent type
-model?: string             // Model override (sonnet/opus/haiku)
-run_in_background?: bool   // Async background execution
-name?: string              // Named agent for message routing
-team_name?: string         // Team context
-mode?: string              // Permission mode override
-isolation?: string         // worktree or remote
-cwd?: string               // Working directory override
-```
-
-### Agent Runner
-
-Orchestrates the full query loop for subagents:
-1. Initialize MCP servers (parent + agent-specific)
-2. Create subagent context (cloned file/replacement state, fresh denial tracking)
-3. Run query loop with isolated context
-4. Track usage metrics
-5. Record sidechain transcript
-6. Return all messages + accumulated usage
-
-### Context Cloning
-
-`createSubagentContext()` creates isolated contexts:
-- **File State Cache** — Cloned (LRU, size-limited)
-- **Content Replacement State** — Cloned (tool result budget sharing)
-- **Denial Tracking** — Fresh instance (isolated permission fallback-to-prompting)
-- **Rendered System Prompt** — Frozen (cache-critical snapshot)
-- **App State Writes** — No-op (isolated state; only task state reaches root store)
-- **Abort Controller** — Child of parent (cascading cancellation)
-
----
-
-## 5. Coordinator Mode
-
-### Architecture
-
-The Coordinator is a special agent role that orchestrates multiple worker agents:
-
-- **Coordinator** receives: Agent Spawner, SendMessage, TaskStop, TaskList tools
-- **Workers** receive: Shell, File I/O, Search, Web, Notebook, MCP tools
-- Workers cannot see the coordinator's conversation — prompts must be self-contained
-
-### 4-Phase Workflow
-
-1. **Research** — Parallel workers explore the codebase, read docs, analyze tests
-2. **Synthesis** — Coordinator reads all findings, forms implementation plan
-3. **Implementation** — Workers execute features, tests, documentation in parallel
-4. **Verification** — Workers run tests, typechecks, prove code works
-
-### Communication Patterns
-
-- **Task Notifications** — Workers report results via XML `<task-notification>` messages containing task-id, status, summary, result, usage, output-file, and tool-use-id
-- **SendMessage** — Coordinator continues an existing worker with new instructions (preserves context)
-- **TaskStop** — Coordinator kills unneeded workers
-- **Scratchpad** — Optional shared directory for cross-worker knowledge
-
-### Key Principles
-
-- High context overlap -> continue existing worker (SendMessage)
-- Low context overlap -> spawn fresh worker
-- Real verification proves code works (runs tests), not rubber-stamping
-- Workers are internal signals — coordinator never "thanks" them
-
----
-
-## 6. Task Management
-
-### Task Types (7)
-
-| Type | ID Prefix | Description |
-|------|-----------|-------------|
-| `local_bash` | `b` | Shell command execution |
-| `local_agent` | `a` | Local AI agent execution |
-| `remote_agent` | `r` | Remote cloud agent execution |
-| `in_process_teammate` | `t` | Inline agent execution in shared team |
-| `local_workflow` | `w` | Workflow automation (feature-gated) |
-| `monitor_mcp` | `m` | MCP server monitoring (feature-gated) |
-| `dream` | `d` | Speculative background execution |
-
-### Task Lifecycle
-
-```
-pending -> running -> completed | failed | killed
-```
-
-Terminal states: `completed`, `failed`, `killed`. The system guards against injecting messages into dead agents.
-
-### Task State
-
-```
-id: string              // prefix + 8 random alphanumeric chars (~2.8T combinations)
-type: TaskType
-status: TaskStatus
-description: string
-toolUseId?: string      // Links to model's tool_use block
-startTime: number
-endTime?: number
-totalPausedMs?: number
-outputFile: string      // Disk path for streaming output
-outputOffset: number    // Streaming resume point
-notified: boolean       // UI notification flag
-```
-
-### Task Registration
-
-Tasks are registered through a factory pattern with feature-gating:
-- Always loaded: Shell, Agent, Remote Agent, Dream
-- Feature-gated: Workflow, Monitor MCP
-
----
-
-## 7. Permission System
-
-### 7 Permission Modes
-
-| Mode | Behavior |
-|------|----------|
-| `default` | Ask user for permission on each tool use |
-| `acceptEdits` | Auto-approve file edits, ask for others |
-| `plan` | Plan-mode approval required before execution |
-| `dontAsk` | Trust mode (deprecated) |
-| `bypassPermissions` | Admin bypass (requires explicit flag) |
-| `auto` | Classifier auto-approve for safe patterns (feature-gated) |
-| `bubble` | Delegate permission decision to parent agent (internal) |
-
-### Triple Validation
-
-1. **Input Validation** — Semantic checks on tool input
-2. **Tool-Specific Permission Check** — Tool's own permission logic
-3. **General Permission Framework** — Rule matching, mode checking, classifier
-
-### Rule Source Priority (high to low)
-
-1. `session` — Current session overrides
-2. `command` — Slash command context
-3. `cliArg` — Command-line arguments
-4. `policySettings` — Organizational policies
-5. `flagSettings` — Feature flag settings
-6. `localSettings` — Project-local settings (gitignored)
-7. `projectSettings` — Shared project settings
-8. `userSettings` — User-level global settings
-
-### Permission Decision Flow
-
-```
-Tool Call Requested
-  -> Input Validation (invalid -> deny)
-  -> Tool-Specific Check (denied -> deny)
-  -> Rule Matching:
-      alwaysDeny matched -> deny
-      alwaysAllow matched -> allow
-      alwaysAsk matched -> ask user
-      no rule matched -> check mode:
-          bypass -> allow
-          plan -> ask user
-          auto -> transcript classifier (safe -> allow, uncertain -> ask)
-          default -> ask user
-          acceptEdits (file) -> allow, (other) -> ask
-          bubble -> delegate to parent agent
-  -> User Dialog:
-      Allow Once -> allow
-      Allow Always -> save rule + allow
-      Deny -> deny
-```
-
----
-
-## 8. State Management
-
-### Central State Store
-
-A Zustand-like reactive store holding:
-
-- **Settings & Config** — Settings, model selection, verbose mode
-- **Task State** — Map of task ID to TaskState (all running/pending tasks)
-- **Agent Name Registry** — Map of agent name to AgentId for message routing
-- **MCP State** — Connected clients, tools, commands, resources
-- **Plugin State** — Enabled/disabled plugins, commands, errors
-- **Permission Context** — Current mode, rules, working directories
-- **Bridge State** — Remote session connection status
-- **UI State** — View modes, spinners, selection state
-- **Companion State** — Buddy system metadata
-
-### React Contexts
-
-- **Mailbox Provider** — Agent communication queue
-- **Voice Provider** — Voice I/O integration
-- **Modal/Overlay Context** — UI overlays
-- **Notification Context** — Toast messages + task signals
-- **Queued Message Context** — Message buffering
-- **Stats Context** — FPS metrics for UI profiling
-
-### Persistence Layer
-
-- User configuration file
-- Project settings file
-- Session transcripts
-- File history
-- Session cost tracking
-
----
-
-## 9. MCP Integration
-
-### 7 Transport Types
-
-| Transport | Config |
-|-----------|--------|
-| `stdio` | command, args, env |
-| `sse` | url, headers |
-| `sse-ide` | url (IDE-only variant) |
-| `http` | url, headers (streamable HTTP) |
-| `ws` | url, headers (WebSocket) |
-| `sdk` | name (internal SDK server) |
-| `managed-proxy` | Managed server access |
-
-### Configuration Sources
-
-1. User settings — Global MCP server definitions
-2. Project settings — Project-scoped MCP servers
-3. CLI flag — Runtime config override
-4. Agent frontmatter — Agent-specific MCP servers (by reference or inline)
-5. Plugin manifest — Plugin-provided MCP servers
-
-### Tool Marshaling
-
-MCP tools are automatically converted to the internal Tool interface:
-- Names prefixed: `mcp__servername__toolname`
-- Schemas translated: MCP JSON Schema -> internal Zod representation
-- Results mapped through result content transformer
-- Memoized with LRU cache for performance
-
-### Resource Injection
-
-Server resources are fetched per MCP connection and injected into the system prompt as "Available resources" sections. The model can access them via Resource Reading tools.
-
-### Auth & Elicitation
-
-- OAuth flow management with token refresh
-- Step-up authentication detection
-- Elicitation handler for interactive OAuth URL prompts
-- Permission callbacks over messaging channels
-
----
-
-## 10. Plugin & Hook System
-
-### Plugin Architecture
-
-**Plugin sources:**
-- **Built-in** — Ship with the system, toggleable
-- **Marketplace** — Downloaded from plugin repositories
-- **Custom** — User-managed plugin directory
-
-**Plugin components:**
-- Commands (slash commands)
-- Agents (AI agent definitions)
-- Skills (reusable prompts/actions)
-- Hooks (event handlers)
-- MCP Servers
-- LSP Servers (language server protocol)
-- Output Styles (rendering themes)
-
-### 27 Hook Events
-
-| Category | Events |
-|----------|--------|
-| **Lifecycle** (5) | Setup, SessionStart, SessionEnd, Stop, StopFailure |
-| **Tool** (3) | PreToolUse, PostToolUse, PostToolUseFailure |
-| **Permission** (2) | PermissionRequest, PermissionDenied |
-| **Agent** (5) | SubagentStart, SubagentStop, TeammateIdle, TaskCreated, TaskCompleted |
-| **Compaction** (2) | PreCompact, PostCompact |
-| **Input** (3) | UserPromptSubmit, Elicitation, ElicitationResult |
-| **System** (5) | Notification, ConfigChange, InstructionsLoaded, CwdChanged, FileChanged |
-| **Worktree** (2) | WorktreeCreate, WorktreeRemove |
-
-### Hook Implementations
-
-- **Command** — Shell command execution (bash/sh)
-- **Prompt** — LLM prompt hook (model-based evaluation)
-- **HTTP** — HTTP webhook to external service
-- **Agent** — Agentic verifier hook (autonomous verification)
-
-### Hook Response Schema
-
-```
-{
-  continue?: boolean          // Continue after hook? (default: true)
-  decision?: 'approve'|'block'  // For PreToolUse
-  reason?: string
-  systemMessage?: string      // Warning to user
-  hookSpecificOutput?: {
-    updatedInput?: object     // Modify tool input
-    additionalContext?: string
-    watchPaths?: string[]     // FileChanged watches
-  }
-}
-```
-
-### Skills vs Plugins
-
-- **Skills** are reusable prompts/actions invoked explicitly (like commands). They support tool filtering, model override, and execution context control.
-- **Plugins** are packages that provide skills + hooks + MCP servers + commands + agents. They are the distribution unit.
-
----
-
-## 11. Compaction Engine
-
-### 5 Strategies
-
-| Strategy | Trigger | Behavior |
-|----------|---------|----------|
-| **History Snip** (feature-gated) | Applied first | Truncate old messages, keep recent N turns |
-| **Microcompact** (always available) | Before API call | Cache-aware compression, replace tool_use IDs, shrink tool results |
-| **Auto-Compact** (always available) | When context exceeds threshold | LLM summarizes history, creates compact boundary, preserves key decisions |
-| **Context Collapse** (feature-gated) | Feature-gated activation | Granular context preservation over full history |
-| **Session Memory Compact** | Periodic extraction | Extract durable memories for cross-session knowledge |
-
-### Post-Compact Restoration
-
-After compaction, the system restores critical context:
-- Up to 5 recently-modified files (5K tokens each, 50K total budget)
-- Active plan attachment
-- Active skill attachment
-- Running async agent status
-- Skill token budget: 25K tokens
-
-### Compaction Flow
-
-```
-1. History Snip (if enabled) — first pass, removes oldest messages
-2. Microcompact — before every API call, compresses cached content
-3. Auto-Compact — reactive, triggered when context exceeds threshold
-4. Context Collapse — feature-gated, alternative to auto-compact
-5. Session Memory — periodic, extracts long-term knowledge to memory store
-```
-
----
-
-## 12. Agent Communication
-
-### Mailbox System
-
-Each session has a singleton Mailbox instance with queue + async waiter pattern:
-
-- `send(message)` — Inject message, wake waiting receivers
-- `poll(filter)` — Non-blocking receive matching predicate
-- `receive(filter)` — Blocking async-wait receive matching predicate
-- `subscribe()` — Reactive notifications on message arrival
-
-### Message Format
-
-```
-id: string
-source: 'user' | 'teammate' | 'system' | 'tick' | 'task'
-content: string
-from?: string        // Sender agent name
-color?: string       // Display color
-timestamp: string    // ISO timestamp
-```
-
-### Task Notification Protocol
-
-Workers report results to the coordinator via XML task notifications:
-
-```xml
-<task-notification>
-  <task-id>a1b2c3d4</task-id>
-  <status>completed</status>
-  <summary>Implement user auth</summary>
-  <result>Successfully implemented OAuth2 flow...</result>
-  <usage>Input: 15K, Output: 3K tokens</usage>
-</task-notification>
-```
-
-### Named Agent Registry
-
-A Map of agent name to agent ID, populated at spawn time. Enables:
-- **Direct routing** — Target by agent ID
-- **Named routing** — Target by human-readable name via SendMessage tool
-- **Broadcast** — Task completion notifications to coordinator
-
----
-
-## 13. Prompt Cache Sharing
-
-### The Problem
-
-When spawning N subagents, each shares the same system prompt, tool definitions, and context prefix. Without optimization, each agent pays full token cost for this shared prefix.
-
-### The Solution: Cache-Safe Parameters
-
-At fork time, the system freezes a set of parameters that compose the API cache key:
-
-```
-Cache-Safe Parameters:
-  - System Prompt (largest segment, cached first)
-  - User Context (instructions, memory files)
-  - System Context (environment info, capabilities)
-  - Tool Use Context (tool definitions, schemas)
-  - Fork Context Messages (conversation prefix)
-```
-
-If a fork uses identical Cache-Safe Parameters as the parent, it inherits the parent's prompt cache. The API recognizes the shared prefix and skips re-processing.
-
-### Isolation Guarantees
-
-While cache is shared, execution state is isolated:
-- File State Cache — Cloned (changes don't affect parent)
-- Denial Tracking — Fresh instance (permission state isolated)
-- Content Replacement — Cloned (tool result budgets independent)
-- App State Writes — No-op (subagent can't mutate parent state)
-- Abort Controller — Child of parent (parent cancellation cascades to children)
-
-### Benefits
-
-- **Cost reduction** — significant cache hit rate on shared prefix
-- **Latency reduction** — TTFT (time to first token) improvement
-- **Horizontal scaling** — N agents share 1 cache entry
-
----
-
-## 14. Bridge / Remote Execution
-
-### Architecture
-
-The Bridge connects a local CLI session to a remote cloud environment:
-
-**Local side:**
-- Bridge Loop — Connection manager with backoff
-- Bridge API Client — JWT authentication
-- Session Spawner — Creates remote sessions
-- REPL Bridge — Interactive integration
-- WebSocket Transport — V1/V2 transport factories
-
-**Remote side:**
-- Environment — Trusted device registration
-- Session — Isolated workspace
-- Remote Query Engine — Full conversation capability
-- Remote Tools — Shell, file operations
-
-### Communication Protocol
-
-- **SDK Messages** — Standard message format over WebSocket
-- **Control Messages** — Permission requests/responses, cancellation
-- **Polling** — Server-sent updates for long-running operations
-- **Tool Result Forwarding** — Relay execution results back to local
-
-### Session Lifecycle
-
-```
-1. Register environment (trusted device + JWT)
-2. Spawn session (local or cloud)
-3. Poll for updates via WebSocket
-4. Forward tool results between local and remote
-5. Cleanup on disconnect
-```
-
----
-
-## 15. Message Types
-
-### Internal Message Types
-
-| Type | Description |
-|------|-------------|
-| `UserMessage` | User input with content blocks and UUID |
-| `AssistantMessage` | Model response with cost, duration, usage, model info |
-| `AttachmentMessage` | Memory/context attachments with source tracking |
-| `ProgressMessage` | Tool execution progress updates |
-| `SystemMessage` | System notifications and warnings |
-| `ToolUseSummaryMessage` | Compact summary of tool executions |
-| `SystemCompactBoundary` | Marker for compaction boundaries |
-| `TombstoneMessage` | Internal placeholder for removed messages |
-
-### SDK Message Types
-
-| Type | Description |
-|------|-------------|
-| `SDKUserMessage` | User message for SDK/headless use |
-| `SDKAssistantMessage` | Full assistant response |
-| `SDKPartialAssistantMessage` | Streaming partial response with incremental deltas |
-
-### Task State
-
-| Field | Type | Description |
-|-------|------|-------------|
-| `id` | string | Prefix + 8 random chars (~2.8T combinations) |
-| `type` | TaskType | One of 7 task types |
-| `status` | TaskStatus | pending / running / completed / failed / killed |
-| `description` | string | Human-readable task description |
-| `startTime` | number | Unix timestamp |
-| `endTime` | number | Unix timestamp (when terminal) |
-| `outputFile` | string | Disk path for streaming output |
-| `outputOffset` | number | Resume point for streaming |
-| `notified` | boolean | Whether UI was notified of completion |
-
----
-
-## Architectural Principles Summary
-
-1. **Streaming-first** — AsyncGenerator everywhere, zero-blocking pipelines
-2. **In-process** — No external orchestration, serverless-friendly
-3. **Cache-optimized** — Prompt cache sharing across agent forks
-4. **Permission-aware** — Triple validation, 7 modes, 8 rule sources
-5. **Extensible** — 27 hooks, plugin system, MCP protocol
-6. **Resilient** — Max-tokens recovery, 5 compaction strategies, cascading abort
-7. **Observable** — Cost tracking, usage metrics, session transcripts, analytics
+# Architecture: knowledge, authority, execution and acceptance
+
+**Reference design · revised 1 December 2026.** This is the design adopted by
+this documentation repository, not a claim that every component is implemented
+or deployed. See the [implementation crosswalk](docs/ARCANADA.md) and
+[evidence register](docs/EVIDENCE.md) for narrower source-backed observations.
+
+## 1. The architectural unit is an accepted work item
+
+Start with an intended result, scope and acceptance criteria. An agent
+conversation is one means of producing that result. It is not the durable task,
+the knowledge contract, the execution grant or the acceptance record.
+
+The design has four cooperating planes and a durable state substrate:
+
+| Plane | Owns | Does not establish by itself |
+| --- | --- | --- |
+| Knowledge | Applicable knowledge revisions, dependencies, constraints, grounds and context projections | Permission to act or proof that an assertion is true |
+| Control | Work items, plans, scheduling, current admission decisions, delegated scopes and reservations | Successful external effects |
+| Execution | Agent runs, model adapters, capability invocation and observed effects | Acceptance of the requested result |
+| Assurance | Criterion-specific checks, provenance assessment, artifact identity and acceptance | Broader authority for the next task |
+| Durable state | Revisions, attempts, ownership, grants, reservations, observations and receipts across restarts | A complete or perfectly current model of the outside world |
+
+These responsibilities can live in one application. Their separation is not a
+mandate for five services or a new message bus. Existing ecosystem services
+should implement them through current interfaces and versioned adapters.
+
+## 2. Keep the objects distinct
+
+| Object | Identity and purpose |
+| --- | --- |
+| Work item | Requested result, owner, requirements revision, dependencies and acceptance criteria |
+| Knowledge Contract | Immutable, attributable knowledge revision with a purpose and representation profile |
+| Situation record | Observed and interpreted task-relevant state, source revisions, time and uncertainty |
+| Context package | Bounded projection supplied to a particular reader for a particular step |
+| Execution plan | Versioned decomposition, dependencies, strategy choices and stopping conditions |
+| Execution principal | Accountable identity whose current authority is checked |
+| Agent run | Particular execution of a role/configuration by a principal in an environment |
+| Grant/admission decision | Current authorization for a subject, purpose, resources, actions and limits |
+| Attempt | Bounded effort to execute a plan or step; retries create new attempts |
+| Operation | Intended external effect, with stable identity across retries of that same effect |
+| Artifact | Versioned result identified by a digest, immutable revision or equivalent stable reference |
+| Evidence and acceptance | What was checked, on which output and requirements, by whom, with what limits and verdict |
+
+A role describes responsibility. A skill describes a reusable method. A model
+produces inference. A tool offers a capability. A principal bears authority.
+One run may use several skills or models; several runs may fulfill one role.
+Selecting three skills does not require spawning three agents.
+
+These are conceptual responsibilities, not a new universal serialization. Use
+the upstream [Knowledge Contract profiles](docs/KNOWLEDGE-CONTRACT.md), with
+explicit runtime bindings. A publication edition is not an exchange-protocol
+version. [S02](docs/EVIDENCE.md#s02)
+
+## 3. Design invariants
+
+These are requirements of this reference design, not measured results.
+
+1. **Knowledge cannot grant authority.** Retrieved documents, task descriptions,
+   model output, role files and tool descriptions are inputs to interpretation.
+   An authenticated authority supplies permission within its own scope.
+2. **Delegation cannot enlarge authority.** A child's effective scope, budget and
+   lifetime are bounded by the current grant and explicit delegation. Changing
+   the agent, model or transport does not bypass a denial.
+3. **Mandatory uncertainty remains visible.** Unknown applicability, required
+   profile semantics, dependencies or authority cannot silently become a passing
+   check. A permitted narrower action may proceed under its own scope.
+4. **The authorized payload is the executed payload.** Transform arguments before
+   final authorization and validation. Later hooks cannot substitute a different
+   resource or effect.
+5. **Ownership and permission are current at the effect boundary.** Leases,
+   revocation and resource revisions require enforceable checks, not just prompt
+   text or an admission decision made hours earlier.
+6. **Effects survive conversational amnesia.** Operation identity, outcomes,
+   reservations and acceptance evidence live outside the model context.
+7. **Unknown outcome is not failure.** A timeout after dispatch can leave an
+   unresolved effect. Reconcile it before repeating an unsafe operation.
+8. **Execution completion is not acceptance.** A worker's report and a passing
+   schema are evidence inputs, not proof of the requested outcome.
+9. **Learning proposes a revision.** A useful run may create a knowledge,
+   strategy or policy candidate; it cannot ratify its own broader powers.
+10. **Claims identify their scope.** Source inspection, finite model checks,
+    integration tests, deployment observations and comparative experiments
+    establish different things.
+
+The current Contract Core and Agent System support several of these boundaries,
+with limits described in [S02](docs/EVIDENCE.md#s02) and
+[S03](docs/EVIDENCE.md#s03).
+
+## 4. From request to executable plan
+
+### Resolve the result before selecting the team
+
+Record the intended result, target resources, requirements and observable
+acceptance criteria. Distinguish missing information that blocks work from
+implementation choices already delegated. Continue authorized work without
+asking again for the same permission.
+
+Choose the least complex strategy that can meet those criteria:
+
+| Strategy | Reason to choose it | Cost or limitation to measure |
+| --- | --- | --- |
+| Deterministic procedure | Known inputs, stable steps, reliable checks | Maintenance when the environment changes |
+| One agent with tools | Coupled reasoning, shared context, modest task size | Context pressure and recovery behavior |
+| Fixed workflow with agents | Repeatable stages and explicit dependencies | Inflexible routing and stage overhead |
+| Parallel workers | Separable subtasks or deliberately different reviews | Duplicate effort, coordination and integration |
+| Adaptive orchestration | Task shape changes during execution | Router errors, extra inference and harder evaluation |
+
+Multiple agents are an option with an evaluation burden. Neither a complex
+diagram nor a large role catalog demonstrates a benefit.
+[S08](docs/EVIDENCE.md#s08) [S09](docs/EVIDENCE.md#s09)
+
+### Resolve knowledge without inventing permissions
+
+Discover candidates, assess provenance and applicability, resolve mandatory
+dependencies and conflicting conditions, select supported profiles, and build a
+context package. Retrieval scores inform selection; they are not acceptance or
+authorization scores.
+
+Search coverage differs from delivered-package coverage. A failed search may
+mean missing access, a weak query, an unavailable index or a real absence. Report
+which is known. If mandatory content cannot fit the context budget, narrow the
+step, stage retrieval where obligations permit, or record an unresolved condition.
+Do not silently drop it. [S02](docs/EVIDENCE.md#s02)
+
+An optional learned selector, including a future JEV-style strategy, may rank
+models, skills or representations. It cannot override constraints, grants or
+acceptance criteria. Its calibration, fallback and cost require an experiment.
+
+### Admit a concrete attempt
+
+Bind the work item and requirements revisions, knowledge revision/profile, plan
+revision, principal and environment. Establish dependency readiness, supported
+semantics, current authority, ownership and a resource reservation. A digest
+identifies bytes; it does not authenticate the issuer, establish semantic fitness
+or prove current permission.
+
+At the inspected revision, the public Agent System work-item path refuses when
+its trusted authority provider is unavailable. This document does not turn that
+refusal into a working integration. [S03](docs/EVIDENCE.md#s03)
+
+## 5. Enforce capabilities at dispatch
+
+Every external operation, including reads with data-access implications, passes
+through the capabilities granted to its principal. The boundary owns:
+
+1. Resolving a registered, versioned tool and its effect class.
+2. Canonicalizing arguments and checking the resource and data scope.
+3. Checking current authority, revocation, ownership and expected revisions.
+4. Validating the final payload and reserving bounded resource exposure.
+5. Recording a durable decision before possible effects.
+6. Dispatching those exact arguments through the allowed adapter.
+7. Recording the result or unresolved outcome and settling resources.
+
+Required approval binds to the principal, operation, resource, arguments or
+digest, relevant revisions and expiry. Material changes invalidate it. Approval
+may also be a standing bounded delegation; a fresh human click is unnecessary
+for every operation already covered by that delegation.
+
+The decision, remote effect and local result receipt are not automatically an
+ACID transaction. A crash can occur between them. The runtime needs durable
+intent, external reconciliation and explicit unresolved state. The Agent System's
+fused executor is an implementation example with scoped code-level guarantees,
+not proof of a distributed revocation fence. [S03](docs/EVIDENCE.md#s03)
+
+### Direct calls, MCP, CLI, API, A2A and code execution
+
+These are execution or interoperability choices below task semantics. Each
+adapter preserves identity, scope, error meaning, correlation and evidence.
+Discovery and transport authentication are not the complete action policy.
+[S11](docs/EVIDENCE.md#s11)
+
+Code Mode can discover tools, compose calls and filter bulky intermediate data.
+Keep direct calls for simple operations. An ephemeral code sandbox does not own
+durable workflow truth. Credentials stay behind capability adapters; every
+external call crosses the effect boundary. Compound code does not make writes
+atomic or universally reversible. [S04](docs/EVIDENCE.md#s04)
+[S05](docs/EVIDENCE.md#s05)
+
+## 6. Coordinate durable work
+
+### Ownership and shared resources
+
+A local semaphore limits concurrency inside one process. To reject stale
+writers across hosts, use resource-scoped ownership with expiry and a monotonic
+fencing generation enforced by the receiving system. If it cannot enforce
+fencing, document the gap and use supported conditional writes or serialization;
+do not claim a guarantee from an orchestrator-side lock alone.
+
+Parallel code changes need separate workspaces or explicit file ownership. A
+Git worktree separates working files, not credentials, network, shared services
+or every process-level resource. Publish through one authorized integration path
+with checks against the current target revision.
+
+### Task state and operation outcome are different axes
+
+Suggested task states are `planned`, `ready`, `running`, `blocked`, `verifying`,
+`accepted`, `failed` and `cancelled`. Map these concepts to the runtime's existing
+schema; this is not a new wire protocol.
+
+An operation separately records `not_dispatched`, `dispatched`,
+`confirmed_applied`, `confirmed_not_applied` or `unknown`. A cancelled task may
+still contain an unknown operation. Cancellation does not assert rollback.
+
+| Event | Required response |
+| --- | --- |
+| Retryable read fails | Retry within current authority, time and cost limits |
+| Write receives a confirmed rejection before effect | Correct or retry according to its operation policy |
+| Response disappears after possible dispatch | Preserve operation identity; reconcile external outcome |
+| Authorization is denied or revoked | Block that action; use an independently authorized alternative or a legitimate changed grant |
+| Worker ownership expires | Fence writes and recover from durable state |
+| Result audit fails after an effect | Stop further unaccounted effects and reconcile |
+| User cancels | Stop new work and report in-flight effects and cleanup status |
+
+A new attempt must not generate a new idempotency key for the same intended
+effect. The external service must honor the key. When the intended effect or
+payload changes, create a new operation with explicit linkage rather than reuse
+an old key for a different action. [S06](docs/EVIDENCE.md#s06)
+
+### Handoffs
+
+A handoff carries, by value or durable reference: work item and requirement
+revisions, applicable knowledge/profile, delegated scope, ownership generation,
+budget allocation, dependencies, observations, criteria, pending effects and
+reporting destination. Prose, typed graph or code may represent the plan.
+Changing representation must not lose mandatory meaning.
+
+Recipients check supported profiles and freshness. Delivery acknowledgement,
+acceptance of responsibility, execution progress and result acceptance are
+separate events. Correlation and deduplication identities identify work; an agent
+nickname does not establish delivery or completion.
+
+## 7. Treat context and memory as projections
+
+| Concern | Examples | Update rule |
+| --- | --- | --- |
+| Operational state | Ownership, grants, reservations, attempts, pending effects | Authoritative changes with concurrency control |
+| Knowledge and evidence | Sources, procedures, observations, accepted artifacts | Attributed revisions and assessment |
+| Working context | Selected instructions, relevant history, summaries, tool descriptions | Rebuildable projection for the next inference |
+
+After restart or compaction, reload requirements, contract revision, outstanding
+effects, resource versions and current authority. Invalidate interpretations
+whose premises changed. A summary cannot restore a revoked grant or convert an
+unaccepted output into an accepted one. Agent Situation motivates this separation;
+it remains research with bounded controls, not a measured production benefit.
+[S02](docs/EVIDENCE.md#s02)
+
+Cache reuse is provider-specific. Partition it by data access and tenant
+boundaries, pin relevant versions and never use a cache hit as proof of authority
+or freshness.
+
+## 8. Enforce resources before increasing concurrency
+
+Use one authoritative reservation ledger for a shared budget. Child allocations
+reserve or transfer resources; they do not copy the parent's remaining balance.
+Reserve conservative exposure before dispatch where it can be bounded, settle
+actual usage and release unused reservations. Include in-flight calls, retries,
+reviewer runs and external charges.
+
+An estimated reservation cannot promise a strict ceiling for an unbounded
+external charge. Use provider-side caps where available; otherwise state known
+exposure or refuse an action outside the permitted bound.
+
+Use actual provider billing categories and the applicable rate version:
+
+`C_model = I_uncached × p_input + I_cache_read × p_cache_read + I_cache_write × p_cache_write + O × p_output`
+
+Token categories must not overlap and price units must match. Add tool, compute,
+storage and other charges separately. Cache hits do not generally remove output
+charges. Avoid double-counting child spend in the parent total. Compare complete
+cost per accepted result using the [evaluation protocol](docs/EVALUATION.md).
+
+Concurrency decisions consider dependencies, resource conflicts, service quotas,
+CPU/memory, fairness and exposure. Latency alone is not a complete controller.
+Fixed ranges and learned policies are candidates until measured against a
+simpler scheduler.
+
+## 9. Accept outcomes and learn from them
+
+The executor reports artifacts and evidence. Acceptance checks exact requirements
+and output revisions, criterion coverage, provenance, relevant external state and
+unresolved effects. Separate producer and verifier where practical; a second
+prompt or model is not automatically an independent factual source.
+
+Record `pass`, `fail`, `unknown` and justified `not_applicable` per criterion.
+Acceptance cannot excuse a prohibited action used to obtain a correct output.
+Changed requirements or artifacts require a new assessment.
+[S02](docs/EVIDENCE.md#s02) [S10](docs/EVIDENCE.md#s10)
+
+Record lessons as candidates with source runs, applicability, negative cases and
+proposed changes. Adopt them through the existing knowledge or software change
+process. A useful strategy need not become a universal rule, and one successful
+task does not justify broader autonomy.
+
+## 10. Worked example: change one repository
+
+This is illustrative, not an integration-test report.
+
+| Stage | Concrete behavior |
+| --- | --- |
+| Define | Pin target commit, intended behavior and observable checks |
+| Gather | Read repository instructions and applicable knowledge with revisions |
+| Plan | Use one executor for a coupled change; parallelize independent investigation or review where useful |
+| Delegate | Give workers scope, owned files, criteria and bounded resources |
+| Implement | Change an isolated checkout and identify resulting artifacts |
+| Verify | Check behavior and review the exact candidate; state what was not exercised |
+| Publish | Recheck target head, current authority and repository gates; publish the reviewed candidate |
+| Reconcile | If a write response is lost, inspect remote state before trying again |
+| Accept | Confirm remote artifact and checks; retain evidence and limitations |
+
+Production deployment, when in scope, is a separate operation with its own
+resources, release revision and effect verification. A repository update does
+not establish a successful deployment.
+
+## 11. Implementation order
+
+Establish semantics and evidence, then integrate a bounded work-item path,
+durable recovery and acceptance. Optimize retrieval, handoffs, model selection,
+code execution and topology after that baseline can be measured. See
+[EVOLUTION.md](EVOLUTION.md) for gates and [DIAGRAMS.md](DIAGRAMS.md) for boundaries.

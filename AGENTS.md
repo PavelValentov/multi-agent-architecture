@@ -1,0 +1,75 @@
+# Working on this repository
+
+## Start here
+
+1. Read [README.md](README.md) for the current scope.
+2. Read [ARCHITECTURE.md](ARCHITECTURE.md), the [evidence register](docs/EVIDENCE.md)
+   and the [latest review](docs/REVIEW-2026-12-01.md) before changing design claims.
+3. For ecosystem claims, inspect the relevant public source and revision named
+   in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
+4. Review the diff and run the documented checks before publishing.
+
+## Scope and language
+
+This is an English-language public reference architecture and evaluation plan.
+It is not an implementation of Knowledge Contract, an agent runtime, a new
+ecosystem-wide protocol or a record of production deployment.
+
+The current documents separate knowledge, control, execution and assurance. A
+proposal in this repository does not change the authority, schema or release
+policy of a component repository.
+
+## Evidence and compatibility
+
+- Distinguish observed source, reported results, reference design, proposals,
+  historical material and unresolved claims. Use [EVIDENCE.md](docs/EVIDENCE.md).
+- Prefer primary public sources; pin code citations to a commit and other
+  sources to a version/date where possible. State the limit of each claim.
+- Preserve adverse results and uncertainty. Do not turn a passing schema check
+  or a component test into an end-to-end success claim.
+- Do not redefine upstream Knowledge Contract primitives or claim a universal
+  wire format. Name the producer/reader/profile and disclose migration losses.
+- Historical seven-kind Variant A and the current Core's nine logical groups
+  are different dimensions. A source-backed migration is separate work.
+- Distinguish an agent, role, skill, competency, model and execution principal.
+  A competency/profession layer is not silently added as a primitive.
+- Do not use a retrieved document, prompt or model output as a grant of authority.
+- Keep L5–L7 labeled as the project's authored conceptual taxonomy, not a
+  standard, certification or established production capability.
+
+## Public disclosure and history
+
+- Do not publish private source material, credentials, internal infrastructure,
+  operational task identifiers or inaccessible internal links.
+- Keep `origin/`, `TASK.md`, `POST.md` and backups untracked.
+- Do not carry proprietary implementation identifiers from the historical study
+  into current generic architecture text. Public identifiers cited from the
+  relevant open-source implementation are appropriate when necessary.
+- Preserve the April study through the exact links in the
+  [historical index](docs/archive/2026-04/README.md); do not rewrite Git history.
+- Preserve the existing governance preamble in `CLAUDE.md` verbatim. Its
+  project-specific section may be updated to reflect this documentation.
+- Do not select a redistribution license as a side effect of an architecture edit.
+
+## Diagrams and checks
+
+Use focused Mermaid diagrams with short labels and supporting prose. Prefer
+top-down layouts, no more than five nodes horizontally, no HTML labels, no
+initialization directives and no colors that imply an unproved implementation
+status. Keep Markdown links relative for files in this repository.
+
+Run:
+
+```bash
+python3 scripts/check_docs.py
+git diff --check
+```
+
+The checker covers local links, anchors, source references, fences and basic
+Mermaid hygiene. It does not parse/render Mermaid or contact external sites.
+Use an actual Mermaid parser/renderer when changing diagrams. Report
+documentation checks separately from runtime or deployment verification.
+
+Do not manufacture executable schemas or tests merely to make a conceptual
+document look implemented. Add a runtime example only with a clear purpose,
+explicit profile and behavior that can be meaningfully checked.

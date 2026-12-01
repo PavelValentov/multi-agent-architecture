@@ -86,40 +86,33 @@ When running `/init` or initializing this project: ONLY modify sections below th
 
 ## Project-Specific Instructions
 
-### What This Project Is
+Read [AGENTS.md](AGENTS.md) for the current project instructions and verification
+commands. It is the shared entry point for agents working on this repository.
 
-Architectural study and documentation of a production multi-agent AI orchestration system (reverse-engineered from Claude Code source). This is **not** runnable code — it's a conceptual reference with detailed Mermaid diagrams and architecture descriptions. The output is a public repository for educational and research purposes.
+### Current scope
 
-### Tech Stack
+An English-language public reference architecture for knowledge-guided work,
+bounded autonomy, durable execution and evidence-based acceptance. The December
+2026 revision supersedes the April runtime study as the current design. It does
+not implement an agent runtime or certify an ecosystem deployment.
 
-- **Documentation**: Markdown with Mermaid diagrams
-- **Language**: English (public docs), Russian (internal task notes, social media posts)
-- **Tooling**: Git, GitHub
+### Documentation map
 
-### Project Structure
+- `README.md` — Scope, current status and reading guide.
+- `ARCHITECTURE.md` and `DIAGRAMS.md` — Current reference design.
+- `EVOLUTION.md` and `EVOLUTION-DIAGRAM.md` — Decisions and implementation gates.
+- `docs/KNOWLEDGE-CONTRACT.md` — Contract Core, profiles and compatibility.
+- `docs/ARCANADA.md` — Component responsibilities and source-level limits.
+- `docs/AUTONOMY.md` and `docs/EVALUATION.md` — Delegation and measurement.
+- `docs/EVIDENCE.md` — Pinned public sources and claim limits.
+- `docs/REVIEW-2026-12-01.md` — Review findings and decisions.
+- `docs/archive/2026-04/README.md` — Exact links to the historical study.
+- `scripts/check_docs.py` — Documentation integrity checks, not runtime tests.
 
-- `ARCHITECTURE.md` — Full architectural description (English, ~677 lines). The main deliverable.
-- `DIAGRAMS.md` — 14 Mermaid diagrams with visual architecture (English, ~1000+ lines). The visual companion.
-- `README.md` — Public-facing repository README (English).
-- `TASK.md` — Internal task log documenting the reverse-engineering process (Russian, gitignored).
-- `POST.md` — Social media post content (Russian, gitignored).
-- `origin/` — Original source materials used for analysis (gitignored, not for public repo).
+### Publication boundaries
 
-### Conventions
-
-- Public-facing documents (`ARCHITECTURE.md`, `DIAGRAMS.md`, `README.md`) are written in English.
-- Mermaid diagrams use green (`#00e676`) to highlight improvements and additions discovered during analysis.
-- Diagram backgrounds use light pastels for compatibility with both dark and light themes.
-- All architectural claims must be verified against source code before documenting.
-
-### Key Files
-
-- `ARCHITECTURE.md` — The authoritative architecture reference. 15 sections covering the full system from core engine to message types.
-- `DIAGRAMS.md` — Contains all 14 Mermaid diagrams. Has its own legend section explaining color coding.
-- `README.md` — Entry point for the public repo. Contains the high-level overview and links to detailed docs.
-
-### Additional Rules
-
-- The `origin/` directory contains proprietary source materials and MUST NOT be committed or referenced in public documents.
-- Never include file paths, function names, or other identifiers from the original source code in public documents — keep everything as generic architectural patterns.
-- Backup files (`*.backup*`, `*.bak`) are gitignored and should not be tracked.
+Keep original private source material, operational secrets, internal task notes
+and backups untracked. Preserve source provenance and uncertainty. Do not publish
+private implementation identifiers as generic architectural evidence. Use
+current `AGENTS.md` diagram guidance; the former green/pastel conventions are
+superseded in the project configuration.
