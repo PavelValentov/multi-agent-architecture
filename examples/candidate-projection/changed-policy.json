@@ -1,0 +1,28 @@
+{
+  "digest": "sha256:fbe703e9500e97daca292ef4b73982be5aa6d1d57b14c2efcb9e2706e474147f",
+  "canonical": {
+    "bytes_b64": "eyJjb25zdHJhaW50cyI6WyJyZWFkLW9ubHkiXSwicHJpb3JpdHkiOjEsInRhc2siOiJpbnNwZWN0LXB1YmxpYy1zb3VyY2VzIn17InJlcXVpcmVkX3NvdXJjZXMiOlsicHVibGljLTEiXSwic25hcHNob3QiOiJzeW50aGV0aWMifQ==",
+    "length": 130
+  },
+  "projection": {
+    "body": {
+      "constraints": [
+        "read-only"
+      ],
+      "priority": 1,
+      "task": "inspect-public-sources"
+    },
+    "closure_manifest": {
+      "required_sources": [
+        "public-1"
+      ],
+      "snapshot": "synthetic"
+    }
+  },
+  "tools": {
+    "allow": [
+      "read",
+      "bash"
+    ]
+  }
+}

@@ -12,11 +12,12 @@ framework or a deployment claim.
 
 Follow [ROADMAP.md](ROADMAP.md) for the ordered work items, current status,
 acceptance evidence and next executable step. R0 and the R1.1 contract-reader
-inspection are accepted within their documented scope. The next step, R1.2, has
-a concrete draft agreement; acceptance needs actual producer evidence. The first
+inspection are accepted within their documented scope. The R1.2 agreement draft now has a separately tested synthetic projection
+preflight; acceptance still requires real producer evidence. The first
 integrated task also depends on R1.3 task-run authority.
 
-See the [R1.1 result](docs/progress/R1.1-2026-12-01.md) and the
+See the [R1.1 result](docs/progress/R1.1-2026-12-01.md), the
+[R1.2b preflight](docs/progress/R1.2b-2026-12-02.md) and the
 [producer/reader agreement draft](docs/integration/producer-reader-agreement.md).
 Local component results remain separate from live integration evidence.
 

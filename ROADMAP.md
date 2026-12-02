@@ -1,11 +1,11 @@
 # Implementation roadmap
 
-**Updated: 1 December 2026.** This is the progress tracker.
+**Updated: 2 December 2026.** This is the progress tracker.
 [EVOLUTION.md](EVOLUTION.md) retains the design rationale and stage exit conditions.
 
 **Current stage:** R1, blocked at the integrated-runtime gates after local preparation.
-**Completed:** R1.1 inspector and R1.2a agreement design.
-**Next step:** R1.2b, establish the actual producer/reader agreement and vectors.
+**Completed:** R1.1 inspector, R1.2a agreement draft and R1.2b synthetic preflight.
+**Next step:** R1.2b, verify the actual producer/reader agreement with authorized producer-generated vectors; the synthetic preflight does not close this gate.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -68,7 +68,7 @@ task, authority provider or acceptance path.
 | ID | Deliverable | Status | Evidence or prerequisite |
 | --- | --- | --- | --- |
 | R1.2a | Concrete agreement design using existing representations | ACCEPTED as a design draft | [Proposal, public source map and acceptance vectors](docs/integration/producer-reader-agreement.md); document/source review, not accepted cross-component agreement |
-| R1.2b | Confirm producer/reader pair, canonicalizer, projection transformation and protected policy source | BLOCKED on producer evidence | Actual producer revision/build, publishable generated vectors and an explicit compatibility decision from the component owners |
+| R1.2b | Confirm producer/reader pair, canonicalizer, projection transformation and protected policy source | BLOCKED on producer evidence; independent synthetic preflight complete | [Preflight report](docs/progress/R1.2b-2026-12-02.md), plus required producer revision, generated vectors, protected policy mapping and owner compatibility decision |
 | R1.2c | Implement the agreed binding in the owning components and pass native conformance | BLOCKED by R1.2b | Projection/policy mutations refused or transformed as agreed; native reader and producer evidence at exact revisions |
 
 The draft identifies a precise canonicalizer in a published KC diagnostic
@@ -78,6 +78,12 @@ is independent of R1.3's live authority dependency; neither can substitute for
 the other.
 
 ### What the next work session needs
+
+The offline [candidate projection checker](scripts/check_candidate_projection.py)
+demonstrates byte/projection equivalence and disagreement on synthetic inputs,
+with [14 independent tests](tests/test_candidate_projection.py). It cannot
+establish policy, profile compatibility or authority; see the
+[R1.2b report](docs/progress/R1.2b-2026-12-02.md).
 
 For R1.2b, obtain the actual producer source/build declaration and sanitized
 producer-generated records together with their expected digests. Confirm the
