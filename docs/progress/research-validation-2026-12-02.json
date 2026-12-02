@@ -1,0 +1,309 @@
+{
+  "observed_at_utc": "2026-12-02T15:42:26.468645+00:00",
+  "base_commit": "7a5276f9f25f2983f6f7b68c2ce9055e7aa5214e",
+  "scope": "local Python components and repository document integrity only",
+  "python_version": "3.12.16",
+  "integer_conversion_limit": 4300,
+  "native_rust_tests_run": false,
+  "integrated_task_run": false,
+  "production_deployment_observed": false,
+  "tested_files_sha256": {
+    "examples/candidate-projection/README.md": "6169c6147882f287ffc36d388a02702666a0713171931ff69f2093bca75959c0",
+    "examples/candidate-projection/changed-policy.json": "bf90fb461dc0019bc6247073dad998c53d929c61435c10ca3e0a21c4d0ffc407",
+    "examples/candidate-projection/changed-projection.json": "14e82572685e19b0e284147375f85174c12f70959d080aa2bd1e9712c0440e55",
+    "examples/candidate-projection/expected-digest.txt": "d110d1dfb49455873c86cb1e3fa0cac7e172112ddd08f2344883dea7a0d76cb0",
+    "examples/candidate-projection/original.json": "5db7aa1751e07ae1b65315396f340160e1b61bff74319b1c8b0d4c4cb07f0e51",
+    "examples/contract-inspection/README.md": "489ed04d52d34391e9dcf590370ab486c12602baafab4272f6113bbed743c9a6",
+    "examples/contract-inspection/changed-policy.json": "15c293fc405ad3923ad077d16e047ff44913e43da20b5d441826400983172a03",
+    "examples/contract-inspection/changed-projection.json": "63c3256227bb189570812fa9a275d9bc6e7fe074b03da8504854569ec1b42752",
+    "examples/contract-inspection/expected-digest.txt": "1d50fcf200054a8cd7242098ef4a98f596298d9cac0792dd16b4d149cabab98c",
+    "examples/contract-inspection/original.json": "97d3765531432ed1b2cd31afbce96a1fa0f4a8e68634ce60c2331d40fbe9be55",
+    "scripts/check_candidate_projection.py": "02f14bd978bb64b4e053e62f36395dbc98315560e1a52ebfdf8ca3012eace5de",
+    "scripts/check_docs.py": "7ee39786cfdd9fc6f11b6b6a261bbdfb89f198b2fab96f7b5e730f3c61b397c8",
+    "scripts/inspect_kc2_binding.py": "0daf835a96f76f49278c3690ec4d363adaad58667795062ccbcc9915a05b1987",
+    "tests/__init__.py": "5374cfc1e88a61d54870371596d12df0d8d1e6487f623f7226ceaf2bdb6bede9",
+    "tests/test_candidate_projection.py": "97c5a234a33300fd920e4f78c084f4eb6e4c8d730d73f08f4f6b0a6236de7916",
+    "tests/test_inspect_kc2_binding.py": "e6f99a5c33c46b58cdf84417b2ce4a161160845a34b4da5295680d22a10769ce"
+  },
+  "unit_tests": {
+    "command": [
+      "python3",
+      "-m",
+      "unittest",
+      "discover",
+      "-s",
+      "tests",
+      "-v"
+    ],
+    "exit_code": 0,
+    "tests_run": 59,
+    "candidate_tests": 20,
+    "core_tests": 39,
+    "stdout": "",
+    "stderr": "test_candidate_numeric_evidence_does_not_claim_cross_language_parity (test_candidate_projection.CandidateProjectionTests.test_candidate_numeric_evidence_does_not_claim_cross_language_parity) ... ok\ntest_cli_exit_codes_and_read_only_reports (test_candidate_projection.CandidateProjectionTests.test_cli_exit_codes_and_read_only_reports) ... ok\ntest_cli_invalid_arguments_are_redacted_structured_refusals (test_candidate_projection.CandidateProjectionTests.test_cli_invalid_arguments_are_redacted_structured_refusals) ... ok\ntest_fifo_is_refused_without_waiting_for_a_writer (test_candidate_projection.CandidateProjectionTests.test_fifo_is_refused_without_waiting_for_a_writer) ... ok\ntest_file_failures_do_not_disclose_paths_or_raise (test_candidate_projection.CandidateProjectionTests.test_file_failures_do_not_disclose_paths_or_raise) ... ok\ntest_integer_conversion_limit_is_distinct_from_invalid_json (test_candidate_projection.CandidateProjectionTests.test_integer_conversion_limit_is_distinct_from_invalid_json) ... ok\ntest_invalid_base64_and_fallback_refused (test_candidate_projection.CandidateProjectionTests.test_invalid_base64_and_fallback_refused) ... ok\ntest_invalid_expected_digest_refused (test_candidate_projection.CandidateProjectionTests.test_invalid_expected_digest_refused) ... ok\ntest_invalid_root_and_depth (test_candidate_projection.CandidateProjectionTests.test_invalid_root_and_depth) ... ok\ntest_length_metadata_is_diagnostic_not_authority (test_candidate_projection.CandidateProjectionTests.test_length_metadata_is_diagnostic_not_authority) ... ok\ntest_literal_integer_and_unicode_vectors_remain_only_candidate_evidence (test_candidate_projection.CandidateProjectionTests.test_literal_integer_and_unicode_vectors_remain_only_candidate_evidence) ... ok\ntest_missing_or_unexpected_projection_refused (test_candidate_projection.CandidateProjectionTests.test_missing_or_unexpected_projection_refused) ... ok\ntest_mutated_preimage_refused (test_candidate_projection.CandidateProjectionTests.test_mutated_preimage_refused) ... ok\ntest_mutated_projection_is_detected_even_when_digest_is_unchanged (test_candidate_projection.CandidateProjectionTests.test_mutated_projection_is_detected_even_when_digest_is_unchanged) ... ok\ntest_mutated_tools_remain_unassessed (test_candidate_projection.CandidateProjectionTests.test_mutated_tools_remain_unassessed) ... ok\ntest_positive_synthetic_fixture (test_candidate_projection.CandidateProjectionTests.test_positive_synthetic_fixture) ... ok\ntest_reject_float_negative_zero_duplicates_and_invalid_utf8 (test_candidate_projection.CandidateProjectionTests.test_reject_float_negative_zero_duplicates_and_invalid_utf8) ... ok\ntest_sensitive_content_is_never_quoted_in_report (test_candidate_projection.CandidateProjectionTests.test_sensitive_content_is_never_quoted_in_report) ... ok\ntest_wrong_input_types_and_size_limit_are_structured_refusals (test_candidate_projection.CandidateProjectionTests.test_wrong_input_types_and_size_limit_are_structured_refusals) ... ok\ntest_wrong_source_digest_refused_even_with_matching_bytes (test_candidate_projection.CandidateProjectionTests.test_wrong_source_digest_refused_even_with_matching_bytes) ... ok\ntest_cli_completed_inspection_is_not_authority (test_inspect_kc2_binding.CommandLineTests.test_cli_completed_inspection_is_not_authority) ... ok\ntest_cli_malformed_payload_does_not_leak_sensitive_content (test_inspect_kc2_binding.CommandLineTests.test_cli_malformed_payload_does_not_leak_sensitive_content) ... ok\ntest_cli_mismatch_returns_two_with_a_structured_report (test_inspect_kc2_binding.CommandLineTests.test_cli_mismatch_returns_two_with_a_structured_report) ... ok\ntest_cli_missing_file_does_not_disclose_path_or_traceback (test_inspect_kc2_binding.CommandLineTests.test_cli_missing_file_does_not_disclose_path_or_traceback) ... ok\ntest_cli_requires_an_independent_expected_digest (test_inspect_kc2_binding.CommandLineTests.test_cli_requires_an_independent_expected_digest) ... ok\ntest_cli_unknown_reader_revision_refuses (test_inspect_kc2_binding.CommandLineTests.test_cli_unknown_reader_revision_refuses) ... ok\ntest_core_hash_match_does_not_hide_source_declaration_mismatch (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_core_hash_match_does_not_hide_source_declaration_mismatch) ... ok\ntest_document_self_claim_cannot_replace_external_expected_digest (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_document_self_claim_cannot_replace_external_expected_digest) ... ok\ntest_empty_absent_and_null_projection_are_not_supplied_meaning (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_empty_absent_and_null_projection_are_not_supplied_meaning) ... ok\ntest_object_projection_is_not_a_canonicalization_rule (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_object_projection_is_not_a_canonicalization_rule) ... ok\ntest_other_projection_values_are_not_hashed_as_serialized_json (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_other_projection_values_are_not_hashed_as_serialized_json) ... ok\ntest_plain_preimage_has_only_byte_integrity (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_plain_preimage_has_only_byte_integrity) ... ok\ntest_projection_mutation_can_preserve_preimage_hash (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_projection_mutation_can_preserve_preimage_hash) ... ok\ntest_supported_reader_is_pinned (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_supported_reader_is_pinned) ... ok\ntest_tool_mutation_can_preserve_preimage_hash (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_tool_mutation_can_preserve_preimage_hash) ... ok\ntest_duplicate_keys_are_rejected_including_nested_objects (test_inspect_kc2_binding.ParserAndDisclosureTests.test_duplicate_keys_are_rejected_including_nested_objects) ... ok\ntest_invalid_expected_digest_is_not_normalized_or_echoed (test_inspect_kc2_binding.ParserAndDisclosureTests.test_invalid_expected_digest_is_not_normalized_or_echoed) ... ok\ntest_invalid_utf8_and_unpaired_surrogates_refuse_without_tracebacks (test_inspect_kc2_binding.ParserAndDisclosureTests.test_invalid_utf8_and_unpaired_surrogates_refuse_without_tracebacks) ... ok\ntest_nonfinite_numbers_are_rejected_including_ignored_fields (test_inspect_kc2_binding.ParserAndDisclosureTests.test_nonfinite_numbers_are_rejected_including_ignored_fields) ... ok\ntest_nonobject_or_malformed_json_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_nonobject_or_malformed_json_refuses) ... ok\ntest_oversized_document_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_oversized_document_refuses) ... ok\ntest_sensitive_payload_never_appears_in_success_or_error_reports (test_inspect_kc2_binding.ParserAndDisclosureTests.test_sensitive_payload_never_appears_in_success_or_error_reports) ... ok\ntest_unrecognized_reader_revision_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_unrecognized_reader_revision_refuses) ... ok\ntest_valid_unicode_is_hashed_as_utf8_bytes (test_inspect_kc2_binding.ParserAndDisclosureTests.test_valid_unicode_is_hashed_as_utf8_bytes) ... ok\ntest_base64_preimage_is_arbitrary_bytes_not_a_text_roundtrip (test_inspect_kc2_binding.PreimageSelectionTests.test_base64_preimage_is_arbitrary_bytes_not_a_text_roundtrip) ... ok\ntest_base64_takes_precedence_over_plain_and_projection (test_inspect_kc2_binding.PreimageSelectionTests.test_base64_takes_precedence_over_plain_and_projection) ... ok\ntest_canonical_rule_and_length_do_not_replace_the_hash (test_inspect_kc2_binding.PreimageSelectionTests.test_canonical_rule_and_length_do_not_replace_the_hash) ... ok\ntest_empty_or_null_preferred_fields_allow_fallback (test_inspect_kc2_binding.PreimageSelectionTests.test_empty_or_null_preferred_fields_allow_fallback) ... ok\ntest_invalid_nonempty_preferred_base64_never_falls_back (test_inspect_kc2_binding.PreimageSelectionTests.test_invalid_nonempty_preferred_base64_never_falls_back) ... ok\ntest_missing_all_nonempty_preimages_is_unverifiable (test_inspect_kc2_binding.PreimageSelectionTests.test_missing_all_nonempty_preimages_is_unverifiable) ... ok\ntest_nonempty_plain_takes_precedence_over_projection (test_inspect_kc2_binding.PreimageSelectionTests.test_nonempty_plain_takes_precedence_over_projection) ... ok\ntest_projection_text_is_last_preimage_fallback (test_inspect_kc2_binding.PreimageSelectionTests.test_projection_text_is_last_preimage_fallback) ... ok\ntest_valid_preferred_bytes_with_wrong_hash_never_fall_back (test_inspect_kc2_binding.PreimageSelectionTests.test_valid_preferred_bytes_with_wrong_hash_never_fall_back) ... ok\ntest_allowlist_is_unique_and_sorted_without_granting_authority (test_inspect_kc2_binding.ToolAndShapeTests.test_allowlist_is_unique_and_sorted_without_granting_authority) ... ok\ntest_explicit_empty_tools_does_not_activate_the_fallback (test_inspect_kc2_binding.ToolAndShapeTests.test_explicit_empty_tools_does_not_activate_the_fallback) ... ok\ntest_invalid_native_field_types_refuse_even_with_valid_preimage (test_inspect_kc2_binding.ToolAndShapeTests.test_invalid_native_field_types_refuse_even_with_valid_preimage) ... ok\ntest_lexical_negative_zero_is_not_a_uint64_length (test_inspect_kc2_binding.ToolAndShapeTests.test_lexical_negative_zero_is_not_a_uint64_length) ... ok\ntest_missing_and_null_tools_report_the_observed_legacy_fallback (test_inspect_kc2_binding.ToolAndShapeTests.test_missing_and_null_tools_report_the_observed_legacy_fallback) ... ok\ntest_nullable_metadata_and_maximum_u64_are_not_authority (test_inspect_kc2_binding.ToolAndShapeTests.test_nullable_metadata_and_maximum_u64_are_not_authority) ... ok\n\n----------------------------------------------------------------------\nRan 59 tests in 0.519s\n\nOK\n"
+  },
+  "diagnostic_examples": [
+    {
+      "command": [
+        "python3",
+        "scripts/inspect_kc2_binding.py",
+        "--document",
+        "examples/contract-inspection/original.json",
+        "--expected-digest",
+        "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c"
+      ],
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stderr": "",
+      "report": {
+        "byte_integrity": {
+          "computed_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "expected_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "preimage": "canonical_bytes",
+          "status": "pass"
+        },
+        "execution_authority": "not_assessed",
+        "findings": [
+          {
+            "code": "TOOLS_BINDING_NOT_ESTABLISHED",
+            "detail": "The separately read tool policy has no established binding to the checked preimage in this inspection."
+          },
+          {
+            "code": "PROJECTION_BYTES_EQUAL_ONLY",
+            "detail": "The nonempty string projection equals the checked bytes. Equality does not establish profile semantics, provenance, or authorization."
+          },
+          {
+            "code": "INSPECTION_SCOPE_LIMIT",
+            "detail": "Only pinned core byte and tool semantics were inspected. No file-loader admission, profile compatibility, task readiness, authority, or runtime execution is established."
+          }
+        ],
+        "inspection_scope": "pinned-core-contract-inspection",
+        "inspection_status": "completed",
+        "live_effects_performed": false,
+        "profile_compatibility": "not_established",
+        "projection": {
+          "binding": "byte_equal",
+          "kind": "string"
+        },
+        "reader_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "source_digest_match": "pass",
+        "task_readiness": "not_observed",
+        "tools": {
+          "allow": [
+            "read"
+          ],
+          "binding": "not_established",
+          "source": "contract"
+        }
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/inspect_kc2_binding.py",
+        "--document",
+        "examples/contract-inspection/changed-projection.json",
+        "--expected-digest",
+        "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c"
+      ],
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stderr": "",
+      "report": {
+        "byte_integrity": {
+          "computed_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "expected_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "preimage": "canonical_bytes",
+          "status": "pass"
+        },
+        "execution_authority": "not_assessed",
+        "findings": [
+          {
+            "code": "TOOLS_BINDING_NOT_ESTABLISHED",
+            "detail": "The separately read tool policy has no established binding to the checked preimage in this inspection."
+          },
+          {
+            "code": "PROJECTION_BINDING_NOT_ESTABLISHED",
+            "detail": "Binding the separately supplied projection to the checked bytes requires evidence outside this inspection."
+          },
+          {
+            "code": "INSPECTION_SCOPE_LIMIT",
+            "detail": "Only pinned core byte and tool semantics were inspected. No file-loader admission, profile compatibility, task readiness, authority, or runtime execution is established."
+          }
+        ],
+        "inspection_scope": "pinned-core-contract-inspection",
+        "inspection_status": "completed",
+        "live_effects_performed": false,
+        "profile_compatibility": "not_established",
+        "projection": {
+          "binding": "not_established",
+          "kind": "string"
+        },
+        "reader_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "source_digest_match": "pass",
+        "task_readiness": "not_observed",
+        "tools": {
+          "allow": [
+            "read"
+          ],
+          "binding": "not_established",
+          "source": "contract"
+        }
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/inspect_kc2_binding.py",
+        "--document",
+        "examples/contract-inspection/changed-policy.json",
+        "--expected-digest",
+        "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c"
+      ],
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stderr": "",
+      "report": {
+        "byte_integrity": {
+          "computed_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "expected_digest": "sha256:0c7cc56f09ff4d676794ede59bd76829ad75bf394969deb4f2cbe5604a88192c",
+          "preimage": "canonical_bytes",
+          "status": "pass"
+        },
+        "execution_authority": "not_assessed",
+        "findings": [
+          {
+            "code": "TOOLS_BINDING_NOT_ESTABLISHED",
+            "detail": "The separately read tool policy has no established binding to the checked preimage in this inspection."
+          },
+          {
+            "code": "PROJECTION_BYTES_EQUAL_ONLY",
+            "detail": "The nonempty string projection equals the checked bytes. Equality does not establish profile semantics, provenance, or authorization."
+          },
+          {
+            "code": "INSPECTION_SCOPE_LIMIT",
+            "detail": "Only pinned core byte and tool semantics were inspected. No file-loader admission, profile compatibility, task readiness, authority, or runtime execution is established."
+          }
+        ],
+        "inspection_scope": "pinned-core-contract-inspection",
+        "inspection_status": "completed",
+        "live_effects_performed": false,
+        "profile_compatibility": "not_established",
+        "projection": {
+          "binding": "byte_equal",
+          "kind": "string"
+        },
+        "reader_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "source_digest_match": "pass",
+        "task_readiness": "not_observed",
+        "tools": {
+          "allow": [
+            "bash",
+            "read"
+          ],
+          "binding": "not_established",
+          "source": "contract"
+        }
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_candidate_projection.py",
+        "--document",
+        "examples/candidate-projection/original.json",
+        "--expected-digest",
+        "sha256:fbe703e9500e97daca292ef4b73982be5aa6d1d57b14c2efcb9e2706e474147f"
+      ],
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stderr": "",
+      "report": {
+        "authority": "not_assessed",
+        "byte_integrity": "pass",
+        "candidate_rule": "sorted-keys-compact-ascii-json-concatenated-body-manifest (diagnostic candidate)",
+        "check": "candidate-projection-equivalence",
+        "live_effects_performed": false,
+        "policy_binding": "not_established",
+        "profile_compatibility": "not_established",
+        "projection_equivalence": "byte_equal_under_candidate_rule",
+        "reason": null,
+        "status": "candidate_check_passed",
+        "task_readiness": "not_observed"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_candidate_projection.py",
+        "--document",
+        "examples/candidate-projection/changed-projection.json",
+        "--expected-digest",
+        "sha256:fbe703e9500e97daca292ef4b73982be5aa6d1d57b14c2efcb9e2706e474147f"
+      ],
+      "expected_exit": 2,
+      "observed_exit": 2,
+      "stderr": "",
+      "report": {
+        "authority": "not_assessed",
+        "byte_integrity": "pass",
+        "candidate_rule": "sorted-keys-compact-ascii-json-concatenated-body-manifest (diagnostic candidate)",
+        "check": "candidate-projection-equivalence",
+        "live_effects_performed": false,
+        "policy_binding": "not_established",
+        "profile_compatibility": "not_established",
+        "projection_equivalence": "mismatch",
+        "reason": "PROJECTION_CANONICAL_MISMATCH",
+        "status": "refused",
+        "task_readiness": "not_observed"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_candidate_projection.py",
+        "--document",
+        "examples/candidate-projection/changed-policy.json",
+        "--expected-digest",
+        "sha256:fbe703e9500e97daca292ef4b73982be5aa6d1d57b14c2efcb9e2706e474147f"
+      ],
+      "expected_exit": 0,
+      "observed_exit": 0,
+      "stderr": "",
+      "report": {
+        "authority": "not_assessed",
+        "byte_integrity": "pass",
+        "candidate_rule": "sorted-keys-compact-ascii-json-concatenated-body-manifest (diagnostic candidate)",
+        "check": "candidate-projection-equivalence",
+        "live_effects_performed": false,
+        "policy_binding": "not_established",
+        "profile_compatibility": "not_established",
+        "projection_equivalence": "byte_equal_under_candidate_rule",
+        "reason": null,
+        "status": "candidate_check_passed",
+        "task_readiness": "not_observed"
+      }
+    }
+  ],
+  "repository_checks": [
+    {
+      "command": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "stdout": "PASS: 24 Markdown files, 217 local links, 8 Mermaid blocks\nScope: links, headings, source references, fences and basic diagram hygiene only.\nNot checked: external freshness, Mermaid syntax/rendering, runtime behavior or deployment.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "exit_code": 0,
+      "stdout": "",
+      "stderr": ""
+    }
+  ]
+}

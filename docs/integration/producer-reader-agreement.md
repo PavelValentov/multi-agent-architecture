@@ -1,6 +1,6 @@
 # Producer/reader agreement for the existing contract response
 
-**Status: DRAFT — not accepted. Date: 1 December 2026. Roadmap: R1.2.**
+**Status: DRAFT — not accepted. Created: 1 December 2026. Reviewed: 2 December 2026. Roadmap: R1.2.**
 
 This proposal binds an existing contract response's model projection and
 enforcement policy to its verified content. It defines the decisions and evidence
@@ -17,7 +17,7 @@ cannot repair an ambiguous or unbound interpretation of contract content.
 
 | Source | Established here | Limit |
 | --- | --- | --- |
-| Agent System `6df7a605e608c68e031e5d11323b29e70058c4bf` | Consumer types, byte-selection order, independent projection/tool extraction and response-shaped mock tests | Producer implementation and current deployment were not independently established |
+| Agent System `6df7a605e608c68e031e5d11323b29e70058c4bf` | Consumer types, byte-selection order, independent projection/tool extraction and response-shaped mock tests | This public evidence set supplies no accepted producer agreement or current deployment observation |
 | Knowledge Contract `54c0a2279304f9f388aab80b309ee5df1162b330` | A diagnostic reader's precise canonical-half checks and synthetic stored-record fixtures | These do not establish a producer release or accepted task-response agreement |
 | This document | A proposed binding and acceptance procedure | No owner acceptance, native conformance result or composed integration result |
 
@@ -66,7 +66,8 @@ without an inserted separator.
 The [strict JSON loader](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/tools/check_book_package.py#L140-L167)
 rejects duplicate members, nonfinite numbers and isolated Unicode surrogates.
 This is a specific published procedure, **not an RFC 8785/JCS conformance claim**.
-Its exact equivalence to the actual response producer remains unconfirmed.
+This public diagnostic evidence alone does not establish exact compatibility
+with the selected response producer and native consumer.
 
 The agreement must pin that producer's actual canonicalizer and accepted input
 domain. Cross-language numeric limits remain open: a Python integer and a
@@ -87,11 +88,20 @@ representation in the integration configuration and acceptance record. A field
 inside the untrusted response cannot select arbitrary verification semantics.
 Obtain the expected digest independently of the response's own digest claim.
 
-For this path, require the confirmed combined canonical preimage. Missing,
-malformed or mismatching bytes refuse this path rather than falling back to a
-weaker representation. Existing text-preimage compatibility paths remain a
-separate, explicitly scoped decision. Validate the agreed rule and length
-metadata where supplied; neither substitutes for hashing the bytes.
+For the legacy combined-preimage path described here, require the confirmed
+canonical bytes. Missing, malformed or mismatching bytes refuse that path rather
+than falling back to a weaker representation. Existing text-preimage compatibility
+paths remain a separate, explicitly scoped decision. Validate the agreed rule
+and length metadata where supplied; neither substitutes for hashing the bytes.
+
+The owner agreement may instead select a different named native representation.
+The hashed body/manifest concatenation and a full serialized contract need not
+be the same bytes or contain the same fields. If the selected profile requires
+the original full object, retain and validate that object under its pinned
+reader; do not manufacture missing root fields, profile markers or issuance
+evidence by rebuilding it from the two halves. Record the full-object validation
+and the digest-preimage validation as distinct checks. This is a representation
+requirement, not a declaration that a particular producer format is supported.
 
 ### Projection binding
 

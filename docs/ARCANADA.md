@@ -2,6 +2,12 @@
 
 **Reviewed:** 1 December 2026. **Status:** proposed responsibility mapping with source-level observations, not certification of an end-to-end deployment. See [S02](EVIDENCE.md#s02) for Knowledge Contract and [S03](EVIDENCE.md#s03) for the inspected Agent System revision.
 
+**Runtime follow-up, 2 December 2026:** the two primary source heads are unchanged.
+The [conformance review](integration/runtime-conformance.md) traces the actual
+consumer, authority composition, dispatch cancellation, effect expectations and
+receipt construction. Supplementary component README observations below retain
+their original pinned scope.
+
 The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
 
 ## 1. Responsibilities and evidence status
@@ -57,6 +63,21 @@ The inspected [contract-binding implementation](https://github.com/Arcanada-one/
 This is an observed compatibility behavior, not the desired universal rule for missing permissions. The reference architecture requires an explicit profile to establish which policy fields are mandatory and how enforcement policy and the model-facing projection bind to the verified content. Missing required semantics stay unresolved. The unavailable authority provider remains a separate gate; the fallback alone does not enable a live contract-bound task.
 
 Previously discussed profile names or later draft payloads must not be presented as this merged implementation without their own inspected source revision. This audit does not establish an automatic conversion between an ontology profile and an execution-tool profile.
+
+### Completion and source labels require separate interpretation
+
+The source review also establishes that `--read-only` selects an outcome
+expectation, while the work-item prompt still asks for a file. The flag does not
+remove write capabilities. Incomplete effect measurement can coexist with driver
+completion. The receipt's `verified_against_live_endpoint` field is derived from
+the source label, despite the guide describing a different value; it does not
+establish authority or accepted output. These findings and exact code references
+are recorded in [task-specific acceptance](integration/runtime-conformance.md#5-the-pilot-needs-task-specific-acceptance).
+
+The first pilot therefore requires enforced source-read boundaries, an authorized
+output capture path and acceptance criteria that preserve unknown observations.
+Current local cancellation checks do not supply effect-time authority revocation.
+See [the dispatch review](integration/runtime-conformance.md#4-dispatch-cancellation-is-distinct-from-authority-revocation).
 
 ### Source inspection does not establish deployment
 

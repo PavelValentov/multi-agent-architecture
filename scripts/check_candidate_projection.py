@@ -47,10 +47,18 @@ def _float(_token: str) -> Any:
 def _int(token: str) -> int:
     if token == "-0":
         raise Refused("NEGATIVE_ZERO_NOT_SUPPORTED")
-    return int(token)
+    try:
+        return int(token)
+    except ValueError:
+        # json.loads supplies a syntactically valid integer token. Python may
+        # still refuse exact conversion under its configured digit limit; that
+        # is a consumer limitation, not malformed JSON or a profile rule.
+        raise Refused("INTEGER_UNSUPPORTED") from None
 
 
 def _untrusted_json(raw: bytes) -> Any:
+    if not isinstance(raw, bytes):
+        raise Refused("INPUT_TYPE")
     if len(raw) > MAX_BYTES:
         raise Refused("INPUT_TOO_LARGE")
     try:
@@ -89,8 +97,8 @@ def _canonical(value: dict) -> bytes:
         raise Refused("CANDIDATE_SERIALIZATION_FAILED") from None
 
 
-def inspect(raw: bytes, expected_digest: str) -> dict:
-    report = {
+def _report() -> dict:
+    return {
         "status": "refused", "check": "candidate-projection-equivalence",
         "candidate_rule": RULE, "byte_integrity": "not_checked",
         "projection_equivalence": "not_checked",
@@ -99,6 +107,10 @@ def inspect(raw: bytes, expected_digest: str) -> dict:
         "task_readiness": "not_observed", "authority": "not_assessed",
         "live_effects_performed": False, "reason": None,
     }
+
+
+def inspect(raw: bytes, expected_digest: str) -> dict:
+    report = _report()
     try:
         if not isinstance(expected_digest, str) or not DIGEST.fullmatch(expected_digest):
             raise Refused("EXPECTED_DIGEST_INVALID")
@@ -152,21 +164,34 @@ def _read(path: str) -> bytes:
             return stream.read(MAX_BYTES + 1)
     except Refused:
         raise
-    except OSError:
+    except (OSError, ValueError):
         raise Refused("INPUT_UNREADABLE") from None
 
 
+class _ArgumentParser(argparse.ArgumentParser):
+    def error(self, _message: str) -> None:
+        # argparse's default error includes supplied arguments. Keep malformed
+        # invocations as payload-redacted reports, like malformed documents.
+        raise Refused("INVOCATION_ERROR")
+
+
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Offline candidate KC2 projection check; never an execution grant")
+    parser = _ArgumentParser(
+        prog="check_candidate_projection.py",
+        description="Offline candidate KC2 projection check; never an execution grant",
+    )
     parser.add_argument("--document", required=True, help="local JSON response, <=1 MiB")
     parser.add_argument("--expected-digest", required=True, help="independent sha256:<64 lower hex>")
-    args = parser.parse_args(argv)
     try:
+        args = parser.parse_args(argv)
         report = inspect(_read(args.document), args.expected_digest)
     except Refused as exc:
-        report = inspect(b"{}", args.expected_digest)
+        report = _report()
         report["reason"] = exc.code
-    print(json.dumps(report, sort_keys=True, indent=2))
+    except SystemExit as exc:
+        # Help is the only intentional early exit from argparse.
+        return 0 if exc.code == 0 else 2
+    print(json.dumps(report, sort_keys=True, indent=2, ensure_ascii=True, allow_nan=False))
     return 0 if report["status"] == "candidate_check_passed" else 2
 
 

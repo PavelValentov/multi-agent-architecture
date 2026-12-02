@@ -187,10 +187,11 @@ fencing generation enforced by the receiving system. If it cannot enforce
 fencing, document the gap and use supported conditional writes or serialization;
 do not claim a guarantee from an orchestrator-side lock alone.
 
-Parallel code changes need separate workspaces or explicit file ownership. A
-Git worktree separates working files, not credentials, network, shared services
-or every process-level resource. Publish through one authorized integration path
-with checks against the current target revision.
+For this project, agents share one canonical physical checkout on `main`.
+Assign explicit file ownership, serialize edits to shared files, and integrate
+through one authorized publication path with checks against the current target
+revision. Working-directory organization does not isolate credentials, network,
+shared services or process resources; enforce those boundaries separately.
 
 ### Task state and operation outcome are different axes
 
@@ -302,7 +303,7 @@ This is illustrative, not an integration-test report.
 | Gather | Read repository instructions and applicable knowledge with revisions |
 | Plan | Use one executor for a coupled change; parallelize independent investigation or review where useful |
 | Delegate | Give workers scope, owned files, criteria and bounded resources |
-| Implement | Change an isolated checkout and identify resulting artifacts |
+| Implement | Change assigned files in the canonical checkout and identify resulting artifacts |
 | Verify | Check behavior and review the exact candidate; state what was not exercised |
 | Publish | Recheck target head, current authority and repository gates; publish the reviewed candidate |
 | Reconcile | If a write response is lost, inspect remote state before trying again |

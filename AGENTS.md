@@ -5,7 +5,9 @@
 1. Read [README.md](README.md) for the current scope.
 2. Read [ROADMAP.md](ROADMAP.md) for the current step and its prerequisites.
 3. Read [ARCHITECTURE.md](ARCHITECTURE.md), the [evidence register](docs/EVIDENCE.md)
-   and the [latest review](docs/REVIEW-2026-12-01.md) before changing design claims.
+   and the [latest research review](docs/progress/RESEARCH-2026-12-02.md) before
+   changing design claims. The [baseline review](docs/REVIEW-2026-12-01.md)
+   preserves the initial rewrite's findings.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
 5. Review the diff and run the documented checks before publishing. Update the
@@ -21,6 +23,12 @@ ecosystem-wide protocol or a record of production deployment.
 The current documents separate knowledge, control, execution and assurance. A
 proposal in this repository does not change the authority, schema or release
 policy of a component repository.
+
+Use one canonical physical checkout on `main` for this project. Assign file
+ownership across agents, serialize shared-file edits, and publish only after
+reviewing the complete diff and rechecking the remote head. Do not create
+worktrees for parallel implementation. This collaboration rule grants no access
+to other components and does not replace their own release gates.
 
 ## Evidence and compatibility
 

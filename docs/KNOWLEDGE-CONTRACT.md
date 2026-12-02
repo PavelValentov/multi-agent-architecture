@@ -4,6 +4,12 @@
 
 Knowledge Contract connects the knowledge offered to an agent with a particular use, its conditions, sources, dependencies and assessment. It makes those obligations inspectable across planning, execution and review. Its content does not itself grant authority to act. The current upstream [Contract Core](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/engineering/specifications/knowledge-contract-core/SPECIFICATION.md) states these boundaries explicitly.
 
+The [2 December research decisions](research/ROADMAP-CLOSURE.md#2-keep-knowledge-issuance-and-current-decisions-distinct)
+clarify creation/issuance evidence, current admission, gaps, quarantine and
+governed evolution using the same public source pin. The
+[representation agreement](integration/producer-reader-agreement.md) keeps full
+object validation, digest preimage, projection and effective policy separate.
+
 ## 1. Keep the design layers distinct
 
 An artifact taxonomy, a contract's logical structure and a runtime representation answer different questions. Counting their elements does not establish compatibility.

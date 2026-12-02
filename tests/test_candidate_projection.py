@@ -1,8 +1,11 @@
 """Synthetic adversarial checks for the candidate; NOT a native producer test."""
 import base64
+import contextlib
 import hashlib
 import importlib.util
+import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -121,6 +124,45 @@ class CandidateProjectionTests(unittest.TestCase):
         record["projection"]["body"]["priority"] = 2**80
         self.assertEqual(self.inspect(record, expected)["reason"], "PROJECTION_CANONICAL_MISMATCH")
 
+    def test_literal_integer_and_unicode_vectors_remain_only_candidate_evidence(self):
+        # Literal preimages avoid deriving both sides through the implementation
+        # under test. Acceptance here does not claim these integers fit a native
+        # runtime's number type, nor that escaped text supplies any authority.
+        for value in (-(2**63) - 1, -(2**63), 2**64 - 1, 2**64, 2**80):
+            with self.subTest(integer=value):
+                preimage = ('{"value":' + str(value) + '}{"text":"\\u00e9\\ud83d\\ude80"}').encode("ascii")
+                expected = "sha256:" + hashlib.sha256(preimage).hexdigest()
+                record = {
+                    "digest": expected,
+                    "canonical": {"bytes_b64": base64.b64encode(preimage).decode("ascii")},
+                    "projection": {"body": {"value": value}, "closure_manifest": {"text": "é🚀"}},
+                }
+                report = self.inspect(record, expected)
+                self.assertEqual(report["status"], "candidate_check_passed")
+
+    def test_integer_conversion_limit_is_distinct_from_invalid_json(self):
+        limit = getattr(sys, "get_int_max_str_digits", lambda: 0)()
+        if not limit:
+            self.skipTest("interpreter integer conversion limit is disabled or unavailable")
+        record, expected = make()
+        prefix = encode(record)[:-1] + b',"uninterpreted_integer":'
+        if len(prefix) + limit + 2 > check.MAX_BYTES:
+            self.skipTest("document size limit would precede the integer conversion limit")
+        at_limit = prefix + b"1" * limit + b"}"
+        over_limit = prefix + b"1" * (limit + 1) + b"}"
+        self.assertEqual(self.inspect(at_limit, expected)["status"], "candidate_check_passed")
+        report = self.inspect(over_limit, expected)
+        self.assertEqual(report["status"], "refused")
+        self.assertEqual(report["reason"], "INTEGER_UNSUPPORTED")
+        self.assertEqual(report["byte_integrity"], "not_checked")
+
+    def test_wrong_input_types_and_size_limit_are_structured_refusals(self):
+        _, expected = make()
+        for wrong_type in (None, "not bytes", {}, [], bytearray(b"{}")):
+            with self.subTest(type=type(wrong_type).__name__):
+                self.assertEqual(check.inspect(wrong_type, expected)["reason"], "INPUT_TYPE")
+        self.assertEqual(self.inspect(b" " * (check.MAX_BYTES + 1), expected)["reason"], "INPUT_TOO_LARGE")
+
     def test_invalid_expected_digest_refused(self):
         record, _ = make()
         self.assertEqual(self.inspect(record, "bad")["reason"], "EXPECTED_DIGEST_INVALID")
@@ -151,6 +193,47 @@ class CandidateProjectionTests(unittest.TestCase):
             bad = subprocess.run(cmd, capture_output=True, text=True, check=False)
             self.assertEqual(bad.returncode, 2)
             self.assertEqual(json.loads(bad.stdout)["reason"], "PROJECTION_CANONICAL_MISMATCH")
+
+    def test_cli_invalid_arguments_are_redacted_structured_refusals(self):
+        _, expected = make()
+        commands = [
+            ["--document", SECRET, "--expected-digest", expected, "--unexpected", SECRET],
+            ["--document", SECRET],
+        ]
+        for arguments in commands:
+            result = subprocess.run([sys.executable, str(SCRIPTS), *arguments], capture_output=True, text=True, check=False)
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(json.loads(result.stdout)["reason"], "INVOCATION_ERROR")
+            self.assertNotIn(SECRET, result.stdout + result.stderr)
+            self.assertNotIn("Traceback", result.stdout + result.stderr)
+
+    def test_file_failures_do_not_disclose_paths_or_raise(self):
+        _, expected = make()
+        with tempfile.TemporaryDirectory() as tmp:
+            cases = [
+                (str(Path(tmp) / SECRET), "INPUT_UNREADABLE"),
+                (str(Path(tmp)), "INPUT_UNREADABLE"),
+                (SECRET + "\0invalid", "INPUT_UNREADABLE"),
+            ]
+            for path, reason in cases:
+                with self.subTest(reason=reason), contextlib.redirect_stdout(io.StringIO()) as output, contextlib.redirect_stderr(io.StringIO()) as error:
+                    status = check.main(["--document", path, "--expected-digest", expected])
+                self.assertEqual(status, 2)
+                self.assertEqual(json.loads(output.getvalue())["reason"], reason)
+                self.assertNotIn(SECRET, output.getvalue() + error.getvalue())
+
+    @unittest.skipUnless(hasattr(os, "mkfifo") and hasattr(os, "O_NONBLOCK"), "nonblocking FIFO unavailable")
+    def test_fifo_is_refused_without_waiting_for_a_writer(self):
+        _, expected = make()
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "input-fifo"
+            os.mkfifo(path)
+            result = subprocess.run(
+                [sys.executable, str(SCRIPTS), "--document", str(path), "--expected-digest", expected],
+                capture_output=True, text=True, timeout=5, check=False,
+            )
+            self.assertEqual(result.returncode, 2)
+            self.assertEqual(json.loads(result.stdout)["reason"], "INPUT_NOT_REGULAR_FILE")
 
 
 if __name__ == "__main__":

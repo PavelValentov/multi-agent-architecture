@@ -4,6 +4,12 @@
 
 This document specifies the control boundaries an implementation should enforce. It does not claim that this repository contains a runtime or that an Arcanada deployment already satisfies these requirements. The architectural context is in [ARCHITECTURE.md](../ARCHITECTURE.md); the measurement plan is in [EVALUATION.md](EVALUATION.md).
 
+The [2 December acceptance recipes](research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes)
+make restart, expiry, revocation, cancellation and unknown-effect requirements
+observable. Their design is complete within this reference; those runtime
+experiments remain unperformed. The [current dispatch review](integration/runtime-conformance.md#4-dispatch-cancellation-is-distinct-from-authority-revocation)
+separates implemented local cancellation from the missing effect-time authority fence.
+
 ## 1. What autonomy means here
 
 Autonomy is the ability to complete an authorized objective, adapt the execution strategy, and recover from ordinary failures within explicit limits. A longer unattended run, a larger agent team, or a more capable model does not by itself establish greater reliability or authority.

@@ -6,6 +6,12 @@ The purpose of evaluation is to decide when additional coordination improves com
 
 Read [ARCHITECTURE.md](../ARCHITECTURE.md) for the component boundaries and [AUTONOMY.md](AUTONOMY.md) for the proposed runtime controls.
 
+The [2 December research review](research/ROADMAP-CLOSURE.md) turns the control,
+recovery, concurrency and reuse requirements into fault-injection procedures
+with positive controls and observable acceptance. No experiment execution is
+implied by completing those procedures. External sources were rechecked on
+2 December; the quantitative HOLD below remains unresolved.
+
 ## 1. Establish the simplest credible baseline
 
 Start with one capable agent, the applicable Knowledge Contract, the same allowed tools, a bounded budget, and the same acceptance checks used by the competing strategies. Give this baseline ordinary retrieval and context management; deliberately handicapping it would measure the handicap rather than the value of coordination.

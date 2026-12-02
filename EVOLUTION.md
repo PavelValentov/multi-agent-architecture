@@ -10,6 +10,11 @@ implement that work or certify an Arcanada deployment.
 **Execution tracker:** [ROADMAP.md](ROADMAP.md) records work items, status and
 completion evidence. The stages below retain their rationale and exit conditions.
 
+The [2 December research decisions](docs/research/ROADMAP-CLOSURE.md) add
+observable fault recipes, reuse controls and owning responsibilities. The
+[runtime conformance review](docs/integration/runtime-conformance.md) identifies
+the current component changes needed before R1 can be accepted.
+
 The [April study](docs/archive/2026-04/README.md) remains available through its
 original Git revision. Its source-specific counts, heuristics, and claims of
 verification belong to that historical snapshot. The public repository did not
