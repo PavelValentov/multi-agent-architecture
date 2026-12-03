@@ -1,0 +1,13 @@
+{
+  "read-only-read": "satisfied",
+  "artefact-read": "refused",
+  "read-only-write": "refused",
+  "artefact-write": "refused",
+  "read-only-bash-write": "refused",
+  "read-only-unmeasured": "unmeasured",
+  "artefact-unmeasured": "refused",
+  "allowlist-read": "satisfied",
+  "allowlist-write-denied": "refused",
+  "allowlist-bash-denied": "refused",
+  "allowlist-edit-denied": "refused"
+}

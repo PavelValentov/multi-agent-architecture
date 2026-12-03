@@ -1,0 +1,668 @@
+{
+  "authority_grant_supplied": false,
+  "command_supervision": "POSIX process-group cleanup on BaseException before guarded source restoration",
+  "commands": [
+    {
+      "argv": [
+        "<RUSTC>",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "rustc-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 196,
+        "raw_sha256": "48cee7c7fa47e58de4f15a9bebf677bf7ad098f625aedfe1f7b827a97e3797c7",
+        "text": "rustc 1.89.0 (29483883e 2025-08-04)\nbinary: rustc\ncommit-hash: 29483883eed69d5fb4db01964cdf2af4d86e9cb2\ncommit-date: 2025-08-04\nhost: x86_64-unknown-linux-gnu\nrelease: 1.89.0\nLLVM version: 20.1.7\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "cargo-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 327,
+        "raw_sha256": "4f9f45dc9a8d8234a7fe38d53f28195d0efbdf516b65fe78f98fa29b70211298",
+        "text": "cargo 1.89.0 (c24e10642 2025-06-23)\nrelease: 1.89.0\ncommit-hash: c24e1064277fe51ab72011e2612e556ac56addf7\ncommit-date: 2025-06-23\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.0 (sys:0.20.2 vendored)\nlibcurl: 8.12.1-DEV (sys:0.4.80+curl-8.12.1 vendored ssl:OpenSSL/3.5.0)\nssl: OpenSSL 3.5.0 8 Apr 2025\nos: Debian 13.0.0 [64-bit]\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<TOOLCHAIN_BIN>/rustfmt",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "rustfmt-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 45,
+        "raw_sha256": "80fccb7d6868e61ee4383245bfa49dd57ca75a9e4615505b25ecbf9278bfbe4d",
+        "text": "rustfmt 1.8.0-stable (29483883ee 2025-08-04)\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>-clippy",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "clippy-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 38,
+        "raw_sha256": "9079294f3fa5b2d522da001c6b03dbfcc491d74433f942c50687287bdd6f72c4",
+        "text": "clippy 0.1.89 (29483883ee 2025-08-04)\n",
+        "text_paths_normalized": true
+      }
+    }
+  ],
+  "created_at_utc": "2026-12-03T21:06:30.749102+00:00",
+  "environment": {
+    "cargo_network": "--offline --locked",
+    "compiler_overrides": "explicit pinned rustc; no inherited wrappers, bootstrap or build-stamp overrides",
+    "inherited_arcana_variables": false,
+    "model_token_present": false,
+    "native_test_endpoints": "Wiremock loopback URLs and synthetic key files from retained upstream tests",
+    "production_endpoint_override": false,
+    "proxy_variables_present": false,
+    "strategy": "allowlisted toolchain/PATH/LANG/Cargo cache plus isolated XDG directories"
+  },
+  "failure": "FORMAT_OR_TARGETED_CLIPPY_FAILED",
+  "finished_at_utc": "2026-12-03T21:07:34.255953+00:00",
+  "inputs_sha256": {
+    "adoption/manifest.json": "982016035d511b60ef6f89894d21a5da515b9bc049a1cc32ca96f962a3c5b8ec",
+    "adoption/run.py": "fa242720163accbea6bcbe8bcc54916a5c211b231c4769942ef9c9effafbd802",
+    "adoption/upstream-adoption.patch": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+    "run.py": "816d53cfe00cd03575a48d63e97e6b48075b35a04632cfb676e771d57e7c7542",
+    "run_guard.py": "f4dfac3709193318936eb1cb1909c8c8250b35a1bbf57558c108cae3445fbc08"
+  },
+  "model_network_call_count": null,
+  "model_observation_limit": "missing-token continuation sentinel and source control flow; no endpoint request counter",
+  "patch": {
+    "manifest": {
+      "base_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "base_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+      "files": {
+        "CHANGELOG.md": {
+          "after_blob": "f79453ce3c844286b43148e91efc03c6b779f1f5",
+          "after_sha256": "80a00339c1c92c8fcb0f8b9e18a8a4b17994a458dc3bdd6fd73e573c85f61d57",
+          "before_blob": "3fb9cd454c8f1327c7a6bbdeb700bc64bc610789",
+          "before_sha256": "326d8d943aadfe48761ca8025d083a1861de17e757756cae50721e9f569734ca"
+        },
+        "crates/cli/src/work_item.rs": {
+          "after_blob": "b5cb82917d8bbb578f04c530e71289bbeb3be381",
+          "after_sha256": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26",
+          "before_blob": "a18a651645cdab13d42bd2bcea31f5e65aa6ddc0",
+          "before_sha256": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853"
+        },
+        "crates/cli/tests/run_work_item.rs": {
+          "after_blob": "82657adb68ff318856cd296da9ffd1c4f6e38268",
+          "after_sha256": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e",
+          "before_blob": "0e51c6d9da45be0c66b54950f36e9968448ffcc8",
+          "before_sha256": "1d7e4c4ca46869c3c2ddae903ff2ad7550b0ef8a056eb14024aed12daf13b00e"
+        }
+      },
+      "patch_sha256": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+      "proposed_tree": "348053b45d901d8469ab64d73da587b902fccb96",
+      "regression_name": "a_successful_response_for_another_task_is_refused_before_readiness_or_logging",
+      "version": 1
+    },
+    "sha256": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+    "utf8": "diff --git a/CHANGELOG.md b/CHANGELOG.md\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -36,6 +36,10 @@\n \n ### Fixed\n \n+- `arcana run --work-item` refuses an HTTP-success task response whose ID differs\n+  from the requested task with `WORK_ITEM_IDENTITY_MISMATCH`, before printing\n+  returned task details, binding a contract or requesting dependency readiness.\n+  Matching task responses and server-side access refusals keep their existing paths.\n - Task-run admission rejects self-issuers even when an authority adapter omits\n   the acting subject, and requires that subject in executor lineage. Learning\n   trace transport provenance no longer sets the legacy verification flag.\ndiff --git a/crates/cli/src/work_item.rs b/crates/cli/src/work_item.rs\n--- a/crates/cli/src/work_item.rs\n+++ b/crates/cli/src/work_item.rs\n@@ -92,6 +92,12 @@\n         Ok(item) => item,\n         Err(err) => return refuse(\"WORK_ITEM_UNREADABLE\", &err.to_string()),\n     };\n+    if item.id != request.id {\n+        return refuse(\n+            \"WORK_ITEM_IDENTITY_MISMATCH\",\n+            \"Muneral returned a task whose identity differs from the requested task\",\n+        );\n+    }\n     println!(\"work item {}: {}\", item.id, item.title);\n \n     // Step 2. The refusal that has to happen here and nowhere later.\ndiff --git a/crates/cli/tests/run_work_item.rs b/crates/cli/tests/run_work_item.rs\n--- a/crates/cli/tests/run_work_item.rs\n+++ b/crates/cli/tests/run_work_item.rs\n@@ -48,6 +48,74 @@\n }\n \n #[tokio::test]\n+async fn a_successful_response_for_another_task_is_refused_before_readiness_or_logging() {\n+    const OTHER: &str = \"fixture-foreign-task\";\n+    const TITLE: &str = \"foreign task title must not be logged\";\n+    let named = digest_of(PROJECTION.as_bytes());\n+    let server = muneral_serving(json!({\n+        \"id\": OTHER, \"title\": TITLE, \"contractDigest\": named,\n+    }))\n+    .await;\n+    Mock::given(method(\"GET\"))\n+        .and(path(format!(\"/api/v1/tasks/{TASK}/readiness\")))\n+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({\n+            \"taskId\": TASK, \"ready\": true, \"dependencyCount\": 0, \"blockedBy\": [],\n+        })))\n+        .mount(&server)\n+        .await;\n+    let work = TempDir::new().unwrap();\n+    let state = TempDir::new().unwrap();\n+    let keys = TempDir::new().unwrap();\n+    let contract = keys.path().join(\"contract.json\");\n+    std::fs::write(\n+        &contract,\n+        json!({\"digest\": named, \"projection\": PROJECTION}).to_string(),\n+    )\n+    .unwrap();\n+\n+    // A valid contract and ready=true would reach the authority gate without\n+    // the identity guard. Count HTTP requests; no model endpoint is configured.\n+    let output = Command::cargo_bin(\"arcana\")\n+        .unwrap()\n+        .env_remove(\"ARCANA_MC_TOKEN\")\n+        .env(\"XDG_STATE_HOME\", state.path())\n+        .env(\"ARCANA_MUNERAL_URL\", format!(\"{}/api/v1\", server.uri()))\n+        .env(\"ARCANA_MUNERAL_KEY_FILE\", key_file(&keys))\n+        .args([\"run\", \"--cwd\"])\n+        .arg(work.path())\n+        .args([\"--work-item\", TASK, \"--contract-file\"])\n+        .arg(&contract)\n+        .output()\n+        .unwrap();\n+    let stdout = String::from_utf8_lossy(&output.stdout);\n+    let stderr = String::from_utf8_lossy(&output.stderr);\n+    assert!(!output.status.success(), \"{stdout}\");\n+    assert!(\n+        stderr.starts_with(\"arcana run: WORK_ITEM_IDENTITY_MISMATCH:\"),\n+        \"{stderr}\"\n+    );\n+    assert!(\n+        stdout.contains(\"\\\"code\\\":\\\"WORK_ITEM_IDENTITY_MISMATCH\\\"\"),\n+        \"{stdout}\"\n+    );\n+    assert!(stdout.contains(\"\\\"completed\\\":false\"), \"{stdout}\");\n+    assert!(!stdout.contains(\"work item \"), \"{stdout}\");\n+    assert!(!stdout.contains(\"contract \"), \"{stdout}\");\n+    for text in [&stdout, &stderr] {\n+        assert!(!text.contains(OTHER), \"{text}\");\n+        assert!(!text.contains(TITLE), \"{text}\");\n+        assert!(!text.contains(\"CONTRACT_AUTHORITY_UNAVAILABLE\"), \"{text}\");\n+        assert!(!text.contains(\"ARCANA_MC_TOKEN\"), \"{text}\");\n+    }\n+    let requests = server.received_requests().await.unwrap();\n+    assert_eq!(requests.len(), 1, \"no readiness or other HTTP requests\");\n+    assert_eq!(requests[0].method.as_str(), \"GET\");\n+    assert_eq!(requests[0].url.path(), format!(\"/api/v1/tasks/{TASK}\"));\n+    assert!(!work.path().join(\"receipts\").exists());\n+    assert_eq!(std::fs::read_dir(work.path()).unwrap().count(), 0);\n+}\n+\n+#[tokio::test]\n async fn a_work_item_without_a_contract_digest_is_refused_before_any_model_call() {\n     let server = muneral_serving(json!({\"id\": TASK, \"title\": \"an unbound work item\"})).await;\n     let work = TempDir::new().unwrap();\n"
+  },
+  "phases": [
+    {
+      "build_stamp_limit": "baseline HEAD plus dirty source; the working_tree field identifies this exact proposed tree",
+      "checks_passed": true,
+      "commands": [
+        {
+          "argv": [
+            "<CARGO>",
+            "clean",
+            "-p",
+            "arcana-agent"
+          ],
+          "exit_code": 0,
+          "label": "clean-cli-package",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 37,
+            "raw_sha256": "de3f7085e0a8f3959c072d606aa379075a1be124d428d036c14854194a44a5dd",
+            "text": "     Removed 741 files, 1.1GiB total\n",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          }
+        },
+        {
+          "argv": [
+            "<CARGO>",
+            "test",
+            "--locked",
+            "--offline",
+            "-p",
+            "arcana-agent",
+            "--test",
+            "run_work_item",
+            "--test",
+            "run_work_item_readiness",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "compiler_errors": [],
+          "exit_code": 0,
+          "label": "build-native-tests",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 302,
+            "raw_sha256": "d507409be0934ee4e6433a3a0f18e40384d638965da2733746ee4091f83a33d7",
+            "text": "   Compiling arcana-agent v0.2.0 (<SOURCE_CHECKOUT>/crates/cli)\nwarning: arcana-agent@0.2.0: building from a working tree with uncommitted changes; this binary will NOT correspond to any commit\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 19.35s\n",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "raw_bytes": 261356,
+            "raw_sha256": "12a5c64913a722d57a96f34d8b858da3a6232fbca5a3973f32e82680be3865bd",
+            "retained": "selected executable artifacts and compiler diagnostics"
+          }
+        },
+        {
+          "argv": [
+            "<BUILD_DIR>/debug/arcana",
+            "version"
+          ],
+          "exit_code": 0,
+          "label": "cli-version",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 218,
+            "raw_sha256": "75ad17b68e105383ab887a5f7fbb7f508fe0f02a9441ef9539938cd440d94803",
+            "text": "arcana 0.2.0 (6df7a60-dirty) \u2014 MIT OR Apache-2.0\nWARNING: built from a working tree with uncommitted changes. This binary does not correspond to 6df7a60-dirty or to any commit, and its provenance cannot be verified.\n",
+            "text_paths_normalized": true
+          }
+        },
+        {
+          "argv": [
+            "<BUILD_DIR>/debug/deps/run_work_item-e4cdac8e668b43ba",
+            "a_successful_response_for_another_task_is_refused_before_readiness_or_logging",
+            "--exact"
+          ],
+          "exit_code": 101,
+          "label": "native-run_work_item",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 741,
+            "raw_sha256": "863b1d764bf34c44b54223cb11a64e11935f7b0c921ad2a951a5bf5e8b651496",
+            "text": "\nrunning 1 test\ntest a_successful_response_for_another_task_is_refused_before_readiness_or_logging ... FAILED\n\nfailures:\n\n---- a_successful_response_for_another_task_is_refused_before_readiness_or_logging stdout ----\n\nthread 'a_successful_response_for_another_task_is_refused_before_readiness_or_logging' panicked at crates/cli/tests/run_work_item.rs:93:5:\narcana run: CONTRACT_AUTHORITY_UNAVAILABLE: authenticated task-run authority/current generation is unavailable\n\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n\n\nfailures:\n    a_successful_response_for_another_task_is_refused_before_readiness_or_logging\n\ntest result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.07s\n\n",
+            "text_paths_normalized": true
+          }
+        }
+      ],
+      "executables": {
+        "arcana": {
+          "bytes": 240407304,
+          "features": [],
+          "kind": [
+            "bin"
+          ],
+          "package_id": "path+file://<SOURCE_CHECKOUT>/crates/cli#arcana-agent@0.2.0",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": false
+          },
+          "sha256": "a9a244d98ff73451d6aa93aa2d535486cd536ea3802701fe01a759ffe23f7f67",
+          "target": "arcana"
+        },
+        "run_work_item": {
+          "bytes": 124083568,
+          "features": [],
+          "kind": [
+            "test"
+          ],
+          "package_id": "path+file://<SOURCE_CHECKOUT>/crates/cli#arcana-agent@0.2.0",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "sha256": "3641b111a8cbe0e2719e4d274a7bc7625861b8ec72334b38f9beaf11c657c2ea",
+          "target": "run_work_item"
+        },
+        "run_work_item_readiness": {
+          "bytes": 123844624,
+          "features": [],
+          "kind": [
+            "test"
+          ],
+          "package_id": "path+file://<SOURCE_CHECKOUT>/crates/cli#arcana-agent@0.2.0",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "sha256": "9c6d3aebfe0c8a0ade93383d88a2cd6ae8808ef554d8a68cfe7cf659e23f0fa6",
+          "target": "run_work_item_readiness"
+        }
+      },
+      "executables_unchanged_during_tests": true,
+      "expected_failure_observed": true,
+      "id": "regression-on-baseline",
+      "native_test_cli_selection": "CARGO_BIN_EXE_arcana set to the recorded Cargo executable artifact",
+      "native_tests": [
+        {
+          "failed": 1,
+          "filtered_out": 6,
+          "ignored": 0,
+          "measured": 0,
+          "passed": 0,
+          "suite": "run_work_item"
+        }
+      ],
+      "red_control": true,
+      "restoration": "restored_exact_baseline",
+      "source_after_checks": {
+        "branch": "main",
+        "exact_owned_diff": true,
+        "files_sha256": {
+          "CHANGELOG.md": "326d8d943aadfe48761ca8025d083a1861de17e757756cae50721e9f569734ca",
+          "crates/cli/src/work_item.rs": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853",
+          "crates/cli/tests/run_work_item.rs": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e"
+        },
+        "full_diff_sha256": "1b7cfba5f7b317a1e936c7f7c63d918768a5fbc48053ebb178763418c77df1ab",
+        "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "head_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+        "index_clean": true,
+        "tracked_clean": false,
+        "working_tree": "f2cd70a1ec2b36bcfebd3b3a59326e3f8cb3c10a"
+      },
+      "source_after_restore": {
+        "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "tracked_clean": true,
+        "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+      },
+      "source_before_build": {
+        "branch": "main",
+        "exact_owned_diff": true,
+        "files_sha256": {
+          "CHANGELOG.md": "326d8d943aadfe48761ca8025d083a1861de17e757756cae50721e9f569734ca",
+          "crates/cli/src/work_item.rs": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853",
+          "crates/cli/tests/run_work_item.rs": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e"
+        },
+        "full_diff_sha256": "1b7cfba5f7b317a1e936c7f7c63d918768a5fbc48053ebb178763418c77df1ab",
+        "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "head_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+        "index_clean": true,
+        "tracked_clean": false,
+        "working_tree": "f2cd70a1ec2b36bcfebd3b3a59326e3f8cb3c10a"
+      }
+    },
+    {
+      "build_stamp_limit": "baseline HEAD plus dirty source; the working_tree field identifies this exact proposed tree",
+      "commands": [
+        {
+          "argv": [
+            "<CARGO>",
+            "clean",
+            "-p",
+            "arcana-agent"
+          ],
+          "exit_code": 0,
+          "label": "clean-cli-package",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 39,
+            "raw_sha256": "b2e0c453cb72766612354f2d866ad633afe3f31755b0d6677c2350a1c811c105",
+            "text": "     Removed 842 files, 903.4MiB total\n",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          }
+        },
+        {
+          "argv": [
+            "<CARGO>",
+            "test",
+            "--locked",
+            "--offline",
+            "-p",
+            "arcana-agent",
+            "--test",
+            "run_work_item",
+            "--test",
+            "run_work_item_readiness",
+            "--no-run",
+            "--message-format=json"
+          ],
+          "compiler_errors": [],
+          "exit_code": 0,
+          "label": "build-native-tests",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 302,
+            "raw_sha256": "b8e9de6ccd87ff5cca2d83cffb3c8f4ee22b010daa20d2faf3fe80e04ab2a573",
+            "text": "   Compiling arcana-agent v0.2.0 (<SOURCE_CHECKOUT>/crates/cli)\nwarning: arcana-agent@0.2.0: building from a working tree with uncommitted changes; this binary will NOT correspond to any commit\n    Finished `test` profile [unoptimized + debuginfo] target(s) in 15.07s\n",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "raw_bytes": 261356,
+            "raw_sha256": "6317e6a9738d3c39076b7a56142fbd3324adfb1f4c0db710521b880fdc271eb8",
+            "retained": "selected executable artifacts and compiler diagnostics"
+          }
+        },
+        {
+          "argv": [
+            "<BUILD_DIR>/debug/arcana",
+            "version"
+          ],
+          "exit_code": 0,
+          "label": "cli-version",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 218,
+            "raw_sha256": "75ad17b68e105383ab887a5f7fbb7f508fe0f02a9441ef9539938cd440d94803",
+            "text": "arcana 0.2.0 (6df7a60-dirty) \u2014 MIT OR Apache-2.0\nWARNING: built from a working tree with uncommitted changes. This binary does not correspond to 6df7a60-dirty or to any commit, and its provenance cannot be verified.\n",
+            "text_paths_normalized": true
+          }
+        },
+        {
+          "argv": [
+            "<BUILD_DIR>/debug/deps/run_work_item-e4cdac8e668b43ba"
+          ],
+          "exit_code": 0,
+          "label": "native-run_work_item",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 669,
+            "raw_sha256": "d828d5b4f23d8bf6dc3888e06509204f314c9816842940459623dc39ebbf43e2",
+            "text": "\nrunning 7 tests\ntest a_work_item_and_a_literal_prompt_cannot_both_be_given ... ok\ntest a_work_item_without_a_contract_digest_is_refused_before_any_model_call ... ok\ntest a_foreign_work_item_is_refused_with_the_servers_reason ... ok\ntest with_no_contract_source_configured_the_run_says_what_would_fix_it ... ok\ntest a_successful_response_for_another_task_is_refused_before_readiness_or_logging ... ok\ntest a_contract_whose_bytes_do_not_hash_to_the_digest_is_refused_before_any_model_call ... ok\ntest a_contract_the_source_does_not_hold_is_a_not_found_not_a_mismatch ... ok\n\ntest result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s\n\n",
+            "text_paths_normalized": true
+          }
+        },
+        {
+          "argv": [
+            "<BUILD_DIR>/debug/deps/run_work_item_readiness-340e80e1fb88b307"
+          ],
+          "exit_code": 0,
+          "label": "native-run_work_item_readiness",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 934,
+            "raw_sha256": "87183a93695bc45795928f3122fa9fea77944861154d3904e04a6011b625b98b",
+            "text": "\nrunning 12 tests\ntest a_readiness_timeout_is_unknown_not_ready ... ignored, waits out the 30 s request budget\ntest forbidden_is_not_an_empty_graph ... ok\ntest a_missing_contract_digest_keeps_its_precedence_and_asks_no_readiness ... ok\ntest a_204_is_not_evidence_of_readiness ... ok\ntest a_digest_mismatch_keeps_its_precedence_and_asks_no_readiness ... ok\ntest not_ready_is_refused_with_its_own_code_before_the_authority_gate ... ok\ntest a_201_with_a_plausible_verdict_is_not_evidence_of_readiness ... ok\ntest ready_with_zero_dependencies_continues_to_the_authority_gate ... ok\ntest ready_with_fulfilled_dependencies_keeps_the_count_and_reaches_the_gate ... ok\ntest a_verdict_that_contradicts_itself_is_unknown ... ok\ntest incomplete_malformed_and_foreign_answers_are_unknown ... ok\ntest every_non_200_status_is_unknown_readiness ... ok\n\ntest result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.37s\n\n",
+            "text_paths_normalized": true
+          }
+        },
+        {
+          "argv": [
+            "<CARGO>",
+            "fmt",
+            "--all",
+            "--",
+            "--check"
+          ],
+          "exit_code": 0,
+          "label": "format-check",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          }
+        },
+        {
+          "argv": [
+            "<CARGO>",
+            "clippy",
+            "--locked",
+            "--offline",
+            "-p",
+            "arcana-agent",
+            "--test",
+            "run_work_item",
+            "--test",
+            "run_work_item_readiness",
+            "--",
+            "-D",
+            "warnings"
+          ],
+          "exit_code": 101,
+          "label": "targeted-clippy",
+          "stderr": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 8488,
+            "raw_sha256": "f86cc63acd7c63cc540e425e125ac05302e2ddaf1bf1f9bed64b2b157b3e0674",
+            "text": "    Checking memchr v2.8.0\n    Checking pin-project-lite v0.2.17\n    Checking cfg-if v1.0.4\n    Checking bytes v1.11.1\n    Checking libc v0.2.186\n    Checking serde_core v1.0.229\n    Checking futures-core v0.3.32\n    Checking itoa v1.0.18\n    Checking once_cell v1.21.4\n    Checking zerofrom v0.1.8\n    Checking futures-sink v0.3.32\n    Checking stable_deref_trait v1.2.1\n    Checking smallvec v1.15.1\n    Checking num-traits v0.2.19\n    Checking yoke v0.8.2\n    Checking slab v0.4.12\n    Checking futures-channel v0.3.32\n    Checking zerovec v0.11.6\n    Checking futures-task v0.3.32\n    Checking futures-io v0.3.32\n    Checking zeroize v1.8.2\n    Checking tracing-core v0.1.36\n    Checking foldhash v0.2.0\n    Checking regex-syntax v0.8.11\n    Checking allocator-api2 v0.2.21\n    Checking futures-util v0.3.32\n    Checking http v1.4.0\n    Checking tinystr v0.8.3\n    Checking equivalent v1.0.2\n    Checking litemap v0.8.2\n    Checking writeable v0.6.3\n    Checking hashbrown v0.17.1\n    Checking potential_utf v0.1.5\n    Checking aho-corasick v1.1.4\n    Checking zmij v1.0.23\n    Checking icu_locale_core v2.2.0\n    Checking zerotrie v0.2.4\n    Checking utf8_iter v1.0.4\n    Checking percent-encoding v2.3.2\n    Checking http-body v1.0.1\n    Checking icu_collections v2.2.0\n    Checking rustls-pki-types v1.14.1\n    Checking tracing v0.1.44\n    Checking icu_properties_data v2.2.0\n    Checking icu_normalizer_data v2.2.0\n    Checking aws-lc-sys v0.45.0\n    Checking icu_provider v2.2.0\n    Checking tower-service v0.3.3\n    Checking bitflags v2.11.1\n    Checking num-integer v0.1.46\n    Checking untrusted v0.9.0\n    Checking try-lock v0.2.5\n    Checking fnv v1.0.7\n    Checking atomic-waker v1.1.2\n    Checking want v0.3.1\n    Checking httparse v1.10.1\n    Checking form_urlencoded v1.2.3\n    Checking errno v0.3.14\n    Checking mio v1.2.0\n    Checking socket2 v0.6.3\n    Checking serde v1.0.229\n    Checking serde_json v1.0.151\n    Checking signal-hook-registry v1.4.8\n    Checking indexmap v2.14.0\n    Checking icu_normalizer v2.2.0\n    Checking regex-automata v0.4.18\n    Checking icu_properties v2.2.0\n    Checking tokio v1.53.3\n    Checking aws-lc-rs v1.18.1\n    Checking httpdate v1.0.3\n    Checking subtle v2.6.1\n    Checking lazy_static v1.5.0\n    Checking rand_core v0.10.1\n    Checking typenum v1.20.1\n    Checking base64 v0.22.1\n    Checking ref-cast v1.0.25\n    Checking num-bigint v0.4.8\n    Checking http-body-util v0.1.3\n    Checking log v0.4.29\n    Checking cpufeatures v0.3.0\n    Checking bit-vec v0.8.0\n    Checking ipnet v2.12.0\n    Checking hybrid-array v0.4.14\n    Checking bit-set v0.8.0\n    Checking getrandom v0.4.2\n    Checking zerocopy v0.8.48\n    Checking getrandom v0.3.4\n    Checking num-iter v0.1.45\n    Checking idna_adapter v1.2.2\n    Checking num-complex v0.4.6\n    Checking idna v1.1.0\n    Checking sync_wrapper v1.0.2\n    Checking openssl-probe v0.2.1\n    Checking tower-layer v0.3.3\n    Checking rustls-webpki v0.103.16\n    Checking scopeguard v1.2.0\n    Checking rustls-native-certs v0.8.3\n    Checking lock_api v0.4.14\n    Checking num-rational v0.4.2\n    Checking block-buffer v0.12.1\n    Checking url v2.5.9\n    Checking crypto-common v0.2.2\n    Checking thiserror v2.0.20\n    Checking parking_lot_core v0.9.12\n    Checking borrow-or-share v0.2.4\n    Checking linux-raw-sys v0.12.1\n    Checking ryu v1.0.23\n    Checking num v0.4.3\n    Checking rustls v0.23.46\n   Compiling time-core v0.1.9\n    Checking const-oid v0.10.2\n   Compiling num-conv v0.2.2\n    Checking serde_urlencoded v0.7.1\n    Checking fraction v0.17.0\n    Checking digest v0.11.3\n   Compiling time-macros v0.2.32\n    Checking parking_lot v0.12.5\n    Checking fluent-uri v0.4.1\n    Checking rustix v1.1.6\n    Checking crossbeam-utils v0.8.21\n    Checking sharded-slab v0.1.7\n    Checking regex v1.13.1\n    Checking bstr v1.12.1\n    Checking webpki-roots v1.0.10\n    Checking thread_local v1.1.9\n    Checking powerfmt v0.2.0\n    Checking num-cmp v0.1.0\n    Checking outref v0.5.2\n    Checking micromap v0.3.0\n    Checking bytecount v0.6.9\n    Checking deranged v0.5.8\n    Checking winnow v1.0.4\n    Checking vsimd v0.8.0\n    Checking tracing-subscriber v0.3.23\n    Checking toml_parser v1.1.3+spec-1.1.0\n    Checking uuid-simd v0.8.0\n    Checking crossbeam-channel v0.5.15\n    Checking fancy-regex v0.17.0\n    Checking fancy-regex v0.19.0\n    Checking strum v0.28.0\n    Checking anyhow v1.0.103\n    Checking unicode-general-category v1.1.0\n    Checking sha2 v0.11.0\n    Checking uuid v1.26.0\n    Checking time v0.3.55\n    Checking email_address v0.2.9\n    Checking jsonschema-regex v0.53.0\n    Checking serde_spanned v1.1.1\n    Checking tokio-util v0.7.19\n    Checking tower v0.5.3\n    Checking toml_datetime v1.1.1+spec-1.1.0\n    Checking arrayvec v0.7.6\n    Checking toml_writer v1.1.2+spec-1.1.0\n    Checking symlink v0.1.0\n    Checking constant_time_eq v0.4.2\n    Checking data-encoding v2.11.1\n    Checking rustc-hash v2.1.2\n    Checking h2 v0.4.19\n    Checking tiktoken-rs v0.12.0\n    Checking blake3 v1.8.7\n    Checking toml v1.1.5+spec-1.1.0\n    Checking tokio-rustls v0.26.4\n    Checking tower-http v0.6.10\n    Checking rustls-platform-verifier v0.6.2\n    Checking anstyle v1.0.14\n    Checking utf8parse v0.2.2\n    Checking xdg v3.0.0\n    Checking nix v0.31.3\n    Checking futures-executor v0.3.32\n    Checking anstyle-parse v1.0.0\n    Checking chacha20 v0.10.2\n    Checking futures v0.3.32\n    Checking ahash v0.8.12\n    Checking chrono v0.4.45\n    Checking is_terminal_polyfill v1.70.2\n    Checking anstyle-query v1.1.5\n    Checking dyn-clone v1.0.20\n    Checking colorchoice v1.0.5\n    Checking rand v0.10.2\n    Checking tokio-stream v0.1.19\n    Checking anstream v1.0.0\n    Checking referencing v0.53.0\n    Checking jsonschema-value v0.53.0\n    Checking sse-stream v0.2.5\n    Checking secrecy v0.10.3\n    Checking nibble_vec v0.1.0\n    Checking strsim v0.11.1\n    Checking endian-type v0.2.0\n    Checking base64 v0.23.1\n    Checking predicates-core v1.0.10\n    Checking clap_lex v1.1.0\n    Checking radix_trie v0.3.0\n    Checking num_cpus v1.17.0\n    Checking clap_builder v4.6.6\n    Checking float-cmp v0.10.0\n    Checking home v0.5.12\n    Checking difflib v0.4.0\n    Checking deadpool-runtime v0.1.4\n    Checking normalize-line-endings v0.3.0\n    Checking termtree v0.5.1\n    Checking schemars v1.2.1\n    Checking unicode-width v0.2.2\n   Compiling arcana-agent v0.2.0 (<SOURCE_CHECKOUT>/crates/cli)\n    Checking ryu-js v1.0.3\n    Checking unicode-segmentation v1.13.2\n    Checking serde_json_canonicalizer v0.3.2\n    Checking predicates-tree v1.0.13\n    Checking predicates v3.1.4\n    Checking deadpool v0.12.3\n    Checking tracing-appender v0.2.5\n    Checking assert-json-diff v2.0.2\n    Checking wait-timeout v0.2.1\nwarning: arcana-agent@0.2.0: building from a working tree with uncommitted changes; this binary will NOT correspond to any commit\n    Checking fastrand v2.4.1\n    Checking assert_cmd v2.2.2\n    Checking rmcp v3.9.0\n    Checking tempfile v3.27.0\n    Checking hyper v1.11.1\n    Checking arcana-execution-boundary v0.2.0 (<SOURCE_CHECKOUT>/crates/execution-boundary)\n    Checking rustyline v18.0.1\n    Checking clap v4.6.6\nerror: duplicated attribute\n  --> crates/execution-boundary/src/process.rs:9:8\n   |\n9  | #![cfg(unix)]\n   |        ^^^^\n   |\nnote: first defined here\n  --> crates/execution-boundary/src/lib.rs:41:7\n   |\n41 | #[cfg(unix)]\n   |       ^^^^\nhelp: remove this attribute\n  --> crates/execution-boundary/src/process.rs:9:8\n   |\n9  | #![cfg(unix)]\n   |        ^^^^\n   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#duplicated_attributes\n   = note: `-D clippy::duplicated-attributes` implied by `-D warnings`\n   = help: to override `-D warnings` add `#[allow(clippy::duplicated_attributes)]`\n\nerror: duplicated attribute\n  --> crates/execution-boundary/src/transcript.rs:3:8\n   |\n3  | #![cfg(unix)]\n   |        ^^^^\n   |\nnote: first defined here\n  --> crates/execution-boundary/src/lib.rs:44:7\n   |\n44 | #[cfg(unix)]\n   |       ^^^^\nhelp: remove this attribute\n  --> crates/execution-boundary/src/transcript.rs:3:8\n   |\n3  | #![cfg(unix)]\n   |        ^^^^\n   = help: for further information visit https://rust-lang.github.io/rust-clippy/master/index.html#duplicated_attributes\n\nerror: could not compile `arcana-execution-boundary` (lib) due to 2 previous errors\nwarning: build failed, waiting for other jobs to finish...\n",
+            "text_paths_normalized": true
+          },
+          "stdout": {
+            "hash_scope": "original process bytes before path normalization",
+            "raw_bytes": 0,
+            "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "text": "",
+            "text_paths_normalized": true
+          }
+        }
+      ],
+      "executables": {
+        "arcana": {
+          "bytes": 240407352,
+          "features": [],
+          "kind": [
+            "bin"
+          ],
+          "package_id": "path+file://<SOURCE_CHECKOUT>/crates/cli#arcana-agent@0.2.0",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": false
+          },
+          "sha256": "d2c322025f36dc178d33b6e7384e7005e7ce03d497e96926db0addd8c49dd5a9",
+          "target": "arcana"
+        },
+        "run_work_item": {
+          "bytes": 124083568,
+          "features": [],
+          "kind": [
+            "test"
+          ],
+          "package_id": "path+file://<SOURCE_CHECKOUT>/crates/cli#arcana-agent@0.2.0",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "sha256": "3641b111a8cbe0e2719e4d274a7bc7625861b8ec72334b38f9beaf11c657c2ea",
+          "target": "run_work_item"
+        },
+        "run_work_item_readiness": {
+          "bytes": 123844624,
+          "features": [],
+          "kind": [
+            "test"
+          ],
+          "package_id": "path+file://<SOURCE_CHECKOUT>/crates/cli#arcana-agent@0.2.0",
+          "profile": {
+            "debug_assertions": true,
+            "debuginfo": 2,
+            "opt_level": "0",
+            "overflow_checks": true,
+            "test": true
+          },
+          "sha256": "9c6d3aebfe0c8a0ade93383d88a2cd6ae8808ef554d8a68cfe7cf659e23f0fa6",
+          "target": "run_work_item_readiness"
+        }
+      },
+      "executables_unchanged_during_tests": true,
+      "export": {
+        "complete_source_tree": "348053b45d901d8469ab64d73da587b902fccb96",
+        "files": {
+          "CHANGELOG.md": {
+            "git_blob": "f79453ce3c844286b43148e91efc03c6b779f1f5",
+            "sha256": "80a00339c1c92c8fcb0f8b9e18a8a4b17994a458dc3bdd6fd73e573c85f61d57"
+          },
+          "crates/cli/src/work_item.rs": {
+            "git_blob": "b5cb82917d8bbb578f04c530e71289bbeb3be381",
+            "sha256": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26"
+          },
+          "crates/cli/tests/run_work_item.rs": {
+            "git_blob": "82657adb68ff318856cd296da9ffd1c4f6e38268",
+            "sha256": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e"
+          }
+        },
+        "scope": "exact tested three files, retained outside this public repository"
+      },
+      "id": "full-adoption-patch",
+      "native_test_cli_selection": "CARGO_BIN_EXE_arcana set to the recorded Cargo executable artifact",
+      "native_tests": [
+        {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 0,
+          "measured": 0,
+          "passed": 7,
+          "suite": "run_work_item"
+        },
+        {
+          "failed": 0,
+          "filtered_out": 0,
+          "ignored": 1,
+          "measured": 0,
+          "passed": 11,
+          "suite": "run_work_item_readiness"
+        }
+      ],
+      "red_control": false,
+      "restoration": "restored_exact_baseline",
+      "source_after_restore": {
+        "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "tracked_clean": true,
+        "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+      },
+      "source_before_build": {
+        "branch": "main",
+        "exact_owned_diff": true,
+        "files_sha256": {
+          "CHANGELOG.md": "80a00339c1c92c8fcb0f8b9e18a8a4b17994a458dc3bdd6fd73e573c85f61d57",
+          "crates/cli/src/work_item.rs": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26",
+          "crates/cli/tests/run_work_item.rs": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e"
+        },
+        "full_diff_sha256": "34acefafe7d9af9e8ee76621033be7a59417447c6a2dddcc000a39f7d95415cd",
+        "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "head_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+        "index_clean": true,
+        "tracked_clean": false,
+        "working_tree": "348053b45d901d8469ab64d73da587b902fccb96"
+      }
+    }
+  ],
+  "remote_upstream_mutation": false,
+  "scope": "native upstream regression on exact test-only and full adoption trees",
+  "source_before": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tracked_clean": true,
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+  },
+  "source_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "status": "failed",
+  "version": 1
+}

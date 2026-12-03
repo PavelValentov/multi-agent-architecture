@@ -157,6 +157,29 @@ keep their prior outcomes. The [follow-up](progress/CANDIDATE-AND-IDENTITY-2026-
 records the exact six-line adoption patch, rebuilt binary and guarded restoration.
 No upstream release or authority integration is claimed.
 
+**Identity adoption follow-up:** [draft PR #298](https://github.com/Arcanada-one/arcana-agent-system/pull/298)
+contains the same guard, a native regression and a changelog entry. The
+[adoption run](../conformance/task_identity/adoption/README.md) reproduces the
+failure without the guard, then passes 18 native tests with one existing ignored
+test and a formatting pass. Targeted Clippy fails on two duplicated attributes
+in unchanged dependency modules; the report preserves that failed gate. Remote
+commit `e1240027560ec028439fb974cd7fed5a6ddf7f43` has the exact tested tree. A
+draft proposal does not change the shipped-main findings above.
+
+**3 December read-only follow-up:** the unchanged main component now has
+[eleven native characterization cases](../conformance/read_only/README.md) and
+seven passing original `run_effect` tests. Actual write and confined-shell write
+cases complete under `ReadOnly` while changing protected source bytes. A real
+non-UTF-8 filename produces incomplete native snapshots and completion under
+both effect expectations. A synthetic read/grep binding blocks write, bash and
+edit before execution. Scripted model inputs, exact retained output, tool/audit
+observations and independent protected-file hashes are recorded. The
+[finite assessor](../examples/read-only-acceptance/README.md) applies separate
+criteria to that component evidence; authority, preventive enforcement,
+semantic correctness and actual task acceptance are not certified by it.
+The [integration review](integration/read-only-acceptance.md) also records the
+bounded inventory of open public proposals and remaining prompt/retention work.
+
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),
 [Muneral](https://github.com/Arcanada-one/muneral/blob/fee3b63ac131f5dba68e5a5100923b3fcbacc956/README.md),

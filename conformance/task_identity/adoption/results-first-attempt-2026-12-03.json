@@ -1,0 +1,167 @@
+{
+  "authority_grant_supplied": false,
+  "command_supervision": "POSIX process-group cleanup on BaseException before guarded source restoration",
+  "commands": [
+    {
+      "argv": [
+        "<RUSTC>",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "rustc-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 196,
+        "raw_sha256": "48cee7c7fa47e58de4f15a9bebf677bf7ad098f625aedfe1f7b827a97e3797c7",
+        "text": "rustc 1.89.0 (29483883e 2025-08-04)\nbinary: rustc\ncommit-hash: 29483883eed69d5fb4db01964cdf2af4d86e9cb2\ncommit-date: 2025-08-04\nhost: x86_64-unknown-linux-gnu\nrelease: 1.89.0\nLLVM version: 20.1.7\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "cargo-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 327,
+        "raw_sha256": "4f9f45dc9a8d8234a7fe38d53f28195d0efbdf516b65fe78f98fa29b70211298",
+        "text": "cargo 1.89.0 (c24e10642 2025-06-23)\nrelease: 1.89.0\ncommit-hash: c24e1064277fe51ab72011e2612e556ac56addf7\ncommit-date: 2025-06-23\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.0 (sys:0.20.2 vendored)\nlibcurl: 8.12.1-DEV (sys:0.4.80+curl-8.12.1 vendored ssl:OpenSSL/3.5.0)\nssl: OpenSSL 3.5.0 8 Apr 2025\nos: Debian 13.0.0 [64-bit]\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<TOOLCHAIN_BIN>/rustfmt",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "rustfmt-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 45,
+        "raw_sha256": "80fccb7d6868e61ee4383245bfa49dd57ca75a9e4615505b25ecbf9278bfbe4d",
+        "text": "rustfmt 1.8.0-stable (29483883ee 2025-08-04)\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>-clippy",
+        "--version"
+      ],
+      "exit_code": 0,
+      "label": "clippy-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 38,
+        "raw_sha256": "9079294f3fa5b2d522da001c6b03dbfcc491d74433f942c50687287bdd6f72c4",
+        "text": "clippy 0.1.89 (29483883ee 2025-08-04)\n",
+        "text_paths_normalized": true
+      }
+    }
+  ],
+  "created_at_utc": "2026-12-03T21:05:13.878144+00:00",
+  "environment": {
+    "cargo_network": "--offline --locked",
+    "compiler_overrides": "explicit pinned rustc; no inherited wrappers, bootstrap or build-stamp overrides",
+    "inherited_arcana_variables": false,
+    "model_token_present": false,
+    "native_test_endpoints": "Wiremock loopback URLs and synthetic key files from retained upstream tests",
+    "production_endpoint_override": false,
+    "proxy_variables_present": false,
+    "strategy": "allowlisted toolchain/PATH/LANG/Cargo cache plus isolated XDG directories"
+  },
+  "failure": "PATCH_DIFF_CHANGED",
+  "finished_at_utc": "2026-12-03T21:05:14.145296+00:00",
+  "inputs_sha256": {
+    "adoption/manifest.json": "982016035d511b60ef6f89894d21a5da515b9bc049a1cc32ca96f962a3c5b8ec",
+    "adoption/run.py": "f5ab21219622895b89044897e5f4d78830e2ac2807e302667eabac53a77d47c4",
+    "adoption/upstream-adoption.patch": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+    "run.py": "816d53cfe00cd03575a48d63e97e6b48075b35a04632cfb676e771d57e7c7542",
+    "run_guard.py": "f4dfac3709193318936eb1cb1909c8c8250b35a1bbf57558c108cae3445fbc08"
+  },
+  "model_network_call_count": null,
+  "model_observation_limit": "missing-token continuation sentinel and source control flow; no endpoint request counter",
+  "patch": {
+    "manifest": {
+      "base_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "base_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+      "files": {
+        "CHANGELOG.md": {
+          "after_blob": "f79453ce3c844286b43148e91efc03c6b779f1f5",
+          "after_sha256": "80a00339c1c92c8fcb0f8b9e18a8a4b17994a458dc3bdd6fd73e573c85f61d57",
+          "before_blob": "3fb9cd454c8f1327c7a6bbdeb700bc64bc610789",
+          "before_sha256": "326d8d943aadfe48761ca8025d083a1861de17e757756cae50721e9f569734ca"
+        },
+        "crates/cli/src/work_item.rs": {
+          "after_blob": "b5cb82917d8bbb578f04c530e71289bbeb3be381",
+          "after_sha256": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26",
+          "before_blob": "a18a651645cdab13d42bd2bcea31f5e65aa6ddc0",
+          "before_sha256": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853"
+        },
+        "crates/cli/tests/run_work_item.rs": {
+          "after_blob": "82657adb68ff318856cd296da9ffd1c4f6e38268",
+          "after_sha256": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e",
+          "before_blob": "0e51c6d9da45be0c66b54950f36e9968448ffcc8",
+          "before_sha256": "1d7e4c4ca46869c3c2ddae903ff2ad7550b0ef8a056eb14024aed12daf13b00e"
+        }
+      },
+      "patch_sha256": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+      "proposed_tree": "348053b45d901d8469ab64d73da587b902fccb96",
+      "regression_name": "a_successful_response_for_another_task_is_refused_before_readiness_or_logging",
+      "version": 1
+    },
+    "sha256": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+    "utf8": "diff --git a/CHANGELOG.md b/CHANGELOG.md\n--- a/CHANGELOG.md\n+++ b/CHANGELOG.md\n@@ -36,6 +36,10 @@\n \n ### Fixed\n \n+- `arcana run --work-item` refuses an HTTP-success task response whose ID differs\n+  from the requested task with `WORK_ITEM_IDENTITY_MISMATCH`, before printing\n+  returned task details, binding a contract or requesting dependency readiness.\n+  Matching task responses and server-side access refusals keep their existing paths.\n - Task-run admission rejects self-issuers even when an authority adapter omits\n   the acting subject, and requires that subject in executor lineage. Learning\n   trace transport provenance no longer sets the legacy verification flag.\ndiff --git a/crates/cli/src/work_item.rs b/crates/cli/src/work_item.rs\n--- a/crates/cli/src/work_item.rs\n+++ b/crates/cli/src/work_item.rs\n@@ -92,6 +92,12 @@\n         Ok(item) => item,\n         Err(err) => return refuse(\"WORK_ITEM_UNREADABLE\", &err.to_string()),\n     };\n+    if item.id != request.id {\n+        return refuse(\n+            \"WORK_ITEM_IDENTITY_MISMATCH\",\n+            \"Muneral returned a task whose identity differs from the requested task\",\n+        );\n+    }\n     println!(\"work item {}: {}\", item.id, item.title);\n \n     // Step 2. The refusal that has to happen here and nowhere later.\ndiff --git a/crates/cli/tests/run_work_item.rs b/crates/cli/tests/run_work_item.rs\n--- a/crates/cli/tests/run_work_item.rs\n+++ b/crates/cli/tests/run_work_item.rs\n@@ -48,6 +48,74 @@\n }\n \n #[tokio::test]\n+async fn a_successful_response_for_another_task_is_refused_before_readiness_or_logging() {\n+    const OTHER: &str = \"fixture-foreign-task\";\n+    const TITLE: &str = \"foreign task title must not be logged\";\n+    let named = digest_of(PROJECTION.as_bytes());\n+    let server = muneral_serving(json!({\n+        \"id\": OTHER, \"title\": TITLE, \"contractDigest\": named,\n+    }))\n+    .await;\n+    Mock::given(method(\"GET\"))\n+        .and(path(format!(\"/api/v1/tasks/{TASK}/readiness\")))\n+        .respond_with(ResponseTemplate::new(200).set_body_json(json!({\n+            \"taskId\": TASK, \"ready\": true, \"dependencyCount\": 0, \"blockedBy\": [],\n+        })))\n+        .mount(&server)\n+        .await;\n+    let work = TempDir::new().unwrap();\n+    let state = TempDir::new().unwrap();\n+    let keys = TempDir::new().unwrap();\n+    let contract = keys.path().join(\"contract.json\");\n+    std::fs::write(\n+        &contract,\n+        json!({\"digest\": named, \"projection\": PROJECTION}).to_string(),\n+    )\n+    .unwrap();\n+\n+    // A valid contract and ready=true would reach the authority gate without\n+    // the identity guard. Count HTTP requests; no model endpoint is configured.\n+    let output = Command::cargo_bin(\"arcana\")\n+        .unwrap()\n+        .env_remove(\"ARCANA_MC_TOKEN\")\n+        .env(\"XDG_STATE_HOME\", state.path())\n+        .env(\"ARCANA_MUNERAL_URL\", format!(\"{}/api/v1\", server.uri()))\n+        .env(\"ARCANA_MUNERAL_KEY_FILE\", key_file(&keys))\n+        .args([\"run\", \"--cwd\"])\n+        .arg(work.path())\n+        .args([\"--work-item\", TASK, \"--contract-file\"])\n+        .arg(&contract)\n+        .output()\n+        .unwrap();\n+    let stdout = String::from_utf8_lossy(&output.stdout);\n+    let stderr = String::from_utf8_lossy(&output.stderr);\n+    assert!(!output.status.success(), \"{stdout}\");\n+    assert!(\n+        stderr.starts_with(\"arcana run: WORK_ITEM_IDENTITY_MISMATCH:\"),\n+        \"{stderr}\"\n+    );\n+    assert!(\n+        stdout.contains(\"\\\"code\\\":\\\"WORK_ITEM_IDENTITY_MISMATCH\\\"\"),\n+        \"{stdout}\"\n+    );\n+    assert!(stdout.contains(\"\\\"completed\\\":false\"), \"{stdout}\");\n+    assert!(!stdout.contains(\"work item \"), \"{stdout}\");\n+    assert!(!stdout.contains(\"contract \"), \"{stdout}\");\n+    for text in [&stdout, &stderr] {\n+        assert!(!text.contains(OTHER), \"{text}\");\n+        assert!(!text.contains(TITLE), \"{text}\");\n+        assert!(!text.contains(\"CONTRACT_AUTHORITY_UNAVAILABLE\"), \"{text}\");\n+        assert!(!text.contains(\"ARCANA_MC_TOKEN\"), \"{text}\");\n+    }\n+    let requests = server.received_requests().await.unwrap();\n+    assert_eq!(requests.len(), 1, \"no readiness or other HTTP requests\");\n+    assert_eq!(requests[0].method.as_str(), \"GET\");\n+    assert_eq!(requests[0].url.path(), format!(\"/api/v1/tasks/{TASK}\"));\n+    assert!(!work.path().join(\"receipts\").exists());\n+    assert_eq!(std::fs::read_dir(work.path()).unwrap().count(), 0);\n+}\n+\n+#[tokio::test]\n async fn a_work_item_without_a_contract_digest_is_refused_before_any_model_call() {\n     let server = muneral_serving(json!({\"id\": TASK, \"title\": \"an unbound work item\"})).await;\n     let work = TempDir::new().unwrap();\n"
+  },
+  "phases": [
+    {
+      "id": "regression-on-baseline",
+      "red_control": true,
+      "restoration": "refused_or_failed; preserve source for inspection; no broad reset"
+    }
+  ],
+  "remote_upstream_mutation": false,
+  "scope": "native upstream regression on exact test-only and full adoption trees",
+  "source_before": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tracked_clean": true,
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+  },
+  "source_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "status": "failed",
+  "version": 1
+}

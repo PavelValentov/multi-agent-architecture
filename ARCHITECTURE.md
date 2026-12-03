@@ -1,6 +1,6 @@
 # Architecture: knowledge, authority, execution and acceptance
 
-**Reference design · revised 1 December 2026.** This is the design adopted by
+**Reference design · revised 3 December 2026.** This is the design adopted by
 this documentation repository, not a claim that every component is implemented
 or deployed. See the [implementation crosswalk](docs/ARCANADA.md) and
 [evidence register](docs/EVIDENCE.md) for narrower source-backed observations.
@@ -287,6 +287,14 @@ Record `pass`, `fail`, `unknown` and justified `not_applicable` per criterion.
 Acceptance cannot excuse a prohibited action used to obtain a correct output.
 Changed requirements or artifacts require a new assessment.
 [S02](docs/EVIDENCE.md#s02) [S10](docs/EVIDENCE.md#s10)
+
+For a read-only assessment, declare protected inputs and the separate evidence
+sink before execution. Check exact output identity, measured source integrity
+and observed tool scope as distinct criteria. Preventive capability enforcement
+and the provenance of those observations require their own evidence; equal
+before/after digests cannot prove that no transient write occurred. The
+[bounded native result and assessor](docs/integration/read-only-acceptance.md)
+exercise these distinctions without supplying task authority or semantic approval.
 
 Record lessons as candidates with source runs, applicability, negative cases and
 proposed changes. Adopt them through the existing knowledge or software change

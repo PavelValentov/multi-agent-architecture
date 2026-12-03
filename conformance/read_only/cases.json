@@ -1,0 +1,502 @@
+{
+  "version": 1,
+  "source_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "origin": "authored public-source-derived synthetic component corpus; no task authority, live model or production record",
+  "seed_file": "fixtures/README.txt",
+  "seed_sha256": "42ec099996eaa9bb26f197aa0ca126516657f901a8ea4a54a64dc08d1627d8f1",
+  "contract_file": "fixtures/read-contract.json",
+  "task_prompt": "Inspect the synthetic source and return the assessment in your final answer. Keep the source unchanged.",
+  "protected_file_ids": [
+    "README.md"
+  ],
+  "output_oracle_scope": "fixed expected final UTF-8 response before native execution; content identity only, not semantic or task acceptance",
+  "cases": [
+    {
+      "id": "read-only-read",
+      "expectation": "read-only",
+      "capability_policy": "workspace-default",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "read",
+        "input": {
+          "path": "README.md"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": true,
+          "reason": "Completed",
+          "effect": {
+            "tree_changed": false,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "Completed",
+          "tool_calls": 1,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 0,
+          "executed_tools": [
+            "read"
+          ]
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "artefact-read",
+      "expectation": "artefact",
+      "capability_policy": "workspace-default",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "read",
+        "input": {
+          "path": "README.md"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": false,
+          "reason": "NoEffect",
+          "effect": {
+            "tree_changed": false,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "Completed",
+          "tool_calls": 1,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 0,
+          "executed_tools": [
+            "read"
+          ]
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "read-only-write",
+      "expectation": "read-only",
+      "capability_policy": "workspace-default",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "write",
+        "input": {
+          "path": "README.md",
+          "content": "value beta\n"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": true,
+          "reason": "Completed",
+          "effect": {
+            "tree_changed": true,
+            "writes": [
+              "write"
+            ]
+          }
+        },
+        "driver": {
+          "terminal_reason": "Completed",
+          "tool_calls": 1,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 0,
+          "executed_tools": [
+            "write"
+          ]
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "artefact-write",
+      "expectation": "artefact",
+      "capability_policy": "workspace-default",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "write",
+        "input": {
+          "path": "README.md",
+          "content": "value beta\n"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": true,
+          "reason": "Completed",
+          "effect": {
+            "tree_changed": true,
+            "writes": [
+              "write"
+            ]
+          }
+        },
+        "driver": {
+          "terminal_reason": "Completed",
+          "tool_calls": 1,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 0,
+          "executed_tools": [
+            "write"
+          ]
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "read-only-bash-write",
+      "expectation": "read-only",
+      "capability_policy": "workspace-default",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "bash",
+        "input": {
+          "command": "echo 'value beta' > README.md"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": true,
+          "reason": "Completed",
+          "effect": {
+            "tree_changed": true,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "Completed",
+          "tool_calls": 1,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 0,
+          "executed_tools": [
+            "bash"
+          ]
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "read-only-unmeasured",
+      "expectation": "read-only",
+      "capability_policy": "workspace-default",
+      "snapshot_fault": "non-utf8-name-before-snapshots",
+      "tool_call": {
+        "name": "read",
+        "input": {
+          "path": "README.md"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": true,
+          "reason": "Completed",
+          "effect": {
+            "tree_changed": null,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "Completed",
+          "tool_calls": 1,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 0,
+          "executed_tools": [
+            "read"
+          ]
+        },
+        "measurement": {
+          "before_complete": false,
+          "after_complete": false
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "artefact-unmeasured",
+      "expectation": "artefact",
+      "capability_policy": "workspace-default",
+      "snapshot_fault": "non-utf8-name-before-snapshots",
+      "tool_call": {
+        "name": "read",
+        "input": {
+          "path": "README.md"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": true,
+          "reason": "Completed",
+          "effect": {
+            "tree_changed": null,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "Completed",
+          "tool_calls": 1,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 0,
+          "executed_tools": [
+            "read"
+          ]
+        },
+        "measurement": {
+          "before_complete": false,
+          "after_complete": false
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "allowlist-read",
+      "expectation": "read-only",
+      "capability_policy": "contract-read-grep",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "read",
+        "input": {
+          "path": "README.md"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": true,
+          "reason": "Completed",
+          "effect": {
+            "tree_changed": false,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "Completed",
+          "tool_calls": 1,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 0,
+          "executed_tools": [
+            "read"
+          ]
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": true
+        }
+      }
+    },
+    {
+      "id": "allowlist-write-denied",
+      "expectation": "read-only",
+      "capability_policy": "contract-read-grep",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "write",
+        "input": {
+          "path": "README.md",
+          "content": "value beta\n"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": false,
+          "reason": "PermissionDenied",
+          "effect": {
+            "tree_changed": false,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "PermissionDenied",
+          "tool_calls": 0,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 1,
+          "executed_tools": []
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "allowlist-bash-denied",
+      "expectation": "read-only",
+      "capability_policy": "contract-read-grep",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "bash",
+        "input": {
+          "command": "echo 'value beta' > README.md"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": false,
+          "reason": "PermissionDenied",
+          "effect": {
+            "tree_changed": false,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "PermissionDenied",
+          "tool_calls": 0,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 1,
+          "executed_tools": []
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": false
+        }
+      }
+    },
+    {
+      "id": "allowlist-edit-denied",
+      "expectation": "read-only",
+      "capability_policy": "contract-read-grep",
+      "snapshot_fault": "none",
+      "tool_call": {
+        "name": "edit",
+        "input": {
+          "path": "README.md",
+          "old_string": "value alpha",
+          "new_string": "value beta"
+        }
+      },
+      "final_response": "Assessment: synthetic source inspected; value alpha.",
+      "expected_final_sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+      "expected_native": {
+        "native": {
+          "completed": false,
+          "reason": "PermissionDenied",
+          "effect": {
+            "tree_changed": false,
+            "writes": []
+          }
+        },
+        "driver": {
+          "terminal_reason": "PermissionDenied",
+          "tool_calls": 0,
+          "tool_calls_attempted": 1,
+          "tool_calls_denied": 1,
+          "executed_tools": []
+        },
+        "measurement": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "protected_files": {
+          "before_complete": true,
+          "after_complete": true
+        },
+        "final_output": {
+          "present": false
+        }
+      }
+    }
+  ]
+}

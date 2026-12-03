@@ -1,0 +1,78 @@
+{
+  "binaries_match_after_targeted_clippy": {
+    "arcana": {
+      "matches_after_native_tests": true,
+      "sha256": "d2c322025f36dc178d33b6e7384e7005e7ce03d497e96926db0addd8c49dd5a9"
+    },
+    "run_work_item": {
+      "matches_after_native_tests": true,
+      "sha256": "3641b111a8cbe0e2719e4d274a7bc7625861b8ec72334b38f9beaf11c657c2ea"
+    },
+    "run_work_item_readiness": {
+      "matches_after_native_tests": true,
+      "sha256": "9c6d3aebfe0c8a0ade93383d88a2cd6ae8808ef554d8a68cfe7cf659e23f0fa6"
+    }
+  },
+  "clippy_findings_in_unchanged_source": {
+    "crates/execution-boundary/src/lib.rs": {
+      "matches_pinned_baseline": true,
+      "sha256": "fdb44602c1c232c954644b49aec80bc739691fb4b4d41917c9f37ce48f736981"
+    },
+    "crates/execution-boundary/src/process.rs": {
+      "matches_pinned_baseline": true,
+      "sha256": "570a219f4e7d4b28021ee3c89acf02c8c49f754f98c7ba0be08b7db644a40fc1"
+    },
+    "crates/execution-boundary/src/transcript.rs": {
+      "matches_pinned_baseline": true,
+      "sha256": "455a9c1ddd97fafb93540b28132b1d886cb592afa10978511945968d2b2c7a78"
+    }
+  },
+  "created_at_utc": "2026-12-03T21:08:52.759525+00:00",
+  "evidence_class": "read-only integrity and result review after the recorded native run; no additional tests",
+  "exported_source": {
+    "CHANGELOG.md": {
+      "matches_tested_file": true,
+      "sha256": "80a00339c1c92c8fcb0f8b9e18a8a4b17994a458dc3bdd6fd73e573c85f61d57"
+    },
+    "crates/cli/src/work_item.rs": {
+      "matches_tested_file": true,
+      "sha256": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26"
+    },
+    "crates/cli/tests/run_work_item.rs": {
+      "matches_tested_file": true,
+      "sha256": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e"
+    }
+  },
+  "native_report_failure": "FORMAT_OR_TARGETED_CLIPPY_FAILED",
+  "native_report_sha256": "ece92f05db419bc9543a0273d458b210a9a2e78d4060dd5695681e16d403aa66",
+  "native_report_status": "failed",
+  "outcome": {
+    "accepted_tasks": 0,
+    "fixed_native_failed": 0,
+    "fixed_native_ignored": 1,
+    "fixed_native_passed": 18,
+    "format_check_passed": true,
+    "new_regression_fails_on_baseline": true,
+    "proposed_tree": "348053b45d901d8469ab64d73da587b902fccb96",
+    "source_restored": true,
+    "targeted_clippy_passed": false,
+    "upstream_merge": false
+  },
+  "previous_six_line_patch_sha256": "d794da82e9a5a2cf584a8b10d6cc6191ddfc09115c11571ea9226a9a0db693c3",
+  "retained_inputs_match_execution": {
+    "adoption/manifest.json": true,
+    "adoption/run.py": true,
+    "adoption/upstream-adoption.patch": true,
+    "run.py": true,
+    "run_guard.py": true
+  },
+  "source_after_review": {
+    "branch": "main",
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "index_clean": true,
+    "tracked_clean": true,
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "untracked_source_absent": true
+  },
+  "version": 1
+}

@@ -1,0 +1,28 @@
+{
+  "base_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "base_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+  "files": {
+    "CHANGELOG.md": {
+      "after_blob": "f79453ce3c844286b43148e91efc03c6b779f1f5",
+      "after_sha256": "80a00339c1c92c8fcb0f8b9e18a8a4b17994a458dc3bdd6fd73e573c85f61d57",
+      "before_blob": "3fb9cd454c8f1327c7a6bbdeb700bc64bc610789",
+      "before_sha256": "326d8d943aadfe48761ca8025d083a1861de17e757756cae50721e9f569734ca"
+    },
+    "crates/cli/src/work_item.rs": {
+      "after_blob": "b5cb82917d8bbb578f04c530e71289bbeb3be381",
+      "after_sha256": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26",
+      "before_blob": "a18a651645cdab13d42bd2bcea31f5e65aa6ddc0",
+      "before_sha256": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853"
+    },
+    "crates/cli/tests/run_work_item.rs": {
+      "after_blob": "82657adb68ff318856cd296da9ffd1c4f6e38268",
+      "after_sha256": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e",
+      "before_blob": "0e51c6d9da45be0c66b54950f36e9968448ffcc8",
+      "before_sha256": "1d7e4c4ca46869c3c2ddae903ff2ad7550b0ef8a056eb14024aed12daf13b00e"
+    }
+  },
+  "patch_sha256": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+  "proposed_tree": "348053b45d901d8469ab64d73da587b902fccb96",
+  "regression_name": "a_successful_response_for_another_task_is_refused_before_readiness_or_logging",
+  "version": 1
+}

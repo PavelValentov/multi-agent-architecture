@@ -1,0 +1,35 @@
+{
+  "api_readback_verified": true,
+  "branch": "architecture/requested-task-identity-20261203",
+  "changed_files": [
+    "CHANGELOG.md",
+    "crates/cli/src/work_item.rs",
+    "crates/cli/tests/run_work_item.rs"
+  ],
+  "draft": true,
+  "head": "e1240027560ec028439fb974cd7fed5a6ddf7f43",
+  "limits": [
+    "Draft publication is not owner acceptance or merge.",
+    "Targeted Clippy stopped at duplicated_attributes in unchanged execution-boundary source.",
+    "Full workspace, security audit and release checks are not established by the local run.",
+    "No task-run authority or accepted live task."
+  ],
+  "local_validation": {
+    "format_passed": true,
+    "native_ignored": 1,
+    "native_passed": 18,
+    "regression_fails_on_baseline": true,
+    "targeted_clippy_passed": false
+  },
+  "merged": false,
+  "native_report_sha256": "ece92f05db419bc9543a0273d458b210a9a2e78d4060dd5695681e16d403aa66",
+  "observed_at_utc": "2026-12-03T21:12:26.418032+00:00",
+  "parent": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "pull_request": 298,
+  "remote_tree_matches_tested_tree": true,
+  "repository": "Arcanada-one/arcana-agent-system",
+  "state": "open",
+  "tree": "348053b45d901d8469ab64d73da587b902fccb96",
+  "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/298",
+  "version": 1
+}

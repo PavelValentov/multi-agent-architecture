@@ -1,0 +1,34 @@
+{
+  "builds_run": 0,
+  "cause": "Git default indent heuristic moved identical test attribute context; --no-indent-heuristic reproduces the exact retained patch",
+  "created_at_utc": "2026-12-03T21:06:20.473706+00:00",
+  "failed_attempt_file": "results-first-attempt-2026-12-03.json",
+  "failed_attempt_sha256": "a23bfe705a9e17bb5c2a0d3f9636d4fc7d2455b9e1f1b6ed158857110d0c2f34",
+  "failure": "PATCH_DIFF_CHANGED",
+  "remote_mutation": false,
+  "restoration": "restored_exact_baseline",
+  "scope": "exact source restoration after pre-build diff serialization refusal",
+  "source_after_restore": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tracked_clean": true,
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+  },
+  "source_before_restore": {
+    "branch": "main",
+    "exact_owned_diff": true,
+    "files_sha256": {
+      "CHANGELOG.md": "326d8d943aadfe48761ca8025d083a1861de17e757756cae50721e9f569734ca",
+      "crates/cli/src/work_item.rs": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853",
+      "crates/cli/tests/run_work_item.rs": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e"
+    },
+    "full_diff_sha256": "1b7cfba5f7b317a1e936c7f7c63d918768a5fbc48053ebb178763418c77df1ab",
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "head_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "index_clean": true,
+    "tracked_clean": false,
+    "working_tree": "f2cd70a1ec2b36bcfebd3b3a59326e3f8cb3c10a"
+  },
+  "tests_run": 0,
+  "updated_runner_sha256": "fa242720163accbea6bcbe8bcc54916a5c211b231c4769942ef9c9effafbd802",
+  "version": 1
+}

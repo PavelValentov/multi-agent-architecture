@@ -1,0 +1,3 @@
+# Synthetic source
+
+value alpha

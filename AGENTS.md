@@ -12,6 +12,8 @@
    before changing reader compatibility or numeric-domain claims.
    Continue with the [candidate and task-identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
    and [existing PR273 review](docs/integration/pr273-review.md).
+   Read the [read-only acceptance and adoption result](docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md)
+   before changing effect expectations, protected-source or result-acceptance claims.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
    Check relevant open implementation proposals and their review decisions

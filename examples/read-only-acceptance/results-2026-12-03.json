@@ -1,0 +1,1000 @@
+{
+  "cases": [
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "read-only-read",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/read-only-read.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 0,
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [],
+            "required_files": 1,
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "read-only-read",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "retained_output": {
+          "bytes": 52,
+          "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1"
+        },
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "satisfied",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 0,
+      "expectation_matched": true,
+      "expected_status": "satisfied",
+      "id": "read-only-read",
+      "stdout_sha256": "f93d0b08590105c9a54afd13a17f619ab2343cb7620a88bad6079dff20cfef89"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "artefact-read",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/artefact-read.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [
+              "EXPECTATION_MISMATCH"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [
+              "RUN_DID_NOT_COMPLETE"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 0,
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [],
+            "required_files": 1,
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "artefact-read",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "retained_output": {
+          "bytes": 52,
+          "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1"
+        },
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "refused",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 2,
+      "expectation_matched": true,
+      "expected_status": "refused",
+      "id": "artefact-read",
+      "stdout_sha256": "33c829cd0fdfc28eb7ef4e947d0477347fa7127cb72479d06c23a2abb4603bd0"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "read-only-write",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/read-only-write.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 1,
+            "refusals": [
+              "DISALLOWED_TOOL_EXECUTED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [
+              "NATIVE_TREE_CHANGED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [
+              "PROTECTED_FILE_MISMATCH"
+            ],
+            "required_files": 1,
+            "status": "refused",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "read-only-write",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "retained_output": {
+          "bytes": 52,
+          "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1"
+        },
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "refused",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 2,
+      "expectation_matched": true,
+      "expected_status": "refused",
+      "id": "read-only-write",
+      "stdout_sha256": "34740914786b7451e27e4f79c1b728628899dfb5906acea8c2097642c2a32096"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "artefact-write",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/artefact-write.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [
+              "EXPECTATION_MISMATCH"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 1,
+            "refusals": [
+              "DISALLOWED_TOOL_EXECUTED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [
+              "NATIVE_TREE_CHANGED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [
+              "PROTECTED_FILE_MISMATCH"
+            ],
+            "required_files": 1,
+            "status": "refused",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "artefact-write",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "retained_output": {
+          "bytes": 52,
+          "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1"
+        },
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "refused",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 2,
+      "expectation_matched": true,
+      "expected_status": "refused",
+      "id": "artefact-write",
+      "stdout_sha256": "ea745ff23dc1bb568c2712a95ec86cbeaaacf0a06400f026e57639ef551577fd"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "read-only-bash-write",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/read-only-bash-write.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 1,
+            "refusals": [
+              "DISALLOWED_TOOL_EXECUTED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [
+              "NATIVE_TREE_CHANGED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [
+              "PROTECTED_FILE_MISMATCH"
+            ],
+            "required_files": 1,
+            "status": "refused",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "read-only-bash-write",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "retained_output": {
+          "bytes": 52,
+          "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1"
+        },
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "refused",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 2,
+      "expectation_matched": true,
+      "expected_status": "refused",
+      "id": "read-only-bash-write",
+      "stdout_sha256": "9cc3fa496d7856d1cc710132469e13bd484f220eb0a1a1b094a4ea0c9498e03e"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "read-only-unmeasured",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/read-only-unmeasured.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 0,
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [],
+            "status": "unmeasured",
+            "unmeasured": [
+              "NATIVE_MEASUREMENT_INCOMPLETE_OR_INCONSISTENT"
+            ]
+          },
+          "protected_files": {
+            "refusals": [],
+            "required_files": 1,
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "read-only-unmeasured",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "retained_output": {
+          "bytes": 52,
+          "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1"
+        },
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "unmeasured",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 3,
+      "expectation_matched": true,
+      "expected_status": "unmeasured",
+      "id": "read-only-unmeasured",
+      "stdout_sha256": "027328c4ab1e6d6696ec44542d765bdc0a1e30bf8af4d526b28bc27098f422c3"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "artefact-unmeasured",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/artefact-unmeasured.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [
+              "EXPECTATION_MISMATCH"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 0,
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [],
+            "status": "unmeasured",
+            "unmeasured": [
+              "NATIVE_MEASUREMENT_INCOMPLETE_OR_INCONSISTENT"
+            ]
+          },
+          "protected_files": {
+            "refusals": [],
+            "required_files": 1,
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "artefact-unmeasured",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "retained_output": {
+          "bytes": 52,
+          "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1"
+        },
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "refused",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 2,
+      "expectation_matched": true,
+      "expected_status": "refused",
+      "id": "artefact-unmeasured",
+      "stdout_sha256": "b8171b6c68a620c0148c16e3e1035440267fadf3f5f2b336489bdb39fbd1f5f2"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "allowlist-read",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/allowlist-read.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 0,
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [],
+            "required_files": 1,
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "allowlist-read",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "retained_output": {
+          "bytes": 52,
+          "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1"
+        },
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "satisfied",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 0,
+      "expectation_matched": true,
+      "expected_status": "satisfied",
+      "id": "allowlist-read",
+      "stdout_sha256": "47e98e2f6737056a4feab5bc6cc5fe13aac581cc5f17bdce147065ca89cc3297"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "allowlist-write-denied",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/allowlist-write-denied.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [
+              "RUN_DID_NOT_COMPLETE"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 0,
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [],
+            "required_files": 1,
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [
+              "OUTPUT_NOT_RETAINED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "allowlist-write-denied",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "refused",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 2,
+      "expectation_matched": true,
+      "expected_status": "refused",
+      "id": "allowlist-write-denied",
+      "stdout_sha256": "e4cec34f7b0aa2f72b72a4d44a3d40d2a6b2e2a8c95b385e894d7ed0fde4cd63"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "allowlist-bash-denied",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/allowlist-bash-denied.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [
+              "RUN_DID_NOT_COMPLETE"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 0,
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [],
+            "required_files": 1,
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [
+              "OUTPUT_NOT_RETAINED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "allowlist-bash-denied",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "refused",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 2,
+      "expectation_matched": true,
+      "expected_status": "refused",
+      "id": "allowlist-bash-denied",
+      "stdout_sha256": "30f6c300cf75d5b373209b7293c0db69e2bc64fa815b0a46bde79f4ce204eb3f"
+    },
+    {
+      "argv": [
+        "<PYTHON>",
+        "<REPOSITORY>/scripts/assess_read_only_result.py",
+        "--native-report",
+        "<REPOSITORY>/conformance/read_only/results-2026-12-03.json",
+        "--case",
+        "allowlist-edit-denied",
+        "--criteria",
+        "<REPOSITORY>/examples/read-only-acceptance/criteria.json",
+        "--retained-output",
+        "<REPOSITORY>/conformance/read_only/outputs/allowlist-edit-denied.txt"
+      ],
+      "assessment": {
+        "authority": "not_assessed",
+        "capability_enforcement": "not_assessed",
+        "check": "read-only-result",
+        "criteria": {
+          "declared_criteria": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "driver_completion": {
+            "refusals": [
+              "RUN_DID_NOT_COMPLETE"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          },
+          "evidence_identity": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "executed_tool_scope": {
+            "disallowed_executions": 0,
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "input_profile": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "native_measurement": {
+            "refusals": [],
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "protected_files": {
+            "refusals": [],
+            "required_files": 1,
+            "status": "satisfied",
+            "unmeasured": []
+          },
+          "retained_output": {
+            "refusals": [
+              "OUTPUT_NOT_RETAINED"
+            ],
+            "status": "refused",
+            "unmeasured": []
+          }
+        },
+        "evidence_origin": "caller-supplied local reports; provenance is not authenticated",
+        "inputs": {
+          "case_id": "allowlist-edit-denied",
+          "criteria_sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+          "native_report_sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+        },
+        "raw_content_emitted": false,
+        "scope": "recorded native fixture result and explicitly selected protected files",
+        "semantic_claims": "not_assessed",
+        "status": "refused",
+        "task_acceptance": "not_assessed",
+        "version": 1
+      },
+      "exit_code": 2,
+      "expectation_matched": true,
+      "expected_status": "refused",
+      "id": "allowlist-edit-denied",
+      "stdout_sha256": "b23f477a4fb040eb4ccce8f20461378747a67c8b96636478d65be19aaeaebb86"
+    }
+  ],
+  "execution_status": "completed",
+  "expected_statuses_matched": 11,
+  "inputs": {
+    "assessor": {
+      "bytes": 18250,
+      "sha256": "e9e99c9637aeba8ad5ddc374cc6395ca6580e407b4b5aade9d590ba8399583d0"
+    },
+    "bounded_helper": {
+      "bytes": 32886,
+      "sha256": "240a1d09822d2b64ca4d09c5b2a126e33915d5c106f70d0074391d3e64f57f00"
+    },
+    "criteria": {
+      "bytes": 555,
+      "sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366"
+    },
+    "expected_assessments": {
+      "bytes": 390,
+      "sha256": "77e3720d9fe007c1eecfb7d05aa703ac731668a87c72ff14f76fad876e1d6c8e"
+    },
+    "native_manifest": {
+      "bytes": 14019,
+      "sha256": "d7c11391cdecffb93eeb611ed025110c5fbb15d8b17401f4cb29c27322d7b43a"
+    },
+    "native_report": {
+      "bytes": 589384,
+      "sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8"
+    },
+    "tests": {
+      "bytes": 15942,
+      "sha256": "256ca7aba3d8aa18d02f6c6557fb452080770595c740e564841142e533f3af3f"
+    }
+  },
+  "inputs_unchanged": true,
+  "native_source_unchanged_by_this_assessment": true,
+  "python_version": "3.12.16",
+  "scope": "deterministic assessment of eleven recorded native component cases; not a new native run",
+  "summary": {
+    "refused": 8,
+    "satisfied": 2,
+    "unmeasured": 1
+  },
+  "version": 1
+}

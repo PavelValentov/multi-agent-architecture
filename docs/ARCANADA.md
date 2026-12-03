@@ -14,6 +14,14 @@ binding tests and 40 synthetic raw-vector observations, including numeric and
 JSON-domain differences. Its component scope does not establish an accepted
 producer profile, current task authority or an integrated deployment.
 
+**Read-only component execution, 3 December 2026:** the
+[eleven-case native result](../conformance/read_only/README.md) measures actual
+writes, incomplete snapshots and explicit allowlist denials under a scripted
+connector. Its [finite result assessor](../examples/read-only-acceptance/README.md)
+keeps native completion separate from criterion satisfaction. The prompt and
+post-run receipt boundaries remain source-reviewed, and full task integration
+still needs accepted producer/profile binding and current authority.
+
 The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
 
 ## 1. Responsibilities and evidence status
@@ -79,6 +87,11 @@ completion. The receipt's `verified_against_live_endpoint` field is derived from
 the source label, despite the guide describing a different value; it does not
 establish authority or accepted output. These findings and exact code references
 are recorded in [task-specific acceptance](integration/runtime-conformance.md#5-the-pilot-needs-task-specific-acceptance).
+The [native characterization](../conformance/read_only/README.md) now confirms
+write and shell mutations despite read-only completion, unknown native
+measurement despite completion, and effective mutation denial by a synthetic
+read/grep allowlist. These are separate component controls; the task-run
+admission path remains blocked.
 
 The first pilot therefore requires enforced source-read boundaries, an authorized
 output capture path and acceptance criteria that preserve unknown observations.
@@ -91,7 +104,11 @@ The inspected Agent System README distinguishes its released binary from newer s
 
 ## 4. Changes proposed for the integration
 
-These are engineering recommendations from this architecture review, not changes made to the component repositories:
+The table below records integration requirements that remain open. The separate
+[task-identity guard](../conformance/task_identity/adoption/README.md) has been
+published as [draft PR #298](https://github.com/Arcanada-one/arcana-agent-system/pull/298)
+for owning-component review; it is unmerged and does not supply authority or
+profile agreement.
 
 | Proposed change | Evidence needed before describing the path as working |
 | --- | --- |

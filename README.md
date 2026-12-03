@@ -16,7 +16,8 @@ procedures are recorded. The current integrated stage is R1: actual
 producer/reader agreement, current task-run authority and an accepted task remain
 open. Completing a diagnostic or a test design does not close those gates.
 
-Start with the [3 December candidate and task-identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md),
+Start with the [read-only acceptance and adoption follow-up](docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md),
+the [candidate and task-identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md),
 the [native consumer baseline](docs/progress/NATIVE-READER-2026-12-03.md),
 the [2 December research review](docs/progress/RESEARCH-2026-12-02.md),
 [research decisions](docs/research/ROADMAP-CLOSURE.md) and
@@ -77,6 +78,9 @@ replace that state. The April study is preserved through
 | [Native consumer characterization](conformance/native_reader/README.md) | Actual pinned Rust reader, retained raw vectors and measured differences from the Python inspector |
 | [Existing strict-reader candidate](docs/integration/pr273-review.md) | PR273's implementation, native checks, declared comparison differences and remaining owner gates |
 | [Task identity conformance](conformance/task_identity/README.md) | Actual CLI observations for requested versus returned task identity, with a reviewable repair patch |
+| [Read-only native characterization](conformance/read_only/README.md) | Actual runtime, scripted connector, mutation and incomplete-snapshot controls, existing allowlist enforcement |
+| [Read-only result assessment](examples/read-only-acceptance/README.md) | Deterministic finite criteria over exact output, observed tools and protected-source evidence |
+| [Read-only integration requirements](docs/integration/read-only-acceptance.md) | Prompt, effective capabilities, measurement scope and evidence-sink boundaries |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Runtime conformance](docs/integration/runtime-conformance.md) | Actual consumer, authority, read-only, receipt and effect-measurement gaps; owning-component work |
 | [Research decisions](docs/research/ROADMAP-CLOSURE.md) | R0–R4 decisions, fault-injection recipes, reuse controls and remaining empirical questions |
@@ -149,13 +153,17 @@ git diff --check
 The checker verifies local Markdown links and heading anchors, source-reference
 links, balanced fences and basic Mermaid-block hygiene. It does not execute the
 architecture, prove external source freshness or replace Mermaid rendering.
-These unit tests exercise the two local Python diagnostics and native-runner
-guard behavior. A separate
+These unit tests exercise the local Python diagnostics, finite result assessor
+and native-runner guard behavior. A separate
 [native harness](conformance/native_reader/README.md) builds and executes the
 pinned Rust core with its original lockfile, then compares retained synthetic
 inputs with the inspector. The [candidate harness](conformance/pr273_candidate/README.md)
 and [task-identity harness](conformance/task_identity/README.md) exercise separately
-pinned component paths and retain their exact scope. None runs an accepted live
+pinned component paths and retain their exact scope. The
+[read-only native probe](conformance/read_only/README.md) uses the real runtime
+with a scripted model connector, and the
+[result assessor](examples/read-only-acceptance/README.md) evaluates its retained
+evidence against separately declared finite criteria. None runs an accepted live
 Arcanada task. No CI
 runner or production service is provisioned by these changes.
 

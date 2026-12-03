@@ -29,6 +29,7 @@ authenticate a task-run grant or observe a deployment.
 The [3 December follow-up](../progress/NATIVE-READER-2026-12-03.md) adds native
 core execution at the same source pin; its scope is recorded in section 7.
 Sections 8–9 add the existing candidate and actual CLI identity characterization.
+Section 10 adds native effect/capability observations and finite result criteria.
 
 ## 2. What the consumer actually verifies
 
@@ -177,9 +178,11 @@ Two source-level acceptance gaps matter for the planned read-only assessment:
 For the R1 pilot, the roadmap selects protected read-only source snapshots and
 the final assessment captured by the run harness into its separately permitted
 evidence sink. The agent does not acquire source-write capability. Enforce source
-read-only access in tool/resource policy. The checker must verify cited revision
+read-only access in tool/resource policy. The acceptance path must verify cited revision
 and exact claims, retained output identity, source integrity, scope compliance,
-and the owner's result criteria. Do not add an incidental file just to make a
+and the owner's result criteria. The local finite assessor covers identity,
+recorded effect/tool observations and protected-file criteria; it does not judge
+the truth of arbitrary claims or authenticate those observations. Do not add an incidental file just to make a
 generic completion heuristic pass. A receipt written by the runtime is evidence
 about execution and still needs assessment against the requested result.
 
@@ -348,6 +351,14 @@ the still-missing authenticated authority provider. The
 passes all three controls with zero readiness requests for the foreign row.
 The exact baseline was restored after verification.
 
+The later [native adoption package](../../conformance/task_identity/adoption/README.md)
+adds a regression that fails against the original implementation, then passes
+with the guard alongside the existing task/readiness suites: 18 passed and one
+ignored. Formatting passes; targeted Clippy fails in unchanged dependency source.
+[Draft PR #298](https://github.com/Arcanada-one/arcana-agent-system/pull/298)
+publishes that exact three-file tree for owning-component review. It remains
+unmerged and does not alter the main-source pin used in this review.
+
 The unchanged full CLI build fails under the declared Rust 1.88 minimum on
 Linux x86-64: locked `rustyline 18.0.1` calls `File::lock`/`lock_shared`, producing
 three `E0658` errors. The [failure report](../../conformance/task_identity/build-failure-rust-1.88-2026-12-03.json)
@@ -357,3 +368,37 @@ The same unchanged CLI builds and runs the three cases under official Rust
 1.89.0. A declared-minimum update or a compatible dependency choice, followed by
 a minimum-version CLI build check, belongs to the owning component. The earlier
 core-only Rust 1.88 success remains valid within its narrower feature graph.
+
+
+## 10. Native read-only behavior and finite result criteria
+
+The [eleven-case native probe](../../conformance/read_only/README.md) links the
+unchanged main CLI library under Rust/Cargo 1.89.0 with its original lockfile.
+Only the model connector is scripted; the driver, capability cascade, built-in
+tools, audit path, snapshots and verdict are the actual implementation. All
+eleven declared observations match, and all seven original `run_effect` tests
+pass. The probe neither enters the admitted work-item path nor supplies a grant.
+
+`ReadOnly` completes after both a direct write and a confined-shell write to the
+declared protected file. The latter leaves the native `writes` list empty while
+its actual tool ledger records `bash` and its tree/protected-file hashes show the
+change. Both effect expectations also complete when a real non-UTF-8 fixture
+filename makes both snapshots incomplete. The protected file remains present
+and independently unchanged in those incomplete cases. A synthetic explicit
+read/grep binding permits a read and denies write, bash and edit before execution;
+that is allowlist mechanism evidence, not accepted source-to-policy derivation.
+
+The [finite result assessor](../../examples/read-only-acceptance/README.md)
+keeps these native observations separate from its own `satisfied`, `refused` and
+`unmeasured` criterion verdicts. Its independent criteria identify expected
+output bytes, protected baseline hashes, source/manifest pins and allowed
+executed tools. It preserves unknown measurement and refuses known violations,
+including changed sources even if the driver reports completion. The assessor
+cannot turn a caller-supplied report into authenticated provenance, establish
+preventive enforcement, accept semantic claims or grant task authority.
+
+The [scenario review](read-only-acceptance.md) records the remaining prompt,
+output-capture and evidence-sink work. In particular, the private work-item prompt
+and receipt writes after the effect snapshot remain source-reviewed boundaries;
+the public component probe does not execute them. Preserve the intended legacy
+meaning of `ReadOnly` while integrating the selected task's explicit criteria.

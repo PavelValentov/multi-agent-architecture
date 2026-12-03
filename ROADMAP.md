@@ -6,15 +6,21 @@
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
 **Completed here:** the reference design, public-consumer review, hardened local
 diagnostics, and concrete research/acceptance procedures through R4.
-**Latest completed step:** the existing strict-reader PR273 passes 125 core
-and seven selected CLI tests; a separate three-case actual-CLI experiment
-reproduces the task-identity gap and verifies a small adoption patch.
-The [follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
-separates the shipped baseline, unmerged candidate and locally tested repair.
+**Latest native result:** eleven read-only component controls and seven original
+runtime tests establish the actual effect/capability boundary. The separate
+[read-only acceptance follow-up](docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md)
+records the result assessor and task-identity adoption work. The earlier
+[candidate and identity result](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
+retains its own shipped-baseline, unmerged-candidate and local-patch evidence.
 **Next integration:** R1.2b/R1.2c, resolve the existing candidate's producer/reader
 agreement and upstream admission requirements; R1.3 authority integration and
-adoption of the tested task-identity guard can proceed independently. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
+adoption of the tested task-identity guard and read-only result handling can
+proceed independently. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
+**Next independent component step:** R1.4c, reconcile the work-item prompt and
+exact result retention with the selected read-only assessment. Keep this work
+separate from live task admission, and continue PR273/PR298 through their owning
+component's existing review and CI requirements.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -73,10 +79,14 @@ capability; evidence persistence is a separately attributed effect. Acceptance
 checks the retained assessment, cited revisions, protected-source integrity and
 permitted effects. Unknown measurement cannot satisfy those criteria.
 
-The current CLI's `--read-only` is an effect expectation, not a write prohibition,
-and its work-item prompt still asks for a file. The owning runtime must reconcile
-prompt, capability policy and output capture before this scenario runs. See
-[the scenario-fit review](docs/integration/runtime-conformance.md#5-the-pilot-needs-task-specific-acceptance).
+The current CLI's `--read-only` is an effect expectation, not a write prohibition.
+The [native characterization](conformance/read_only/README.md) measures successful
+completion after actual `write` and confined-shell mutations, and after incomplete
+snapshots. An explicit synthetic read/grep allowlist blocks write, edit and shell
+attempts. Its producer/profile eligibility remains unaccepted. The work-item
+prompt still asks for a file; the owning runtime must reconcile that prompt,
+effective capability policy and exact output capture before this scenario runs.
+See [the acceptance review](docs/integration/read-only-acceptance.md).
 
 The local inspector is preparation for this run. It does not replace an actual
 task, authority provider or acceptance path.
@@ -110,7 +120,7 @@ KC policy location. Continue from that candidate and its published review holds.
 
 | ID | Deliverable | Status | Evidence or prerequisite |
 | --- | --- | --- | --- |
-| R1.3a | Characterize task-row identity and retain a tested adoption guard | ACCEPTED as local repair evidence; upstream adoption remains open | [Actual CLI corpus and patch](conformance/task_identity/README.md): three controls before/after; a response for B when A was requested now refuses as `WORK_ITEM_IDENTITY_MISMATCH` before readiness in the locally patched build; no admitted task |
+| R1.3a | Characterize task-row identity and propose the tested guard upstream | ACCEPTED as bounded repair/adoption evidence; upstream review remains open | [Draft PR #298](https://github.com/Arcanada-one/arcana-agent-system/pull/298) and [native adoption evidence](conformance/task_identity/adoption/README.md): new regression fails before the guard; 18 tests pass with it, one remains ignored; formatting passes, Clippy fails in unchanged dependency code; no merge or admitted task |
 | R1.3b | Integrate the authenticated task-run provider | BLOCKED on actual provider and owning composition | Subject/issuer/audience/lineage bindings, trusted verification and current-generation evidence; task identity, readiness and contract integrity remain separate checks |
 
 The unchanged full CLI also fails to build on its declared Rust 1.88 minimum
@@ -120,15 +130,31 @@ Rust 1.89 build and the failed 1.88 attempt are both retained with the identity
 corpus. The owning component must align its minimum version, dependency lock and
 build verification before claiming that CLI compatibility.
 
+### R1.4 independent preparation
+
+| ID | Deliverable | Status | Evidence or prerequisite |
+| --- | --- | --- | --- |
+| R1.4a | Characterize native completion, capability enforcement, protected sources and retained output | ACCEPTED as component evidence | [Eleven native controls and seven original tests](conformance/read_only/README.md); actual driver/cascade/tools/audit with a scripted connector; no task grant or admitted work item |
+| R1.4b | Apply deterministic finite criteria to the retained component evidence | ACCEPTED as a local finite diagnostic | [Assessor and retained results](examples/read-only-acceptance/README.md): 24 focused regressions and eleven recorded-native assessments (2 satisfied, 8 refused, 1 unmeasured); task acceptance, authority, preventive enforcement and semantic correctness remain unassessed |
+| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | READY for prompt/output component work; actual task execution BLOCKED by R1.2/R1.3 | [Owning-component requirements](docs/integration/read-only-acceptance.md#3-minimum-acceptance-controls-and-owning-component-changes); preserve the legacy effect expectation and add the task's explicit criteria |
+
+A `satisfied` local criterion assessment is not an accepted Arcanada task. The
+assessor consumes caller-supplied evidence and does not authenticate its issuer,
+prove capability enforcement or judge the truth of arbitrary prose. A known
+criterion violation refuses the finite assessment even if another criterion is
+unmeasured. Missing observations alone remain `unmeasured`.
+
 ### What the next work session needs
 
 The offline [candidate projection checker](scripts/check_candidate_projection.py)
 demonstrates byte/projection equivalence and disagreement on synthetic inputs.
 The [2 December result](docs/progress/RESEARCH-2026-12-02.md) recorded
 [20 candidate tests](tests/test_candidate_projection.py) and 39 core-inspector
-tests: 59 passing component tests. The current suite has **67 passing tests**,
-including four original native-runner guards and four new report/checkout guard
-regressions. These are authored regression tests with shared-session peer review,
+tests: 59 passing component tests. The current suite has **91 passing tests**:
+the previous 67 inspector, projection and runner-guard regressions, plus
+24 finite-assessor controls. The eleven recorded-native assessments are a
+separate check with two satisfied, eight refused and one unmeasured result.
+These are authored regression tests with shared-session peer review,
 not independent owner acceptance. Keep this count separate from the native
 upstream suites and actual CLI observations in the latest result.
 
