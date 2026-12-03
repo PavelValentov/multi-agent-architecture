@@ -1,6 +1,6 @@
 # Producer/reader agreement for the existing contract response
 
-**Status: DRAFT — not accepted. Created: 1 December 2026. Reviewed: 2 December 2026. Roadmap: R1.2.**
+**Status: DRAFT — not accepted. Created: 1 December 2026. Reviewed: 3 December 2026. Roadmap: R1.2.**
 
 This proposal binds an existing contract response's model projection and
 enforcement policy to its verified content. It defines the decisions and evidence
@@ -75,6 +75,15 @@ number decoded by another language need not preserve the same domain or value.
 Integer bounds, exponent spellings, negative zero, key ordering, Unicode escaping
 and normalization behavior need explicit decisions and vectors. Substituting
 another serializer because its output looks similar is insufficient.
+
+The [3 December consumer execution](../progress/NATIVE-READER-2026-12-03.md#3-native-outcomes)
+now supplies concrete adverse observations: `18446744073709551616` and
+`18446744073709551617` yield the same native projection text, while the Python
+checker preserves the distinct integers. The current native reader also accepts
+some positional struct sequences and projection duplicates excluded by the local
+inspector. The agreement must specify a lossless numeric domain and allowed
+envelope shapes; passing the two implementations' byte checks is insufficient
+to establish identical interpretation.
 
 ## 4. Proposed binding rules
 
@@ -173,6 +182,7 @@ mutations that reach the intended check instead of failing an unrelated parser.
 | Gate | Evidence required | Current status |
 | --- | --- | --- |
 | Source-backed draft | Exact consumer behavior and relevant diagnostic rules identified | Documented here |
+| Consumer characterization | Pinned actual consumer executes retained synthetic raw inputs with recorded parser, verification and accessor observations | [R1.1a component result](../progress/NATIVE-READER-2026-12-03.md); preparation only |
 | Owner agreement | Producer revision, actual canonicalizer, policy source, transformations and compatibility decisions confirmed by the responsible owners | Open |
 | Native conformance | Actual producer and native consumer process the same retained vectors, including adverse cases | Not established by this draft |
 | Integrated delivery | A particular task receives the agreed bytes/projection with traceable reader evidence | Not established by this draft |
@@ -187,3 +197,10 @@ The local inspector and its Python tests can expose the current gap. They cannot
 accept the agreement for upstream owners or replace native conformance. Missing
 live authority does not prevent completing this design or its representation
 tests; it does prevent treating their success as permission to run a live task.
+
+The native consumer-only corpus does not change that boundary. Cross-component
+acceptance still requires the **actual producer and reader** to process the same
+retained vectors under the owner-accepted representation and protected policy
+mapping. The current consumer's successful projection/policy mutation cases
+document the gap to fix; they are not the desired acceptance behavior of the
+future binding.

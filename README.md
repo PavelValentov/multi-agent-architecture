@@ -3,7 +3,7 @@
 **A reference architecture for work guided by knowledge, bounded by authority,
 and completed with evidence.**
 
-Revised **2 December 2026**, informed by the public Knowledge Contract and
+Revised **3 December 2026**, informed by the public Knowledge Contract and
 Arcanada Agent System sources. This repository contains an architectural design,
 an evaluation plan and bounded diagnostic tooling. It is not an orchestration
 framework or a deployment claim.
@@ -16,7 +16,8 @@ procedures are recorded. The current integrated stage is R1: actual
 producer/reader agreement, current task-run authority and an accepted task remain
 open. Completing a diagnostic or a test design does not close those gates.
 
-Start with the [2 December research review](docs/progress/RESEARCH-2026-12-02.md),
+Start with the [3 December native consumer result](docs/progress/NATIVE-READER-2026-12-03.md),
+the [2 December research review](docs/progress/RESEARCH-2026-12-02.md),
 [research decisions](docs/research/ROADMAP-CLOSURE.md) and
 [runtime conformance review](docs/integration/runtime-conformance.md).
 They identify concrete source-level gaps, required component changes and
@@ -72,6 +73,7 @@ replace that state. The April study is preserved through
 | [Knowledge Contract](docs/KNOWLEDGE-CONTRACT.md) | Current Core, profiles, context assembly, compatibility and preserved historical constraints |
 | [Arcanada integration](docs/ARCANADA.md) | Existing component responsibilities and source-verified implementation limits |
 | [Contract binding inspection](docs/integration/contract-binding.md) | Executable byte-integrity inspection and its policy/projection limits |
+| [Native consumer characterization](conformance/native_reader/README.md) | Actual pinned Rust reader, retained raw vectors and measured differences from the Python inspector |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Runtime conformance](docs/integration/runtime-conformance.md) | Actual consumer, authority, read-only, receipt and effect-measurement gaps; owning-component work |
 | [Research decisions](docs/research/ROADMAP-CLOSURE.md) | R0–R4 decisions, fault-injection recipes, reuse controls and remaining empirical questions |
@@ -143,9 +145,12 @@ git diff --check
 The checker verifies local Markdown links and heading anchors, source-reference
 links, balanced fences and basic Mermaid-block hygiene. It does not execute the
 architecture, prove external source freshness or replace Mermaid rendering.
-The tests exercise the two local Python diagnostics; they do not run the native Rust
-implementation or a live Arcanada task. No CI runner or production service is
-provisioned by these changes.
+These unit tests exercise the two local Python diagnostics and native-runner
+guard behavior. A separate
+[native harness](conformance/native_reader/README.md) builds and executes the
+pinned Rust core with its original lockfile, then compares retained synthetic
+inputs with the inspector. Neither command runs a live Arcanada task. No CI
+runner or production service is provisioned by these changes.
 
 ## Contributing and licensing
 

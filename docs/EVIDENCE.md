@@ -1,6 +1,6 @@
 # Evidence register
 
-**Updated: 2 December 2026.** Individual source checks are dated below. This register separates source observations from
+**Updated: 3 December 2026.** Individual source checks are dated below. This register separates source observations from
 the design proposed in this repository. External pages may change; GitHub links
 use immutable commits where available. Reading code or documentation is not a
 claim that its tests were rerun or its deployment was inspected.
@@ -88,7 +88,8 @@ Those recipes are reference-design preparation, not completed experiments.
 
 **Source:** [Arcanada Agent System](https://github.com/Arcanada-one/arcana-agent-system/tree/6df7a605e608c68e031e5d11323b29e70058c4bf).
 **Revision:** `6df7a605e608c68e031e5d11323b29e70058c4bf`, 28 November 2026.
-**Status:** observed public code and documentation. **Checked:** 2026-12-02.
+**Status:** observed public code, documentation and scoped native consumer execution.
+**Checked:** 2026-12-03.
 
 - [Capability execution boundary](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/explanation/capability-execution-boundary.md).
 - [Contract-bound work-item guide](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/docs/how-to/run-work-item-under-kc2-contract.md).
@@ -101,8 +102,9 @@ refusal when the shipped task-run authority provider is unavailable. The optiona
 top-level tool list has a documented legacy fallback, which needs explicit
 profile treatment rather than being adopted as a universal default.
 
-**Limits:** source inspection did not rerun the runtime tests or verify a
-production deployment. Synthetic authority checks do not supply live grants or
+**Limits:** the initial source inspection did not rerun runtime tests; the dated
+3 December follow-up below executes only the native core consumer scope.
+No production deployment was verified. Synthetic authority checks do not supply live grants or
 an effect-time revocation fence. The contract-bound task path's refusal says
 nothing by itself about unrelated commands.
 
@@ -119,6 +121,17 @@ an admitted task.
 actual authority composition, local cancellation, read-only effect expectation,
 incomplete outcome measurement and receipt source-label discrepancy. Native
 Rust conformance and live task acceptance remain unmeasured.
+
+**3 December follow-up:** the public head is unchanged. The actual core's
+`contract_binding` integration suite passes 12 tests under Rust/Cargo 1.88.0 with
+the original lockfile. A probe linked to that build executes 40 retained raw
+synthetic vectors: 29 byte-verification successes, three verification refusals
+and eight parser refusals, all matching the recorded expectations. The
+[native result](progress/NATIVE-READER-2026-12-03.md) and
+[machine report](progress/native-reader-results-2026-12-03.json) retain dependency
+features, exact inputs and observed numeric/JSON-domain differences. This is
+consumer component evidence, not full CLI execution, accepted producer/reader
+conformance, current authority or an integrated task.
 
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),

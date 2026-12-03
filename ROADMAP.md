@@ -1,11 +1,14 @@
 # Implementation roadmap
 
-**Updated: 2 December 2026.** This is the progress tracker.
+**Updated: 3 December 2026.** This is the progress tracker.
 [EVOLUTION.md](EVOLUTION.md) retains the design rationale and stage exit conditions.
 
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
 **Completed here:** the reference design, public-consumer review, hardened local
 diagnostics, and concrete research/acceptance procedures through R4.
+**Latest completed step:** R1.1a measures the pinned native consumer on 40
+retained raw synthetic vectors, alongside 12 passing upstream binding tests.
+It prepares the R1.2 agreement without replacing it.
 **Next implementation:** R1.2b/R1.2c, establish an owner-accepted producer/reader
 pair and enforce its projection/policy binding; R1.3 authority integration can
 proceed independently. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
@@ -32,7 +35,7 @@ percentage of architectural completion.
 | Stage | Deliverable | Status | Acceptance evidence |
 | --- | --- | --- | --- |
 | R0 | Published reference architecture and progress tracker | ACCEPTED | Baseline commit, [review](docs/REVIEW-2026-12-01.md), [sources](docs/EVIDENCE.md), this tracker; document review |
-| R1 | One complete authorized read-only task through existing components | BLOCKED — public source review and local diagnostics complete | [2 December results](docs/progress/RESEARCH-2026-12-02.md); R1.2b/R1.3 remain open; integrated-runtime evidence is required |
+| R1 | One complete authorized read-only task through existing components | BLOCKED — public source review and consumer characterization are preparatory evidence | [2 December review](docs/progress/RESEARCH-2026-12-02.md) and [3 December native work](docs/progress/NATIVE-READER-2026-12-03.md); R1.2b/R1.3 remain open; integrated-runtime evidence is required |
 | R2 | Recovery and revocation for the same task path | PLANNED — test design complete | [Fault recipes](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes); actual restart, expiry, cancellation and stale-input observations remain required |
 | R3 | Bounded parallel work with demonstrated benefit | PLANNED — test design complete | [Concurrency recipes](docs/research/ROADMAP-CLOSURE.md#6-r25-and-r3-concurrency-recipes); actual ownership, reservations, dependencies and one-worker comparison |
 | R4 | Evaluated method reuse, adaptive execution and governed learning | PLANNED — decision procedure complete | [Reuse procedure](docs/research/ROADMAP-CLOSURE.md#7-r4-reuse-and-fallback-decision-procedure); comparative outcomes and adoption remain unmeasured |
@@ -79,6 +82,7 @@ task, authority provider or acceptance path.
 | ID | Deliverable | Status | Acceptance criteria |
 | --- | --- | --- | --- |
 | R1.1 | Source-pinned read-only contract binding inspector | ACCEPTED | [Source inspection, 39 local tests and captured CLI reports](docs/progress/R1.1-2026-12-01.md); policy/projection limits remain visible |
+| R1.1a | Native consumer characterization on retained synthetic vectors | ACCEPTED | [3 December result](docs/progress/NATIVE-READER-2026-12-03.md): 12 upstream tests and 40 raw cases against the actual pinned core; original lockfile/compiler/features, exact input/output evidence and measured Python-domain differences |
 | R1.2 | Actual producer/reader agreement for content, projection and enforcement policy | BLOCKED for acceptance; design ready | Named representation and revisions; consumed inputs bound to verified content; altered inputs and unknown mandatory semantics rejected |
 | R1.3 | Purpose-correct task-run authority and readiness integration | BLOCKED at inspected source; implementation requirements prepared | Authenticated provider and composition root, subject/issuer bindings and current-generation evidence; permitted and revoked/invalid attempts; readiness remains separate |
 | R1.4 | Execute, accept and restore the selected task | BLOCKED by R1.2/R1.3 | Actual task/requirement/contract/principal/attempt/operation identities, tool receipts, exact accepted result and fresh-session recovery |
@@ -89,7 +93,7 @@ task, authority provider or acceptance path.
 | --- | --- | --- | --- |
 | R1.2a | Concrete agreement design using existing representations | ACCEPTED as a design draft | [Proposal, public source map and acceptance vectors](docs/integration/producer-reader-agreement.md); document/source review, not accepted cross-component agreement |
 | R1.2b | Confirm producer/reader pair, canonicalizer, projection transformation and protected policy source | BLOCKED on accepted pair evidence; synthetic preflight verified | [Current diagnostic result](docs/progress/RESEARCH-2026-12-02.md), plus publishable producer-generated vectors, protected policy mapping and owner compatibility decision |
-| R1.2c | Implement the agreed binding in the owning components and pass native conformance | BLOCKED by R1.2b | Projection/policy mutations refused or transformed as agreed; native reader and producer evidence at exact revisions |
+| R1.2c | Implement the agreed binding in the owning components and pass native conformance | BLOCKED by R1.2b | Projection/policy mutations refused or transformed as agreed; native reader and producer evidence at exact revisions. [Consumer characterization](conformance/native_reader/README.md) is preparation, not this cross-component acceptance |
 
 The draft identifies a precise canonicalizer in a published KC diagnostic
 reader. It does not assume the actual producer uses that implementation or that
@@ -105,6 +109,13 @@ The [20 candidate tests](tests/test_candidate_projection.py) now run with the
 39 core-inspector tests: **59 component tests pass** in the recorded environment.
 These are authored regression tests with shared-session peer review, not
 independent owner acceptance. See the [2 December result](docs/progress/RESEARCH-2026-12-02.md).
+
+The [native consumer harness](conformance/native_reader/README.md) runs a separate
+component check against the actual upstream Rust library. Its corpus preserves
+raw number tokens, duplicate members, positional arrays and Unicode. Keep its
+native observations separate from the Python unit-test count and from an actual
+producer/reader conformance result. R1.2 must explicitly decide the accepted
+numeric domain and envelope shapes before claiming lossless interpretation.
 
 For R1.2b, retain a publishable producer source/build declaration and authorized
 producer-generated records together with independently supplied expected digests.

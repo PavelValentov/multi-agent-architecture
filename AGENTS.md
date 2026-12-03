@@ -8,6 +8,8 @@
    and the [latest research review](docs/progress/RESEARCH-2026-12-02.md) before
    changing design claims. The [baseline review](docs/REVIEW-2026-12-01.md)
    preserves the initial rewrite's findings.
+   Read the [native consumer result](docs/progress/NATIVE-READER-2026-12-03.md)
+   before changing reader compatibility or numeric-domain claims.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
 5. Review the diff and run the documented checks before publishing. Update the

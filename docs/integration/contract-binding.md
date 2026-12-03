@@ -30,6 +30,13 @@ subset and its own input validation; it does not claim complete equivalence to
 Serde deserialization, every malformed JSON case, or Rust's display formatting.
 Current behavior must be reassessed before adding another supported revision.
 
+**3 December native follow-up:** the separate
+[consumer harness](../../conformance/native_reader/README.md) now executes the
+actual pinned core. Its [40 retained cases](../progress/NATIVE-READER-2026-12-03.md)
+measure numeric rendering, duplicate handling and positional struct inputs that
+this inspector does not claim to reproduce. The Python diagnostic's scope and
+conservative input domain are unchanged.
+
 The public consumer describes a producer response shape, but inspecting that
 consumer does not independently establish the producer's current implementation,
 its deployed output or an accepted producer/reader profile agreement. The
@@ -209,7 +216,9 @@ separate source evidence:
 
 These tests are in pinned
 [`crates/core/tests/contract_binding.rs`](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/crates/core/tests/contract_binding.rs).
-They were inspected as source for this step, not executed as Rust tests.
+They were inspected as source for the 1 December step. The 3 December follow-up
+executes the 12-test `contract_binding` target; it does not execute
+`contract_authority` or a live task.
 In a matching upstream checkout with its Rust toolchain available, the bounded
 native verification command is:
 

@@ -1,7 +1,8 @@
 # Runtime conformance and task acceptance
 
-**Source review: 2 December 2026. Status: research and integration requirements;
-native conformance and live task acceptance remain unmeasured.**
+**Source review: 2 December 2026; native consumer follow-up: 3 December 2026.**
+**Status:** consumer component behavior measured; producer/reader conformance
+and live task acceptance remain open.
 
 This document records the completed public-consumer source review and remaining
 integration requirements behind R1.2–R1.4 and R2. It complements the
@@ -24,6 +25,8 @@ The existing [evidence register](../EVIDENCE.md#s03) remains the broader source
 inventory. All implementation statements here concern these pinned sources.
 Source inspection did not execute their Rust tests, contact a live producer,
 authenticate a task-run grant or observe a deployment.
+The [3 December follow-up](../progress/NATIVE-READER-2026-12-03.md) adds native
+core execution at the same source pin; its scope is recorded in section 7.
 
 ## 2. What the consumer actually verifies
 
@@ -61,6 +64,15 @@ not establish the runtime response's projection or policy mapping.
 [Diagnostic reader](https://github.com/Arcanada-one/knowledge-contract/blob/54c0a2279304f9f388aab80b309ee5df1162b330/tools/check_kc_admission_observation.py#L412-L454).
 The local candidate checker demonstrates one proposed projection equivalence;
 it is not a replacement for an agreed native reader.
+
+The 3 December native component run confirms the projection-only and policy-only
+mutation behavior. It also shows that distinct integers just above `u64::MAX`
+can produce identical model projection text, and that valid positional arrays
+can deserialize into the current serde-derived envelope structures. The agreed
+number domain and permitted envelope shapes must therefore be explicit.
+The [retained observations](../progress/NATIVE-READER-2026-12-03.md#3-native-outcomes)
+distinguish these effects from the Python inspector's deliberately narrower
+input domain.
 
 ### Tool absence is materially different from an explicit empty policy
 
@@ -211,8 +223,8 @@ declared domain.
 
 ## 7. Native verification handoff
 
-No Rust compiler or Cargo executable was available in this audit environment;
-no native test result is claimed. The source declares Rust 1.88 as its minimum
+In the **2 December audit**, no Rust compiler or Cargo executable was available;
+that review claimed no native test result. The source declares Rust 1.88 as its minimum
 and supplies a workspace lockfile. Its toolchain file selects the moving
 `stable` channel, not an exact compiler release. Use the component's approved
 build environment and retain the resolved compiler/Cargo versions with the run;
@@ -221,8 +233,8 @@ resolve dependencies according to its rules.
 [toolchain](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/rust-toolchain.toml),
 [lockfile](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/Cargo.lock).
 
-The current source has these focused regression targets. They are commands for
-the owning checkout, not recorded passes:
+The current source has these focused regression targets. These full command
+groups remain a handoff; the narrower 3 December execution is identified below:
 
 ```bash
 cargo test --locked -p arcana-core --test contract_binding --test contract_allowlist_layer --test contract_authority
@@ -237,3 +249,26 @@ authority adapter, task-specific acceptance and R2 recovery experiments to run.
 Record the exact native revisions, toolchain, commands, selected fixtures,
 outcomes and limitations with the result. A synthetic positive provider or mock
 HTTP server must remain visibly synthetic throughout that record.
+
+### 3 December: executed consumer baseline
+
+The [native harness](../../conformance/native_reader/README.md) compiles the
+original core's `contract_binding` integration-test target under Rust/Cargo
+1.88.0 with `--locked`, executes its **12 passing tests**, and links an observation
+probe to the exact core and serde_json artifacts from that build. This is the
+core integration-test feature graph, not a build or execution of the full CLI.
+The recorded serde_json features include `float_roundtrip`.
+
+The probe executes the actual `ContractDocument` deserializer and `verify` on
+**40 retained raw synthetic cases**. Their outcomes are 29 byte-verification
+successes, three verification refusals and eight deserialization refusals.
+All declared observations match. The comparison retains 30 shared cases,
+seven stricter Python-domain cases and three numeric projection-domain cases;
+it asserts no universal parity. See the
+[dated result](../progress/NATIVE-READER-2026-12-03.md) and
+[machine evidence](../progress/native-reader-results-2026-12-03.json).
+
+No producer is executed by this harness. The other native command groups,
+cross-component profile agreement, authenticated authority integration and
+accepted live task are not established by this consumer baseline. R1.1a can
+close within that scope while R1.2b/R1.2c and R1.3/R1.4 remain blocked.

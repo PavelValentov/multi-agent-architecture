@@ -8,6 +8,12 @@ consumer, authority composition, dispatch cancellation, effect expectations and
 receipt construction. Supplementary component README observations below retain
 their original pinned scope.
 
+**Consumer execution, 3 December 2026:** the source heads remain unchanged.
+The [native core result](progress/NATIVE-READER-2026-12-03.md) adds 12 upstream
+binding tests and 40 synthetic raw-vector observations, including numeric and
+JSON-domain differences. Its component scope does not establish an accepted
+producer profile, current task authority or an integrated deployment.
+
 The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
 
 ## 1. Responsibilities and evidence status

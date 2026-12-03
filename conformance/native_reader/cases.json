@@ -1,0 +1,855 @@
+{
+  "version": 1,
+  "origin": "public-source-derived synthetic fixtures; no producer-generated records",
+  "reader_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "expectation_basis": "Source-reviewed intended observations; previously omitted numeric projection spellings refined from native probe observations on 2026-12-03. This manifest is a test oracle, not a retained execution report or an accepted producer/reader agreement.",
+  "digest_oracles": [
+    {
+      "literal_utf8": "x",
+      "sha256": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881"
+    },
+    {
+      "literal_utf8": "y",
+      "sha256": "sha256:a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa"
+    }
+  ],
+  "cases": [
+    {
+      "id": "plain-positive",
+      "expected_python_status": "completed",
+      "path": "fixtures/plain-positive.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Independent literal x digest with byte-equal string projection and explicit read allowlist.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "projection-only-mutation",
+      "expected_python_status": "completed",
+      "path": "fixtures/projection-only-mutation.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Only the projection changes relative to plain-positive; current native byte verification is expected to pass and expose the unbound replacement.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "synthetic changed projection"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "policy-only-mutation",
+      "expected_python_status": "completed",
+      "path": "fixtures/policy-only-mutation.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Only the tool list changes relative to plain-positive; current native byte verification is expected to pass without establishing policy binding or execution authority.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "write"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "base64-priority",
+      "expected_python_status": "completed",
+      "path": "fixtures/base64-priority.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Preferred base64 bytes encode x and override conflicting plain text and projection without binding those mirrors.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical.bytes_b64",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "ignored projection"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "base64-invalid-no-fallback",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "PREIMAGE_BASE64_INVALID",
+      "path": "fixtures/base64-invalid-no-fallback.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Selected malformed base64 must refuse although later plain-text and projection routes would hash to the expected digest.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "refused",
+          "code": "CONTRACT_UNVERIFIABLE"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "base64-empty-fallback",
+      "expected_python_status": "completed",
+      "path": "fixtures/base64-empty-fallback.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "An empty preferred base64 field permits the nonempty plain-text preimage fallback.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "text-empty-projection-fallback",
+      "expected_python_status": "completed",
+      "path": "fixtures/text-empty-projection-fallback.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Empty earlier preimage fields permit the nonempty string projection fallback.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "projection",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "object-projection-no-preimage",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "PREIMAGE_MISSING",
+      "path": "fixtures/object-projection-no-preimage.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "An object projection alone is not reserialized as a candidate digest preimage.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "refused",
+          "code": "CONTRACT_UNVERIFIABLE"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "external-digest-mismatch",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DIGEST_MISMATCH",
+      "path": "fixtures/external-digest-mismatch.json",
+      "expected_digest": "sha256:a1fce4363854ff888cff4b8e7875d600c2682390412a8cf79b37d0b11148b0fa",
+      "purpose": "The external expected digest is the literal y oracle; the response still declares and carries x, so native verification must refuse.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "refused",
+          "code": "CONTRACT_DIGEST_MISMATCH"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "response-digest-mismatch",
+      "expected_python_status": "completed",
+      "path": "fixtures/response-digest-mismatch.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "The response declares the literal y digest but carries x with an external x expectation; native core verification passes, separately from any file-loader check.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "tools-absent",
+      "expected_python_status": "completed",
+      "path": "fixtures/tools-absent.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Absent tools selects the recorded legacy default; these names confer no execution authority.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "edit",
+          "grep",
+          "read",
+          "write"
+        ],
+        "allowlist_source": "default-no-shell",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "tools-null",
+      "expected_python_status": "completed",
+      "path": "fixtures/tools-null.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Null tools selects the same legacy default as absent tools.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "edit",
+          "grep",
+          "read",
+          "write"
+        ],
+        "allowlist_source": "default-no-shell",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "tools-object-empty",
+      "expected_python_status": "completed",
+      "path": "fixtures/tools-object-empty.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "An explicit tools object without allow deserializes to an empty contract allowlist.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "tools-allow-empty",
+      "expected_python_status": "completed",
+      "path": "fixtures/tools-allow-empty.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "An explicit empty allowlist preserves the empty contract policy.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "tools-allow-malformed",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DOCUMENT_FIELD_TYPE",
+      "path": "fixtures/tools-allow-malformed.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A numeric allowlist entry reaches the typed document parser and is refused before verification.",
+      "expected_native": {
+        "deserialization": {
+          "status": "refused"
+        },
+        "verification": {
+          "status": "not_reached"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "tools-sort-deduplicate",
+      "expected_python_status": "completed",
+      "path": "fixtures/tools-sort-deduplicate.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "The native binding sorts and deduplicates explicit tool names; it does not validate a tool registry.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read",
+          "synthetic-unregistered-tool",
+          "write"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "length-negative-zero",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DOCUMENT_FIELD_TYPE",
+      "path": "fixtures/length-negative-zero.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Lexical -0 in typed uint64 metadata is distinct from integer zero and must refuse at deserialization.",
+      "expected_native": {
+        "deserialization": {
+          "status": "refused"
+        },
+        "verification": {
+          "status": "not_reached"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "length-u64-max",
+      "expected_python_status": "completed",
+      "path": "fixtures/length-u64-max.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Maximum u64 length metadata parses even though it disagrees with the one-byte preimage; current verification does not enforce this metadata.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical.bytes_b64",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "length-u64-overflow",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DOCUMENT_FIELD_TYPE",
+      "path": "fixtures/length-u64-overflow.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A length one above u64 maximum is outside the typed envelope domain and must refuse before hashing.",
+      "expected_native": {
+        "deserialization": {
+          "status": "refused"
+        },
+        "verification": {
+          "status": "not_reached"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "duplicate-known-field",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "JSON_DUPLICATE_KEY",
+      "path": "fixtures/duplicate-known-field.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A repeated known digest struct field is refused even when both values are identical.",
+      "expected_native": {
+        "deserialization": {
+          "status": "refused"
+        },
+        "verification": {
+          "status": "not_reached"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "duplicate-projection-member",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "JSON_DUPLICATE_KEY",
+      "path": "fixtures/duplicate-projection-member.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A repeated member inside arbitrary projection Value is expected to keep its last value natively; the Python inspector deliberately refuses duplicate members.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "{\n  \"k\": \"second\"\n}"
+      },
+      "comparison_expectation": "stricter_python"
+    },
+    {
+      "id": "duplicate-decoded-projection-key",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "JSON_DUPLICATE_KEY",
+      "path": "fixtures/duplicate-decoded-projection-key.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Literal and escaped spellings of the same decoded projection key collide natively; strict Python parsing refuses the duplicate.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "{\n  \"a\": 2\n}"
+      },
+      "comparison_expectation": "stricter_python"
+    },
+    {
+      "id": "unknown-mandatory-marker",
+      "expected_python_status": "completed",
+      "path": "fixtures/unknown-mandatory-marker.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A synthetic unknown constraint marker is ignored by current document parsing; acceptance here does not establish support for its semantics.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "unicode-escaped-projection",
+      "expected_python_status": "completed",
+      "path": "fixtures/unicode-escaped-projection.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Escaped non-BMP keys and values remain exact Unicode content in the native pretty-rendered projection; rendering does not bind it to x.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "{\n  \"\u00e9\": \"e\u0301\",\n  \"\ud83d\ude00\": \"\ud83d\ude0e\"\n}"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "projection-negative-zero",
+      "expected_python_status": "completed",
+      "path": "fixtures/projection-negative-zero.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Lexical -0 is accepted as a floating projection value and is rendered separately from the checked x bytes.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "-0.0"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "projection-i64-min",
+      "expected_python_status": "completed",
+      "path": "fixtures/projection-i64-min.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "The native arbitrary projection preserves the minimum i64 integer exactly.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "-9223372036854775808"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "projection-u64-max",
+      "expected_python_status": "completed",
+      "path": "fixtures/projection-u64-max.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "The native arbitrary projection preserves the maximum u64 integer exactly.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "18446744073709551615"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "projection-u64-overflow-a",
+      "expected_python_status": "completed",
+      "path": "fixtures/projection-u64-overflow-a.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Collision pair A: raw projection integer 2^64 exceeds the native exact integer domain and is expected to be rendered through a floating value; retain its exact output.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "1.8446744073709552e+19"
+      },
+      "comparison_expectation": "projection_numeric_domain"
+    },
+    {
+      "id": "projection-u64-overflow-b",
+      "expected_python_status": "completed",
+      "path": "fixtures/projection-u64-overflow-b.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Collision pair B: raw projection integer 2^64+1 differs from pair A but is expected to have the same native floating projection; Python retains the input integer exactly.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "1.8446744073709552e+19"
+      },
+      "comparison_expectation": "projection_numeric_domain"
+    },
+    {
+      "id": "projection-i64-underflow",
+      "expected_python_status": "completed",
+      "path": "fixtures/projection-i64-underflow.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A raw projection integer one below i64 minimum exercises native floating conversion rather than the exact Python integer domain.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "-9.223372036854776e+18"
+      },
+      "comparison_expectation": "projection_numeric_domain"
+    },
+    {
+      "id": "projection-number-out-of-range",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "JSON_NONFINITE_NUMBER",
+      "path": "fixtures/projection-number-out-of-range.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A projection exponent outside finite floating range must refuse at native and Python envelope parsing, before byte verification.",
+      "expected_native": {
+        "deserialization": {
+          "status": "refused"
+        },
+        "verification": {
+          "status": "not_reached"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "ignored-number-out-of-range",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "JSON_NONFINITE_NUMBER",
+      "path": "fixtures/ignored-number-out-of-range.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "An unknown numeric member is skipped by native typed deserialization; strict Python parses every value and refuses the nonfinite conversion.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "stricter_python"
+    },
+    {
+      "id": "isolated-surrogate",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "JSON_INVALID_UNICODE",
+      "path": "fixtures/isolated-surrogate.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "An isolated escaped high surrogate in projection is invalid Unicode and must refuse at envelope parsing.",
+      "expected_native": {
+        "deserialization": {
+          "status": "refused"
+        },
+        "verification": {
+          "status": "not_reached"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "trailing-json-value",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "JSON_INVALID",
+      "path": "fixtures/trailing-json-value.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "Extra JSON after a complete envelope must be refused by complete-input deserialization.",
+      "expected_native": {
+        "deserialization": {
+          "status": "refused"
+        },
+        "verification": {
+          "status": "not_reached"
+        }
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "contradictory-canonical-metadata",
+      "expected_python_status": "completed",
+      "path": "fixtures/contradictory-canonical-metadata.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A synthetic unrecognized rule and incorrect zero length do not alter the selected base64 bytes or prevent current native verification.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical.bytes_b64",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "shared"
+    },
+    {
+      "id": "tools-empty-sequence",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DOCUMENT_FIELD_TYPE",
+      "path": "fixtures/tools-empty-sequence.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A positional empty sequence for the derived ContractTools struct is expected to use its default empty allowlist; the Python inspector deliberately requires an object.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "stricter_python"
+    },
+    {
+      "id": "tools-positional-sequence",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DOCUMENT_FIELD_TYPE",
+      "path": "fixtures/tools-positional-sequence.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A positional sequence containing the allowlist exercises the native derived struct sequence form, outside the Python inspector object-only input domain.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "stricter_python"
+    },
+    {
+      "id": "canonical-positional-sequence",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DOCUMENT_FIELD_TYPE",
+      "path": "fixtures/canonical-positional-sequence.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "A positional canonical struct supplies null rule, base64 x and length one; native sequence deserialization is outside the Python inspector object-only canonical domain.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical.bytes_b64",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "stricter_python"
+    },
+    {
+      "id": "document-positional-sequence",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DOCUMENT_ROOT_TYPE",
+      "path": "fixtures/document-positional-sequence.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "The complete native derived document struct receives its fields positionally; strict Python requires a top-level JSON object.",
+      "expected_native": {
+        "deserialization": {
+          "status": "accepted"
+        },
+        "verification": {
+          "status": "verified"
+        },
+        "preimage": "canonical_bytes",
+        "effective_allowlist": [
+          "read"
+        ],
+        "allowlist_source": "contract",
+        "projection": "x"
+      },
+      "comparison_expectation": "stricter_python"
+    },
+    {
+      "id": "tools-sequence-excess-elements",
+      "expected_python_status": "refused",
+      "expected_python_refusal_code": "DOCUMENT_FIELD_TYPE",
+      "path": "fixtures/tools-sequence-excess-elements.json",
+      "expected_digest": "sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881",
+      "purpose": "The native ContractTools positional sequence has one field; an extra element must refuse rather than being silently ignored.",
+      "expected_native": {
+        "deserialization": {
+          "status": "refused"
+        },
+        "verification": {
+          "status": "not_reached"
+        }
+      },
+      "comparison_expectation": "shared"
+    }
+  ]
+}
