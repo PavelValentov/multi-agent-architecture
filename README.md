@@ -16,7 +16,8 @@ procedures are recorded. The current integrated stage is R1: actual
 producer/reader agreement, current task-run authority and an accepted task remain
 open. Completing a diagnostic or a test design does not close those gates.
 
-Start with the [3 December native consumer result](docs/progress/NATIVE-READER-2026-12-03.md),
+Start with the [3 December candidate and task-identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md),
+the [native consumer baseline](docs/progress/NATIVE-READER-2026-12-03.md),
 the [2 December research review](docs/progress/RESEARCH-2026-12-02.md),
 [research decisions](docs/research/ROADMAP-CLOSURE.md) and
 [runtime conformance review](docs/integration/runtime-conformance.md).
@@ -74,6 +75,8 @@ replace that state. The April study is preserved through
 | [Arcanada integration](docs/ARCANADA.md) | Existing component responsibilities and source-verified implementation limits |
 | [Contract binding inspection](docs/integration/contract-binding.md) | Executable byte-integrity inspection and its policy/projection limits |
 | [Native consumer characterization](conformance/native_reader/README.md) | Actual pinned Rust reader, retained raw vectors and measured differences from the Python inspector |
+| [Existing strict-reader candidate](docs/integration/pr273-review.md) | PR273's implementation, native checks, declared comparison differences and remaining owner gates |
+| [Task identity conformance](conformance/task_identity/README.md) | Actual CLI observations for requested versus returned task identity, with a reviewable repair patch |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Runtime conformance](docs/integration/runtime-conformance.md) | Actual consumer, authority, read-only, receipt and effect-measurement gaps; owning-component work |
 | [Research decisions](docs/research/ROADMAP-CLOSURE.md) | R0–R4 decisions, fault-injection recipes, reuse controls and remaining empirical questions |
@@ -92,11 +95,12 @@ The following describes inspected public sources, not a production audit:
 | --- | --- | --- |
 | Knowledge Contract Core, edition 1.1 | Nine logical groups, profile requirements, provenance and admission obligations | No universal full-contract wire format or deployed runtime is implied |
 | Arcanada Agent System, inspected source revision | A fused capability boundary and explicit task-readiness/authority checks | The shipped contract-bound task-run authority provider is unavailable at this revision |
+| Existing Agent System PR273 | A concrete strict-profile implementation with pinned native evidence | An unmerged candidate with unresolved source/policy acceptance and admission gates |
 | Knowledge Contract research studies | Finite controls and recorded limitations, including adverse results | They do not establish general agent-performance or monetary gains |
 | This repository | An updated reference design, a source-pinned inspector and component tests | No end-to-end ecosystem experiment or deployment was performed here |
 
 Sources and exact revisions: [S02](docs/EVIDENCE.md#s02),
-[S03](docs/EVIDENCE.md#s03). Component readiness should be updated only when new
+[S03](docs/EVIDENCE.md#s03), [S12](docs/EVIDENCE.md#s12). Component readiness should be updated only when new
 evidence supports the specific path being claimed.
 
 The historical seven-kind Variant A ontology is not silently replaced by the
@@ -149,7 +153,10 @@ These unit tests exercise the two local Python diagnostics and native-runner
 guard behavior. A separate
 [native harness](conformance/native_reader/README.md) builds and executes the
 pinned Rust core with its original lockfile, then compares retained synthetic
-inputs with the inspector. Neither command runs a live Arcanada task. No CI
+inputs with the inspector. The [candidate harness](conformance/pr273_candidate/README.md)
+and [task-identity harness](conformance/task_identity/README.md) exercise separately
+pinned component paths and retain their exact scope. None runs an accepted live
+Arcanada task. No CI
 runner or production service is provisioned by these changes.
 
 ## Contributing and licensing

@@ -6,12 +6,14 @@
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
 **Completed here:** the reference design, public-consumer review, hardened local
 diagnostics, and concrete research/acceptance procedures through R4.
-**Latest completed step:** R1.1a measures the pinned native consumer on 40
-retained raw synthetic vectors, alongside 12 passing upstream binding tests.
-It prepares the R1.2 agreement without replacing it.
-**Next implementation:** R1.2b/R1.2c, establish an owner-accepted producer/reader
-pair and enforce its projection/policy binding; R1.3 authority integration can
-proceed independently. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
+**Latest completed step:** the existing strict-reader PR273 passes 125 core
+and seven selected CLI tests; a separate three-case actual-CLI experiment
+reproduces the task-identity gap and verifies a small adoption patch.
+The [follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
+separates the shipped baseline, unmerged candidate and locally tested repair.
+**Next integration:** R1.2b/R1.2c, resolve the existing candidate's producer/reader
+agreement and upstream admission requirements; R1.3 authority integration and
+adoption of the tested task-identity guard can proceed independently. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
@@ -35,7 +37,7 @@ percentage of architectural completion.
 | Stage | Deliverable | Status | Acceptance evidence |
 | --- | --- | --- | --- |
 | R0 | Published reference architecture and progress tracker | ACCEPTED | Baseline commit, [review](docs/REVIEW-2026-12-01.md), [sources](docs/EVIDENCE.md), this tracker; document review |
-| R1 | One complete authorized read-only task through existing components | BLOCKED — public source review and consumer characterization are preparatory evidence | [2 December review](docs/progress/RESEARCH-2026-12-02.md) and [3 December native work](docs/progress/NATIVE-READER-2026-12-03.md); R1.2b/R1.3 remain open; integrated-runtime evidence is required |
+| R1 | One complete authorized read-only task through existing components | BLOCKED — source review and native component work are preparatory evidence | [Candidate and identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md); R1.2b/R1.3 remain open; integrated-runtime evidence is required |
 | R2 | Recovery and revocation for the same task path | PLANNED — test design complete | [Fault recipes](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes); actual restart, expiry, cancellation and stale-input observations remain required |
 | R3 | Bounded parallel work with demonstrated benefit | PLANNED — test design complete | [Concurrency recipes](docs/research/ROADMAP-CLOSURE.md#6-r25-and-r3-concurrency-recipes); actual ownership, reservations, dependencies and one-worker comparison |
 | R4 | Evaluated method reuse, adaptive execution and governed learning | PLANNED — decision procedure complete | [Reuse procedure](docs/research/ROADMAP-CLOSURE.md#7-r4-reuse-and-fallback-decision-procedure); comparative outcomes and adoption remain unmeasured |
@@ -93,22 +95,42 @@ task, authority provider or acceptance path.
 | --- | --- | --- | --- |
 | R1.2a | Concrete agreement design using existing representations | ACCEPTED as a design draft | [Proposal, public source map and acceptance vectors](docs/integration/producer-reader-agreement.md); document/source review, not accepted cross-component agreement |
 | R1.2b | Confirm producer/reader pair, canonicalizer, projection transformation and protected policy source | BLOCKED on accepted pair evidence; synthetic preflight verified | [Current diagnostic result](docs/progress/RESEARCH-2026-12-02.md), plus publishable producer-generated vectors, protected policy mapping and owner compatibility decision |
-| R1.2c | Implement the agreed binding in the owning components and pass native conformance | BLOCKED by R1.2b | Projection/policy mutations refused or transformed as agreed; native reader and producer evidence at exact revisions. [Consumer characterization](conformance/native_reader/README.md) is preparation, not this cross-component acceptance |
+| R1.2c | Integrate the agreed binding in the owning components and pass native conformance | BLOCKED by R1.2b and upstream admission; implementation candidate exists | [PR273](docs/integration/pr273-review.md) supplies a strict reader. Its native checks are bounded candidate evidence; actual producer/persisted-source/HTTP agreement and owner acceptance remain required |
+| R1.2c.1 | Review and execute the existing exact candidate before proposing another reader | ACCEPTED as bounded candidate assessment | [Native evidence](conformance/pr273_candidate/README.md): 125 core and seven CLI tests; original lockfile, strict positive/adverse controls, declared parity limits and separate 40-case legacy replay |
 
 The draft identifies a precise canonicalizer in a published KC diagnostic
 reader. It does not assume the actual producer uses that implementation or that
 its stored-record representation is identical to the HTTP response. R1.2 work
 is independent of R1.3's live authority dependency; neither can substitute for
-the other.
+the other. The earlier main-only inspection did not cover the already open
+PR273. It implements `body.tools.allow` for its named profile, not a universal
+KC policy location. Continue from that candidate and its published review holds.
+
+### R1.3 independent preparation
+
+| ID | Deliverable | Status | Evidence or prerequisite |
+| --- | --- | --- | --- |
+| R1.3a | Characterize task-row identity and retain a tested adoption guard | ACCEPTED as local repair evidence; upstream adoption remains open | [Actual CLI corpus and patch](conformance/task_identity/README.md): three controls before/after; a response for B when A was requested now refuses as `WORK_ITEM_IDENTITY_MISMATCH` before readiness in the locally patched build; no admitted task |
+| R1.3b | Integrate the authenticated task-run provider | BLOCKED on actual provider and owning composition | Subject/issuer/audience/lineage bindings, trusted verification and current-generation evidence; task identity, readiness and contract integrity remain separate checks |
+
+The unchanged full CLI also fails to build on its declared Rust 1.88 minimum
+in the measured Linux x86-64 environment;
+the locked dependency uses file-locking APIs unavailable there. Its successful
+Rust 1.89 build and the failed 1.88 attempt are both retained with the identity
+corpus. The owning component must align its minimum version, dependency lock and
+build verification before claiming that CLI compatibility.
 
 ### What the next work session needs
 
 The offline [candidate projection checker](scripts/check_candidate_projection.py)
 demonstrates byte/projection equivalence and disagreement on synthetic inputs.
-The [20 candidate tests](tests/test_candidate_projection.py) now run with the
-39 core-inspector tests: **59 component tests pass** in the recorded environment.
-These are authored regression tests with shared-session peer review, not
-independent owner acceptance. See the [2 December result](docs/progress/RESEARCH-2026-12-02.md).
+The [2 December result](docs/progress/RESEARCH-2026-12-02.md) recorded
+[20 candidate tests](tests/test_candidate_projection.py) and 39 core-inspector
+tests: 59 passing component tests. The current suite has **67 passing tests**,
+including four original native-runner guards and four new report/checkout guard
+regressions. These are authored regression tests with shared-session peer review,
+not independent owner acceptance. Keep this count separate from the native
+upstream suites and actual CLI observations in the latest result.
 
 The [native consumer harness](conformance/native_reader/README.md) runs a separate
 component check against the actual upstream Rust library. Its corpus preserves
@@ -117,7 +139,12 @@ native observations separate from the Python unit-test count and from an actual
 producer/reader conformance result. R1.2 must explicitly decide the accepted
 numeric domain and envelope shapes before claiming lossless interpretation.
 
-For R1.2b, retain a publishable producer source/build declaration and authorized
+For R1.2b, start with the [existing candidate and review holds](docs/integration/pr273-review.md).
+Its original tree is eight commits behind current main; local candidate tests
+do not test a reconciled integration with current main. Resolve the schema pin,
+source-to-policy eligibility, four declared parity differences and full-source
+validation/transport allocation through the owning components. Retain a
+publishable producer source/build declaration and authorized
 producer-generated records together with independently supplied expected digests.
 Confirm the protected policy derivation, full representation and projection
 mapping with the owning components. A locally emitted synthetic fixture is not
@@ -190,7 +217,7 @@ automatic spending commitment. Disputed external quantitative claims remain on H
 
 ## Continuing work
 
-1. Read the tracker and evidence for the current step; recheck source heads and prerequisites.
+1. Read the tracker and evidence for the current step; recheck source heads, relevant open proposals, review holds and prerequisites.
 2. Select the first READY substep or an independent part of an ACTIVE step.
 3. Implement and verify a bounded result; record commands, source revisions and limitations.
 4. Update only the status justified by that evidence, then publish against the expected branch head.

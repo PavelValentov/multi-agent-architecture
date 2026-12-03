@@ -1,0 +1,165 @@
+{
+  "authority_grant_supplied": false,
+  "build_environment": {
+    "CARGO_TARGET_DIR": "<BUILD_DIR>",
+    "RUSTC": "<RUSTC>",
+    "removed_overrides": []
+  },
+  "commands": [
+    {
+      "argv": [
+        "<RUSTC>",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "rustc-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 196,
+        "raw_sha256": "2775ffb86baebfb4c9959501cdd336fe315dd8e1229ffaede4f428f33862f10d",
+        "text": "rustc 1.88.0 (6b00bc388 2025-06-23)\nbinary: rustc\ncommit-hash: 6b00bc3880198600130e1cf62b8f8a93494488cc\ncommit-date: 2025-06-23\nhost: x86_64-unknown-linux-gnu\nrelease: 1.88.0\nLLVM version: 20.1.5\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "cargo-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 328,
+        "raw_sha256": "aea5e8b745685ad74c4eb6ee38514fe8168ed9a11824e70ea483c7a429902cc4",
+        "text": "cargo 1.88.0 (873a06493 2025-05-10)\nrelease: 1.88.0\ncommit-hash: 873a0649350c486caf67be772828a4f36bb4734c\ncommit-date: 2025-05-10\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.0 (sys:0.20.0 vendored)\nlibcurl: 8.12.1-DEV (sys:0.4.80+curl-8.12.1 vendored ssl:OpenSSL/3.4.1)\nssl: OpenSSL 3.4.1 11 Feb 2025\nos: Debian 13.0.0 [64-bit]\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>",
+        "build",
+        "--locked",
+        "-p",
+        "arcana-agent",
+        "--bin",
+        "arcana",
+        "--message-format=json"
+      ],
+      "compiler_errors": [
+        {
+          "code": "E0658",
+          "message": "use of unstable library feature `file_lock`",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustyline@18.0.1",
+          "rendered": "error[E0658]: use of unstable library feature `file_lock`\n   --> <CARGO_HOME>/registry/src/index.crates.io-1949cf8c6b5b557f/rustyline-18.0.1/src/history.rs:697:14\n    |\n697 |         file.lock()?;\n    |              ^^^^\n    |\n    = note: see issue #130994 <https://github.com/rust-lang/rust/issues/130994> for more information\n\n"
+        },
+        {
+          "code": "E0658",
+          "message": "use of unstable library feature `file_lock`",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustyline@18.0.1",
+          "rendered": "error[E0658]: use of unstable library feature `file_lock`\n   --> <CARGO_HOME>/registry/src/index.crates.io-1949cf8c6b5b557f/rustyline-18.0.1/src/history.rs:713:14\n    |\n713 |         file.lock()?;\n    |              ^^^^\n    |\n    = note: see issue #130994 <https://github.com/rust-lang/rust/issues/130994> for more information\n\n"
+        },
+        {
+          "code": "E0658",
+          "message": "use of unstable library feature `file_lock`",
+          "package_id": "registry+https://github.com/rust-lang/crates.io-index#rustyline@18.0.1",
+          "rendered": "error[E0658]: use of unstable library feature `file_lock`\n   --> <CARGO_HOME>/registry/src/index.crates.io-1949cf8c6b5b557f/rustyline-18.0.1/src/history.rs:752:14\n    |\n752 |         file.lock_shared()?;\n    |              ^^^^^^^^^^^\n    |\n    = note: see issue #130994 <https://github.com/rust-lang/rust/issues/130994> for more information\n\n"
+        }
+      ],
+      "exit_code": 101,
+      "label": "build-cli",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 224,
+        "raw_sha256": "8d30b2f74af12bfb6b4275c3db0e56a58fa8cfb820bcb3bbbb30f61e21c932d0",
+        "text": "   Compiling rustls-webpki v0.103.16\n   Compiling rustyline v18.0.1\n   Compiling rustls v0.23.46\nerror: could not compile `rustyline` (lib) due to 3 previous errors\nwarning: build failed, waiting for other jobs to finish...\n",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "raw_bytes": 241180,
+        "raw_sha256": "032eda8de713f2ce8fd7eb8c751d94f791c3db8a860818f834955b8c0c457431",
+        "retained": "selected Cargo artifacts below"
+      }
+    }
+  ],
+  "created_at_utc": "2026-12-03T19:48:20.079235+00:00",
+  "effects": "temporary fixture, state and work directories only",
+  "failure": "BUILD_OR_VERSION_COMMAND_FAILED",
+  "finished_at_utc": "2026-12-03T19:48:27.509983+00:00",
+  "inputs": {
+    "manifest_sha256": "ed0258032a688c3dc359c8be0f5b406f3f586ddf851c2e351373170225ede28e",
+    "responses": {
+      "fixtures/contract.json": {
+        "bytes": 151,
+        "raw_utf8": "{\"digest\":\"sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\",\"canonical_bytes\":\"x\",\"projection\":\"x\",\"tools\":{\"allow\":[\"read\"]}}\n",
+        "sha256": "0729318eb179be19e0aad64e58c02ccd017e3ddd10ad1ba7d1fe6a878da581d7"
+      },
+      "fixtures/readiness.json": {
+        "bytes": 78,
+        "raw_utf8": "{\"taskId\":\"synthetic-task-a\",\"ready\":true,\"dependencyCount\":0,\"blockedBy\":[]}\n",
+        "sha256": "3ce4863baf9e3d61622ca96bd3ee510cd9e448867db6475ab3ebfa38fa4ab0e2"
+      },
+      "fixtures/task-forbidden.json": {
+        "bytes": 38,
+        "raw_utf8": "{\"message\":\"synthetic access denied\"}\n",
+        "sha256": "b1ad00b91eccac5ada32d1eb097359309861f7dd3cc6e01300497a386a7090ae"
+      },
+      "fixtures/task-foreign.json": {
+        "bytes": 186,
+        "raw_utf8": "{\"id\":\"synthetic-task-b\",\"projectId\":\"synthetic-project\",\"title\":\"Synthetic identity fixture\",\"contractDigest\":\"sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\"}\n",
+        "sha256": "156d9140b11414a4daf90a173f1e42e45fe91049d31b9f0f6d954b60b69882fb"
+      },
+      "fixtures/task-matching.json": {
+        "bytes": 186,
+        "raw_utf8": "{\"id\":\"synthetic-task-a\",\"projectId\":\"synthetic-project\",\"title\":\"Synthetic identity fixture\",\"contractDigest\":\"sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\"}\n",
+        "sha256": "d042144cdb115f8d8fba9c958b8e8b6e37445d6e0596ee8b50a7688fa51ca55f"
+      }
+    },
+    "runner_sha256": "816d53cfe00cd03575a48d63e97e6b48075b35a04632cfb676e771d57e7c7542",
+    "source_files": {
+      "Cargo.lock": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+      "Cargo.toml": "dc0f2a2f03426a0e7fc8ba7d9bcafb43efcb248a4f921e52105e5450fc25db9f",
+      "crates/cli/Cargo.toml": "4e4ed05a2d1a528451aa45b08d66da052db9e43421770b1bd2222690bc0881d7",
+      "crates/cli/build.rs": "d55f7d48efc1f6a0833cb9da95e19d3d32840b767daee1dec39fbc74541b4e06",
+      "crates/cli/src/main.rs": "9da561a154173ca37b8489879d7c7a79cd5bdd6659ad879fc0d73eb2656099cb",
+      "crates/cli/src/work_item.rs": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853",
+      "crates/connectors/src/model_connector.rs": "9fed4072799afc06d5102d5f828a67d366fffeada754efd46f96bb4208959b97",
+      "crates/connectors/src/muneral.rs": "af9902e7cc9e796269dcdbb49bccb447322fbdf62cec9e08a98f3285790fc7f6",
+      "crates/core/src/contract_authority.rs": "64282f26222445871b112c85a14ba94f9c936c34bc782d2c1832feff20751d7e",
+      "rust-toolchain.toml": "8a7c4635d5100b3006ddc92cffe0a579f4c326b651d95d1fe956094675484716"
+    }
+  },
+  "model_call_counter": "not measured",
+  "production_service_calls": "not configured",
+  "scope": "actual CLI with synthetic loopback task responses; task identity characterization",
+  "source_after": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tracked_clean": true,
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+  },
+  "source_before": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tracked_clean": true,
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+  },
+  "source_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "status": "failed",
+  "version": 1
+}

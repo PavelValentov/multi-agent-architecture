@@ -84,6 +84,11 @@ status, reuse and invalidation specifications support the
 [research decisions and acceptance recipes](research/ROADMAP-CLOSURE.md).
 Those recipes are reference-design preparation, not completed experiments.
 
+**3 December freshness check:** the public default-branch head is still the
+same revision. The [existing Agent System candidate](integration/pr273-review.md)
+adds evidence about one proposed named reader; it does not change this Core
+specification or establish a universal contract representation.
+
 ## S03
 
 **Source:** [Arcanada Agent System](https://github.com/Arcanada-one/arcana-agent-system/tree/6df7a605e608c68e031e5d11323b29e70058c4bf).
@@ -102,8 +107,8 @@ refusal when the shipped task-run authority provider is unavailable. The optiona
 top-level tool list has a documented legacy fallback, which needs explicit
 profile treatment rather than being adopted as a universal default.
 
-**Limits:** the initial source inspection did not rerun runtime tests; the dated
-3 December follow-up below executes only the native core consumer scope.
+**Limits:** the initial source inspection did not rerun runtime tests. The dated
+3 December follow-ups below distinguish core execution from synthetic CLI checks.
 No production deployment was verified. Synthetic authority checks do not supply live grants or
 an effect-time revocation fence. The contract-bound task path's refusal says
 nothing by itself about unrelated commands.
@@ -132,6 +137,25 @@ and eight parser refusals, all matching the recorded expectations. The
 features, exact inputs and observed numeric/JSON-domain differences. This is
 consumer component evidence, not full CLI execution, accepted producer/reader
 conformance, current authority or an integrated task.
+
+**3 December CLI follow-up:** the actual unchanged `arcana run --work-item`
+binary was built under Rust/Cargo 1.89.0. The [three synthetic HTTP cases](../conformance/task_identity/README.md)
+show that a successful response with a different task `id` reaches readiness
+for the requested task and then `CONTRACT_AUTHORITY_UNAVAILABLE`, just like
+the matching control. HTTP 403 instead refuses as `WORK_ITEM_UNREADABLE`
+before readiness. The report preserves the adverse identity observation;
+all cases refused and no accepted task or receipt was produced.
+
+The [separate Rust 1.88 build failure](../conformance/task_identity/build-failure-rust-1.88-2026-12-03.json)
+records three `E0658` errors from locked `rustyline 18.0.1` file-locking calls.
+The upstream workspace declares Rust 1.88. This is a measured full-CLI minimum
+version discrepancy; it does not invalidate the earlier core-only success.
+The [locally patched CLI result](../conformance/task_identity/results-guard-2026-12-03.json)
+uses the same three controls. The foreign row now refuses as
+`WORK_ITEM_IDENTITY_MISMATCH` before readiness; matching and HTTP 403 controls
+keep their prior outcomes. The [follow-up](progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
+records the exact six-line adoption patch, rebuilt binary and guarded restoration.
+No upstream release or authority integration is claimed.
 
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),
@@ -239,6 +263,41 @@ LLM judge or mandate a particular sample size.
 **Limits:** the cited flow covers HTTP transports; it is not the same flow for
 stdio and is not a complete task-level authority model. Tool discovery, valid
 credentials and semantic task authorization remain different questions.
+
+## S12
+
+**Source:** [Agent System PR273](https://github.com/Arcanada-one/arcana-agent-system/pull/273),
+[exact candidate](https://github.com/Arcanada-one/arcana-agent-system/tree/00778eb61f896c4c93b0636eb34f3998e5a599d3).
+**Revision:** `00778eb61f896c4c93b0636eb34f3998e5a599d3`.
+**Status:** observed public candidate and review records; native component checks
+executed with the original lockfile. **Checked:** 2026-12-03.
+
+**Supports:** an existing `arcanada-kc2-tools/v1` reader binds projection and
+`body.tools.allow` to checked canonical content, protects profile routing,
+checks pinned schema bytes and explicitly refuses unsupported integers. The
+[native result](../conformance/pr273_candidate/README.md) records **125 passing
+core tests and seven passing CLI tests**. The separate 40-input legacy replay
+has 27 changed observations and 13 unchanged ones; every changed case now
+refuses at `CONTRACT_POLICY_UNBOUND`. These are exact-build observations,
+not proof that every legacy mutation reached its intended strict check.
+
+The strict corpus comparison has 113 paired entries: 109 equal outcomes and
+four named differences. Six further entries have no applicable producer result;
+one pin case is handled separately. The 29 canonical files produce seven
+acceptances, nine canonical refusals, nine capability refusals and four
+explicit whole-object exclusions. Counts describe the retained test's domain,
+not complete producer/reader parity.
+
+**Limits:** the producer was not independently run; retained producer outcomes
+remain attributed upstream synthetic evidence. The compiled normative pin is
+unmerged; a nonempty source-revision list does not prove semantic source
+eligibility. The candidate is eight commits behind current main and the PR was
+open/unmerged with a merge conflict reported at review. Its graph receipt is
+`paused_safe` with 33 `not_measured` entries and no exemptions. That stored
+receipt was read and counted, not rerun. Live source-route tests, a real task-run
+authority provider and an accepted task remain unmeasured. The
+[source and review assessment](integration/pr273-review.md) records exact
+ancestry, receipt scope, comparison differences and owning-component actions.
 
 ## Updating a claim
 

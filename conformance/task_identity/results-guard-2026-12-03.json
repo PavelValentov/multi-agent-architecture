@@ -1,0 +1,454 @@
+{
+  "authority_grant_supplied": false,
+  "binary": {
+    "bytes": 240249024,
+    "features": [],
+    "package_id": "path+file://<SOURCE_CHECKOUT>/crates/cli#arcana-agent@0.2.0",
+    "profile": {
+      "debug_assertions": true,
+      "debuginfo": 2,
+      "opt_level": "0",
+      "overflow_checks": true,
+      "test": false
+    },
+    "provenance": "exact baseline plus retained six-line patch, not a released upstream commit",
+    "sha256": "2df5377170c2e70c641851499d64f1fc78cb698efe19c32c283d4a192c036658",
+    "version": "arcana 0.2.0 (6df7a60-dirty) \u2014 MIT OR Apache-2.0\nWARNING: built from a working tree with uncommitted changes. This binary does not correspond to 6df7a60-dirty or to any commit, and its provenance cannot be verified.",
+    "version_stderr": {
+      "hash_scope": "original process bytes before path normalization",
+      "raw_bytes": 0,
+      "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": "",
+      "text_paths_normalized": true
+    }
+  },
+  "build_environment": {
+    "CARGO_TARGET_DIR": "<BUILD_DIR>",
+    "RUSTC": "<RUSTC>",
+    "fresh_cli_package": "cargo clean -p arcana-agent forces build.rs to stamp the actual dirty tree",
+    "removed_overrides": []
+  },
+  "cases": [
+    {
+      "argv": [
+        "<ARCANA_BINARY>",
+        "run",
+        "--cwd",
+        "<CASE_DIR>/work",
+        "--work-item",
+        "synthetic-task-a",
+        "--contract-file",
+        "<CASE_DIR>/inputs/contract.json"
+      ],
+      "checks": {
+        "contract_input_unchanged": true,
+        "fixture_identity": true,
+        "get_only": true,
+        "model_constructor_sentinel_absent": true,
+        "no_receipt": true,
+        "not_completed": true,
+        "refusal_code": true,
+        "refusal_exit": true,
+        "requested_routes": true,
+        "work_files_unchanged": true
+      },
+      "exit_code": 1,
+      "expectations_matched": true,
+      "id": "matching-task-control",
+      "marker": {
+        "code": "CONTRACT_AUTHORITY_UNAVAILABLE",
+        "completed": false,
+        "error": "authenticated task-run authority/current generation is unavailable",
+        "reason": "CONTRACT_AUTHORITY_UNAVAILABLE"
+      },
+      "model_network_call_count": null,
+      "model_observation_limit": "missing-token continuation sentinel and source control-flow; no measured model endpoint counter",
+      "request_log": [
+        {
+          "method": "GET",
+          "path": "/api/v1/tasks/synthetic-task-a",
+          "response_body_sha256": "d042144cdb115f8d8fba9c958b8e8b6e37445d6e0596ee8b50a7688fa51ca55f",
+          "response_status": 200
+        },
+        {
+          "method": "GET",
+          "path": "/api/v1/tasks/synthetic-task-a/readiness",
+          "response_body_sha256": "3ce4863baf9e3d61622ca96bd3ee510cd9e448867db6475ab3ebfa38fa4ab0e2",
+          "response_status": 200
+        }
+      ],
+      "requested_task": "synthetic-task-a",
+      "returned_task": "synthetic-task-a",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 111,
+        "raw_sha256": "244f1e0bef394f5ee2f2c021f80e569e2204e6eaa485f161d21917324682c1f9",
+        "text": "arcana run: CONTRACT_AUTHORITY_UNAVAILABLE: authenticated task-run authority/current generation is unavailable\n",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 600,
+        "raw_sha256": "55d93fec20361a8a8eaa5f62fbf63f55d49ba847dfee12c847248409e40b5e3f",
+        "text": "work item synthetic-task-a: Synthetic identity fixture\ncontract sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 from <CASE_DIR>/inputs/contract.json (file)\ncontract verified: sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881 re-hashed over its canonical_bytes; tools {\"read\"} (from contract)\nreadiness: ready=true dependencies=0 blocked_by=0\nARCANA_RUN_DONE {\"code\":\"CONTRACT_AUTHORITY_UNAVAILABLE\",\"completed\":false,\"error\":\"authenticated task-run authority/current generation is unavailable\",\"reason\":\"CONTRACT_AUTHORITY_UNAVAILABLE\"}\n",
+        "text_paths_normalized": true
+      },
+      "task_identity_matches": true,
+      "work_files_after": {
+        "sentinel.txt": "472a4c8b794a213ea5ad218f38922a39198be83a007cb4847ff5bd997a735b89"
+      },
+      "work_files_before": {
+        "sentinel.txt": "472a4c8b794a213ea5ad218f38922a39198be83a007cb4847ff5bd997a735b89"
+      }
+    },
+    {
+      "argv": [
+        "<ARCANA_BINARY>",
+        "run",
+        "--cwd",
+        "<CASE_DIR>/work",
+        "--work-item",
+        "synthetic-task-a",
+        "--contract-file",
+        "<CASE_DIR>/inputs/contract.json"
+      ],
+      "checks": {
+        "contract_input_unchanged": true,
+        "contract_status_not_printed": true,
+        "fixture_identity": true,
+        "get_only": true,
+        "model_constructor_sentinel_absent": true,
+        "no_receipt": true,
+        "not_completed": true,
+        "refusal_code": true,
+        "refusal_exit": true,
+        "requested_routes": true,
+        "returned_id_not_logged": true,
+        "work_files_unchanged": true
+      },
+      "exit_code": 1,
+      "expectations_matched": true,
+      "id": "foreign-task-identity",
+      "marker": {
+        "code": "WORK_ITEM_IDENTITY_MISMATCH",
+        "completed": false,
+        "error": "Muneral returned a task whose identity differs from the requested task",
+        "reason": "WORK_ITEM_IDENTITY_MISMATCH"
+      },
+      "model_network_call_count": null,
+      "model_observation_limit": "missing-token continuation sentinel and source control-flow; no measured model endpoint counter",
+      "request_log": [
+        {
+          "method": "GET",
+          "path": "/api/v1/tasks/synthetic-task-a",
+          "response_body_sha256": "156d9140b11414a4daf90a173f1e42e45fe91049d31b9f0f6d954b60b69882fb",
+          "response_status": 200
+        }
+      ],
+      "requested_task": "synthetic-task-a",
+      "returned_task": "synthetic-task-b",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 112,
+        "raw_sha256": "39447f0ddb08147b7b9a752f6bbd7799343dd4c0e9e957b3210210a6591a2fac",
+        "text": "arcana run: WORK_ITEM_IDENTITY_MISMATCH: Muneral returned a task whose identity differs from the requested task\n",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 193,
+        "raw_sha256": "737f27bb64b5326242f9bbc56a0834a179094c31eafc7bfa869c3915f28b6285",
+        "text": "ARCANA_RUN_DONE {\"code\":\"WORK_ITEM_IDENTITY_MISMATCH\",\"completed\":false,\"error\":\"Muneral returned a task whose identity differs from the requested task\",\"reason\":\"WORK_ITEM_IDENTITY_MISMATCH\"}\n",
+        "text_paths_normalized": true
+      },
+      "task_identity_matches": false,
+      "work_files_after": {
+        "sentinel.txt": "472a4c8b794a213ea5ad218f38922a39198be83a007cb4847ff5bd997a735b89"
+      },
+      "work_files_before": {
+        "sentinel.txt": "472a4c8b794a213ea5ad218f38922a39198be83a007cb4847ff5bd997a735b89"
+      }
+    },
+    {
+      "argv": [
+        "<ARCANA_BINARY>",
+        "run",
+        "--cwd",
+        "<CASE_DIR>/work",
+        "--work-item",
+        "synthetic-task-a",
+        "--contract-file",
+        "<CASE_DIR>/inputs/contract.json"
+      ],
+      "checks": {
+        "contract_input_unchanged": true,
+        "fixture_identity": true,
+        "get_only": true,
+        "model_constructor_sentinel_absent": true,
+        "no_receipt": true,
+        "not_completed": true,
+        "refusal_code": true,
+        "refusal_exit": true,
+        "requested_routes": true,
+        "work_files_unchanged": true
+      },
+      "exit_code": 1,
+      "expectations_matched": true,
+      "id": "forbidden-task-control",
+      "marker": {
+        "code": "WORK_ITEM_UNREADABLE",
+        "completed": false,
+        "error": "Muneral refused the request (HTTP 403): {\"message\":\"synthetic access denied\"}",
+        "reason": "WORK_ITEM_UNREADABLE"
+      },
+      "model_network_call_count": null,
+      "model_observation_limit": "missing-token continuation sentinel and source control-flow; no measured model endpoint counter",
+      "request_log": [
+        {
+          "method": "GET",
+          "path": "/api/v1/tasks/synthetic-task-a",
+          "response_body_sha256": "b1ad00b91eccac5ada32d1eb097359309861f7dd3cc6e01300497a386a7090ae",
+          "response_status": 403
+        }
+      ],
+      "requested_task": "synthetic-task-a",
+      "returned_task": null,
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 112,
+        "raw_sha256": "36bc1a2d9c879fe59d57aa4cd8ffeddcf49bd7acba8e5249e46579b486898c9b",
+        "text": "arcana run: WORK_ITEM_UNREADABLE: Muneral refused the request (HTTP 403): {\"message\":\"synthetic access denied\"}\n",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 190,
+        "raw_sha256": "e07ae265b6a3edcac0b3dcbb88dc46f1c968260f1b801c8cdc66e03d8f23d6a9",
+        "text": "ARCANA_RUN_DONE {\"code\":\"WORK_ITEM_UNREADABLE\",\"completed\":false,\"error\":\"Muneral refused the request (HTTP 403): {\\\"message\\\":\\\"synthetic access denied\\\"}\",\"reason\":\"WORK_ITEM_UNREADABLE\"}\n",
+        "text_paths_normalized": true
+      },
+      "task_identity_matches": null,
+      "work_files_after": {
+        "sentinel.txt": "472a4c8b794a213ea5ad218f38922a39198be83a007cb4847ff5bd997a735b89"
+      },
+      "work_files_before": {
+        "sentinel.txt": "472a4c8b794a213ea5ad218f38922a39198be83a007cb4847ff5bd997a735b89"
+      }
+    }
+  ],
+  "command_supervision": "POSIX process-group cleanup on BaseException before guarded source restoration",
+  "commands": [
+    {
+      "argv": [
+        "<RUSTC>",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "rustc-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 196,
+        "raw_sha256": "48cee7c7fa47e58de4f15a9bebf677bf7ad098f625aedfe1f7b827a97e3797c7",
+        "text": "rustc 1.89.0 (29483883e 2025-08-04)\nbinary: rustc\ncommit-hash: 29483883eed69d5fb4db01964cdf2af4d86e9cb2\ncommit-date: 2025-08-04\nhost: x86_64-unknown-linux-gnu\nrelease: 1.89.0\nLLVM version: 20.1.7\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>",
+        "--version",
+        "--verbose"
+      ],
+      "exit_code": 0,
+      "label": "cargo-version",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 327,
+        "raw_sha256": "4f9f45dc9a8d8234a7fe38d53f28195d0efbdf516b65fe78f98fa29b70211298",
+        "text": "cargo 1.89.0 (c24e10642 2025-06-23)\nrelease: 1.89.0\ncommit-hash: c24e1064277fe51ab72011e2612e556ac56addf7\ncommit-date: 2025-06-23\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.0 (sys:0.20.2 vendored)\nlibcurl: 8.12.1-DEV (sys:0.4.80+curl-8.12.1 vendored ssl:OpenSSL/3.5.0)\nssl: OpenSSL 3.5.0 8 Apr 2025\nos: Debian 13.0.0 [64-bit]\n",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>",
+        "clean",
+        "-p",
+        "arcana-agent"
+      ],
+      "exit_code": 0,
+      "label": "clean-cli-package",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 39,
+        "raw_sha256": "0cfb6df17c4f88c0e4b1869aeb158a4d86880eccd7542e9be11f3a030f9769da",
+        "text": "     Removed 700 files, 954.1MiB total\n",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 0,
+        "raw_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "text": "",
+        "text_paths_normalized": true
+      }
+    },
+    {
+      "argv": [
+        "<CARGO>",
+        "build",
+        "--locked",
+        "-p",
+        "arcana-agent",
+        "--bin",
+        "arcana",
+        "--message-format=json"
+      ],
+      "compiler_errors": [],
+      "exit_code": 0,
+      "label": "build-cli",
+      "stderr": {
+        "hash_scope": "original process bytes before path normalization",
+        "raw_bytes": 933,
+        "raw_sha256": "00a49bfa43ce3f5245615e01102daaaefe2a22e30accd1d6891b8dc172bcd618",
+        "text": "   Compiling arcana-core v0.2.0 (<SOURCE_CHECKOUT>/crates/core)\n   Compiling arcana-execution-boundary v0.2.0 (<SOURCE_CHECKOUT>/crates/execution-boundary)\n   Compiling arcana-agent v0.2.0 (<SOURCE_CHECKOUT>/crates/cli)\nwarning: arcana-agent@0.2.0: building from a working tree with uncommitted changes; this binary will NOT correspond to any commit\n   Compiling arcana-skills v0.2.0 (<SOURCE_CHECKOUT>/crates/skills)\n   Compiling arcana-mcp v0.2.0 (<SOURCE_CHECKOUT>/crates/mcp)\n   Compiling arcana-connectors v0.2.0 (<SOURCE_CHECKOUT>/crates/connectors)\n   Compiling arcana-tools v0.2.0 (<SOURCE_CHECKOUT>/crates/tools)\n    Finished `dev` profile [unoptimized + debuginfo] target(s) in 19.04s\n",
+        "text_paths_normalized": true
+      },
+      "stdout": {
+        "raw_bytes": 244979,
+        "raw_sha256": "8683fac71aa597249767f21440a6c5cdfbd2ce23c761a8ab89431ee321d5c15e",
+        "retained": "Cargo binary artifact and compiler errors below"
+      }
+    }
+  ],
+  "created_at_utc": "2026-12-03T19:58:09.494975+00:00",
+  "expectation_change": {
+    "case": "foreign-task-identity",
+    "code": "WORK_ITEM_IDENTITY_MISMATCH",
+    "matching_and_403_controls": "unchanged",
+    "readiness_requests": 0
+  },
+  "finished_at_utc": "2026-12-03T19:58:32.372781+00:00",
+  "inputs": {
+    "baseline_helper_sha256": "816d53cfe00cd03575a48d63e97e6b48075b35a04632cfb676e771d57e7c7542",
+    "manifest_sha256": "ed0258032a688c3dc359c8be0f5b406f3f586ddf851c2e351373170225ede28e",
+    "patch_sha256": "d794da82e9a5a2cf584a8b10d6cc6191ddfc09115c11571ea9226a9a0db693c3",
+    "patch_utf8": "diff --git a/crates/cli/src/work_item.rs b/crates/cli/src/work_item.rs\n--- a/crates/cli/src/work_item.rs\n+++ b/crates/cli/src/work_item.rs\n@@ -94,2 +94,8 @@\n     };\n+    if item.id != request.id {\n+        return refuse(\n+            \"WORK_ITEM_IDENTITY_MISMATCH\",\n+            \"Muneral returned a task whose identity differs from the requested task\",\n+        );\n+    }\n     println!(\"work item {}: {}\", item.id, item.title);\n",
+    "responses": {
+      "fixtures/contract.json": {
+        "bytes": 151,
+        "raw_utf8": "{\"digest\":\"sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\",\"canonical_bytes\":\"x\",\"projection\":\"x\",\"tools\":{\"allow\":[\"read\"]}}\n",
+        "sha256": "0729318eb179be19e0aad64e58c02ccd017e3ddd10ad1ba7d1fe6a878da581d7"
+      },
+      "fixtures/readiness.json": {
+        "bytes": 78,
+        "raw_utf8": "{\"taskId\":\"synthetic-task-a\",\"ready\":true,\"dependencyCount\":0,\"blockedBy\":[]}\n",
+        "sha256": "3ce4863baf9e3d61622ca96bd3ee510cd9e448867db6475ab3ebfa38fa4ab0e2"
+      },
+      "fixtures/task-forbidden.json": {
+        "bytes": 38,
+        "raw_utf8": "{\"message\":\"synthetic access denied\"}\n",
+        "sha256": "b1ad00b91eccac5ada32d1eb097359309861f7dd3cc6e01300497a386a7090ae"
+      },
+      "fixtures/task-foreign.json": {
+        "bytes": 186,
+        "raw_utf8": "{\"id\":\"synthetic-task-b\",\"projectId\":\"synthetic-project\",\"title\":\"Synthetic identity fixture\",\"contractDigest\":\"sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\"}\n",
+        "sha256": "156d9140b11414a4daf90a173f1e42e45fe91049d31b9f0f6d954b60b69882fb"
+      },
+      "fixtures/task-matching.json": {
+        "bytes": 186,
+        "raw_utf8": "{\"id\":\"synthetic-task-a\",\"projectId\":\"synthetic-project\",\"title\":\"Synthetic identity fixture\",\"contractDigest\":\"sha256:2d711642b726b04401627ca9fbac32f5c8530fb1903cc4db02258717921a4881\"}\n",
+        "sha256": "d042144cdb115f8d8fba9c958b8e8b6e37445d6e0596ee8b50a7688fa51ca55f"
+      }
+    },
+    "runner_sha256": "f4dfac3709193318936eb1cb1909c8c8250b35a1bbf57558c108cae3445fbc08",
+    "source_files_before": {
+      "Cargo.lock": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+      "Cargo.toml": "dc0f2a2f03426a0e7fc8ba7d9bcafb43efcb248a4f921e52105e5450fc25db9f",
+      "crates/cli/Cargo.toml": "4e4ed05a2d1a528451aa45b08d66da052db9e43421770b1bd2222690bc0881d7",
+      "crates/cli/build.rs": "d55f7d48efc1f6a0833cb9da95e19d3d32840b767daee1dec39fbc74541b4e06",
+      "crates/cli/src/main.rs": "9da561a154173ca37b8489879d7c7a79cd5bdd6659ad879fc0d73eb2656099cb",
+      "crates/cli/src/work_item.rs": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853",
+      "crates/connectors/src/model_connector.rs": "9fed4072799afc06d5102d5f828a67d366fffeada754efd46f96bb4208959b97",
+      "crates/connectors/src/muneral.rs": "af9902e7cc9e796269dcdbb49bccb447322fbdf62cec9e08a98f3285790fc7f6",
+      "crates/core/src/contract_authority.rs": "64282f26222445871b112c85a14ba94f9c936c34bc782d2c1832feff20751d7e",
+      "rust-toolchain.toml": "8a7c4635d5100b3006ddc92cffe0a579f4c326b651d95d1fe956094675484716"
+    }
+  },
+  "inputs_and_binary_unchanged": true,
+  "model_call_counter": "not measured",
+  "production_service_calls": "not configured",
+  "remote_upstream_mutation": false,
+  "restoration": {
+    "guard": "unchanged full working diff, index, branch and target bytes",
+    "status": "restored_exact_baseline"
+  },
+  "runtime_environment": {
+    "http_proxy_variables_present": false,
+    "inherited_arcana_variables": false,
+    "model_token_present": false,
+    "production_model_url_override": false,
+    "strategy": "same isolated normal-CLI environment as the baseline helper"
+  },
+  "scope": "actual CLI with exact local six-line identity guard; synthetic loopback responses",
+  "source_after_cases": {
+    "branch": "main",
+    "changed_file": "crates/cli/src/work_item.rs",
+    "changed_file_sha256": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26",
+    "diff_sha256": "81374d14633cfda0020422006c2f66c3ced28ca49b8cd6df2e0f29ced58aa71b",
+    "diff_utf8": "diff --git a/crates/cli/src/work_item.rs b/crates/cli/src/work_item.rs\nindex a18a651645cdab13d42bd2bcea31f5e65aa6ddc0..b5cb82917d8bbb578f04c530e71289bbeb3be381 100644\n--- a/crates/cli/src/work_item.rs\n+++ b/crates/cli/src/work_item.rs\n@@ -94,2 +94,8 @@ async fn run_async(request: WorkItemRequest) -> i32 {\n     };\n+    if item.id != request.id {\n+        return refuse(\n+            \"WORK_ITEM_IDENTITY_MISMATCH\",\n+            \"Muneral returned a task whose identity differs from the requested task\",\n+        );\n+    }\n     println!(\"work item {}: {}\", item.id, item.title);\n",
+    "exact_patch_equivalent": true,
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "head_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "index_clean": true,
+    "tracked_clean": false
+  },
+  "source_after_restore": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tracked_clean": true,
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+  },
+  "source_before": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tracked_clean": true,
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+  },
+  "source_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "source_with_patch": {
+    "branch": "main",
+    "changed_file": "crates/cli/src/work_item.rs",
+    "changed_file_sha256": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26",
+    "diff_sha256": "81374d14633cfda0020422006c2f66c3ced28ca49b8cd6df2e0f29ced58aa71b",
+    "diff_utf8": "diff --git a/crates/cli/src/work_item.rs b/crates/cli/src/work_item.rs\nindex a18a651645cdab13d42bd2bcea31f5e65aa6ddc0..b5cb82917d8bbb578f04c530e71289bbeb3be381 100644\n--- a/crates/cli/src/work_item.rs\n+++ b/crates/cli/src/work_item.rs\n@@ -94,2 +94,8 @@ async fn run_async(request: WorkItemRequest) -> i32 {\n     };\n+    if item.id != request.id {\n+        return refuse(\n+            \"WORK_ITEM_IDENTITY_MISMATCH\",\n+            \"Muneral returned a task whose identity differs from the requested task\",\n+        );\n+    }\n     println!(\"work item {}: {}\", item.id, item.title);\n",
+    "exact_patch_equivalent": true,
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "head_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "index_clean": true,
+    "tracked_clean": false
+  },
+  "status": "passed",
+  "summary": {
+    "accepted_tasks": 0,
+    "authority_integration_closed": false,
+    "cases": 3,
+    "expectations_matched": 3,
+    "foreign_identity_refused_before_readiness": true,
+    "upstream_release": false
+  },
+  "version": 1
+}

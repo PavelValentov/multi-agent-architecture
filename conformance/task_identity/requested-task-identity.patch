@@ -1,0 +1,12 @@
+diff --git a/crates/cli/src/work_item.rs b/crates/cli/src/work_item.rs
+--- a/crates/cli/src/work_item.rs
++++ b/crates/cli/src/work_item.rs
+@@ -94,2 +94,8 @@
+     };
++    if item.id != request.id {
++        return refuse(
++            "WORK_ITEM_IDENTITY_MISMATCH",
++            "Muneral returned a task whose identity differs from the requested task",
++        );
++    }
+     println!("work item {}: {}", item.id, item.title);

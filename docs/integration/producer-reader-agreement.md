@@ -18,8 +18,9 @@ cannot repair an ambiguous or unbound interpretation of contract content.
 | Source | Established here | Limit |
 | --- | --- | --- |
 | Agent System `6df7a605e608c68e031e5d11323b29e70058c4bf` | Consumer types, byte-selection order, independent projection/tool extraction and response-shaped mock tests | This public evidence set supplies no accepted producer agreement or current deployment observation |
+| Existing PR273 `00778eb61f896c4c93b0636eb34f3998e5a599d3` | Strict-profile binding, protected `body.tools.allow`, pinned schemas, native tests and producer-attributed synthetic corpora | Unmerged candidate; local capability and recorded producer outcomes are not cross-component acceptance |
 | Knowledge Contract `54c0a2279304f9f388aab80b309ee5df1162b330` | A diagnostic reader's precise canonical-half checks and synthetic stored-record fixtures | These do not establish a producer release or accepted task-response agreement |
-| This document | A proposed binding and acceptance procedure | No owner acceptance, native conformance result or composed integration result |
+| This document | A proposed binding and acceptance procedure that now incorporates the existing candidate | No owner acceptance or composed integration result |
 
 The relevant public sources are the consumer's
 [`ContractDocument` and `verify`](https://github.com/Arcanada-one/arcana-agent-system/blob/6df7a605e608c68e031e5d11323b29e70058c4bf/crates/core/src/contract.rs),
@@ -29,9 +30,16 @@ The connector test uses a mock HTTP server. Its name does not make it a live
 producer observation. The wider source inventory is in
 [S02](../EVIDENCE.md#s02) and [S03](../EVIDENCE.md#s03).
 
+The [PR273 review](pr273-review.md) corrects the earlier main-only scope. The
+candidate already implements many of the reader requirements below. Its
+[native replay](../../conformance/pr273_candidate/README.md) is an assessment of
+that exact implementation; it does not make this draft an accepted agreement.
+Use the existing candidate, its source pins and review holds as the next
+integration work package.
+
 ## 2. Keep the two existing representations distinct
 
-The consumer describes an HTTP response addressed by digest. The diagnostic
+The main-branch consumer describes an HTTP response addressed by digest. The diagnostic
 checker describes a stored record. Their relationship is a required agreement,
 not an established identity between two schemas.
 
@@ -52,6 +60,13 @@ constructs synthetic examples. Its
 explicitly separates them from native observations and identifies the
 digest-named stored metadata as mutable. A sampled matching hash is not an
 immutable admission event.
+
+PR273 adds a third explicitly named interpretation: `arcanada-kc2-tools/v1`
+with its own schemas and projection/policy binding. Its supported body/manifest
+transport and the validation of an original whole-source object are distinct
+boundaries. [The candidate review](pr273-review.md#5-full-source-validation-and-the-two-half-transport)
+records where the candidate and its tests do and do not receive that original
+object. The agreement must name the layer that owns each check.
 
 ## 3. Canonicalization candidate from existing public code
 
@@ -85,10 +100,16 @@ inspector. The agreement must specify a lossless numeric domain and allowed
 envelope shapes; passing the two implementations' byte checks is insufficient
 to establish identical interpretation.
 
+The candidate explicitly narrows its integer domain to `[i64::MIN, u64::MAX]`
+and refuses integers outside that range as `CONTRACT_READER_UNSUPPORTED`. Its own native
+fixtures are the relevant candidate evidence; the earlier legacy examples
+must not be used as if they measured an accepted strict-profile contract.
+
 ## 4. Proposed binding rules
 
-The following requirements are **proposals for the agreed path**, not statements
-of current upstream behavior.
+The following requirements are **proposals for the agreed path**. Some already
+have an implementation in PR273; owner acceptance, integration with current main
+and the composed source path remain separate work.
 
 ### Identity and byte route
 
@@ -103,14 +124,16 @@ than falling back to a weaker representation. Existing text-preimage compatibili
 paths remain a separate, explicitly scoped decision. Validate the agreed rule
 and length metadata where supplied; neither substitutes for hashing the bytes.
 
-The owner agreement may instead select a different named native representation.
+The owner agreement may select a different named native representation.
 The hashed body/manifest concatenation and a full serialized contract need not
-be the same bytes or contain the same fields. If the selected profile requires
-the original full object, retain and validate that object under its pinned
-reader; do not manufacture missing root fields, profile markers or issuance
-evidence by rebuilding it from the two halves. Record the full-object validation
-and the digest-preimage validation as distinct checks. This is a representation
-requirement, not a declaration that a particular producer format is supported.
+be the same bytes or contain the same fields. The published upstream review
+already recognizes a body-plus-manifest transport. If the selected mapping
+requires original full-object validation, retain evidence from the upstream
+layer that receives that object, and separately verify the delivered halves in
+the reader. Reconstructed root constants cannot prove that omitted original
+root fields were validated. Conversely, the agreed transport is not defective
+merely because those checks belong upstream. Record the allocation, exact byte
+spans and adverse cases across both boundaries.
 
 ### Projection binding
 
@@ -129,10 +152,14 @@ and mandatory relationships may not disappear as an undocumented transformation.
 
 ### Policy binding
 
-Producer and reader owners must identify the actual protected source of tool
-policy and its mapping to reader capabilities. This draft does **not** assume
-that source is `body.tools`: the inspected public evidence has not established
-that meaning or location.
+Producer and reader owners must confirm the protected source of tool policy
+and its mapping to reader capabilities. PR273 implements `body.tools.allow`
+for `arcanada-kc2-tools/v1`; that source-backed candidate mapping replaces the
+earlier uncertainty about whether an implementation exists. It is not adopted
+as a universal Knowledge Contract field or an accepted producer policy rule.
+The candidate's refusal of nonempty policy with an empty revision list supplies
+a useful local condition. A nonempty list alone does not establish revision
+eligibility or explain how those sources justify the effective tool policy.
 
 Derive effective policy from verified content under the agreed mapping. If the
 response also carries a top-level tool list, treat it as a projection to verify
@@ -183,15 +210,17 @@ mutations that reach the intended check instead of failing an unrelated parser.
 | --- | --- | --- |
 | Source-backed draft | Exact consumer behavior and relevant diagnostic rules identified | Documented here |
 | Consumer characterization | Pinned actual consumer executes retained synthetic raw inputs with recorded parser, verification and accessor observations | [R1.1a component result](../progress/NATIVE-READER-2026-12-03.md); preparation only |
+| Existing candidate review | Exact proposed reader and original lockfile; execute its native cases and retain declared disagreements and exclusions | [PR273 source review](pr273-review.md) and [component run](../../conformance/pr273_candidate/README.md); no upstream release implied |
 | Owner agreement | Producer revision, actual canonicalizer, policy source, transformations and compatibility decisions confirmed by the responsible owners | Open |
-| Native conformance | Actual producer and native consumer process the same retained vectors, including adverse cases | Not established by this draft |
+| Native conformance | Actual producer and native consumer process the same retained vectors, including adverse cases | Candidate tests compare stored producer outcomes; independent exact-producer replay and accepted agreement remain open |
 | Integrated delivery | A particular task receives the agreed bytes/projection with traceable reader evidence | Not established by this draft |
 | Authorized accepted task | Independent current authority plus criterion-specific evidence for the delivered result | R1.3/R1.4; separate from representation agreement |
 
 The next required producer evidence is a publishable response/record mapping,
 canonicalizer identity and domain, tool-policy definition, and reproducible
-producer-generated vectors. The next reader evidence is an implementation that
-binds projection and policy to the verified content under those decisions.
+producer-generated vectors. The reader implementation already exists as PR273;
+the next reader work is to reconcile it with those decisions, its schema pin,
+current main and the upstream admission holds.
 
 The local inspector and its Python tests can expose the current gap. They cannot
 accept the agreement for upstream owners or replace native conformance. Missing
@@ -201,6 +230,6 @@ tests; it does prevent treating their success as permission to run a live task.
 The native consumer-only corpus does not change that boundary. Cross-component
 acceptance still requires the **actual producer and reader** to process the same
 retained vectors under the owner-accepted representation and protected policy
-mapping. The current consumer's successful projection/policy mutation cases
-document the gap to fix; they are not the desired acceptance behavior of the
-future binding.
+mapping. The main-branch consumer's successful projection/policy mutation cases
+document the shipped gap; the candidate's strict-profile controls measure the
+proposed binding. Keep these distinct from upstream acceptance and deployment.

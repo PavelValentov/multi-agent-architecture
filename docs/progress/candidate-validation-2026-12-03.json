@@ -1,0 +1,271 @@
+{
+  "architecture_base": "c12ae40d431d0fc00660876a9635eb5727dc69e7",
+  "candidate_evidence": {
+    "bytes": 353988,
+    "cli_tests_passed": 7,
+    "commands_exited_zero": 81,
+    "core_tests_passed": 125,
+    "legacy_differential": {
+      "cases": 40,
+      "changed": 27,
+      "native_deserialization_refused": 8,
+      "native_verification_refused": 30,
+      "native_verified": 2,
+      "unchanged": 13
+    },
+    "live_e2e_executed": false,
+    "native_tables_verified": true,
+    "original_candidate_input_hashes_verified_against_git": true,
+    "paired_comparisons": {
+      "cases": 113,
+      "declared_different": 4,
+      "same": 109
+    },
+    "path": "conformance/pr273_candidate/results-2026-12-03.json",
+    "producer_executed": false,
+    "raw_differential_outputs_verified": true,
+    "sha256": "2640d43acc38668a46fb78b40cb113b0de0a9278dee5ee534a084ff86f7ec047",
+    "source_restored": true,
+    "status": "passed"
+  },
+  "commands": [
+    {
+      "argv": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "exit_code": 0,
+      "stderr": "test_candidate_numeric_evidence_does_not_claim_cross_language_parity (test_candidate_projection.CandidateProjectionTests.test_candidate_numeric_evidence_does_not_claim_cross_language_parity) ... ok\ntest_cli_exit_codes_and_read_only_reports (test_candidate_projection.CandidateProjectionTests.test_cli_exit_codes_and_read_only_reports) ... ok\ntest_cli_invalid_arguments_are_redacted_structured_refusals (test_candidate_projection.CandidateProjectionTests.test_cli_invalid_arguments_are_redacted_structured_refusals) ... ok\ntest_fifo_is_refused_without_waiting_for_a_writer (test_candidate_projection.CandidateProjectionTests.test_fifo_is_refused_without_waiting_for_a_writer) ... ok\ntest_file_failures_do_not_disclose_paths_or_raise (test_candidate_projection.CandidateProjectionTests.test_file_failures_do_not_disclose_paths_or_raise) ... ok\ntest_integer_conversion_limit_is_distinct_from_invalid_json (test_candidate_projection.CandidateProjectionTests.test_integer_conversion_limit_is_distinct_from_invalid_json) ... ok\ntest_invalid_base64_and_fallback_refused (test_candidate_projection.CandidateProjectionTests.test_invalid_base64_and_fallback_refused) ... ok\ntest_invalid_expected_digest_refused (test_candidate_projection.CandidateProjectionTests.test_invalid_expected_digest_refused) ... ok\ntest_invalid_root_and_depth (test_candidate_projection.CandidateProjectionTests.test_invalid_root_and_depth) ... ok\ntest_length_metadata_is_diagnostic_not_authority (test_candidate_projection.CandidateProjectionTests.test_length_metadata_is_diagnostic_not_authority) ... ok\ntest_literal_integer_and_unicode_vectors_remain_only_candidate_evidence (test_candidate_projection.CandidateProjectionTests.test_literal_integer_and_unicode_vectors_remain_only_candidate_evidence) ... ok\ntest_missing_or_unexpected_projection_refused (test_candidate_projection.CandidateProjectionTests.test_missing_or_unexpected_projection_refused) ... ok\ntest_mutated_preimage_refused (test_candidate_projection.CandidateProjectionTests.test_mutated_preimage_refused) ... ok\ntest_mutated_projection_is_detected_even_when_digest_is_unchanged (test_candidate_projection.CandidateProjectionTests.test_mutated_projection_is_detected_even_when_digest_is_unchanged) ... ok\ntest_mutated_tools_remain_unassessed (test_candidate_projection.CandidateProjectionTests.test_mutated_tools_remain_unassessed) ... ok\ntest_positive_synthetic_fixture (test_candidate_projection.CandidateProjectionTests.test_positive_synthetic_fixture) ... ok\ntest_reject_float_negative_zero_duplicates_and_invalid_utf8 (test_candidate_projection.CandidateProjectionTests.test_reject_float_negative_zero_duplicates_and_invalid_utf8) ... ok\ntest_sensitive_content_is_never_quoted_in_report (test_candidate_projection.CandidateProjectionTests.test_sensitive_content_is_never_quoted_in_report) ... ok\ntest_wrong_input_types_and_size_limit_are_structured_refusals (test_candidate_projection.CandidateProjectionTests.test_wrong_input_types_and_size_limit_are_structured_refusals) ... ok\ntest_wrong_source_digest_refused_even_with_matching_bytes (test_candidate_projection.CandidateProjectionTests.test_wrong_source_digest_refused_even_with_matching_bytes) ... ok\ntest_baseline_identity_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_baseline_identity_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_candidate_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_candidate_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_candidate_requires_coordinated_checkout_before_work (test_conformance_report_guards.ConformanceReportGuardTests.test_candidate_requires_coordinated_checkout_before_work) ... ok\ntest_repair_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_repair_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_cli_completed_inspection_is_not_authority (test_inspect_kc2_binding.CommandLineTests.test_cli_completed_inspection_is_not_authority) ... ok\ntest_cli_malformed_payload_does_not_leak_sensitive_content (test_inspect_kc2_binding.CommandLineTests.test_cli_malformed_payload_does_not_leak_sensitive_content) ... ok\ntest_cli_mismatch_returns_two_with_a_structured_report (test_inspect_kc2_binding.CommandLineTests.test_cli_mismatch_returns_two_with_a_structured_report) ... ok\ntest_cli_missing_file_does_not_disclose_path_or_traceback (test_inspect_kc2_binding.CommandLineTests.test_cli_missing_file_does_not_disclose_path_or_traceback) ... ok\ntest_cli_requires_an_independent_expected_digest (test_inspect_kc2_binding.CommandLineTests.test_cli_requires_an_independent_expected_digest) ... ok\ntest_cli_unknown_reader_revision_refuses (test_inspect_kc2_binding.CommandLineTests.test_cli_unknown_reader_revision_refuses) ... ok\ntest_core_hash_match_does_not_hide_source_declaration_mismatch (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_core_hash_match_does_not_hide_source_declaration_mismatch) ... ok\ntest_document_self_claim_cannot_replace_external_expected_digest (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_document_self_claim_cannot_replace_external_expected_digest) ... ok\ntest_empty_absent_and_null_projection_are_not_supplied_meaning (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_empty_absent_and_null_projection_are_not_supplied_meaning) ... ok\ntest_object_projection_is_not_a_canonicalization_rule (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_object_projection_is_not_a_canonicalization_rule) ... ok\ntest_other_projection_values_are_not_hashed_as_serialized_json (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_other_projection_values_are_not_hashed_as_serialized_json) ... ok\ntest_plain_preimage_has_only_byte_integrity (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_plain_preimage_has_only_byte_integrity) ... ok\ntest_projection_mutation_can_preserve_preimage_hash (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_projection_mutation_can_preserve_preimage_hash) ... ok\ntest_supported_reader_is_pinned (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_supported_reader_is_pinned) ... ok\ntest_tool_mutation_can_preserve_preimage_hash (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_tool_mutation_can_preserve_preimage_hash) ... ok\ntest_duplicate_keys_are_rejected_including_nested_objects (test_inspect_kc2_binding.ParserAndDisclosureTests.test_duplicate_keys_are_rejected_including_nested_objects) ... ok\ntest_invalid_expected_digest_is_not_normalized_or_echoed (test_inspect_kc2_binding.ParserAndDisclosureTests.test_invalid_expected_digest_is_not_normalized_or_echoed) ... ok\ntest_invalid_utf8_and_unpaired_surrogates_refuse_without_tracebacks (test_inspect_kc2_binding.ParserAndDisclosureTests.test_invalid_utf8_and_unpaired_surrogates_refuse_without_tracebacks) ... ok\ntest_nonfinite_numbers_are_rejected_including_ignored_fields (test_inspect_kc2_binding.ParserAndDisclosureTests.test_nonfinite_numbers_are_rejected_including_ignored_fields) ... ok\ntest_nonobject_or_malformed_json_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_nonobject_or_malformed_json_refuses) ... ok\ntest_oversized_document_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_oversized_document_refuses) ... ok\ntest_sensitive_payload_never_appears_in_success_or_error_reports (test_inspect_kc2_binding.ParserAndDisclosureTests.test_sensitive_payload_never_appears_in_success_or_error_reports) ... ok\ntest_unrecognized_reader_revision_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_unrecognized_reader_revision_refuses) ... ok\ntest_valid_unicode_is_hashed_as_utf8_bytes (test_inspect_kc2_binding.ParserAndDisclosureTests.test_valid_unicode_is_hashed_as_utf8_bytes) ... ok\ntest_base64_preimage_is_arbitrary_bytes_not_a_text_roundtrip (test_inspect_kc2_binding.PreimageSelectionTests.test_base64_preimage_is_arbitrary_bytes_not_a_text_roundtrip) ... ok\ntest_base64_takes_precedence_over_plain_and_projection (test_inspect_kc2_binding.PreimageSelectionTests.test_base64_takes_precedence_over_plain_and_projection) ... ok\ntest_canonical_rule_and_length_do_not_replace_the_hash (test_inspect_kc2_binding.PreimageSelectionTests.test_canonical_rule_and_length_do_not_replace_the_hash) ... ok\ntest_empty_or_null_preferred_fields_allow_fallback (test_inspect_kc2_binding.PreimageSelectionTests.test_empty_or_null_preferred_fields_allow_fallback) ... ok\ntest_invalid_nonempty_preferred_base64_never_falls_back (test_inspect_kc2_binding.PreimageSelectionTests.test_invalid_nonempty_preferred_base64_never_falls_back) ... ok\ntest_missing_all_nonempty_preimages_is_unverifiable (test_inspect_kc2_binding.PreimageSelectionTests.test_missing_all_nonempty_preimages_is_unverifiable) ... ok\ntest_nonempty_plain_takes_precedence_over_projection (test_inspect_kc2_binding.PreimageSelectionTests.test_nonempty_plain_takes_precedence_over_projection) ... ok\ntest_projection_text_is_last_preimage_fallback (test_inspect_kc2_binding.PreimageSelectionTests.test_projection_text_is_last_preimage_fallback) ... ok\ntest_valid_preferred_bytes_with_wrong_hash_never_fall_back (test_inspect_kc2_binding.PreimageSelectionTests.test_valid_preferred_bytes_with_wrong_hash_never_fall_back) ... ok\ntest_allowlist_is_unique_and_sorted_without_granting_authority (test_inspect_kc2_binding.ToolAndShapeTests.test_allowlist_is_unique_and_sorted_without_granting_authority) ... ok\ntest_explicit_empty_tools_does_not_activate_the_fallback (test_inspect_kc2_binding.ToolAndShapeTests.test_explicit_empty_tools_does_not_activate_the_fallback) ... ok\ntest_invalid_native_field_types_refuse_even_with_valid_preimage (test_inspect_kc2_binding.ToolAndShapeTests.test_invalid_native_field_types_refuse_even_with_valid_preimage) ... ok\ntest_lexical_negative_zero_is_not_a_uint64_length (test_inspect_kc2_binding.ToolAndShapeTests.test_lexical_negative_zero_is_not_a_uint64_length) ... ok\ntest_missing_and_null_tools_report_the_observed_legacy_fallback (test_inspect_kc2_binding.ToolAndShapeTests.test_missing_and_null_tools_report_the_observed_legacy_fallback) ... ok\ntest_nullable_metadata_and_maximum_u64_are_not_authority (test_inspect_kc2_binding.ToolAndShapeTests.test_nullable_metadata_and_maximum_u64_are_not_authority) ... ok\ntest_changed_native_oracle_produces_nonzero_failed_report (test_native_reader_runner.NativeReaderRunnerGuardTests.test_changed_native_oracle_produces_nonzero_failed_report) ... ok\ntest_expected_native_refusal_is_a_successful_observation (test_native_reader_runner.NativeReaderRunnerGuardTests.test_expected_native_refusal_is_a_successful_observation) ... ok\ntest_forbidden_report_destinations_preserve_inputs_without_starting_work (test_native_reader_runner.NativeReaderRunnerGuardTests.test_forbidden_report_destinations_preserve_inputs_without_starting_work) ... ok\ntest_wrong_source_pin_fails_before_any_compiler_command (test_native_reader_runner.NativeReaderRunnerGuardTests.test_wrong_source_pin_fails_before_any_compiler_command) ... ok\n\n----------------------------------------------------------------------\nRan 67 tests in 0.606s\n\nOK\n",
+      "stdout": ""
+    },
+    {
+      "argv": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "PASS: 30 Markdown files, 312 local links, 8 Mermaid blocks\nScope: links, headings, source references, fences and basic diagram hygiene only.\nNot checked: external freshness, Mermaid syntax/rendering, runtime behavior or deployment.\n"
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": ""
+    }
+  ],
+  "created_at_utc": "2026-12-03T20:05:20.040402+00:00",
+  "date": "2026-12-03",
+  "diagrams": {
+    "count": 8,
+    "existing_blocks_unchanged": true,
+    "rendering_rerun": false
+  },
+  "governance": {
+    "entire_CLAUDE_md_unchanged": true,
+    "sha256": "2be3baf2e620136e9bd2c6e84ba5ec7ee28c410b054a67614a0ff26a360ea9fd"
+  },
+  "peer_review": {
+    "owner_acceptance": false,
+    "scope": "shared-session review of source, runner lifecycle, artifacts and integration claims"
+  },
+  "python": "3.12.16",
+  "scope": "repository checks and integrity of retained candidate and actual-CLI component evidence",
+  "status": "passed",
+  "task_identity_evidence": {
+    "build-failure-rust-1.88-2026-12-03.json": {
+      "bytes": 8551,
+      "failure": "BUILD_OR_VERSION_COMMAND_FAILED",
+      "path": "conformance/task_identity/build-failure-rust-1.88-2026-12-03.json",
+      "sha256": "99250efd0f5709f6ca810930850f54967620a643e4bbac0cc73c8bdbb1ad6941",
+      "status": "failed",
+      "summary": null
+    },
+    "results-2026-12-03.json": {
+      "bytes": 17029,
+      "failure": null,
+      "path": "conformance/task_identity/results-2026-12-03.json",
+      "sha256": "80d323c3eeb0521a2c804aedf9c05a5acbc3e98a3e61ed3d22c275c03c8e1e53",
+      "status": "passed",
+      "summary": {
+        "accepted_tasks": 0,
+        "cases": 3,
+        "expectations_matched": 3,
+        "foreign_identity_reached_authority": true
+      }
+    },
+    "results-guard-2026-12-03.json": {
+      "bytes": 21555,
+      "failure": null,
+      "path": "conformance/task_identity/results-guard-2026-12-03.json",
+      "sha256": "0b55734a802d9eb4d8146b66f3ad6f0667a5c57c03905dbc0c902e32c18c23a3",
+      "status": "passed",
+      "summary": {
+        "accepted_tasks": 0,
+        "authority_integration_closed": false,
+        "cases": 3,
+        "expectations_matched": 3,
+        "foreign_identity_refused_before_readiness": true,
+        "upstream_release": false
+      }
+    }
+  },
+  "task_identity_integrity": {
+    "accepted_tasks": 0,
+    "failed_1_88_build_diagnostics": 3,
+    "foreign_identity_refused_before_readiness_with_patch": true,
+    "matching_and_forbidden_controls_unchanged": true,
+    "no_identity_cases_run_in_failed_build": true,
+    "patch_sha256": "d794da82e9a5a2cf584a8b10d6cc6191ddfc09115c11571ea9226a9a0db693c3",
+    "runner_and_fixture_hashes_verified": true,
+    "same_raw_responses_before_after": true,
+    "source_hashes_verified_against_git": true,
+    "source_restored": true,
+    "upstream_release": false
+  },
+  "toolchain_package_provenance": {
+    "components": [
+      {
+        "installer_sha256": "fb16adf3ca5cddcbc3c2326548d6074fecae9fad8b9578e6950b5ce58f52758f",
+        "name": "rustc",
+        "sha256": "b42c254e1349df86bd40bc28fdf386172a1a46f2eeabe3c7a08a75cf1fb60e27",
+        "url": "https://static.rust-lang.org/dist/2025-08-07/rustc-1.89.0-x86_64-unknown-linux-gnu.tar.xz",
+        "version": "1.89.0 (29483883e 2025-08-04)"
+      },
+      {
+        "installer_sha256": "97baf4baf9f0d3a242d7c4c78dd84019335dc0afc362faad68998238a95fa71a",
+        "name": "cargo",
+        "sha256": "99fc10be2aeedf2c23a484f217bfa76458494495a0eee33e280d3616bb08282d",
+        "url": "https://static.rust-lang.org/dist/2025-08-07/cargo-1.89.0-x86_64-unknown-linux-gnu.tar.xz",
+        "version": "0.90.0 (c24e10642 2025-06-23)"
+      },
+      {
+        "installer_sha256": "f594b27dc3c28231db1e4d55fa49733fd62b7d3bed5d67ca29fb1434f5ffea5b",
+        "name": "rust-std",
+        "sha256": "2719470dcd78b3f97d78b978c8f85a1a58d84ff11b62558294621c01bca34d49",
+        "url": "https://static.rust-lang.org/dist/2025-08-07/rust-std-1.89.0-x86_64-unknown-linux-gnu.tar.xz",
+        "version": "1.89.0 (29483883e 2025-08-04)"
+      }
+    ],
+    "manifest_sha256": "fbd1662e100e7b305908ece23b441cb7534eadfa6336c5f173ff08d1cec174a1",
+    "manifest_url": "https://static.rust-lang.org/dist/channel-rust-1.89.0.toml"
+  },
+  "upstream_restored": {
+    "branch": "main",
+    "git_status_porcelain_empty": true,
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799"
+  },
+  "validated_files": {
+    "AGENTS.md": {
+      "bytes": 5375,
+      "sha256": "1b08fab025cf264596bebe0737ed37132e4c86c096aa81da2875c614b8f53662"
+    },
+    "README.md": {
+      "bytes": 10476,
+      "sha256": "285b0dd21f310117a76ae6082c1c00e1bc99236ceaac03ed6ef8696d87a76882"
+    },
+    "ROADMAP.md": {
+      "bytes": 17212,
+      "sha256": "5a1cf55aa48bb0b0a25c42dd5684a0ca519e317efd4d53781c62a6c865014ee0"
+    },
+    "conformance/pr273_candidate/README.md": {
+      "bytes": 12472,
+      "sha256": "71f4a705611f938b0e47494fd23689b278c5a7e8c1f58687558356caa55b85ae"
+    },
+    "conformance/pr273_candidate/results-2026-12-03.json": {
+      "bytes": 353988,
+      "sha256": "2640d43acc38668a46fb78b40cb113b0de0a9278dee5ee534a084ff86f7ec047"
+    },
+    "conformance/pr273_candidate/run.py": {
+      "bytes": 26274,
+      "sha256": "d50d87c3032d51506396a18839d60ccf9360db46a4ccbc22dae90fd81c007f04"
+    },
+    "conformance/task_identity/README.md": {
+      "bytes": 12231,
+      "sha256": "2da9b169dd49ea1790f14a39b148cd92a15ed7448e2e0d46a0b53fe100990cb9"
+    },
+    "conformance/task_identity/build-failure-rust-1.88-2026-12-03.json": {
+      "bytes": 8551,
+      "sha256": "99250efd0f5709f6ca810930850f54967620a643e4bbac0cc73c8bdbb1ad6941"
+    },
+    "conformance/task_identity/cases.json": {
+      "bytes": 1110,
+      "sha256": "ed0258032a688c3dc359c8be0f5b406f3f586ddf851c2e351373170225ede28e"
+    },
+    "conformance/task_identity/fixtures/contract.json": {
+      "bytes": 151,
+      "sha256": "0729318eb179be19e0aad64e58c02ccd017e3ddd10ad1ba7d1fe6a878da581d7"
+    },
+    "conformance/task_identity/fixtures/readiness.json": {
+      "bytes": 78,
+      "sha256": "3ce4863baf9e3d61622ca96bd3ee510cd9e448867db6475ab3ebfa38fa4ab0e2"
+    },
+    "conformance/task_identity/fixtures/task-forbidden.json": {
+      "bytes": 38,
+      "sha256": "b1ad00b91eccac5ada32d1eb097359309861f7dd3cc6e01300497a386a7090ae"
+    },
+    "conformance/task_identity/fixtures/task-foreign.json": {
+      "bytes": 186,
+      "sha256": "156d9140b11414a4daf90a173f1e42e45fe91049d31b9f0f6d954b60b69882fb"
+    },
+    "conformance/task_identity/fixtures/task-matching.json": {
+      "bytes": 186,
+      "sha256": "d042144cdb115f8d8fba9c958b8e8b6e37445d6e0596ee8b50a7688fa51ca55f"
+    },
+    "conformance/task_identity/requested-task-identity.patch": {
+      "bytes": 427,
+      "sha256": "d794da82e9a5a2cf584a8b10d6cc6191ddfc09115c11571ea9226a9a0db693c3"
+    },
+    "conformance/task_identity/results-2026-12-03.json": {
+      "bytes": 17029,
+      "sha256": "80d323c3eeb0521a2c804aedf9c05a5acbc3e98a3e61ed3d22c275c03c8e1e53"
+    },
+    "conformance/task_identity/results-guard-2026-12-03.json": {
+      "bytes": 21555,
+      "sha256": "0b55734a802d9eb4d8146b66f3ad6f0667a5c57c03905dbc0c902e32c18c23a3"
+    },
+    "conformance/task_identity/run.py": {
+      "bytes": 18833,
+      "sha256": "816d53cfe00cd03575a48d63e97e6b48075b35a04632cfb676e771d57e7c7542"
+    },
+    "conformance/task_identity/run_guard.py": {
+      "bytes": 18126,
+      "sha256": "f4dfac3709193318936eb1cb1909c8c8250b35a1bbf57558c108cae3445fbc08"
+    },
+    "docs/EVIDENCE.md": {
+      "bytes": 19726,
+      "sha256": "6dc6eff924068ac5da41ffb6e7fc50e49b7014d7b0e81f7b812d712b72e9c01b"
+    },
+    "docs/integration/pr273-review.md": {
+      "bytes": 21776,
+      "sha256": "e84ceb790b9782c61bc57f42f0a55d50360220ac3cffa397160572ac37b621d2"
+    },
+    "docs/integration/producer-reader-agreement.md": {
+      "bytes": 16577,
+      "sha256": "57f2c48f6394c4e5eae56806fd06c632d120d01a7301ab389862e9b17178d617"
+    },
+    "docs/integration/runtime-conformance.md": {
+      "bytes": 26335,
+      "sha256": "192133d5622f31d18c0887fad51199e0871526c1e87598927bb5e7dbb8cf1a3f"
+    },
+    "docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md": {
+      "bytes": 12327,
+      "sha256": "a1829524672b939b3141896c7318b083fb82a35af04d343254e2198d548c0151"
+    },
+    "tests/test_conformance_report_guards.py": {
+      "bytes": 4743,
+      "sha256": "6621855cf19d53159b6539a74bf80bdeb09b603a9ae6ca2ab2d6c40cd1009583"
+    }
+  }
+}

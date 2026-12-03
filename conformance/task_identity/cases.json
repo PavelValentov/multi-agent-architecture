@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "source_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "origin": "authored public-source-derived synthetic responses; no live task records",
+  "requested_task": "synthetic-task-a",
+  "contract": "fixtures/contract.json",
+  "readiness": "fixtures/readiness.json",
+  "cases": [
+    {
+      "id": "matching-task-control",
+      "task_status": 200,
+      "task_body": "fixtures/task-matching.json",
+      "expected_code": "CONTRACT_AUTHORITY_UNAVAILABLE",
+      "expected_readiness_requests": 1,
+      "expected_returned_task": "synthetic-task-a"
+    },
+    {
+      "id": "foreign-task-identity",
+      "task_status": 200,
+      "task_body": "fixtures/task-foreign.json",
+      "expected_code": "CONTRACT_AUTHORITY_UNAVAILABLE",
+      "expected_readiness_requests": 1,
+      "expected_returned_task": "synthetic-task-b"
+    },
+    {
+      "id": "forbidden-task-control",
+      "task_status": 403,
+      "task_body": "fixtures/task-forbidden.json",
+      "expected_code": "WORK_ITEM_UNREADABLE",
+      "expected_readiness_requests": 0,
+      "expected_returned_task": null
+    }
+  ]
+}

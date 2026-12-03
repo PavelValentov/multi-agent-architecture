@@ -1,7 +1,7 @@
 # Runtime conformance and task acceptance
 
-**Source review: 2 December 2026; native consumer follow-up: 3 December 2026.**
-**Status:** consumer component behavior measured; producer/reader conformance
+**Source review: 2 December 2026; native consumer, candidate and CLI follow-ups: 3 December 2026.**
+**Status:** bounded native consumer and CLI behavior measured; producer/reader conformance
 and live task acceptance remain open.
 
 This document records the completed public-consumer source review and remaining
@@ -14,7 +14,7 @@ upstream protocol or constitute acceptance by its owners.
 ## 1. Exact inspected revisions
 
 Both repositories were public and their `main` heads were rechecked on
-2 December 2026:
+3 December 2026:
 
 | Component | Commit | What was inspected |
 | --- | --- | --- |
@@ -22,11 +22,13 @@ Both repositories were public and their `main` heads were rechecked on
 | Knowledge Contract | `54c0a2279304f9f388aab80b309ee5df1162b330` | The diagnostic canonical-half reader used by the existing agreement draft |
 
 The existing [evidence register](../EVIDENCE.md#s03) remains the broader source
-inventory. All implementation statements here concern these pinned sources.
-Source inspection did not execute their Rust tests, contact a live producer,
+inventory. Sections 2–5 concern these pinned main sources. The later candidate
+section explicitly uses the different PR273 revision. The original source
+inspection did not execute Rust tests, contact a live producer,
 authenticate a task-run grant or observe a deployment.
 The [3 December follow-up](../progress/NATIVE-READER-2026-12-03.md) adds native
 core execution at the same source pin; its scope is recorded in section 7.
+Sections 8–9 add the existing candidate and actual CLI identity characterization.
 
 ## 2. What the consumer actually verifies
 
@@ -195,13 +197,18 @@ not provide evidence of a live receipt being produced.
 
 The following is an implementation work package, not a claim of completed work.
 Changes belong in the owning components under their own review and release rules.
+The [existing PR273 implementation](pr273-review.md) supplies a concrete reader
+candidate; the work package must reconcile and verify it rather than create a
+second reader in this repository.
 
 | Gate | Minimum change or artifact | Acceptance observation |
 | --- | --- | --- |
 | R1.2 agreement | Confirm producer/reader/profile, canonicalizer and input domain, protected policy source, projection transformation and compatibility behavior | Producer-generated retained vectors with independently supplied expected digests; owner compatibility decision |
-| R1.2 reader | Bind model projection and effective policy to verified content; reject conflicting mirrors and unsupported mandatory constraints | Projection-only and policy-only mutations reach their intended check and refuse; positive vectors preserve semantics |
+| R1.2 reader | Integrate existing PR273 binding under the accepted source/policy mapping; resolve schema pin, current-main compatibility and review holds | Projection-only and policy-only mutations reach their intended check and refuse; positive vectors preserve semantics |
 | R1.2 native parity | Both native implementations process the same exact vector set | Defined behavior for integers, negative zero, floats, Unicode/surrogates, duplicate keys, framing, base64, extension and fallback cases |
 | R1.3 authority | Trusted adapter plus authenticated subject/trust configuration in the CLI composition root | Real scoped positive evidence and negative scope/issuer/lineage/generation cases, without relying on payload claims |
+| R1.3 task identity | Refuse a successful task response whose `id` differs from the requested task before using its contract/project or querying readiness | Foreign identity refuses early; matching task still reaches the later authority check; HTTP 403 remains an access refusal |
+| CLI build compatibility | Align the declared Rust minimum, locked dependencies and minimum-version build check | Actual locked CLI build succeeds under the declared toolchain; a core-only success does not establish CLI compatibility |
 | R1.4 scenario fit | Expectation-aware prompt and criterion-specific outcome adapter | Read-only sources remain protected; output exists and is attributable; incomplete measurement cannot yield accepted evidence |
 | Receipt semantics | Reconcile guide and implementation; separate source provenance, admission and result acceptance | Source label alone never upgrades an authority or acceptance verdict |
 | R2 effect boundary | Current-authority check/fence plus durable operation and recovery semantics for the actual adapters | Revoke after planning; cancel during dispatch; lose acknowledgement; restart without duplicating an unresolved mutation |
@@ -272,3 +279,81 @@ No producer is executed by this harness. The other native command groups,
 cross-component profile agreement, authenticated authority integration and
 accepted live task are not established by this consumer baseline. R1.1a can
 close within that scope while R1.2b/R1.2c and R1.3/R1.4 remain blocked.
+
+## 8. Existing strict-reader candidate
+
+The main-only source inspection missed an already open implementation proposal.
+[PR273](pr273-review.md) at
+`00778eb61f896c4c93b0636eb34f3998e5a599d3` implements a named strict reader,
+schema-byte pinning, canonical projection and `body.tools.allow` binding,
+profile-route protection and typed integer capability refusals. Continue the
+reader work from this candidate and its existing tests.
+
+The [native candidate run](../../conformance/pr273_candidate/README.md) uses the
+original candidate tree and lockfile with Rust/Cargo 1.89.0. Its eight core
+targets pass **125 tests**, and two selected CLI targets pass **seven tests**.
+The corpus comparison has 113 paired outcomes, of which four are declared
+differences. It compares against checked-in producer observations; no producer
+is independently executed by this run. The canonical table retains four
+whole-object exclusions and seven producer-accepted integers outside the native
+domain. The detailed review explains every category and the separate pin case.
+
+Replaying the baseline's 40 raw legacy inputs gives 27 changed observations and
+13 unchanged ones. All changed cases now stop at `CONTRACT_POLICY_UNBOUND`,
+including the old simple positive control. Their rejection does not individually
+prove that a later numeric or projection-specific check was reached. The two
+remaining successful legacy cases omit the tools field or set it to null and
+retain the `edit`, `grep`, `read`, `write` fallback. The strict candidate tests
+provide separate valid-profile positive controls and single-defect variants.
+The baseline and candidate used Rust 1.88 and 1.89 respectively; this is a
+comparison of pinned builds, not an isolated single-variable experiment.
+
+The candidate is eight commits behind current main. Its compiled normative pin
+is unmerged, and the upstream graph-admission receipt remains `paused_safe`
+with 33 `not_measured` entries and no exemptions. Neither the producer's actual
+source-to-policy derivation nor the exact producer/persistence/HTTP chain is
+accepted by these component tests. Its unavailable authority provider also
+remains in place. See the [review and owner actions](pr273-review.md#8-next-owning-component-actions).
+
+## 9. Native task identity and minimum compiler version
+
+The [task-identity harness](../../conformance/task_identity/README.md) builds
+the actual unchanged CLI at the main revision and serves three synthetic
+responses from a loopback HTTP server. The paired HTTP 200 task bodies differ
+only in their `id`; both carry the same contract digest and project. Every case
+requests task A.
+
+| Task response | Baseline refusal | Readiness requests for A |
+| --- | --- | --- |
+| HTTP 200, task A | `CONTRACT_AUTHORITY_UNAVAILABLE` | 1 |
+| HTTP 200, task B | `CONTRACT_AUTHORITY_UNAVAILABLE` | 1 |
+| HTTP 403 | `WORK_ITEM_UNREADABLE` | 0 |
+
+This reproduces a task-row binding gap. The caller would use the returned row's
+contract/project and later receipt identity, while readiness and admission scope
+use the requested task. At this pin the later unavailable-authority refusal
+prevents admission; the observation supplies no accepted foreign-task execution.
+All processes exit unsuccessfully, protected files stay unchanged and no receipt
+is created. There is no measured model-network counter: the missing model-token
+error is an indirect continuation sentinel only.
+
+The retained [repair patch](../../conformance/task_identity/requested-task-identity.patch)
+adds a comparison immediately after the task fetch. A mismatch must return
+`WORK_ITEM_IDENTITY_MISMATCH` before printing the row, binding its contract or
+requesting readiness. The matching and HTTP 403 controls must keep their original
+behavior. The [dated follow-up](../progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
+records local patch verification separately from upstream adoption and from
+the still-missing authenticated authority provider. The
+[patched actual-CLI report](../../conformance/task_identity/results-guard-2026-12-03.json)
+passes all three controls with zero readiness requests for the foreign row.
+The exact baseline was restored after verification.
+
+The unchanged full CLI build fails under the declared Rust 1.88 minimum on
+Linux x86-64: locked `rustyline 18.0.1` calls `File::lock`/`lock_shared`, producing
+three `E0658` errors. The [failure report](../../conformance/task_identity/build-failure-rust-1.88-2026-12-03.json)
+executes zero identity cases. Those standard-library APIs are documented as
+available from [Rust 1.89](https://doc.rust-lang.org/std/fs/struct.File.html#method.lock).
+The same unchanged CLI builds and runs the three cases under official Rust
+1.89.0. A declared-minimum update or a compatible dependency choice, followed by
+a minimum-version CLI build check, belongs to the owning component. The earlier
+core-only Rust 1.88 success remains valid within its narrower feature graph.

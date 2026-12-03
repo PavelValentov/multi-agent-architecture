@@ -10,8 +10,14 @@
    preserves the initial rewrite's findings.
    Read the [native consumer result](docs/progress/NATIVE-READER-2026-12-03.md)
    before changing reader compatibility or numeric-domain claims.
+   Continue with the [candidate and task-identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
+   and [existing PR273 review](docs/integration/pr273-review.md).
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
+   Check relevant open implementation proposals and their review decisions
+   before concluding that a missing main-branch feature needs a new implementation.
+   Keep shipped main, exact candidate, locally tested patch and owner acceptance
+   separate; passing candidate tests do not authorize upstream release.
 5. Review the diff and run the documented checks before publishing. Update the
    roadmap only to the extent demonstrated by the recorded evidence.
 
