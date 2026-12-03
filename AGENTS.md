@@ -14,6 +14,10 @@
    and [existing PR273 review](docs/integration/pr273-review.md).
    Read the [read-only acceptance and adoption result](docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md)
    before changing effect expectations, protected-source or result-acceptance claims.
+   Continue with the [prompt/output scope and fresh proposal review](docs/integration/read-only-output-plan.md)
+   before changing per-run result retention.
+   Read the [published prompt/output component result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md)
+   and its retained failed attempts before extending capture or claiming adoption.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
    Check relevant open implementation proposals and their review decisions
@@ -22,6 +26,11 @@
    separate; passing candidate tests do not authorize upstream release.
 5. Review the diff and run the documented checks before publishing. Update the
    roadmap only to the extent demonstrated by the recorded evidence.
+6. Run the roadmap counter after status changes and report completed and
+   remaining work items and stages at the end of every work session. Use the
+   [declared counting rule](ROADMAP.md#counting-completed-and-remaining-work);
+   do not infer task or stage acceptance from component tests or create extra
+   preparation items to inflate progress.
 
 ## Scope and language
 
@@ -83,6 +92,7 @@ Run:
 
 ```bash
 python3 scripts/check_docs.py
+python3 scripts/check_roadmap.py
 python3 -m unittest discover -s tests -v
 git diff --check
 ```

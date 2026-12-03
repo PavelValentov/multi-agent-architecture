@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "reporting_date": "2026-12-04",
+  "timezone": "Europe/Istanbul",
+  "checked_at_utc": "2026-12-03 22:28:42 UTC",
+  "repository": "Arcanada-one/arcana-agent-system",
+  "pull_request": {
+    "number": 299,
+    "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable": true,
+    "mergeable_state": "blocked",
+    "base_commit": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "head_commit": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+    "branch": "architecture/read-only-output-20261204",
+    "changed_files": 10
+  },
+  "commit": {
+    "sha": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+    "tree": "3690ddbbac3d0a1e784965d4a66f4083b806b8ca",
+    "parents": [
+      "6df7a605e608c68e031e5d11323b29e70058c4bf"
+    ]
+  },
+  "verification": {
+    "remote_tree_matches_measured_candidate": true,
+    "native_report": "results-2026-12-04-reviewed.json",
+    "native_report_sha256": "5417ebb94bb03d9104720bb9a3c1ce44c561eea26335bc780a671f75aa7d2a78",
+    "native_passed": 73,
+    "native_ignored": 1,
+    "formatting": "passed",
+    "scoped_clippy": "failed in unchanged usage.rs; see retained lint report"
+  },
+  "checks_at_observation": [
+    {
+      "name": "release-pending",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651293745"
+    },
+    {
+      "name": "network-exposure-lint / network-exposure-lint",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651239614"
+    },
+    {
+      "name": "security-audit / security-audit (rust_cargo)",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238765"
+    },
+    {
+      "name": "platform-contract-mock / linux",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238629"
+    },
+    {
+      "name": "platform-native-negative-controls / macos-xpc-sandbox",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238416"
+    },
+    {
+      "name": "platform-contract-mock / macos",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238370"
+    },
+    {
+      "name": "changelog",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238367"
+    },
+    {
+      "name": "lint-test",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238022"
+    },
+    {
+      "name": "graph-admission / graph-admission",
+      "status": "in_progress",
+      "conclusion": null,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217636960/job/144651235271"
+    }
+  ],
+  "scope": "Draft publication of the measured source tree; no merge, release, admitted work item or task acceptance."
+}

@@ -1,0 +1,128 @@
+{
+  "version": 1,
+  "report_kind": "initial_pull_request_ci_observation",
+  "source": "GitHub check-runs API and workflow job logs",
+  "pull_request": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+  "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+  "tree": "3690ddbbac3d0a1e784965d4a66f4083b806b8ca",
+  "scope": "Terminal first-publication check snapshot. Diagnostic excerpts only; not a full log archive. ANSI styling removed.",
+  "checks": [
+    {
+      "name": "release-pending",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-03T22:28:08Z",
+      "completed_at": "2026-12-03T22:28:02Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651293745"
+    },
+    {
+      "name": "network-exposure-lint / network-exposure-lint",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:28:05Z",
+      "completed_at": "2026-12-03T22:28:13Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651239614"
+    },
+    {
+      "name": "security-audit / security-audit (rust_cargo)",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T22:28:05Z",
+      "completed_at": "2026-12-03T22:33:13Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238765"
+    },
+    {
+      "name": "platform-contract-mock / linux",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:28:05Z",
+      "completed_at": "2026-12-03T22:31:44Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238629"
+    },
+    {
+      "name": "platform-native-negative-controls / macos-xpc-sandbox",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:28:25Z",
+      "completed_at": "2026-12-03T22:28:40Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238416"
+    },
+    {
+      "name": "platform-contract-mock / macos",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:28:08Z",
+      "completed_at": "2026-12-03T22:32:59Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238370"
+    },
+    {
+      "name": "changelog",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:28:05Z",
+      "completed_at": "2026-12-03T22:28:16Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238367"
+    },
+    {
+      "name": "lint-test",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T22:28:05Z",
+      "completed_at": "2026-12-03T22:29:39Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217637658/job/144651238022"
+    },
+    {
+      "name": "graph-admission / graph-admission",
+      "head": "1e9f36bc4575c1489447be8dbde17dd877fe3865",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T22:28:04Z",
+      "completed_at": "2026-12-03T22:28:24Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47217636960/job/144651235271"
+    }
+  ],
+  "totals": {
+    "success": 5,
+    "skipped": 1,
+    "failure": 3
+  },
+  "diagnostics": [
+    {
+      "check": "lint-test",
+      "ownership": "introduced_by_this_proposal",
+      "finding": "main function has 101 lines against a 100-line Clippy limit; the local 1.89 --lib lint stopped earlier and did not establish a bin lint pass.",
+      "excerpts": [
+        "2026-12-03T22:29:36.9411287Z error: this function has too many lines (101/100)",
+        "2026-12-03T22:29:36.9420588Z   --> crates/cli/src/main.rs:30:1"
+      ]
+    },
+    {
+      "check": "security-audit / security-audit (rust_cargo)",
+      "ownership": "unchanged_lockfile",
+      "finding": "Denied warning for the yanked pin-project-lite 0.2.17 dependency; do not recast this as a vulnerability finding.",
+      "excerpts": [
+        "2026-12-03T22:28:12.2217164Z warning: package `pin-project-lite v0.2.17` in Cargo.lock is yanked in registry `crates-io`",
+        "2026-12-03T22:33:11.3463983Z error: 1 denied warning found!",
+        "2026-12-03T22:33:11.3464455Z Crate:     pin-project-lite",
+        "2026-12-03T22:33:11.3467086Z Warning:   yanked"
+      ]
+    },
+    {
+      "check": "graph-admission / graph-admission",
+      "ownership": "upstream_change_admission_gate",
+      "finding": "No ChangeAdmissionReceipt/v1 bound to this head. Publication of a draft does not supply a grant or satisfy the gate.",
+      "excerpts": [
+        "2026-12-03T22:28:18.7645307Z - **refuse** `RECEIPT_SOURCES_EMPTY` — no ChangeAdmissionReceipt/v1 in the head tree (receipts/graph/**/*.json, receipts/**/change-admission-*.json) and none as a ```json block in the pull-request body. «Нет receipt — нет мержа».",
+        "2026-12-03T22:28:18.7647936Z - **refuse** `RECEIPT_MISSING` — no ChangeAdmissionReceipt/v1 bound to 6df7a605e608..1e9f36bc4575 (0 candidate receipt(s) examined)"
+      ]
+    }
+  ]
+}

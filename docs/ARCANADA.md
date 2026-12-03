@@ -22,6 +22,16 @@ keeps native completion separate from criterion satisfaction. The prompt and
 post-run receipt boundaries remain source-reviewed, and full task integration
 still needs accepted producer/profile binding and current authority.
 
+**Prompt/output proposal, 4 December 2026:** [PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299)
+now publishes an [exactly measured component](../conformance/read_only_output/README.md)
+with expectation-aware prompts and opt-in external capture. Seventy-three
+native tests and formatting pass; one existing test is ignored. The retained
+local Clippy failure concerns unchanged library code. A subsequent remote
+binary line-limit diagnostic was fixed and the full bounded native corpus
+remeasured; the linked result records CI and admission gates separately. The
+proposal is unmerged and does not change the shipped-main or authority
+observations below.
+
 The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
 
 ## 1. Responsibilities and evidence status
@@ -109,6 +119,13 @@ The table below records integration requirements that remain open. The separate
 published as [draft PR #298](https://github.com/Arcanada-one/arcana-agent-system/pull/298)
 for owning-component review; it is unmerged and does not supply authority or
 profile agreement.
+
+The [prompt/output proposal](../conformance/read_only_output/README.md),
+[draft PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299),
+addresses a separate component boundary. It retains exact answers and their
+receipts without replacing prior captures, while preserving native outcomes
+and leaving task acceptance unassessed. Owning-component adoption, effective
+task policy and the finite acceptance adapter remain required.
 
 | Proposed change | Evidence needed before describing the path as working |
 | --- | --- |

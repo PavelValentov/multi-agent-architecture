@@ -296,6 +296,15 @@ before/after digests cannot prove that no transient write occurred. The
 [bounded native result and assessor](docs/integration/read-only-acceptance.md)
 exercise these distinctions without supplying task authority or semantic approval.
 
+Retain the exact answer and the receipt it describes in a separate capture for
+each run; a later result must not overwrite the object an earlier trace hashes.
+Keep native execution, evidence retention and task acceptance as separate
+outcomes. A local capture identifier provides correlation, not authenticated
+attempt identity. When evidence is written after an effect snapshot, assess
+protected inputs again after the complete retention sequence. The
+[prompt/output review](docs/integration/read-only-output-plan.md) applies these
+requirements to the existing receipt and trace schemas without redefining them.
+
 Record lessons as candidates with source runs, applicability, negative cases and
 proposed changes. Adopt them through the existing knowledge or software change
 process. A useful strategy need not become a universal rule, and one successful

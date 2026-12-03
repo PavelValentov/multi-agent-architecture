@@ -1,6 +1,6 @@
 # Evidence register
 
-**Updated: 3 December 2026.** Individual source checks are dated below. This register separates source observations from
+**Updated: 4 December 2026.** Individual source checks are dated below. This register separates source observations from
 the design proposed in this repository. External pages may change; GitHub links
 use immutable commits where available. Reading code or documentation is not a
 claim that its tests were rerun or its deployment was inspected.
@@ -179,6 +179,28 @@ criteria to that component evidence; authority, preventive enforcement,
 semantic correctness and actual task acceptance are not certified by it.
 The [integration review](integration/read-only-acceptance.md) also records the
 bounded inventory of open public proposals and remaining prompt/retention work.
+
+**4 December prompt/output proposal:** [draft PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299)
+publishes follow-up commit `ed52ef7b12c610007b3e7d55d4dabce15ebc154b`, tree
+`8531535495dcda0cd430c118ee318395d2fe5445`, against the same original main.
+The [native package](../conformance/read_only_output/README.md) measures both
+prompt branches, exact answer/receipt/trace retention, separate captures,
+required persistence failures and unchanged authority refusal. Its final
+73 native tests pass, one existing test is ignored, and formatting passes.
+The first-tree local Clippy report fails on two naming diagnostics in unchanged
+`usage.rs`; that library failure did not verify the binary target. The
+[initial remote CI](../conformance/read_only_output/ci-2026-12-04-initial.json)
+found a new `main` line-limit warning. A private Demo helper fixes it; the final
+native report remeasures the updated tree. Initial dependency/admission CI
+failures, the failed CLI option-combination control and intermediate lint
+results remain recorded separately. Three actual runtime compositions use a scripted connector;
+they do not establish live authority, accepted policy provenance or task
+acceptance. [Follow-up publication evidence](../conformance/read_only_output/publication-2026-12-04-followup.json)
+confirms the measured tree is the unmerged draft's tree.
+The [follow-up CI snapshot](../conformance/read_only_output/ci-2026-12-04-followup.json)
+confirms successful formatting, Clippy and Cargo test steps on that head;
+the final governance/platform verification was still running. Dependency
+and change-admission failures remain distinct from the successful code checks.
 
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),

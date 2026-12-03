@@ -1,3 +1,4 @@
 # Preserve required empty context markers in the retained unified patch.
 # Added source whitespace is checked with git apply --whitespace=error-all.
 conformance/task_identity/adoption/upstream-adoption.patch whitespace=-blank-at-eol
+conformance/read_only_output/upstream-proposal.patch whitespace=-blank-at-eol

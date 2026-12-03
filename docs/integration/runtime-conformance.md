@@ -402,3 +402,30 @@ output-capture and evidence-sink work. In particular, the private work-item prom
 and receipt writes after the effect snapshot remain source-reviewed boundaries;
 the public component probe does not execute them. Preserve the intended legacy
 meaning of `ReadOnly` while integrating the selected task's explicit criteria.
+
+## 11. Prompt/output proposal and native retention evidence
+
+The [4 December result](../progress/READ-ONLY-OUTPUT-2026-12-04.md) advances that
+boundary with [draft PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299).
+The actual work-item and driver prompts now depend on effect expectation in
+the proposal. An opt-in external capture retains exact final text and unchanged
+receipt/trace schemas, then publishes a local index. The measured native corpus
+passes 73 tests with one existing ignored test and a formatting pass. The
+retained local library/tests Clippy report fails in unchanged `usage.rs` and
+does not clear the binary target. Remote CI subsequently found a `main`
+line-limit diagnostic; the private-helper fix and updated tree were remeasured.
+The linked result preserves both CI observations and remaining admission gates.
+
+Three actual runtime compositions verify retained output, repeat-capture
+separation, receipt/trace links and the declared protected source after full
+capture. The positive runtime components use a scripted connector; the actual
+CLI still refuses at unavailable authority. The private persistence seam is
+exercised separately with absent/blank and failure controls. These observations
+close neither producer/profile agreement nor the actual admitted-task gate.
+
+The complete measured tree is published, not merged. Continue by connecting
+the capture and post-retention observations to explicit task criteria, then
+reconcile this proposal with the existing reader/identity candidates and the
+owning component's adoption requirements. [The retained corpus](../../conformance/read_only_output/README.md)
+names exact source, executable and report identities and provides reproduction
+instructions.

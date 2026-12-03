@@ -3,7 +3,7 @@
 **A reference architecture for work guided by knowledge, bounded by authority,
 and completed with evidence.**
 
-Revised **3 December 2026**, informed by the public Knowledge Contract and
+Revised **4 December 2026**, informed by the public Knowledge Contract and
 Arcanada Agent System sources. This repository contains an architectural design,
 an evaluation plan and bounded diagnostic tooling. It is not an orchestration
 framework or a deployment claim.
@@ -16,7 +16,15 @@ procedures are recorded. The current integrated stage is R1: actual
 producer/reader agreement, current task-run authority and an accepted task remain
 open. Completing a diagnostic or a test design does not close those gates.
 
-Start with the [read-only acceptance and adoption follow-up](docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md),
+The [roadmap counting rule](ROADMAP.md#counting-completed-and-remaining-work)
+currently records **14 completed and 21 remaining work items**, with **one of
+five stages accepted**. `python3 scripts/check_roadmap.py` derives these counts
+from the declarations; an active component proposal leaves its integration gate
+open.
+
+Start with the [prompt/output implementation and native result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md),
+the [prompt/output scope and proposal review](docs/integration/read-only-output-plan.md),
+the [read-only acceptance and adoption follow-up](docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md),
 the [candidate and task-identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md),
 the [native consumer baseline](docs/progress/NATIVE-READER-2026-12-03.md),
 the [2 December research review](docs/progress/RESEARCH-2026-12-02.md),
@@ -81,6 +89,8 @@ replace that state. The April study is preserved through
 | [Read-only native characterization](conformance/read_only/README.md) | Actual runtime, scripted connector, mutation and incomplete-snapshot controls, existing allowlist enforcement |
 | [Read-only result assessment](examples/read-only-acceptance/README.md) | Deterministic finite criteria over exact output, observed tools and protected-source evidence |
 | [Read-only integration requirements](docs/integration/read-only-acceptance.md) | Prompt, effective capabilities, measurement scope and evidence-sink boundaries |
+| [Prompt/output component scope](docs/integration/read-only-output-plan.md) | Fresh proposal overlap, exact per-capture retention, unchanged receipt schemas and remaining admission gates |
+| [Native prompt/output proposal](conformance/read_only_output/README.md) | Published PR299, exact tested tree, 73 passing native tests, retained failures and open admission gates |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Runtime conformance](docs/integration/runtime-conformance.md) | Actual consumer, authority, read-only, receipt and effect-measurement gaps; owning-component work |
 | [Research decisions](docs/research/ROADMAP-CLOSURE.md) | R0–R4 decisions, fault-injection recipes, reuse controls and remaining empirical questions |

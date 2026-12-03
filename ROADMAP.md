@@ -1,13 +1,18 @@
 # Implementation roadmap
 
-**Updated: 3 December 2026.** This is the progress tracker.
+**Updated: 4 December 2026.** This is the progress tracker.
 [EVOLUTION.md](EVOLUTION.md) retains the design rationale and stage exit conditions.
 
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
 **Completed here:** the reference design, public-consumer review, hardened local
 diagnostics, and concrete research/acceptance procedures through R4.
-**Latest native result:** eleven read-only component controls and seven original
-runtime tests establish the actual effect/capability boundary. The separate
+**Latest native result:** [draft PR299 and its exact-tree evidence](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md)
+add expectation-aware prompts and per-capture result retention: 73 native tests
+pass, one existing test is ignored, and formatting passes. Retained local Clippy
+fails in unchanged library code; remote CI then exposed a binary line-limit
+warning, which was fixed and the complete native corpus rerun. CI observations
+and remaining admission gates are recorded separately in the result. Earlier eleven read-only controls and
+seven original runtime tests retain the actual effect/capability boundary. The separate
 [read-only acceptance follow-up](docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md)
 records the result assessor and task-identity adoption work. The earlier
 [candidate and identity result](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
@@ -17,10 +22,13 @@ agreement and upstream admission requirements; R1.3 authority integration and
 adoption of the tested task-identity guard and read-only result handling can
 proceed independently. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
-**Next independent component step:** R1.4c, reconcile the work-item prompt and
-exact result retention with the selected read-only assessment. Keep this work
-separate from live task admission, and continue PR273/PR298 through their owning
-component's existing review and CI requirements.
+**Active independent component step:** R1.4c, connect the proposed output capture
+and post-retention protected-input observations to the selected finite criteria.
+The prompt/output component is now published as an unmerged draft. Keep this
+work separate from live task admission, and continue PR273/PR298/PR299 through
+their owning component's existing review and CI requirements. The
+[fresh scope and proposal review](docs/integration/read-only-output-plan.md)
+records the prompt, per-capture retention and admission boundaries.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -37,6 +45,26 @@ Evidence classes are **document review**, **source inspection**, **component
 test**, **integrated runtime**, and **deployed observation**. A component check
 cannot close an integrated-runtime gate. Document and test counts are not a
 percentage of architectural completion.
+
+### Counting completed and remaining work
+
+Count each explicit deliverable ID once. Exclude the five stage rows and the
+two aggregate rows R1.2 and R1.3 from the work-item total. Keep R1.4: executing,
+accepting and recovering the actual task remains a separate unmet obligation.
+Keep R1.2c separate from R1.2c.1: reviewing a candidate does not complete its
+integration and adoption. Only a declared `ACCEPTED` status or checked checkbox
+counts as done; `ACTIVE`, `READY`, `BLOCKED` and `PLANNED` remain open.
+
+**Current count: 14 done, 21 remaining, 35 total work items.**
+**Stage count: 1 done, 4 remaining, 5 total stages.**
+These counts do not weight effort or infer stage acceptance from child items.
+Do not add artificial preparation items to inflate the completed count.
+
+Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
+records the source hash, every counted ID and each status qualification; the
+[dated count](docs/progress/roadmap-count-2026-12-04.json) is derived evidence,
+not a second status registry. End every work-session report with the current
+done/remaining work-item and stage counts.
 
 ## Ordered stages
 
@@ -86,7 +114,10 @@ snapshots. An explicit synthetic read/grep allowlist blocks write, edit and shel
 attempts. Its producer/profile eligibility remains unaccepted. The work-item
 prompt still asks for a file; the owning runtime must reconcile that prompt,
 effective capability policy and exact output capture before this scenario runs.
-See [the acceptance review](docs/integration/read-only-acceptance.md).
+This describes shipped main. [PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299)
+now supplies a measured prompt/output proposal; effective task policy, criterion
+integration and owner adoption remain open. See
+[the acceptance review](docs/integration/read-only-acceptance.md).
 
 The local inspector is preparation for this run. It does not replace an actual
 task, authority provider or acceptance path.
@@ -136,7 +167,7 @@ build verification before claiming that CLI compatibility.
 | --- | --- | --- | --- |
 | R1.4a | Characterize native completion, capability enforcement, protected sources and retained output | ACCEPTED as component evidence | [Eleven native controls and seven original tests](conformance/read_only/README.md); actual driver/cascade/tools/audit with a scripted connector; no task grant or admitted work item |
 | R1.4b | Apply deterministic finite criteria to the retained component evidence | ACCEPTED as a local finite diagnostic | [Assessor and retained results](examples/read-only-acceptance/README.md): 24 focused regressions and eleven recorded-native assessments (2 satisfied, 8 refused, 1 unmeasured); task acceptance, authority, preventive enforcement and semantic correctness remain unassessed |
-| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | READY for prompt/output component work; actual task execution BLOCKED by R1.2/R1.3 | [Owning-component requirements](docs/integration/read-only-acceptance.md#3-minimum-acceptance-controls-and-owning-component-changes); preserve the legacy effect expectation and add the task's explicit criteria |
+| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — tested prompt/output proposal published; actual task execution BLOCKED by R1.2/R1.3 | [PR299 and native evidence](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md): 73 passed, one ignored, formatting passed; effective policy, criterion integration and owner adoption remain open |
 
 A `satisfied` local criterion assessment is not an accepted Arcanada task. The
 assessor consumes caller-supplied evidence and does not authenticate its issuer,
@@ -150,9 +181,9 @@ The offline [candidate projection checker](scripts/check_candidate_projection.py
 demonstrates byte/projection equivalence and disagreement on synthetic inputs.
 The [2 December result](docs/progress/RESEARCH-2026-12-02.md) recorded
 [20 candidate tests](tests/test_candidate_projection.py) and 39 core-inspector
-tests: 59 passing component tests. The current suite has **91 passing tests**:
+tests: 59 passing component tests. The current suite has **96 passing tests**:
 the previous 67 inspector, projection and runner-guard regressions, plus
-24 finite-assessor controls. The eleven recorded-native assessments are a
+24 finite-assessor controls and five roadmap-accounting controls. The eleven recorded-native assessments are a
 separate check with two satisfied, eight refused and one unmeasured result.
 These are authored regression tests with shared-session peer review,
 not independent owner acceptance. Keep this count separate from the native
@@ -248,6 +279,7 @@ automatic spending commitment. Disputed external quantitative claims remain on H
 3. Implement and verify a bounded result; record commands, source revisions and limitations.
 4. Update only the status justified by that evidence, then publish against the expected branch head.
 5. Name a blocking artifact or capability precisely and continue independent authorized work.
+6. Run the roadmap counter and finish the user-facing report with completed and remaining work items and stages, preserving their acceptance qualifications.
 
 Do not manufacture a positive grant, deployed result or completed stage to move
 the tracker. This document creates no background schedule; each work session
