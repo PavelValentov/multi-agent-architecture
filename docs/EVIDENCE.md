@@ -201,6 +201,9 @@ The [follow-up CI snapshot](../conformance/read_only_output/ci-2026-12-04-follow
 confirms successful formatting, Clippy and Cargo test steps on that head;
 the final governance/platform verification was still running. Dependency
 and change-admission failures remain distinct from the successful code checks.
+The [terminal observation](../conformance/read_only_output/ci-2026-12-04-terminal.json)
+then confirms six successful checks including complete `lint-test`, one skipped
+and two dependency/admission failures. Both snapshots retain their actual scope.
 
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),

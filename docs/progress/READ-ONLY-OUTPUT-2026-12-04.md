@@ -56,7 +56,7 @@ and [how-to](https://github.com/Arcanada-one/arcana-agent-system/blob/ed52ef7b12
 | Authority refusal | Observed in actual CLI | Local mock task/readiness; no model credential and no capture creation |
 | Local Rust 1.89 library/tests Clippy | **Failed on the first published tree** | Two `similar_names` diagnostics in unchanged `usage.rs:167,182`; the library failure did not clear the binary target |
 | First published remote CI | **Five successful, one skipped, three failed** | Own `main` line-limit warning, unchanged yanked dependency, and missing admission receipt; preserved separately |
-| Follow-up remote code checks | **Formatting, Clippy and Cargo test steps passed** | Full snapshot: five successful checks, one skipped, two failed and one still running; an in-progress check is not a pass |
+| Terminal follow-up remote CI | **Six successful checks, one skipped, two failed** | Complete `lint-test` passed, including formatting, Clippy, Cargo tests and final governance/platform verification; dependency/admission failures remain |
 | Source restoration | Passed after every recorded phase | Original main, tracked bytes, added-file absence and index bytes restored |
 | Architecture Python suite | **96 passed** | Existing diagnostics and five new roadmap-accounting controls; separate from Rust checks |
 
@@ -112,8 +112,15 @@ still running its final governance/platform verification; its overall success
 was not inferred from the completed code checks. The yanked-dependency and
 missing-receipt failures were confirmed from the updated head's own logs.
 
+The [terminal observation](../../conformance/read_only_output/ci-2026-12-04-terminal.json)
+at 22:56:36 UTC then confirms **six successful checks, one skipped and two
+failed**. `lint-test` completed successfully, including its final verification.
+The dependency/admission failures remain. The earlier in-progress snapshot and
+its first architecture publication are preserved unchanged.
+
 The [architecture validation record](read-only-output-validation-2026-12-04.json)
-records documentation checks, the observed Python-suite result, preserved
+for publication `a34c85e9a0232b3f19c78058cf9b4233d281810b` records documentation
+checks, the observed Python-suite result, preserved
 historical files, final roadmap counts and artifact hashes. These repository
 checks remain separate from the upstream runtime and CI observations.
 

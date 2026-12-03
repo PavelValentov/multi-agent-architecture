@@ -114,6 +114,12 @@ was still running its final governance/platform verification. Its overall
 status was not relabeled as success. The two failures remain the denied
 yanked-dependency warning and missing change-admission receipt.
 
+The [terminal CI observation](ci-2026-12-04-terminal.json) subsequently records
+**six successful checks, one skipped and two failed**. `lint-test` completed
+successfully, including its final governance/platform verification. The two
+dependency/admission failures remain. The preceding snapshot is preserved as
+observed; neither observation establishes owner adoption or release.
+
 ## Preserved adverse and intermediate evidence
 
 | Record | What it establishes |
@@ -128,6 +134,7 @@ yanked-dependency warning and missing change-admission receipt.
 | [First published CI](ci-2026-12-04-initial.json) | The changed `main` exceeds the remote line limit; dependency and admission failures are recorded separately. |
 | [Final native result](results-2026-12-04-ci-fix.json) | After the private Demo helper extraction: current manifest/tree, 73 passed, one ignored, both baseline failures, formatting and exact restoration. |
 | [Follow-up CI snapshot](ci-2026-12-04-followup.json) | New-head formatting, Clippy and Cargo test steps pass; full check statuses, two separate failures and the still-running verification are retained as observed. |
+| [Terminal follow-up CI](ci-2026-12-04-terminal.json) | Six checks succeeded, including the complete `lint-test`; one skipped and two dependency/admission failures remain. |
 
 Every native and local lint report embeds its own manifest and exact patch
 bytes. Remote CI observations retain check identities and diagnostic excerpts;

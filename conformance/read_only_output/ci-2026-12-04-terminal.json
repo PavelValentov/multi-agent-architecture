@@ -1,0 +1,212 @@
+{
+  "version": 1,
+  "report_kind": "terminal_followup_pull_request_ci_observation",
+  "observed_at_utc": "2026-12-03 22:56:36 UTC",
+  "source": "GitHub check-runs API and workflow job-step API",
+  "pull_request": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+  "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+  "tree": "8531535495dcda0cd430c118ee318395d2fe5445",
+  "previous_observation": "ci-2026-12-04-followup.json",
+  "previous_architecture_publication": "a34c85e9a0232b3f19c78058cf9b4233d281810b",
+  "scope": "Terminal check snapshot after the first architecture publication. The earlier in-progress record remains unchanged. Check success is distinct from owner adoption and release.",
+  "checks": [
+    {
+      "name": "release-pending",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-03T22:44:09Z",
+      "completed_at": "2026-12-03T22:44:09Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661023541"
+    },
+    {
+      "name": "security-audit / security-audit (rust_cargo)",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T22:44:12Z",
+      "completed_at": "2026-12-03T22:48:34Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661021347"
+    },
+    {
+      "name": "platform-native-negative-controls / macos-xpc-sandbox",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:49:11Z",
+      "completed_at": "2026-12-03T22:49:25Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661020955"
+    },
+    {
+      "name": "network-exposure-lint / network-exposure-lint",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:44:12Z",
+      "completed_at": "2026-12-03T22:44:25Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661020917"
+    },
+    {
+      "name": "platform-contract-mock / linux",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:44:12Z",
+      "completed_at": "2026-12-03T22:47:57Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661020916"
+    },
+    {
+      "name": "platform-contract-mock / macos",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:44:11Z",
+      "completed_at": "2026-12-03T22:49:38Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661020900"
+    },
+    {
+      "name": "changelog",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:44:11Z",
+      "completed_at": "2026-12-03T22:44:20Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661020888"
+    },
+    {
+      "name": "lint-test",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-03T22:44:11Z",
+      "completed_at": "2026-12-03T22:54:04Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661020368"
+    },
+    {
+      "name": "graph-admission / graph-admission",
+      "head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-03T22:44:11Z",
+      "completed_at": "2026-12-03T22:44:32Z",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458175/job/144661018666"
+    }
+  ],
+  "totals": {
+    "success": 6,
+    "skipped": 1,
+    "failure": 2
+  },
+  "all_checks_terminal": true,
+  "lint_test_steps": {
+    "job_id": 144661020368,
+    "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47220458838/job/144661020368",
+    "steps": [
+      {
+        "name": "Set up job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 1
+      },
+      {
+        "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 2
+      },
+      {
+        "name": "Run dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 3
+      },
+      {
+        "name": "cargo fmt",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 4
+      },
+      {
+        "name": "cargo clippy",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 5
+      },
+      {
+        "name": "cargo test",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 6
+      },
+      {
+        "name": "the workspace can still be published",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 7
+      },
+      {
+        "name": "internal dependency versions and the publish cycle",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 8
+      },
+      {
+        "name": "every pull request can be checked, whatever it is based on",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 9
+      },
+      {
+        "name": "every environment variable the code reads is declared in .env.example",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 10
+      },
+      {
+        "name": "SEC-0030 governance and platform control contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 11
+      },
+      {
+        "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 22
+      },
+      {
+        "name": "Complete job",
+        "status": "completed",
+        "conclusion": "success",
+        "number": 23
+      }
+    ]
+  },
+  "remaining_failures": [
+    {
+      "check": "security-audit / security-audit (rust_cargo)",
+      "finding": "Denied warning for yanked pin-project-lite 0.2.17 in unchanged Cargo.lock; not a reported vulnerability finding.",
+      "excerpts": [
+        "2026-12-03T22:44:30.2450264Z warning: package `pin-project-lite v0.2.17` in Cargo.lock is yanked in registry `crates-io`",
+        "2026-12-03T22:48:29.9718140Z error: 1 denied warning found!",
+        "2026-12-03T22:48:29.9718562Z Crate:     pin-project-lite",
+        "2026-12-03T22:48:29.9719182Z Warning:   yanked"
+      ]
+    },
+    {
+      "check": "graph-admission / graph-admission",
+      "finding": "ChangeAdmissionReceipt/v1 missing for this head. No receipt or authority is fabricated.",
+      "excerpts": [
+        "2026-12-03T22:44:27.8133508Z - **refuse** `RECEIPT_SOURCES_EMPTY` — no ChangeAdmissionReceipt/v1 in the head tree (receipts/graph/**/*.json, receipts/**/change-admission-*.json) and none as a ```json block in the pull-request body. «Нет receipt — нет мержа».",
+        "2026-12-03T22:44:27.8136095Z - **refuse** `RECEIPT_MISSING` — no ChangeAdmissionReceipt/v1 bound to 6df7a605e608..ed52ef7b12c6 (0 candidate receipt(s) examined)"
+      ]
+    }
+  ],
+  "not_established": [
+    "owner adoption",
+    "change admission",
+    "release",
+    "live task authority",
+    "accepted task"
+  ]
+}

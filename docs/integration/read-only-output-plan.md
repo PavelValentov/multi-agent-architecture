@@ -279,6 +279,10 @@ remaining `lint-test` check was still running final governance/platform
 verification at the observation time. The two failed checks were confirmed
 from their own logs: the yanked dependency warning and `RECEIPT_MISSING`.
 Step success does not relabel the incomplete check or the whole pipeline.
+The [subsequent terminal observation](../../conformance/read_only_output/ci-2026-12-04-terminal.json)
+records the completed `lint-test`: six checks succeeded, one was skipped and
+the two dependency/admission checks failed. The preceding snapshot remains
+unchanged, and successful CI steps do not establish owner adoption.
 
 This is component publication, not owner adoption or an accepted R1 task. The
 [dated progress result](../progress/READ-ONLY-OUTPUT-2026-12-04.md) records the
