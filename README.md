@@ -22,7 +22,9 @@ five stages accepted**. `python3 scripts/check_roadmap.py` derives these counts
 from the declarations; an active component proposal leaves its integration gate
 open.
 
-Start with the [capture-owned audit result](docs/progress/CAPTURE-AUDIT-2026-12-04.md),
+Start with the [explicit capture-v2 reader result](docs/progress/CAPTURE-V2-2026-12-04.md),
+the [current source and CI review](docs/integration/capture-v2-source-review.md),
+the [capture-owned audit result](docs/progress/CAPTURE-AUDIT-2026-12-04.md),
 the [audit and effective-policy review](docs/integration/capture-audit-plan.md),
 the [retained-capture criteria result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md),
 the [fresh source/admission review](docs/integration/capture-acceptance-source-review.md),
@@ -96,7 +98,9 @@ replace that state. The April study is preserved through
 | [Prompt/output component scope](docs/integration/read-only-output-plan.md) | Fresh proposal overlap, exact per-capture retention, unchanged receipt schemas and remaining admission gates |
 | [Native prompt/output proposal](conformance/read_only_output/README.md) | Published PR299, exact tested tree, 73 passing native tests, retained failures and open admission gates |
 | [Capture-owned audit proposal](conformance/capture_audit/README.md) | Selected-run audit isolation, exact retained bytes, explicit local index v2 and native regression evidence |
-| [Retained-capture criteria](examples/read-only-capture/README.md) | Direct assessment of exact capture files, audit events and post-retention protected sources against independent fixture criteria |
+| [Retained-capture criteria](examples/read-only-capture/README.md) | Direct assessment of the pinned v1 corpus against independent fixture criteria |
+| [Capture-owned audit criteria](examples/capture-owned-audit/README.md) | Explicit v2 profile, fixed retained audit, per-invocation joins and separate v1 compatibility replay |
+| [Current capture source and CI](docs/integration/capture-v2-source-review.md) | Exact v2 source, terminal remote failures and concrete upstream corrections still needed |
 | [Capture source/admission refresh](docs/integration/capture-acceptance-source-review.md) | Unchanged runtime proposals, current admission gaps and the newer proposed Custodium research programme |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Runtime conformance](docs/integration/runtime-conformance.md) | Actual consumer, authority, read-only, receipt and effect-measurement gaps; owning-component work |
@@ -188,10 +192,13 @@ to the published index-v1 corpus pinned to PR299 head
 It distinguishes captures sharing a task and trace ID, reconciles individual
 audit invocations and keeps missing evidence unmeasured. The
 [capture-owned audit extension](conformance/capture_audit/README.md) produces local
-index v2; the existing finite reader does not establish compatibility with that
-successor. None runs an accepted
-live Arcanada task. No CI
-runner or production service is provisioned by these changes.
+index v2. The [explicit v2 reader profile](examples/capture-owned-audit/README.md)
+checks its five retained files under separate source pins and preserves the v1
+default. The full Python suite has 137 passing tests; six retained-capture CLI
+assessments preserve the expected positive and negative outcomes across both
+profiles. These commands do not rerun Rust or accept a live Arcanada task.
+Current upstream CI failures remain recorded separately. No CI runner or
+production service is provisioned by these changes.
 
 ## Contributing and licensing
 

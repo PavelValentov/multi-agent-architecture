@@ -17,12 +17,17 @@ producer agreement, current authority and actual task acceptance remain open.
 The earlier [prompt/output result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md)
 and [read-only characterization](conformance/read_only/README.md) keep their
 original measured source and report identities.
-**Latest local result:** the [capture assessor](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md)
-connects exact PR299 capture files, audit events and post-retention protected
-source observations to independent finite criteria. It reads the existing
-native corpus: two read-only captures satisfy the criteria and the native
-`NoEffect` control refuses. All 112 local Python tests pass. That dated assessment did not rerun Rust or admit a live task; the audit
-follow-up above is a separately pinned native execution.
+**Latest local result:** the [explicit v2 reader](docs/progress/CAPTURE-V2-2026-12-04.md)
+connects all five retained files, including capture-owned audit, to the exact
+native report and independent criteria. All **137 Python tests pass**. V2 replay
+yields two satisfied captures and one required `NoEffect` refusal; the separate
+v1 replay preserves its same outcomes. This cycle does not rerun Rust or admit
+a live task. The earlier [v1 result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md)
+and native records remain unchanged.
+**Current upstream CI:** the [later exact-head review](docs/integration/capture-v2-source-review.md)
+records three successful checks, five failures and one skipped check on PR299.
+New test lint/module-placement failures need correction; dependency and change
+admission failures remain separate. The earlier zero-check snapshot is historical.
 **Next integration:** R1.2b/R1.2c, resolve the existing candidate's producer/reader
 agreement and upstream admission requirements; R1.3 authority integration and
 adoption of the tested task-identity guard and read-only result handling can
@@ -31,8 +36,9 @@ names the changes and observations required.
 **Active independent component step:** R1.4c, complete the selected task's
 effective-policy and production-intake requirements and reconcile component
 adoption. The prompt/output and isolated-audit producer changes remain an
-unmerged draft; the bounded index-v1 criteria bridge is implemented. The
-index-v2 producer needs an explicitly supported reader profile. Continue PR273/PR298/PR299 through
+unmerged draft; both pinned v1 and explicit v2 finite criteria profiles are
+implemented. Correct the identified PR299 test lint and module-placement issues,
+then validate and bind the next exact producer tree. Continue PR273/PR298/PR299 through
 their owning component's existing review and CI requirements. The
 [fresh audit/policy review](docs/integration/capture-audit-plan.md)
 records the unchanged shipped main and remaining policy/admission gates. The
@@ -71,7 +77,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-audit-2026-12-04.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-capture-v2-2026-12-04.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 
@@ -126,10 +132,11 @@ effective capability policy and exact output capture before this scenario runs.
 This describes shipped main. [PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299)
 now supplies measured prompt/output and capture-owned audit proposals. The
 [local capture reader](examples/read-only-capture/README.md) connects its retained
-index-v1 native corpus to finite criteria; the index-v2 producer extension
-requires its own supported reader profile. Effective task policy, production
+index-v1 native corpus to finite criteria; the
+[explicit v2 profile](examples/capture-owned-audit/README.md) now assesses the
+separately pinned capture-owned audit corpus. Effective task policy, production
 intake and owner adoption remain open. See [the acceptance review](docs/integration/read-only-acceptance.md)
-and [current bounded result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md).
+and [current bounded result](docs/progress/CAPTURE-V2-2026-12-04.md).
 
 The local inspector is preparation for this run. It does not replace an actual
 task, authority provider or acceptance path.
@@ -179,7 +186,7 @@ build verification before claiming that CLI compatibility.
 | --- | --- | --- | --- |
 | R1.4a | Characterize native completion, capability enforcement, protected sources and retained output | ACCEPTED as component evidence | [Eleven native controls and seven original tests](conformance/read_only/README.md); actual driver/cascade/tools/audit with a scripted connector; no task grant or admitted work item |
 | R1.4b | Apply deterministic finite criteria to the retained component evidence | ACCEPTED as a local finite diagnostic | [Assessor and retained results](examples/read-only-acceptance/README.md): 24 focused regressions and eleven recorded-native assessments (2 satisfied, 8 refused, 1 unmeasured); task acceptance, authority, preventive enforcement and semantic correctness remain unassessed |
-| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — prompt/output and capture-owned audit proposals; bounded v1 criteria adapter implemented; actual task execution BLOCKED by R1.2/R1.3 | [Capture-owned audit evidence](docs/progress/CAPTURE-AUDIT-2026-12-04.md) and [retained-capture assessment](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md); effective policy, production intake and owner adoption remain open |
+| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — prompt/output and capture-owned audit proposals; finite v1/v2 readers implemented; actual task execution BLOCKED by R1.2/R1.3 | [Explicit v2 reader result](docs/progress/CAPTURE-V2-2026-12-04.md) and [current upstream failures](docs/integration/capture-v2-source-review.md); effective policy, production intake and owner adoption remain open |
 
 A `satisfied` local criterion assessment is not an accepted Arcanada task. The
 assessor consumes caller-supplied evidence and does not authenticate its issuer,
@@ -193,28 +200,34 @@ The offline [candidate projection checker](scripts/check_candidate_projection.py
 demonstrates byte/projection equivalence and disagreement on synthetic inputs.
 The [2 December result](docs/progress/RESEARCH-2026-12-02.md) recorded
 [20 candidate tests](tests/test_candidate_projection.py) and 39 core-inspector
-tests: 59 passing component tests. The current suite has **112 passing tests**:
+tests: 59 passing component tests. The current suite has **137 passing tests**:
 the previous 67 inspector, projection and runner-guard regressions, plus
-24 finite-assessor controls, five roadmap-accounting controls and
-[16 retained-capture groups](tests/test_read_only_capture.py). The eleven earlier
+24 finite-assessor controls, five roadmap-accounting controls,
+[16 v1 capture groups](tests/test_read_only_capture.py) and
+[25 v2 groups](tests/test_capture_owned_audit.py). The eleven earlier
 recorded-native assessments remain a separate check with two satisfied, eight
-refused and one unmeasured result. The [new capture replay](examples/read-only-capture/results-2026-12-04.json)
-separately records two satisfied and one refused result against actual retained
-files and independent fixture criteria, without a new native execution.
+refused and one unmeasured result. The [v1 replay](examples/read-only-capture/results-2026-12-04.json)
+retains its dated outcomes. The [current six-case replay](examples/capture-owned-audit/results-2026-12-04.json)
+records two satisfied and one refused result for each explicit source profile
+against retained files and independent criteria, without a new native execution.
 These are authored regression tests with shared-session peer review,
 not independent owner acceptance. Keep this count separate from the native
 upstream suites and actual CLI observations in the latest result.
 
-For R1.4c, continue from the [bounded v1 capture assessment](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md)
-and the [capture-owned audit result](docs/progress/CAPTURE-AUDIT-2026-12-04.md).
-The selected producer retains its exact audit bytes under local index v2.
-Next, define and verify the corresponding finite reader profile while preserving
-independent expected output, per-invocation joins and protected-source checks.
+For R1.4c, continue from the [explicit v2 reader result](docs/progress/CAPTURE-V2-2026-12-04.md)
+and the [current source/CI review](docs/integration/capture-v2-source-review.md).
+The finite reader now binds the retained index-v2 audit to its exact native
+profile while preserving independent output, invocation and protected-source
+checks. Next, correct the three new empty-assertion lint findings and relocate
+the audit test module under an actual tests path component; preserve the spawn
+gate and native test identities. Retain native and CI evidence on the resulting
+exact tree and qualify the corresponding reader profile. Dependency remediation
+and legitimate exact-range change admission remain separate owning-component work.
 Production intake also needs authenticated provenance, trustworthy attempt
 association and delivery/recovery evidence. Accepted policy-source derivation,
 the admitted readable snapshot and owning-component adoption remain open.
-Do not generalize the old reader by removing its pinned-profile checks or infer
-admission from a local index.
+Do not remove either reader profile's pins or infer admission from a local index.
+The finite reader's narrower limits and unsupported audit shapes remain explicit.
 
 The [native consumer harness](conformance/native_reader/README.md) runs a separate
 component check against the actual upstream Rust library. Its corpus preserves

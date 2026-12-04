@@ -1,0 +1,64 @@
+{
+  "schema": "ReadinessReceipt/v1",
+  "measured_at": "2026-12-04T00:00:00Z",
+  "produced_by": "synthetic-capture-control",
+  "task_id": "synthetic-retention-task",
+  "contractDigest": "sha256:071ce82f9b4d43ca0ed6ed71d2f679506e1a306a04299a478e8b52a98b18143c",
+  "contract": {
+    "source": "file",
+    "origin": "/tmp/.tmpQY6w1D/contract.json",
+    "digest_preimage": "projection",
+    "verified_against_live_endpoint": false,
+    "kc2_revision": null,
+    "kc2_snapshot": null,
+    "allowlist": [
+      "read"
+    ],
+    "allowlist_source": "contract"
+  },
+  "worktree": {
+    "path": "/tmp/.tmpBAn4pT",
+    "sha": null
+  },
+  "mc_usage": {
+    "calls": 2,
+    "tokens_in": 2,
+    "tokens_out": 2,
+    "cost_usd_micros": 0,
+    "configured_model": "synthetic-capture-model",
+    "model_source": "flag",
+    "selected_models": [
+      "synthetic-capture-model",
+      "synthetic-capture-model"
+    ]
+  },
+  "tool_calls": {
+    "executed": 1,
+    "attempted": 1,
+    "denied": 0
+  },
+  "effect": {
+    "expectation": "read-only",
+    "tree_digest_before": "sha256:2cf3fe096769691bea60cbcaaf518c155bb7b28f7f042b773d28d566d9097bb3",
+    "tree_digest_after": "sha256:2cf3fe096769691bea60cbcaaf518c155bb7b28f7f042b773d28d566d9097bb3",
+    "tree_changed": false,
+    "changed_paths": [],
+    "changed_count": 0,
+    "writes": [],
+    "executed_tools": {
+      "read": 1
+    },
+    "claimed_paths": [],
+    "claimed_but_absent": [],
+    "claimed_but_unchanged": []
+  },
+  "denials": [],
+  "ground_truth": [],
+  "run": {
+    "completed": true,
+    "reason": "Completed",
+    "turns": 2,
+    "compactions": 0,
+    "detail": null
+  }
+}

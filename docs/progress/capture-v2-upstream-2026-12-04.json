@@ -1,0 +1,345 @@
+{
+  "version": 1,
+  "scope": "public-source and exact-head remote CI observation; no upstream edits, new Rust execution, task authority or acceptance",
+  "time_zone": "UTC",
+  "source_queries": [
+    {
+      "name": "agent_main",
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/ref/heads/main",
+      "started_at_utc": "2026-12-04T08:50:10.107Z",
+      "finished_at_utc": "2026-12-04T08:50:10.599Z",
+      "value": {
+        "ref": "refs/heads/main",
+        "sha": "6df7a605e608c68e031e5d11323b29e70058c4bf"
+      }
+    },
+    {
+      "name": "kc_main",
+      "url": "https://api.github.com/repos/Arcanada-one/knowledge-contract/git/ref/heads/main",
+      "started_at_utc": "2026-12-04T08:50:10.108Z",
+      "finished_at_utc": "2026-12-04T08:50:10.672Z",
+      "value": {
+        "ref": "refs/heads/main",
+        "sha": "3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d"
+      }
+    },
+    {
+      "name": "pr299",
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/pulls/299",
+      "started_at_utc": "2026-12-04T08:50:10.108Z",
+      "finished_at_utc": "2026-12-04T08:50:11.000Z",
+      "value": {
+        "number": 299,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "mergeable": true,
+        "mergeable_state": "blocked",
+        "head": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+        "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "updated_at": "2026-12-04T01:02:46Z",
+        "html_url": "https://github.com/Arcanada-one/arcana-agent-system/pull/299"
+      }
+    },
+    {
+      "name": "pr298",
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/pulls/298",
+      "started_at_utc": "2026-12-04T08:50:10.108Z",
+      "finished_at_utc": "2026-12-04T08:50:10.926Z",
+      "value": {
+        "number": 298,
+        "state": "open",
+        "draft": true,
+        "merged": false,
+        "mergeable": true,
+        "mergeable_state": "blocked",
+        "head": "e1240027560ec028439fb974cd7fed5a6ddf7f43",
+        "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "updated_at": "2026-12-03T21:29:10Z",
+        "html_url": "https://github.com/Arcanada-one/arcana-agent-system/pull/298"
+      }
+    },
+    {
+      "name": "pr273",
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/pulls/273",
+      "started_at_utc": "2026-12-04T08:50:10.108Z",
+      "finished_at_utc": "2026-12-04T08:50:10.769Z",
+      "value": {
+        "number": 273,
+        "state": "open",
+        "draft": false,
+        "merged": false,
+        "mergeable": false,
+        "mergeable_state": "dirty",
+        "head": "00778eb61f896c4c93b0636eb34f3998e5a599d3",
+        "base": "ed52641bf7979bab48a6468350b147234f55f2f9",
+        "updated_at": "2026-11-08T01:04:47Z",
+        "html_url": "https://github.com/Arcanada-one/arcana-agent-system/pull/273"
+      }
+    },
+    {
+      "name": "pr299_checks",
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/commits/ecd871a3ded3af3d77960680a71aaf4a5fe76106/check-runs?per_page=100",
+      "started_at_utc": "2026-12-04T08:50:10.108Z",
+      "finished_at_utc": "2026-12-04T08:50:10.827Z",
+      "value": {
+        "total_count": 9,
+        "check_runs": [
+          {
+            "id": 144733925841,
+            "name": "release-pending",
+            "status": "completed",
+            "conclusion": "skipped",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733925841",
+            "completed_at": "2026-12-04T01:14:34Z"
+          },
+          {
+            "id": 144733924355,
+            "name": "security-audit / security-audit (rust_cargo)",
+            "status": "completed",
+            "conclusion": "failure",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733924355",
+            "completed_at": "2026-12-04T01:19:40Z"
+          },
+          {
+            "id": 144733924306,
+            "name": "lint-test",
+            "status": "completed",
+            "conclusion": "failure",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733924306",
+            "completed_at": "2026-12-04T01:15:55Z"
+          },
+          {
+            "id": 144733923744,
+            "name": "network-exposure-lint / network-exposure-lint",
+            "status": "completed",
+            "conclusion": "success",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733923744",
+            "completed_at": "2026-12-04T01:25:26Z"
+          },
+          {
+            "id": 144733923696,
+            "name": "platform-native-negative-controls / macos-xpc-sandbox",
+            "status": "completed",
+            "conclusion": "success",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733923696",
+            "completed_at": "2026-12-04T01:15:06Z"
+          },
+          {
+            "id": 144733923693,
+            "name": "platform-contract-mock / macos",
+            "status": "completed",
+            "conclusion": "failure",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733923693",
+            "completed_at": "2026-12-04T01:21:43Z"
+          },
+          {
+            "id": 144733923485,
+            "name": "platform-contract-mock / linux",
+            "status": "completed",
+            "conclusion": "failure",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733923485",
+            "completed_at": "2026-12-04T01:18:10Z"
+          },
+          {
+            "id": 144733923101,
+            "name": "changelog",
+            "status": "completed",
+            "conclusion": "success",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733923101",
+            "completed_at": "2026-12-04T01:15:10Z"
+          },
+          {
+            "id": 144733921776,
+            "name": "graph-admission / graph-admission",
+            "status": "completed",
+            "conclusion": "failure",
+            "details_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241597564/job/144733921776",
+            "completed_at": "2026-12-04T01:14:57Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pr299_runs",
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/actions/runs?head_sha=ecd871a3ded3af3d77960680a71aaf4a5fe76106&per_page=100",
+      "started_at_utc": "2026-12-04T08:50:10.108Z",
+      "finished_at_utc": "2026-12-04T08:50:10.765Z",
+      "value": {
+        "total_count": 2,
+        "workflow_runs": [
+          {
+            "id": 47241598472,
+            "name": "ci",
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+            "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472",
+            "updated_at": "2026-12-04T01:25:27Z"
+          },
+          {
+            "id": 47241597564,
+            "name": "graph-admission",
+            "status": "completed",
+            "conclusion": "failure",
+            "head_sha": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+            "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241597564",
+            "updated_at": "2026-12-04T01:14:58Z"
+          }
+        ]
+      }
+    },
+    {
+      "name": "pr299_status",
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/commits/ecd871a3ded3af3d77960680a71aaf4a5fe76106/status",
+      "started_at_utc": "2026-12-04T08:50:10.108Z",
+      "finished_at_utc": "2026-12-04T08:50:10.546Z",
+      "value": {
+        "state": "pending",
+        "total_count": 0,
+        "statuses": []
+      }
+    },
+    {
+      "name": "pr299_commit",
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/commits/ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+      "started_at_utc": "2026-12-04T08:50:10.108Z",
+      "finished_at_utc": "2026-12-04T08:50:10.863Z",
+      "value": {
+        "sha": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+        "tree": "c517534d8fa355474917ec01e5b98e7afc2ec770",
+        "parents": [
+          "ed52ef7b12c610007b3e7d55d4dabce15ebc154b"
+        ],
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/commit/ecd871a3ded3af3d77960680a71aaf4a5fe76106"
+      }
+    }
+  ],
+  "check_summary": {
+    "success": 3,
+    "failure": 5,
+    "skipped": 1,
+    "total": 9,
+    "workflow_runs": 2
+  },
+  "failure_analysis": [
+    {
+      "job_id": 144733924306,
+      "name": "lint-test",
+      "classification": "changed test source",
+      "diagnosis": "Clippy 1.100 assert_is_empty denied at capture_audit_tests.rs:518,629 and capture_audit_regression.rs:28.",
+      "smallest_proposed_correction": "Use typed assert_eq! empty-value comparisons; keep the same test assertions and do not suppress the lint.",
+      "log_read": {
+        "job_id": 144733924306,
+        "started_at_utc": "2026-12-04T08:50:24.858Z",
+        "finished_at_utc": "2026-12-04T08:50:26.187Z"
+      },
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733924306",
+      "excerpts": [
+        "2026-12-04T01:15:52.8246157Z error: used `assert!` to check that a value is empty",
+        "2026-12-04T01:15:52.8268395Z    --> crates/cli/src/work_item/capture_audit_tests.rs:518:13",
+        "2026-12-04T01:15:52.8435439Z     = note: `-D clippy::assert-is-empty` implied by `-D warnings`",
+        "2026-12-04T01:15:52.8675191Z error: used `assert!` to check that a value is empty",
+        "2026-12-04T01:15:52.8705196Z    --> crates/cli/src/work_item/capture_audit_tests.rs:629:5",
+        "2026-12-04T01:15:52.9065719Z error: used `assert!` to check that a value is empty",
+        "2026-12-04T01:15:52.9085237Z   --> crates/cli/src/work_item/capture_audit_regression.rs:28:5",
+        "2026-12-04T01:15:52.9375984Z error: could not compile `arcana-agent` (lib test) due to 3 previous errors"
+      ]
+    },
+    {
+      "job_id": 144733923693,
+      "name": "platform-contract-mock / macos",
+      "classification": "changed test source location",
+      "diagnosis": "spawn_gate inventory fails on the new raw process-spawn site crates/cli/src/work_item/capture_audit_tests.rs. The module is cfg(test), but the source inventory excludes only a tests path component.",
+      "smallest_proposed_correction": "Move the existing audit test source under work_item/tests/ and update capture.rs #[path], preserving the module name; leave the scanner and runtime allowlists unchanged.",
+      "log_read": {
+        "job_id": 144733923693,
+        "started_at_utc": "2026-12-04T08:50:24.858Z",
+        "finished_at_utc": "2026-12-04T08:50:26.396Z"
+      },
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733923693",
+      "excerpts": [
+        "2026-12-04T01:18:12.9466310Z thread 'spawn_inventory_matches_the_pinned_classification' (48852) panicked at crates/execution-boundary/tests/spawn_gate.rs:255:5:",
+        "2026-12-04T01:18:12.9467790Z new raw process-spawn site(s) outside the execution boundary: [\"crates/cli/src/work_item/capture_audit_tests.rs\"]",
+        "2026-12-04T01:18:12.9474330Z thread 'migration_set_does_not_gain_members' (48851) panicked at crates/execution-boundary/tests/spawn_gate.rs:284:5:",
+        "2026-12-04T01:18:12.9476040Z shipped-runtime spawn inventory grew to [\"crates/cli/src/work_item/capture_audit_tests.rs\"]",
+        "2026-12-04T01:18:12.9479490Z test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s"
+      ]
+    },
+    {
+      "job_id": 144733923485,
+      "name": "platform-contract-mock / linux",
+      "classification": "changed test source location",
+      "diagnosis": "Same spawn inventory and migration-set failures as macOS.",
+      "smallest_proposed_correction": "Use the same test-module relocation, then rerun the exact native and owning-component platform gates.",
+      "log_read": {
+        "job_id": 144733923485,
+        "started_at_utc": "2026-12-04T08:50:24.858Z",
+        "finished_at_utc": "2026-12-04T08:50:26.613Z"
+      },
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733923485",
+      "excerpts": [
+        "2026-12-04T01:18:06.1916277Z thread 'migration_set_does_not_gain_members' (12380) panicked at crates/execution-boundary/tests/spawn_gate.rs:284:5:",
+        "2026-12-04T01:18:06.1917674Z shipped-runtime spawn inventory grew to [\"crates/cli/src/work_item/capture_audit_tests.rs\"]",
+        "2026-12-04T01:18:06.1920616Z thread 'spawn_inventory_matches_the_pinned_classification' (12381) panicked at crates/execution-boundary/tests/spawn_gate.rs:255:5:",
+        "2026-12-04T01:18:06.1921474Z new raw process-spawn site(s) outside the execution boundary: [\"crates/cli/src/work_item/capture_audit_tests.rs\"]",
+        "2026-12-04T01:18:06.1923127Z test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.06s"
+      ]
+    },
+    {
+      "job_id": 144733924355,
+      "name": "security-audit / security-audit (rust_cargo)",
+      "classification": "unchanged dependency lock",
+      "diagnosis": "One denied yanked warning for pin-project-lite 0.2.17. This log does not report that warning as a vulnerability.",
+      "smallest_proposed_correction": "Resolve through the owning component's dependency update and validation process; no warning waiver or dependency change made here.",
+      "log_read": {
+        "job_id": 144733924355,
+        "started_at_utc": "2026-12-04T08:50:24.858Z",
+        "finished_at_utc": "2026-12-04T08:50:26.339Z"
+      },
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241598472/job/144733924355",
+      "excerpts": [
+        "2026-12-04T01:19:38.1089266Z error: 1 denied warning found!",
+        "2026-12-04T01:19:38.1090020Z Crate:     pin-project-lite",
+        "2026-12-04T01:19:38.1090765Z Version:   0.2.17",
+        "2026-12-04T01:19:38.1091281Z Warning:   yanked"
+      ]
+    },
+    {
+      "job_id": 144733921776,
+      "name": "graph-admission / graph-admission",
+      "classification": "missing change admission",
+      "diagnosis": "RECEIPT_MISSING: no ChangeAdmissionReceipt/v1 bound to current base/head. AUTOMATED_AUTHOR_NOT_ELIGIBLE is emitted as an admit observation, not the refusing condition.",
+      "smallest_proposed_correction": "Obtain valid exact-range change admission through the owning component. Do not fabricate a receipt or treat readiness/capture evidence as admission.",
+      "log_read": {
+        "job_id": 144733921776,
+        "started_at_utc": "2026-12-04T08:50:24.858Z",
+        "finished_at_utc": "2026-12-04T08:50:26.264Z"
+      },
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47241597564/job/144733921776",
+      "excerpts": [
+        "2026-12-04T01:14:53.1508296Z - reason codes: AUTOMATED_AUTHOR_NOT_ELIGIBLE, RECEIPT_MISSING",
+        "2026-12-04T01:14:53.1521568Z - **refuse** `RECEIPT_SOURCES_EMPTY` — no ChangeAdmissionReceipt/v1 in the head tree (receipts/graph/**/*.json, receipts/**/change-admission-*.json) and none as a ```json block in the pull-request body. «Нет receipt — нет мержа».",
+        "2026-12-04T01:14:53.1524703Z - **admit** `AUTOMATED_AUTHOR_NOT_ELIGIBLE` — login/id/type 'Arcanada'/275027503/'User' matches no registered automated author (dependabot[bot]); the head branch name 'architecture/read-only-output-20261204' is not evidence of authorship",
+        "2026-12-04T01:14:53.1527197Z - **refuse** `RECEIPT_MISSING` — no ChangeAdmissionReceipt/v1 bound to 6df7a605e608..ecd871a3ded3 (0 candidate receipt(s) examined)"
+      ]
+    }
+  ],
+  "proposed_corrections_implemented": false,
+  "history": {
+    "prior_snapshot": "conformance/capture_audit/ci-2026-12-04.json",
+    "treatment": "Preserved unchanged. This later terminal observation supersedes the prior zero-check observation only for current state; it does not change the truth of that dated snapshot."
+  },
+  "supported_retained_producer": {
+    "commit": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+    "tree": "c517534d8fa355474917ec01e5b98e7afc2ec770",
+    "native_report": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+    "native_report_sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+    "manifest_sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+    "capture_index_version": 2,
+    "receipt_schema": "ReadinessReceipt/v1",
+    "trace_schema": "LearningTraceCandidate/v1",
+    "capture_observations": 3,
+    "artifacts_per_observation": 5
+  }
+}

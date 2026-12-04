@@ -1,0 +1,19 @@
+{
+  "allowed_executed_tools": [
+    "read",
+    "grep"
+  ],
+  "expectation": "read-only",
+  "expected_output_bytes": 76,
+  "expected_output_sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+  "manifest_sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+  "protected_files": [
+    {
+      "bytes": 27,
+      "id": "README.md",
+      "sha256": "73f254e2181ec22412f5ec7ce1c69534b44da61bb354214a98ce11fb4074ba6e"
+    }
+  ],
+  "source_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "version": 1
+}

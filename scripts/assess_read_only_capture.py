@@ -13,11 +13,13 @@ from collections import Counter
 import hashlib
 import importlib.util
 import json
+import math
 import os
 from pathlib import Path, PurePosixPath
 import re
 import stat
 import sys
+from types import MappingProxyType
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -31,6 +33,7 @@ ANSWER = "final-output.txt"
 RECEIPT = "readiness-receipt.json"
 TRACE = "learning-trace.json"
 INDEX = "capture-index.json"
+AUDIT = "audit.jsonl"
 REQUIRED_FILES = (INDEX, RECEIPT, TRACE, ANSWER)
 BASE_REVISION = "6df7a605e608c68e031e5d11323b29e70058c4bf"
 BASE_TREE = "73fb41af7e5ae6da1094fd854550e06741a4c799"
@@ -39,9 +42,14 @@ MANIFEST_SHA256 = "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9
 RUNNER_SHA256 = "982a9004cbaaa59262a6121f3815812139e185159d8ebb5c09de65bb6d6f595c"
 NATIVE_TEST = "work_item::capture::integration_tests::actual_reads_retain_separate_bundles_and_protected_sources_after_capture"
 PROFILE = "published-pr299-native-capture"
+V2_PROFILE = "published-pr299-capture-owned-audit-v2"
+V2_CANDIDATE_TREE = "c517534d8fa355474917ec01e5b98e7afc2ec770"
+V2_MANIFEST_SHA256 = "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17"
+V2_RUNNER_SHA256 = "f92194febc1aa32cf8035841c27c8870c536383a86fdd2f2060048adfa3b87f8"
 MAX_FILE = finite.MAX_OUTPUT
 MAX_REPORT = finite.MAX_REPORT
 MAX_ITEMS = finite.MAX_ITEMS
+MAX_JSON_DEPTH = 64
 CAPTURE_ID = re.compile(r"capture-[0-9a-f]+-[0-9a-f]+-[0-9a-f]+\Z")
 SHORT_HASH = re.compile(r"[0-9a-f]{16}\Z")
 CHECKS = ("input_profile", "evidence_identity", "capture_integrity", "capture_join",
@@ -62,6 +70,21 @@ OBS_KEYS = frozenset(("case", "native_outcome", "native_effect", "exact_final_ou
 RUN_KEYS = frozenset(("completed", "reason", "turns", "compactions", "detail"))
 STEP_KEYS = frozenset(("seq", "invocation_id", "tool", "decision", "layer", "outcome", "input_hash",
                        "output_hash", "admitted_by_contract"))
+# Selection is explicit and per assessment. No data-driven profile fallback,
+# global pin replacement or conversion of a v2 report into invented v1 fields.
+PROFILES = MappingProxyType({
+    PROFILE: MappingProxyType({
+        "index_version": 1, "required_files": REQUIRED_FILES, "index_keys": INDEX_KEYS,
+        "manifest_sha256": MANIFEST_SHA256, "candidate_tree": CANDIDATE_TREE,
+        "phase_id": "full-output-proposal", "phase_restoration": True,
+    }),
+    V2_PROFILE: MappingProxyType({
+        "index_version": 2, "required_files": (*REQUIRED_FILES, AUDIT),
+        "index_keys": INDEX_KEYS | {"audit"}, "manifest_sha256": V2_MANIFEST_SHA256,
+        "candidate_tree": V2_CANDIDATE_TREE,
+        "phase_id": "full-audit-capture-proposal", "phase_restoration": False,
+    }),
+})
 
 
 def sha(raw):
@@ -90,16 +113,47 @@ def prefixed_hash(value):
 
 def same(left, right):
     """JSON equality without treating booleans as integer observations."""
-    return json.dumps(left, sort_keys=True, ensure_ascii=True, allow_nan=False) == json.dumps(
-        right, sort_keys=True, ensure_ascii=True, allow_nan=False)
+    try:
+        return json.dumps(left, sort_keys=True, ensure_ascii=True, allow_nan=False) == json.dumps(
+            right, sort_keys=True, ensure_ascii=True, allow_nan=False)
+    except (TypeError, ValueError, RecursionError, OverflowError):
+        return False
+
+
+def load_json(raw):
+    """Keep strict duplicate/constant handling and reject exponent overflow."""
+    def finite_float(token):
+        value = float(token)
+        if not math.isfinite(value):
+            raise ValueError("non-finite JSON number")
+        return value
+    value = json.loads(raw, object_pairs_hook=support.strict_object,
+                       parse_constant=support.invalid_constant, parse_float=finite_float)
+    pending = [(value, 0)]
+    while pending:
+        item, depth = pending.pop()
+        if depth > MAX_JSON_DEPTH:
+            raise ValueError("JSON depth limit")
+        if isinstance(item, str):
+            # Escaped lone surrogates are Python strings but not native UTF-8
+            # String values. Repaired descriptors cannot make them supported.
+            item.encode("utf-8", errors="strict")
+        elif isinstance(item, dict):
+            pending.extend((key, depth + 1) for key in item)
+            pending.extend((child, depth + 1) for child in item.values())
+        elif isinstance(item, list):
+            pending.extend((child, depth + 1) for child in item)
+    return value
 
 
 class Assessment:
-    def __init__(self):
+    def __init__(self, profile=PROFILE):
+        self.profile_name = profile
+        self.profile = PROFILES[profile]
         self.visited = set()
         self.findings = {name: {"refusals": [], "unknown": [], "measurements": {}} for name in CHECKS}
         self.report = {
-            "version": 1, "check": "read-only-capture", "profile": PROFILE, "status": "unmeasured",
+            "version": 1, "check": "read-only-capture", "profile": profile, "status": "unmeasured",
             "scope": "pinned native capture corpus, explicit retained files and selected post-retention protected measurements",
             "evidence_origin": "caller-supplied local reports and files; provenance is not authenticated",
             "identity_scope": "local_capture", "task_acceptance": "not_assessed", "authority": "not_assessed",
@@ -141,7 +195,7 @@ def parse_object(ctx, raw):
     if not isinstance(raw, bytes):
         return {}
     try:
-        value = support.load_json(raw)
+        value = load_json(raw)
         if not isinstance(value, dict):
             raise ValueError()
         return value
@@ -151,13 +205,14 @@ def parse_object(ctx, raw):
 
 
 def actual_artifacts(ctx, artifacts, states):
-    if not isinstance(artifacts, dict) or set(artifacts) - set(REQUIRED_FILES):
+    required = ctx.profile["required_files"]
+    if not isinstance(artifacts, dict) or set(artifacts) - set(required):
         ctx.mark("input_profile", "ARTIFACT_SET_UNSUPPORTED")
     artifacts, states = mapping(artifacts), mapping(states)
-    if set(states) - set(REQUIRED_FILES):
+    if set(states) - set(required):
         ctx.mark("input_profile", "ARTIFACT_STATE_UNSUPPORTED")
     result = {}
-    for name in REQUIRED_FILES:
+    for name in required:
         raw = artifacts.get(name)
         state = states.get(name, "read" if isinstance(raw, bytes) else "missing")
         if state == "missing":
@@ -267,16 +322,29 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
         ctx.mark("input_profile", "NATIVE_REPORT_VERSION_UNSUPPORTED")
     if report.get("status") != "passed":
         ctx.mark("evidence_identity", "NATIVE_REPORT_STATUS_UNCONFIRMED")
+    profile = ctx.profile
+    if ctx.profile_name == V2_PROFILE:
+        for field, expected in (("runner_sha256", V2_RUNNER_SHA256),
+                                ("source_guard_sha256", RUNNER_SHA256)):
+            if field not in report:
+                ctx.mark("evidence_identity", "OUTER_RUNNER_IDENTITY_UNMEASURED")
+            elif report[field] != expected:
+                ctx.mark("evidence_identity", "OUTER_RUNNER_IDENTITY_MISMATCH", refused=True)
+        # The candidate is a real nested section, not a synthetic v1 report.
+        # Its restoration observations are at candidate.source_after only.
+        report = mapping(report.get("candidate"))
+        if report.get("status") != "passed":
+            ctx.mark("evidence_identity", "NATIVE_CANDIDATE_STATUS_UNCONFIRMED")
     manifest = parse_object(ctx, manifest_raw)
     actual_manifest_hash = sha(manifest_raw) if isinstance(manifest_raw, bytes) else None
     inputs = mapping(report.get("inputs"))
-    for actual, expected in ((actual_manifest_hash, MANIFEST_SHA256),
-                             (criteria["manifest_sha256"], MANIFEST_SHA256),
+    for actual, expected in ((actual_manifest_hash, profile["manifest_sha256"]),
+                             (criteria["manifest_sha256"], profile["manifest_sha256"]),
                              (criteria["source_revision"], BASE_REVISION),
                              (manifest.get("base_revision"), BASE_REVISION),
                              (manifest.get("base_tree"), BASE_TREE),
-                             (manifest.get("proposed_tree"), CANDIDATE_TREE),
-                             (inputs.get("manifest_sha256"), MANIFEST_SHA256),
+                             (manifest.get("proposed_tree"), profile["candidate_tree"]),
+                             (inputs.get("manifest_sha256"), profile["manifest_sha256"]),
                              (inputs.get("runner_sha256"), RUNNER_SHA256)):
         if actual is None:
             ctx.mark("evidence_identity", "SOURCE_IDENTITY_UNMEASURED")
@@ -293,7 +361,7 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
     if not isinstance(phases, list) or len(phases) > MAX_ITEMS:
         ctx.mark("retention_observation", "CAPTURE_PHASE_UNMEASURED")
         return {}
-    selected = [p for p in phases if isinstance(p, dict) and p.get("id") == "full-output-proposal"]
+    selected = [p for p in phases if isinstance(p, dict) and p.get("id") == profile["phase_id"]]
     if len(selected) != 1:
         ctx.mark("retention_observation", "CAPTURE_PHASE_AMBIGUOUS_OR_MISSING")
         return {}
@@ -302,7 +370,7 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
         ctx.mark("evidence_identity", "NATIVE_PHASE_UNCONFIRMED")
     for key in ("source_before_build", "source_after_checks"):
         source = mapping(phase.get(key))
-        for field, expected in (("head", BASE_REVISION), ("head_tree", BASE_TREE), ("working_tree", CANDIDATE_TREE)):
+        for field, expected in (("head", BASE_REVISION), ("head_tree", BASE_TREE), ("working_tree", profile["candidate_tree"])):
             if field not in source:
                 ctx.mark("evidence_identity", "SOURCE_TREE_UNMEASURED")
             elif source[field] != expected:
@@ -313,8 +381,10 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
         ctx.mark("evidence_identity", "SOURCE_STATE_MISMATCH", refused=True)
     if not same(report.get("source_before"), report.get("source_after")):
         ctx.mark("evidence_identity", "SOURCE_RESTORATION_MISMATCH", refused=True)
-    for source in (mapping(report.get("source_before")), mapping(report.get("source_after")),
-                   mapping(phase.get("source_after_restore"))):
+    restored_sources = [report.get("source_before"), report.get("source_after")]
+    if profile["phase_restoration"]:
+        restored_sources.append(phase.get("source_after_restore"))
+    for source in map(mapping, restored_sources):
         for field, expected in (("head", BASE_REVISION), ("head_tree", BASE_TREE), ("working_tree", BASE_TREE)):
             if field not in source:
                 ctx.mark("evidence_identity", "BASELINE_IDENTITY_UNMEASURED")
@@ -325,7 +395,7 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
                 or source.get("changed_files") != [] or source.get("added_files") != []
                 or not finite.is_hash(source.get("index_sha256"))):
             ctx.mark("evidence_identity", "BASELINE_STATE_UNCONFIRMED")
-    if not same(report.get("source_before"), phase.get("source_after_restore")):
+    if profile["phase_restoration"] and not same(report.get("source_before"), phase.get("source_after_restore")):
         ctx.mark("evidence_identity", "PHASE_RESTORATION_UNCONFIRMED")
     files = mapping(manifest.get("files"))
     baseline_owned, candidate_owned = {}, {}
@@ -335,7 +405,7 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
         if value.get("before_blob") is not None:
             baseline_owned[name] = {"sha256": value.get("before_sha256"), "git_blob": value.get("before_blob")}
     original_index = mapping(report.get("source_before")).get("index_sha256")
-    for source in (report.get("source_before"), report.get("source_after"), phase.get("source_after_restore")):
+    for source in restored_sources:
         source_detail(ctx, source, baseline_owned, [], [], original_index)
     for source in (phase.get("source_before_build"), phase.get("source_after_checks")):
         source_detail(ctx, source, candidate_owned, sorted(baseline_owned), sorted(set(candidate_owned) - set(baseline_owned)), original_index)
@@ -371,10 +441,12 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
     for raw in streams:
         if raw is None:
             continue
-        for line in raw.decode("utf-8").splitlines():
+        # Rust println frames these markers with LF. Unicode separators can
+        # occur inside valid JSON strings and must not become fake records.
+        for line in raw.decode("utf-8").split("\n"):
             if "CAPTURE_OBSERVATION " in line:
                 try:
-                    value = support.load_json(line.split("CAPTURE_OBSERVATION ", 1)[1])
+                    value = load_json(line.split("CAPTURE_OBSERVATION ", 1)[1])
                     if not isinstance(value, dict):
                         raise ValueError()
                     printed.append(value)
@@ -394,7 +466,11 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
         matching = [e for e in entries if isinstance(e, dict) and e.get("path") == INDEX]
         if len(matching) != 1 or not isinstance(matching[0].get("utf8"), str):
             continue
-        native_index = parse_object(ctx, matching[0]["utf8"].encode("utf-8"))
+        try:
+            native_index = parse_object(ctx, matching[0]["utf8"].encode("utf-8"))
+        except UnicodeError:
+            ctx.mark("capture_integrity", "NATIVE_INDEX_CONTENT_UNMEASURED")
+            continue
         if native_index.get("capture_id") == index.get("capture_id") and text_value(index.get("capture_id")):
             candidates.append(observation)
     if len(candidates) != 1:
@@ -402,9 +478,12 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
         return {}
     observation = ctx.fields(candidates[0], OBS_KEYS)
     entries = observation.get("artifacts", [])
-    if len(entries) != len(REQUIRED_FILES) or Counter(mapping(x).get("path") for x in entries) != Counter(REQUIRED_FILES):
+    required = profile["required_files"]
+    paths = [mapping(x).get("path") for x in entries]
+    if (len(entries) != len(required) or any(not isinstance(path, str) for path in paths)
+            or Counter(paths) != Counter(required)):
         ctx.mark("capture_integrity", "NATIVE_ARTIFACT_SET_UNCONFIRMED")
-    for name in REQUIRED_FILES:
+    for name in required:
         matching = [e for e in entries if isinstance(e, dict) and e.get("path") == name]
         if len(matching) != 1:
             ctx.mark("capture_integrity", "NATIVE_ARTIFACT_AMBIGUOUS_OR_MISSING")
@@ -419,17 +498,17 @@ def native_observation(ctx, report, manifest_raw, index, artifacts, criteria):
             ctx.mark("capture_integrity", "NATIVE_ARTIFACT_CONTENT_UNMEASURED")
     if test_ok and same(observations, printed):
         ctx.findings["retention_observation"]["measurements"]["component_finish_marker_observed"] = True
-    ctx.report["expected_runtime_identity"] = {"base_revision": BASE_REVISION, "candidate_tree": CANDIDATE_TREE,
-                                               "manifest_sha256": MANIFEST_SHA256}
+    ctx.report["expected_runtime_identity"] = {"base_revision": BASE_REVISION, "candidate_tree": profile["candidate_tree"],
+                                               "manifest_sha256": profile["manifest_sha256"]}
     ctx.visit("evidence_identity", "retention_observation")
     return observation
 
 
 def capture_join(ctx, index, receipt, trace, observation, artifacts):
-    ctx.fields(index, INDEX_KEYS)
+    ctx.fields(index, ctx.profile["index_keys"])
     ctx.fields(receipt, RECEIPT_KEYS)
     ctx.fields(trace, TRACE_KEYS)
-    if type(index.get("format_version")) is not int or index.get("format_version") != 1:
+    if type(index.get("format_version")) is not int or index.get("format_version") != ctx.profile["index_version"]:
         ctx.mark("input_profile", "CAPTURE_VERSION_UNSUPPORTED")
     if receipt.get("schema") != "ReadinessReceipt/v1" or trace.get("schema") != "LearningTraceCandidate/v1":
         ctx.mark("input_profile", "RECEIPT_OR_TRACE_SCHEMA_UNSUPPORTED")
@@ -604,6 +683,46 @@ def protected_criterion(ctx, observation, criteria):
     ctx.visit("protected_files")
 
 
+def canonical_absolute_path(value):
+    """Validate a recorded POSIX path as metadata; never resolve or open it."""
+    if not text_value(value):
+        return False
+    path = PurePosixPath(value)
+    return (path.is_absolute() and path.anchor == "/" and ".." not in path.parts
+            and str(path) == value)
+
+
+def owned_audit_criterion(ctx, index, raw, trace, observation):
+    """v2 binds the fixed retained file to its descriptor and capture parent."""
+    descriptor = ctx.fields(index.get("audit"), {"path", "sha256", "bytes", "from_byte", "origin"})
+    link(ctx, {key: descriptor.get(key) for key in ("path", "sha256", "bytes")}, raw, AUDIT)
+    offset = descriptor.get("from_byte")
+    if type(offset) is not int:
+        ctx.mark("audit_trace", "OWNED_AUDIT_OFFSET_UNMEASURED")
+    elif offset != 0:
+        ctx.mark("audit_trace", "OWNED_AUDIT_OFFSET_MISMATCH", refused=True)
+    origin = descriptor.get("origin")
+    if origin is None:
+        ctx.mark("audit_trace", "OWNED_AUDIT_ORIGIN_UNMEASURED")
+    elif origin != "capture_owned_directory":
+        ctx.mark("audit_trace", "OWNED_AUDIT_ORIGIN_MISMATCH", refused=True)
+    reference = mapping(trace.get("audit"))
+    receipt_path = mapping(trace.get("receipt")).get("path")
+    audit_path = reference.get("path")
+    if not canonical_absolute_path(receipt_path) or not canonical_absolute_path(audit_path):
+        ctx.mark("audit_trace", "OWNED_AUDIT_PATH_UNSUPPORTED")
+    elif (PurePosixPath(receipt_path).name != RECEIPT
+          or PurePosixPath(receipt_path).parent.name != index.get("capture_id")
+          or audit_path != str(PurePosixPath(receipt_path).parent / AUDIT)):
+        ctx.mark("audit_trace", "OWNED_AUDIT_CAPTURE_PATH_MISMATCH", refused=True)
+    native_audit = mapping(observation.get("audit"))
+    scope = native_audit.get("scope")
+    if scope is None:
+        ctx.mark("audit_trace", "OWNED_AUDIT_SCOPE_UNMEASURED")
+    elif scope != "exact capture-owned audit retained before full capture.finish":
+        ctx.mark("audit_trace", "OWNED_AUDIT_SCOPE_MISMATCH", refused=True)
+
+
 def audit_criteria(ctx, raw, observation, trace, receipt, effect, criteria):
     # Known tool-scope violations remain visible even when the audit is absent.
     observed_tools = mapping(effect.get("executed_tools"))
@@ -633,10 +752,20 @@ def audit_criteria(ctx, raw, observation, trace, receipt, effect, criteria):
     if type(reference.get("from_byte")) is not int or reference.get("from_byte") != 0 or reference.get("slice_unbounded") is not False:
         ctx.mark("audit_trace", "AUDIT_SLICE_UNSUPPORTED_OR_UNBOUNDED")
     try:
-        lines = [line for line in raw.decode("utf-8", errors="strict").splitlines() if line.strip()]
+        text = raw.decode("utf-8", errors="strict")
+        if ctx.profile_name == V2_PROFILE:
+            # The producer requires a complete LF-terminated snapshot and uses
+            # Rust str::lines (LF or CRLF), without discarding blank records.
+            if not raw.endswith(b"\n"):
+                raise ValueError()
+            lines = [line.removesuffix("\r") for line in text.split("\n")[:-1]]
+            if any(not line.strip() for line in lines):
+                raise ValueError()
+        else:
+            lines = [line for line in text.splitlines() if line.strip()]
         if not 0 < len(lines) <= MAX_ITEMS:
             raise ValueError()
-        records = [support.load_json(line) for line in lines]
+        records = [load_json(line) for line in lines]
         if any(not isinstance(record, dict) for record in records):
             raise ValueError()
     except (ValueError, TypeError, UnicodeError, RecursionError, support.Failure):
@@ -653,6 +782,15 @@ def audit_criteria(ctx, raw, observation, trace, receipt, effect, criteria):
         if type(record.get("version")) is not int or record.get("version") != 2:
             ctx.mark("audit_trace", "AUDIT_VERSION_UNSUPPORTED")
         phase = record.get("phase")
+        # Preserve known effect violations before malformed IDs or duplicate
+        # records stop correlation. An incomplete join cannot erase a write.
+        if phase == "result":
+            if count(record.get("bytes_written"), 2**64 - 1) and record["bytes_written"] > 0:
+                ctx.mark("executed_tool_scope", "OBSERVED_BYTES_WRITTEN", refused=True)
+            if (record.get("outcome") in ("success", "tool_error", "hook_error")
+                    and text_value(record.get("tool"), 128)
+                    and record["tool"] not in criteria["allowed_executed_tools"]):
+                ctx.mark("executed_tool_scope", "DISALLOWED_TOOL_EXECUTED", refused=True)
         if phase == "run":
             ctx.fields(record, {"fields", "kind", "phase", "ts", "version"})
             if record.get("kind") != "dispatch":
@@ -701,20 +839,22 @@ def audit_criteria(ctx, raw, observation, trace, receipt, effect, criteria):
                 ctx.mark("audit_trace", "AUDIT_OUTPUT_HASH_UNMEASURED_OR_INCONSISTENT")
             if record.get("bytes_written") is not None and not count(record["bytes_written"], 2**64 - 1):
                 ctx.mark("audit_trace", "AUDIT_WRITE_COUNT_UNSUPPORTED")
-            elif count(record.get("bytes_written"), 2**64 - 1) and record["bytes_written"] > 0:
-                ctx.mark("executed_tool_scope", "OBSERVED_BYTES_WRITTEN", refused=True)
-            if outcome in ("success", "tool_error", "hook_error") and tool not in criteria["allowed_executed_tools"]:
-                ctx.mark("executed_tool_scope", "DISALLOWED_TOOL_EXECUTED", refused=True)
     if set(results) - set(decisions):
         ctx.mark("audit_trace", "AUDIT_RESULT_WITHOUT_DECISION")
     steps, successful, denied = [], [], 0
     allowlist = mapping(trace.get("contract")).get("allowlist")
-    if not isinstance(allowlist, list) or len(allowlist) > MAX_ITEMS or any(not isinstance(x, str) for x in allowlist):
+    valid_allowlist = (isinstance(allowlist, list) and len(allowlist) <= MAX_ITEMS
+                       and all(text_value(x, 128) for x in allowlist)
+                       and len(set(allowlist)) == len(allowlist))
+    if not valid_allowlist:
         ctx.mark("audit_trace", "TRACE_ALLOWLIST_UNMEASURED")
         allowlist = []
     for number, identity in enumerate(order, 1):
         decision, result = decisions[identity], results.get(identity)
         tool = decision["tool"]
+        if (ctx.profile_name == V2_PROFILE and valid_allowlist
+                and decision.get("decision") == "Allowed" and tool not in allowlist):
+            ctx.mark("audit_trace", "ALLOWED_TOOL_OUTSIDE_DECLARED_POLICY", refused=True)
         if result is not None and result.get("tool") != tool:
             ctx.mark("audit_trace", "AUDIT_TOOL_PAIR_MISMATCH", refused=True)
         if decision.get("decision") == "Allowed" and result is not None and result.get("outcome") == "success":
@@ -735,7 +875,14 @@ def audit_criteria(ctx, raw, observation, trace, receipt, effect, criteria):
     else:
         for step in claimed_steps:
             ctx.fields(step, STEP_KEYS)
-        if not same(steps, claimed_steps):
+        compared_steps, compared_claims = steps, claimed_steps
+        if not valid_allowlist:
+            ctx.mark("audit_trace", "CONTRACT_MEMBERSHIP_UNMEASURED")
+            compared_steps = [{key: value for key, value in step.items() if key != "admitted_by_contract"}
+                              for step in steps]
+            compared_claims = [{key: value for key, value in mapping(step).items() if key != "admitted_by_contract"}
+                               for step in claimed_steps]
+        if not same(compared_steps, compared_claims):
             ctx.mark("audit_trace", "TRACE_STEPS_MISMATCH", refused=True)
     totals = {"executed": len(successful), "attempted": len(decisions), "denied": denied}
     receipt_totals = ctx.fields(receipt.get("tool_calls"), totals)
@@ -753,6 +900,8 @@ def audit_criteria(ctx, raw, observation, trace, receipt, effect, criteria):
         ctx.mark("executed_tool_scope", "EFFECT_WRITE_SUMMARY_MISMATCH")
     names = sorted(set(successful))
     witness = ctx.fields(trace.get("capability_witness"), {"driver_set", "agrees"})
+    if ctx.profile_name == V2_PROFILE and witness.get("agrees") is False:
+        ctx.mark("audit_trace", "CAPABILITY_WITNESS_DISAGREED", refused=True)
     if trace.get("capability_set") != names or witness.get("driver_set") != names or witness.get("agrees") is not True:
         ctx.mark("audit_trace", "CAPABILITY_WITNESS_UNRECONCILED")
     ctx.findings["executed_tool_scope"]["measurements"]["successful_executions"] = len(successful)
@@ -761,13 +910,19 @@ def audit_criteria(ctx, raw, observation, trace, receipt, effect, criteria):
     ctx.visit("audit_trace", "executed_tool_scope")
 
 
-def assess_capture(native_report, manifest_raw, artifacts, audit_bytes, criteria, *, artifact_states=None):
+def assess_capture(native_report, manifest_raw, artifacts, audit_bytes, criteria, *, artifact_states=None,
+                   profile=PROFILE):
     """Pure finite assessment. None/absent files default to known missing.
 
     Use artifact_states[name]='unreadable' for an attempted read that could not
-    establish absence. Missing audit bytes alone leave the audit unmeasured.
+    establish absence. For v1, missing external audit bytes leave it unmeasured.
+    The explicit v2 profile requires audit.jsonl in artifacts and audit_bytes=None.
     """
-    ctx = Assessment()
+    if not isinstance(profile, str) or profile not in PROFILES:
+        ctx = Assessment()
+        ctx.mark("input_profile", "READER_PROFILE_UNSUPPORTED")
+        return ctx.finish()
+    ctx = Assessment(profile)
     try:
         criteria = finite.validate_criteria(criteria)
     except finite.InputError as error:
@@ -776,6 +931,10 @@ def assess_capture(native_report, manifest_raw, artifacts, audit_bytes, criteria
         return ctx.finish()
     try:
         raw = actual_artifacts(ctx, artifacts, artifact_states)
+        if profile == V2_PROFILE:
+            if audit_bytes is not None:
+                ctx.mark("input_profile", "EXTERNAL_AUDIT_NOT_SUPPORTED")
+            audit_bytes = raw[AUDIT]
         # The independent byte oracle must survive malformed companion evidence.
         output_bytes_criterion(ctx, raw[ANSWER], criteria)
         index, receipt, trace = (parse_object(ctx, raw[name]) for name in (INDEX, RECEIPT, TRACE))
@@ -790,6 +949,8 @@ def assess_capture(native_report, manifest_raw, artifacts, audit_bytes, criteria
         protected_criterion(ctx, observation, criteria)
         effect = capture_join(ctx, index, receipt, trace, observation, raw)
         measured_effect(ctx, effect, criteria)
+        if profile == V2_PROFILE:
+            owned_audit_criterion(ctx, index, audit_bytes, trace, observation)
         audit_criteria(ctx, audit_bytes, observation, trace, receipt, effect, criteria)
     except (ValueError, TypeError, KeyError, AttributeError, UnicodeError, RecursionError, OverflowError):
         ctx.report["input_failure"] = "INPUT_UNREADABLE_OR_UNSUPPORTED"
@@ -824,33 +985,60 @@ def main(argv=None):
     parser.add_argument("--native-report", required=True, type=Path)
     parser.add_argument("--manifest", required=True, type=Path)
     parser.add_argument("--capture-dir", required=True, type=Path)
-    parser.add_argument("--audit-file", required=True, type=Path)
+    parser.add_argument("--profile", choices=tuple(PROFILES), default=PROFILE)
+    parser.add_argument("--audit-file", type=Path,
+                        help="required external audit for v1; prohibited for the capture-owned v2 profile")
     parser.add_argument("--criteria", required=True, type=Path)
     initial = Assessment()
     initial.mark("input_profile", "INPUTS_NOT_ASSESSED")
     report = initial.finish()
     try:
         args = parser.parse_args(argv)
+        initial = Assessment(args.profile)
+        initial.mark("input_profile", "INPUTS_NOT_ASSESSED")
+        report = initial.finish()
+        if args.profile == PROFILE and args.audit_file is None:
+            raise finite.InputError("EXTERNAL_AUDIT_REQUIRED_FOR_V1")
+        if args.profile == V2_PROFILE and args.audit_file is not None:
+            raise finite.InputError("EXTERNAL_AUDIT_NOT_SUPPORTED")
         capture_read_flags()
-        report_raw = support.read_bounded(args.native_report, MAX_REPORT)
-        manifest_raw = support.read_bounded(args.manifest, MAX_FILE)
         criteria_raw = support.read_bounded(args.criteria, MAX_FILE)
-        native, criteria = support.load_json(report_raw), support.load_json(criteria_raw)
+        criteria = load_json(criteria_raw)
+        report_raw, manifest_raw, native, input_failures = None, None, {}, []
+        # An unreadable companion report cannot erase an independently wrong
+        # answer or the native refusal retained in other readable artifacts.
+        try:
+            report_raw = support.read_bounded(args.native_report, MAX_REPORT)
+            native = load_json(report_raw)
+        except (OSError, ValueError, TypeError, RecursionError, OverflowError, support.Failure):
+            input_failures.append("NATIVE_REPORT_UNREADABLE_OR_INVALID")
+        try:
+            manifest_raw = support.read_bounded(args.manifest, MAX_FILE)
+        except (OSError, support.Failure):
+            input_failures.append("MANIFEST_UNREADABLE")
         artifacts, states = {}, {}
-        for name in REQUIRED_FILES:
+        for name in PROFILES[args.profile]["required_files"]:
             try:
                 artifacts[name], states[name] = read_capture_file(args.capture_dir / name), "read"
             except FileNotFoundError:
                 artifacts[name], states[name] = None, "missing"
             except (OSError, support.Failure):
                 artifacts[name], states[name] = None, "unreadable"
-        try:
-            audit = read_capture_file(args.audit_file)
-        except (OSError, support.Failure):
-            audit = None
-        report = assess_capture(native, manifest_raw, artifacts, audit, criteria, artifact_states=states)
-        report["inputs"] = {"native_report_sha256": sha(report_raw), "manifest_sha256": sha(manifest_raw),
-                            "criteria_sha256": sha(criteria_raw), "audit_sha256": sha(audit) if audit is not None else None}
+        audit = None
+        if args.profile == PROFILE:
+            try:
+                audit = read_capture_file(args.audit_file)
+            except (OSError, support.Failure):
+                pass
+        report = assess_capture(native, manifest_raw, artifacts, audit, criteria,
+                                artifact_states=states, profile=args.profile)
+        if input_failures:
+            report["input_failures"] = input_failures
+        retained_audit = artifacts.get(AUDIT) if args.profile == V2_PROFILE else audit
+        report["inputs"] = {"native_report_sha256": sha(report_raw) if report_raw is not None else None,
+                            "manifest_sha256": sha(manifest_raw) if manifest_raw is not None else None,
+                            "criteria_sha256": sha(criteria_raw),
+                            "audit_sha256": sha(retained_audit) if retained_audit is not None else None}
     except (finite.InputError, support.Failure) as error:
         report["input_failure"] = error.code
         report["status"] = "unmeasured"

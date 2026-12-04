@@ -253,6 +253,22 @@ and three preparation index-byte guard refusals remain recorded; the final
 preparation and every native restoration are checked against their own exact
 source/index baseline. No owner acceptance or merge is inferred.
 
+**4 December explicit-v2 reader follow-up:** the
+[finite v2 result](progress/CAPTURE-V2-2026-12-04.md) assesses the five exact
+artifacts in the already retained audit corpus against independent fixture
+criteria. The separate v2 and v1 replays each yield two satisfied results and
+one required native `NoEffect` refusal; all 137 Python tests pass. No new native
+execution or upstream code change occurred. Source profiles remain explicit;
+shared parsing and refusal handling were hardened. Unsupported/missing evidence
+remains distinct from known violations. Production intake, authority, policy
+provenance and acceptance are still unassessed.
+
+The [later exact-head CI review](integration/capture-v2-source-review.md) records
+three successful, five failed and one skipped PR299 check. New test lint and
+spawn-inventory failures are separate from the unchanged dependency warning and
+missing admission receipt. The historical local pass and earlier zero-check
+snapshot retain their actual scopes; neither overrides these later failures.
+
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),
 [Muneral](https://github.com/Arcanada-one/muneral/blob/fee3b63ac131f5dba68e5a5100923b3fcbacc956/README.md),

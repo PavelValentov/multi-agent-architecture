@@ -489,7 +489,32 @@ unchanged `usage.rs`; it does not clear full workspace CI. Remote CI and owner
 admission are recorded separately.
 
 The [old finite reader](../../examples/read-only-capture/README.md) remains
-pinned to index v1. The v2 producer requires its own reader/profile evidence.
+pinned to its index-v1 source profile. The separately measured v2 reader is
+described below.
 Accepted policy provenance, the admitted readable snapshot, trusted attempt
 association, authenticated task-run authority, owner adoption and actual task
 acceptance remain open as declared in the [roadmap](../../ROADMAP.md).
+
+## 14. Explicit finite v2 reader
+
+The [v2 reader result](../progress/CAPTURE-V2-2026-12-04.md) assesses the existing
+five-file native corpus with a named profile and independent answer/source
+criteria. It binds the fixed retained audit to the index descriptor, original
+native bytes, trace parent and capture identity, then checks individual
+invocations and post-retention protected sources. It uses the actual nested
+candidate report without converting it into the older report shape.
+
+Profile selection is explicit. An external audit argument cannot replace the
+v2-owned file. Missing policy evidence does not become an empty measured
+allowlist; known output, source and tool violations survive malformed companion
+data. The [profile documentation](../../examples/capture-owned-audit/README.md)
+declares the narrower parser/resource domain and the unassessed authority,
+provenance, delivery, recovery and semantic-acceptance obligations.
+
+Both the old v1 and new v2 corpus produce two satisfied finite assessments and
+one expected `NoEffect` refusal. All 137 Python tests pass. These checks do not
+rerun Rust or establish upstream adoption. The
+[current source/CI review](capture-v2-source-review.md) separately records the
+new PR299 lint/platform failures and remaining dependency/admission failures.
+Correct those owning-component issues and retain evidence for the resulting
+exact producer tree before extending the reader's pins.

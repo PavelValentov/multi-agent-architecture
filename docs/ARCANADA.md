@@ -48,6 +48,15 @@ with a private initialized audit and retained exact trace input. It records
 lint/admission gates. The earlier source-refresh paragraph describes its dated
 observation before this follow-up; shipped main remains unchanged.
 
+**Finite v2 reader, 4 December 2026:** the
+[new local result](progress/CAPTURE-V2-2026-12-04.md) connects the five retained
+capture-owned audit artifacts to independent criteria through an explicit
+profile. V1 and v2 each replay as two satisfied results and one native refusal;
+137 Python tests pass without a new Rust execution. The
+[later CI review](integration/capture-v2-source-review.md) records five failed,
+three successful and one skipped PR299 check; new test lint/module-placement
+failures, dependency remediation and change admission remain distinct work.
+
 The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
 
 ## 1. Responsibilities and evidence status
@@ -140,8 +149,9 @@ The [prompt/output proposal](../conformance/read_only_output/README.md),
 [draft PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299),
 addresses a separate component boundary. It retains exact answers and their
 receipts without replacing prior captures, while preserving native outcomes
-and leaving task acceptance unassessed. The bounded v1 criteria adapter is
-implemented. Supported production intake, accepted effective task policy and
+and leaving task acceptance unassessed. The bounded v1 criteria adapter and
+[explicit v2 profile](../examples/capture-owned-audit/README.md) are implemented.
+Supported production intake, accepted effective task policy and
 owning-component adoption remain open.
 
 The [capture-owned audit follow-up](../conformance/capture_audit/README.md)

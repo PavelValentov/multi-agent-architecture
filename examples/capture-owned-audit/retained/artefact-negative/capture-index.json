@@ -1,0 +1,47 @@
+{
+  "format_version": 2,
+  "capture_id": "capture-18ede7455748db1c-a45-1a",
+  "identity_scope": "local_capture",
+  "capture_complete": true,
+  "task_acceptance": "not_assessed",
+  "task_id": "synthetic-retention-task",
+  "contract_digest": "sha256:071ce82f9b4d43ca0ed6ed71d2f679506e1a306a04299a478e8b52a98b18143c",
+  "measured_at": "2026-12-04T00:00:00Z",
+  "produced_by": "synthetic-capture-control",
+  "workspace": "/tmp/.tmpBAn4pT",
+  "worktree_sha": null,
+  "trace_id": "synthetic-retention-task@2026-12-04T00:00:00Z",
+  "native_outcome": {
+    "completed": false,
+    "reason": "NoEffect",
+    "turns": 2,
+    "compactions": 0,
+    "detail": null
+  },
+  "delivery_refusal": null,
+  "final_output": {
+    "state": "present",
+    "artifact": {
+      "path": "final-output.txt",
+      "sha256": "sha256:f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+      "bytes": 76
+    }
+  },
+  "receipt": {
+    "path": "readiness-receipt.json",
+    "sha256": "sha256:ca123ed48692f7a344b96c918bae527211e05f7dff62cfadda3d06b367ccc0ee",
+    "bytes": 1625
+  },
+  "learning_trace": {
+    "path": "learning-trace.json",
+    "sha256": "sha256:708c424805c9be0c66b1b0ecad5da3550931dc5d55f66c33c110a567f029beb3",
+    "bytes": 1919
+  },
+  "audit": {
+    "path": "audit.jsonl",
+    "sha256": "sha256:2500acfb64832f1921525cf34b16e036885e7b59ebadd64b892ca4f74e08a5d6",
+    "bytes": 734,
+    "from_byte": 0,
+    "origin": "capture_owned_directory"
+  }
+}

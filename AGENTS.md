@@ -24,8 +24,13 @@
    intake; do not infer a successful CLI exit from a capture index alone.
    Continue with the [capture-owned audit result](docs/progress/CAPTURE-AUDIT-2026-12-04.md)
    and [effective-policy review](docs/integration/capture-audit-plan.md). Keep the
-   index-v1 corpus/reader pinned; the index-v2 producer proposal needs its own
-   reader profile, provenance and task acceptance evidence.
+   index-v1 corpus and source pins intact. Continue with the
+   [explicit v2 reader result](docs/progress/CAPTURE-V2-2026-12-04.md),
+   [finite profile and limits](examples/capture-owned-audit/README.md), and
+   [current upstream CI review](docs/integration/capture-v2-source-review.md).
+   The reader supports the retained v2 corpus, not arbitrary production intake.
+   New producer revisions need their own profile/validation evidence. Preserve
+   known refusals and missing-policy uncertainty independently.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
    Check relevant open implementation proposals and their review decisions

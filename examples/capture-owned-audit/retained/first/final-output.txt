@@ -1,0 +1,2 @@
+README.md: source inspected.
+Вывод с точными байтами.  
