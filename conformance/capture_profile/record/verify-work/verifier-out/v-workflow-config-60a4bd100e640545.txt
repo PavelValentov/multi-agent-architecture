@@ -1,0 +1,11 @@
+{
+ "config_schema_verdict": "not_measured",
+ "detail": "workflow shell caller closure not measured: job graph-admission: reusable/opaque shell context; 1 workflow shell-caller uncertainty item(s) remain separate from YAML schema validation and are retained in graph closure evidence",
+ "shell_closure": {
+  "verdict": "not_measured",
+  "unknown": [
+   "job graph-admission: reusable/opaque shell context"
+  ],
+  "disposition": "retained separately; no shell execution or closure claim"
+ }
+}

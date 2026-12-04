@@ -1,0 +1,44 @@
+[
+  {
+    "source_path": "/workspace/scratch/2aaba4fd9922/native-build/build.json",
+    "retained_path": "initial-default-debug/build-report.partial.txt",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  {
+    "source_path": "/workspace/scratch/2aaba4fd9922/native-build/build.stderr.log",
+    "retained_path": "initial-default-debug/build.stderr.log",
+    "bytes": 12288,
+    "sha256": "de27a87850376d56fdbbaa0f2f894eb8e0b239c755a24a10082f0b9b2b2fc1df"
+  },
+  {
+    "source_path": "/workspace/scratch/2aaba4fd9922/native-build/build.stdout.jsonl",
+    "retained_path": "initial-default-debug/build.stdout.jsonl",
+    "bytes": 387010,
+    "sha256": "fa0dc2af49334e456fe7e6e700dfd7dc7de2bcbb45fc56e5e4ac70a219d0aad5"
+  },
+  {
+    "source_path": "/workspace/scratch/2aaba4fd9922/native-build/failure-summary.json",
+    "retained_path": "initial-default-debug/failure-summary.json",
+    "bytes": 1139,
+    "sha256": "7e5eb41f04a9e956ff86b5ba3dc6792a9e12a4fa9354c9ad6be59baae5f1185c"
+  },
+  {
+    "source_path": "/workspace/scratch/2aaba4fd9922/native-build-compact/build.json",
+    "retained_path": "compact-debug/build.json",
+    "bytes": 151063,
+    "sha256": "bd21711355779c997245cd37c19f8740af23e6cd5ae835b8f03f4b7dc6f53ed0"
+  },
+  {
+    "source_path": "/workspace/scratch/2aaba4fd9922/native-build-compact/build.stderr.log",
+    "retained_path": "compact-debug/build.stderr.log",
+    "bytes": 10178,
+    "sha256": "c27752045e1a6ab8a473d26cf58305762639e6575cb1f38f15b21eddb5a7bddf"
+  },
+  {
+    "source_path": "/workspace/scratch/2aaba4fd9922/native-build-compact/build.stdout.jsonl",
+    "retained_path": "compact-debug/build.stdout.jsonl",
+    "bytes": 448382,
+    "sha256": "e8adc2a6ea691d6b8262db733ea1747e84e39adbbe8bcc2162f16a928794dfd7"
+  }
+]

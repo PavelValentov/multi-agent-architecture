@@ -1,0 +1,32 @@
+--- a/dev-tools/smoke/arcana-smoke.sh
++++ b/dev-tools/smoke/arcana-smoke.sh
+@@ -89,7 +89,7 @@
+     REPLAY_PID=$!
+     REPLAY_PORT=""
+     local i
+-    for i in $(seq 1 50); do
++    for ((i = 0; i < 50; i++)); do
+         REPLAY_PORT="$(sed -n 's/^PORT=//p' "$outfile" 2>/dev/null | head -1)"
+         [ -n "$REPLAY_PORT" ] && break
+         sleep 0.1
+--- a/dev-tools/tests/sec0030-governance-witness-capture.bats
++++ b/dev-tools/tests/sec0030-governance-witness-capture.bats
+@@ -125,7 +125,7 @@
+       --reviewer PavelValentov \
+       --key-not-before 900 \
+       --key-not-after 2000 "$@"' _ \
+-      "$BATS_TEST_TMPDIR/token" "$BATS_TEST_TMPDIR/key" "$CAPTURE_SCRIPT" "$BATS_TEST_TMPDIR/key.pub" "$@"
++      "$BATS_TEST_TMPDIR/token" "$BATS_TEST_TMPDIR/key" "$CAPTURE_SCRIPT" "$BATS_TEST_TMPDIR/key.pub"
+ }
+ 
+ @test "captures, validates, signs, and posts an exact governance witness" {
+--- a/dev-tools/tests/sec0030-macos-native-contract.bats
++++ b/dev-tools/tests/sec0030-macos-native-contract.bats
+@@ -3,7 +3,6 @@
+ REPO_ROOT="$(cd "$(dirname "$BATS_TEST_FILENAME")/../.." && pwd)"
+ PROBE="$REPO_ROOT/packaging/tests/macos-live-xpc-sandbox.sh"
+ SERVER="$REPO_ROOT/packaging/tests/fixtures/macos-xpc-server.c"
+-CLIENT="$REPO_ROOT/packaging/tests/fixtures/macos-xpc-client.c"
+ 
+ @test "macOS proof uses message-bound XPC audit-token code validation" {
+     set -e

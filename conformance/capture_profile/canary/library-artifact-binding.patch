@@ -1,0 +1,15 @@
+--- initial-bin-attempt/run_capture_canary.py
++++ initial-format-attempt/run_capture_canary.py
+@@ -131,9 +131,9 @@
+     matches = [event for event in events if event.get("reason") == "compiler-artifact"
+                and event.get("executable") == str(executable)
+                and event.get("profile", {}).get("test") is True
+-               and event.get("target", {}).get("name") == "arcana"
+-               and event.get("target", {}).get("kind") == ["bin"]
+-               and event.get("target", {}).get("src_path") == str(repo / "crates/cli/src/main.rs")]
++               and event.get("target", {}).get("name") == "arcana_cli"
++               and event.get("target", {}).get("kind") == ["lib"]
++               and event.get("target", {}).get("src_path") == str(repo / "crates/cli/src/lib.rs")]
+     if len(matches) != 1:
+         raise ValueError("build evidence must identify exactly one matching CLI unit-test binary")
+     match = matches[0]

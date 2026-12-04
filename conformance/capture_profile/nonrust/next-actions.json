@@ -1,0 +1,1019 @@
+{
+  "schema": "NonRustOwningComponentHandoff/v1",
+  "is_verify_profile": false,
+  "is_admission_receipt": false,
+  "purpose": "Source-backed next work for roadmap continuation; proposed owner actions and acceptance evidence, with no waiver or changed verdict.",
+  "evidence_basis_date": "2026-12-04",
+  "source": {
+    "repository": "Arcanada-one/arcana-agent-system",
+    "base_commit": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "measured_content_commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "measured_content_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+    "record_only_descendant": "e09c52ba489c9a8628bc75926be536233a9528b0",
+    "record_delta": {
+      "added_paths": [
+        "receipts/architecture/capture-audit-20261204/plan.json",
+        "receipts/architecture/capture-audit-20261204/result.json",
+        "receipts/architecture/capture-audit-20261204/source.json"
+      ],
+      "modified_or_deleted_paths": []
+    },
+    "relevant_runtime_and_checker_source_unchanged_in_record_descendant": true,
+    "compared_existing_source_files": 39,
+    "comparison_basis": "Read pinned Git blobs at the two commits, independent of shared checkout state.",
+    "private_upstream_access_claimed": false
+  },
+  "path_convention": "Evidence paths are relative to this JSON file; source paths are repository-relative at their explicit commit. JSON pointers address the retained evidence document. SHA-256 values are lowercase hexadecimal unless explicitly prefixed.",
+  "evidence": {
+    "unchanged_native": {
+      "path": "measurement.json",
+      "sha256": "5677919fb40c958b9f33738664da602258c03ccf732d1aba2837f042b780a46d",
+      "bytes": 475857
+    },
+    "failure_review": {
+      "path": "failure-analysis.md",
+      "sha256": "d8ac63d05f832f1adbf087008b40133f68b79b4d629d1998cb55b846a2a26201",
+      "bytes": 7290
+    },
+    "context_reference": {
+      "path": "failure-source-review.json",
+      "sha256": "4287663a73f8d02aaf6eda3a92f7608b0481b96d7488f872ef91679ad2c77467",
+      "bytes": 1494
+    },
+    "proposed_patch": {
+      "path": "proposed-repairs.patch",
+      "sha256": "63d8de5de8072885e3fac0d54277038b57763218e7a681f9313d460750db6b40",
+      "bytes": 2265
+    },
+    "patch_review": {
+      "path": "proposed-repairs-review.json",
+      "sha256": "6caa9586c87ca9e321f83fe818eb2175251236a5177fa9da7057a224160c967d",
+      "bytes": 1900
+    },
+    "repair_probes": {
+      "path": "repair-probes.json",
+      "sha256": "2f61c9e76d5fe113361f8510fbb6554466b26f4cff998d7eeca540ea7ae8446a",
+      "bytes": 11598
+    },
+    "original_filtered": {
+      "path": "bats-diagnostic/filtered-run/diagnostic.json",
+      "sha256": "e281619255dbec24eb9512912c03901e73046e1a91d9b5624e6aecc2b4573575",
+      "bytes": 4982
+    },
+    "original_filtered_tap": {
+      "path": "bats-diagnostic/filtered-run/stdout.txt",
+      "sha256": "62d7103fb7fe953cc3e53e0e2ac66d21d0416dabf02b680544827193c6644bcb",
+      "bytes": 1865
+    },
+    "interpreter_capabilities": {
+      "path": "bats-diagnostic/system-python-probe/interpreter-capabilities.json",
+      "sha256": "26bcb442d2996ce2a5826e3cc4114a96c711163de8719528124e526117a826e2",
+      "bytes": 5575
+    },
+    "system_python_filtered": {
+      "path": "bats-diagnostic/system-python-probe/diagnostic.json",
+      "sha256": "9e792239429a1cb03d23e4059b8749e0cb5f5559c07aa3c40435c446ec752a48",
+      "bytes": 4245
+    },
+    "system_python_tap": {
+      "path": "bats-diagnostic/system-python-probe/stdout.txt",
+      "sha256": "5e6d019cf176bb47128b7321f887d1701cb102375ada47cb1ddd96d8cb3c0660",
+      "bytes": 220
+    },
+    "diagnostic_integrity_review": {
+      "path": "bats-diagnostic/review.json",
+      "sha256": "27a902b3e93efddb5e377d8ec7a0dc4ac820aa241a71c6a69aeefc0b7b34ade1",
+      "bytes": 2852
+    },
+    "local_ipc_capability": {
+      "path": "../host-capabilities.json",
+      "sha256": "c1df9f40dc88da75e6812293eecb6ac950ad9cb99f5358cafacb9751f5842872",
+      "bytes": 598
+    },
+    "original_requirements": {
+      "path": "../../capture_admission/profile-requirements-2026-12-04.json",
+      "sha256": "70aa6daae46b34560061baa61513a8815ce4cdab908dd1a4cafc29adf13a6f25",
+      "bytes": 17931
+    },
+    "pinned_graph": {
+      "path": "../../capture_admission/dependency/verify-work/verifier-out/graph-head-31b8cbe5ac1a.json",
+      "sha256": "8bbf914c0ad8290b119957c12c34f620196ebd772f5f6f91504597037daf10f9",
+      "bytes": 585551
+    }
+  },
+  "source_catalog": {
+    "bundle_manifest": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": ".github/graph-admission/BUNDLE.json",
+      "sha256": "69f358a70f0c9b408076109f45f0844add39b76b992376a2ad032aa6d241036c",
+      "git_blob_oid": "a51aafc6bf8804ed56953f3ffbd1e02daa45b73f",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/graph-admission/BUNDLE.json"
+    },
+    "bundle_caller": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": ".github/workflows/graph-admission-call.yml",
+      "sha256": "6735cdc10fa4035a9e4fe4e6cf2b9c1370555d1002fdc578b3beda878530ea7f",
+      "git_blob_oid": "b504974b7b0ef0ef7054a144d11c0d2acc75f1e9",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/workflows/graph-admission-call.yml"
+    },
+    "admission_workflow": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": ".github/workflows/graph-admission.yml",
+      "sha256": "609addba4876fc0ac6aa2c5b25a948eb4f171f730f4a582c860411a688954123",
+      "git_blob_oid": "1e69463541de68136b4eb683bb6589e79d7a5d46",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/workflows/graph-admission.yml"
+    },
+    "workflow_validator": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": ".github/graph-admission/tools/graph/workflow_config.py",
+      "sha256": "bef3f824ab4a1b675ae30879de65bd0dd3cf5697c924af446caddd7a2ce73eeb",
+      "git_blob_oid": "aa1ecb64712cb9ecf2fff304ef273983b89b4983",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/graph-admission/tools/graph/workflow_config.py"
+    },
+    "verification_driver": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": ".github/graph-admission/tools/graph/verify.py",
+      "sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265",
+      "git_blob_oid": "4709692a4e329d01f5d0a5ce0026c49823dfcdd5",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/graph-admission/tools/graph/verify.py"
+    },
+    "type_project_selection": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": ".github/graph-admission/tools/graph/impact_pair.py",
+      "sha256": "163979afb4493b7e6e747d7594f212439050ef347a2749514b4c43a0b60ebc7f",
+      "git_blob_oid": "bba97ad453ab0af1df7ff23b4875abeeb1d0ad07",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/graph-admission/tools/graph/impact_pair.py"
+    },
+    "shell_analysis": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": ".github/graph-admission/tools/graph/shell_source.py",
+      "sha256": "acc86acd43ee67811c0a562159e073adb5d6a37e50279988e0005845f2da2cf9",
+      "git_blob_oid": "0729d898bf93030c692f3636a746476aeabcb7ee",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/graph-admission/tools/graph/shell_source.py"
+    },
+    "workflow_shell_analysis": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": ".github/graph-admission/tools/graph/shell_workflow.py",
+      "sha256": "2758dbafb35c37bf34d39f7d207a0806bc53ade092c9da30054dfa056d4afc11",
+      "git_blob_oid": "04b679bdb9927015a2a3836859307818030181e7",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/graph-admission/tools/graph/shell_workflow.py"
+    },
+    "memory_signing_helper": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": "dev-tools/sec0030-ssh-sign-from-fd.py",
+      "sha256": "d157683639b493890ca7aaf1f9a885ea1f4b1df03f592e229abebc4913b84795",
+      "git_blob_oid": "9049d28b614557cfb3b8e3fb69fb44680b798446",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/dev-tools/sec0030-ssh-sign-from-fd.py"
+    },
+    "broker_runtime": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": "crates/credential-broker/src/broker/broker_runtime.rs",
+      "sha256": "28f318adb25e0a6ddf92b83ba2099b4d7ee377201e5eba99f26a991d2aa5bf14",
+      "git_blob_oid": "2097bb25f72366c205d4fd7c48480d27cc84e76e",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/crates/credential-broker/src/broker/broker_runtime.rs"
+    },
+    "lifecycle_fixture": {
+      "repository": "Arcanada-one/arcana-agent-system",
+      "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "path": "packaging/tests/lifecycle-rehearsal.sh",
+      "sha256": "0263a06dac27ef3023f4bc0ab811e1b5cf652e8ffe24ad71602174f92fd3f613",
+      "git_blob_oid": "a4a4be15220461c15d328bd3d253880051172683",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/packaging/tests/lifecycle-rehearsal.sh"
+    }
+  },
+  "actions": [
+    {
+      "id": "component-source-repairs",
+      "status": "reviewable_unapplied_proposal",
+      "owners": [
+        {
+          "repository": "Arcanada-one/arcana-agent-system",
+          "role": "Agent System component maintainers",
+          "access_basis": "Public candidate source and retained diagnostics; this handoff does not publish or apply a change."
+        }
+      ],
+      "current_untouched_source": {
+        "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+        "record_descendant": "e09c52ba489c9a8628bc75926be536233a9528b0",
+        "patch_applied": false,
+        "files": [
+          {
+            "path": "dev-tools/smoke/arcana-smoke.sh",
+            "original_sha256": "aced87a0b6a086977528a992925b31e9ad21dd3009f9b5898976570159a769c9",
+            "proposed_sha256": "c459aedd8319b9360749b323ab4e0a54ce17951e14f7a04a3cc62df4866e8144",
+            "diagnostic": "SC2034",
+            "proven_cause": "Unused loop binding; no polling failure established.",
+            "proposed_change": "Use i as the counter in a 50-iteration Bash arithmetic loop.",
+            "behavior": "Preserves the current count and delay; removes the external seq invocation."
+          },
+          {
+            "path": "dev-tools/tests/sec0030-governance-witness-capture.bats",
+            "original_sha256": "c2c2983cbc68685598463ed59b0034aad5fa28aa049ccddf5c61c614ef12a862",
+            "proposed_sha256": "47385454ad09dfd6d6491f3cd2d4d4e9363b2a8af2fea2e43bd6cd6b0e211617",
+            "diagnostic": "SC2120",
+            "proven_cause": "Unused optional forwarding in run_capture_xtrace, whose sole current call passes no arguments.",
+            "proposed_change": "Remove only the outer optional argument forwarding; retain four fixed arguments, child shift, inner forwarding and xtrace assertions.",
+            "behavior": "Preserves the current caller behavior; future argument-bearing helper calls would require review."
+          },
+          {
+            "path": "dev-tools/tests/sec0030-macos-native-contract.bats",
+            "original_sha256": "b70af6d03e9ca2e03fc39a087a218c4b1068257d62455ae9e6f24099e909d5b8",
+            "proposed_sha256": "0bdd182dd5ec271702d1f972391b8961f659c8d74ab2de25f174999fdab8ccbd",
+            "diagnostic": "SC2034",
+            "proven_cause": "Unused CLIENT assignment; no macOS runtime defect established.",
+            "proposed_change": "Remove the unreferenced CLIENT assignment.",
+            "behavior": "Preserves the current test assertions and probe/server use."
+          },
+          {
+            "path": ".github/workflows/release.yml",
+            "original_sha256": "af851355b443d784e0c59c6ffaff0e2d5c1f20fede942d68156b0aee01b2f5e3",
+            "proposed_sha256": "38c90cd22b3285734af87481496e7fbccb9dcb915f5df10472e78624a5756cb2",
+            "diagnostic": "SC2251",
+            "proven_cause": "The standalone negated grep pipeline does not terminate under errexit; the following cat returns success for forbidden notes.",
+            "proposed_change": "Replace it with the explicit rejecting per-line conditional retained in the patch.",
+            "behavior": "Corrects behavior: forbidden notes return 1 before output. Preserves the pre-existing whole-line public-advisory exception as a documented limitation."
+          }
+        ]
+      },
+      "proven_cause": {
+        "summary": "Three bounded shell lint findings and one reproduced release-note guard defect; these are separate from the signed admission-workflow context-model gap.",
+        "evidence_refs": [
+          "unchanged_native",
+          "failure_review",
+          "repair_probes"
+        ]
+      },
+      "proposed_change": {
+        "artifact_ref": "proposed_patch",
+        "scope": "Four files only, as a separate owning-component repair. Preserve the exact original and proposed hashes recorded in patch_review.",
+        "signed_bundle_files_changed": false
+      },
+      "acceptance_evidence_existing": {
+        "apply_check": {
+          "exit_code": 0,
+          "applied": false,
+          "evidence_ref": "patch_review"
+        },
+        "isolated_shellcheck": {
+          "proposals": 3,
+          "verified": 3,
+          "full_native_syntax_not_measured": 3,
+          "reason": "Execution-closure uncertainty remains.",
+          "evidence_ref": "repair_probes",
+          "json_pointer": "/syntax_proposals"
+        },
+        "release_guard_cases": [
+          {
+            "case": "ordinary_notes",
+            "original_exit": 0,
+            "proposed_exit": 0,
+            "proposed_emits_forbidden_identifier": false
+          },
+          {
+            "case": "forbidden_identifier",
+            "original_exit": 0,
+            "proposed_exit": 1,
+            "proposed_emits_forbidden_identifier": false
+          },
+          {
+            "case": "public_advisory",
+            "original_exit": 0,
+            "proposed_exit": 0,
+            "proposed_emits_forbidden_identifier": false
+          },
+          {
+            "case": "existing_whole_line_exemption",
+            "original_exit": 0,
+            "proposed_exit": 0,
+            "proposed_emits_forbidden_identifier": true
+          },
+          {
+            "case": "long_forbidden_input",
+            "original_exit": 0,
+            "proposed_exit": 1,
+            "proposed_emits_forbidden_identifier": false
+          }
+        ]
+      },
+      "acceptance_evidence_required": [
+        "Owner review of exact patch and resulting content tree; do not describe the release guard correction as behavior-neutral.",
+        "Existing affected Bats/smoke tests and pinned native ShellCheck/actionlint on the resulting source, with complete output and unchanged obligations.",
+        "The retained release-note positive, forbidden, advisory and large-input controls must keep their specified outcomes; review the retained whole-line advisory exception separately if its policy is to change.",
+        "Normal owning-component CI and a new range-bound verifier measurement after dependencies are resolved. A passing lint probe or apply check alone does not discharge closure or admission."
+      ],
+      "does_not_close": [
+        "signed-workflow-context-model",
+        "javascript-compiler-ownership",
+        "shell-workflow-execution-closure",
+        "qualified-measurement-environment"
+      ]
+    },
+    {
+      "id": "signed-workflow-context-model",
+      "status": "owner_qualification_required",
+      "owners": [
+        {
+          "repository": "rhysd/actionlint",
+          "role": "Checker context-model maintainer",
+          "access_basis": "Public released tool identity retained in unchanged_native; no newer suitable release is claimed."
+        },
+        {
+          "repository": "Arcanada-one/arcanada-universal-program",
+          "role": "Owning verifier and signed-bundle maintainers",
+          "access_basis": "Identity declared by the public vendored BUNDLE.json and caller workflow. No checkout or access to that repository is assumed or asserted."
+        },
+        {
+          "repository": "Arcanada-one/arcana-agent-system",
+          "role": "Agent System component maintainers",
+          "access_basis": "Public candidate source and retained diagnostics; this handoff does not publish or apply a change."
+        }
+      ],
+      "current_untouched_source": {
+        "source_refs": [
+          "admission_workflow",
+          "workflow_validator",
+          "bundle_manifest",
+          "bundle_caller"
+        ],
+        "actionlint_version": "1.7.12",
+        "actionlint_binary_sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4",
+        "program_ref": "cdbf3b4e4920a68f08136dca510a0b0c8d2dbec5",
+        "bundle_digest": "sha256:aeb5c081c930f25f05efb1a1109dce22e3342abaa1d75847e1fd95a1cd6470f7",
+        "signing_key_fingerprints": [
+          "SHA256:9QFqysn44UjA8rXyfHjItP3b2Oadhnbf1bDNqXrsCig"
+        ],
+        "workflow_expressions_preserved": true
+      },
+      "proven_cause": {
+        "classification": "Pinned actionlint context-type coverage gap for documented GitHub.com job properties.",
+        "properties": [
+          "job.workflow_ref",
+          "job.workflow_sha",
+          "job.workflow_repository",
+          "job.workflow_file_path"
+        ],
+        "platform_scope": "GitHub.com, including executing reusable-workflow identity; unavailable on GitHub Enterprise Server",
+        "evidence_refs": [
+          "unchanged_native",
+          "context_reference",
+          "failure_review"
+        ],
+        "official_primary_source": {
+          "url": "https://github.com/github/docs/blob/28d27064d49fe856efee59fbaa017c0c0d4aa2ff/content/actions/reference/workflows-and-actions/contexts.md",
+          "commit": "28d27064d49fe856efee59fbaa017c0c0d4aa2ff",
+          "blob_sha": "065688ade7244858e6d766b4900c0b3d47f5090d"
+        },
+        "official_reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context",
+        "limit": "The frozen release lookup still returned actionlint 1.7.12. This handoff does not claim an already available replacement binary or that the GitHub workflow is invalid."
+      },
+      "proposed_change": {
+        "steps": [
+          "Qualify a checker context-model update that accepts the four documented properties with the correct executing reusable-workflow identity semantics.",
+          "Have the owning verifier qualify the exact replacement checker build, update its pinned identity and regression evidence, and produce an authorized signed bundle through the existing bundle-release process.",
+          "Have Agent System consume that authenticated bundle as a separate refresh with matching program_ref, manifest, workflow bytes and caller trust-anchor binding. Preserve the current bundle and pin evidence."
+        ],
+        "preserved_constraints": [
+          "Do not replace job.workflow_* with caller-scoped github.* expressions.",
+          "Do not suppress arbitrary expression errors or accept an unpinned checker binary.",
+          "Do not hand-edit or self-authenticate the current signed bundle; no signing authority is claimed by this handoff."
+        ]
+      },
+      "acceptance_evidence_existing": {
+        "native_failure_retained": true,
+        "official_documentation_pinned": true,
+        "new_checker_or_bundle_qualified": false
+      },
+      "acceptance_evidence_required": [
+        "Positive checks for all four documented GitHub.com properties, with caller/reusable-workflow identity kept distinct.",
+        "Negative checks that unsupported or misspelled properties still fail, and explicit treatment of the documented GitHub Enterprise Server limitation.",
+        "Exact checker binary provenance and hash, native workflow validation output, signed manifest authentication with the existing external trust anchor, and the owning bundle refresh gates.",
+        "Re-measure the actual consumer source range and preserve independent workflow closure verdicts. Passing actionlint alone does not verify hosted execution or close config_schema."
+      ],
+      "separate_inactive_integration_question": "Before adopting the optional nonempty stage_evidence_path route, reconcile the local vendored-workflow repository identity with the current-evaluator expectation described in failure_review. The current caller leaves that route empty; this is not the diagnosed cause of the current PR receipt refusal."
+    },
+    {
+      "id": "javascript-compiler-ownership",
+      "status": "source_or_owner_rule_change_required",
+      "owners": [
+        {
+          "repository": "Arcanada-one/arcana-agent-system",
+          "role": "Agent System component maintainers",
+          "access_basis": "Public candidate source and retained diagnostics; this handoff does not publish or apply a change."
+        },
+        {
+          "repository": "Arcanada-one/arcanada-universal-program",
+          "role": "Owning verifier and signed-bundle maintainers",
+          "access_basis": "Identity declared by the public vendored BUNDLE.json and caller workflow. No checkout or access to that repository is assumed or asserted."
+        }
+      ],
+      "current_untouched_source": {
+        "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+        "source_refs": [
+          "type_project_selection",
+          "verification_driver"
+        ],
+        "files": [
+          {
+            "path": ".github/graph-admission/tools/graph/inline_nest_harness.cjs",
+            "reason": "No attributed compiler project at this source; profile configuration cannot create graph ownership",
+            "selected_project": null,
+            "source_sha256": "3e4c786d14a4519bbce01d963e45581ce19eda48fb810655be56b6b196e9e083",
+            "type_check_executed": false,
+            "verdict": "not_measured"
+          },
+          {
+            "path": ".github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+            "reason": "No attributed compiler project at this source; profile configuration cannot create graph ownership",
+            "selected_project": null,
+            "source_sha256": "8bba8db622af8abc9d06c15722153bb62a1fbea03dc117313c49640745ddc917",
+            "type_check_executed": false,
+            "verdict": "not_measured"
+          }
+        ],
+        "root_tsconfig_present": false,
+        "attributed_compiler_project": null
+      },
+      "proven_cause": {
+        "summary": "Both vendored .cjs entities have no selected compiler project. type_project_of resolves no deployable and no root tsconfig.json; nested project discovery explicitly excludes the vendored bundle. synthetic_tsconfig is consulted only after project selection, so a profile or --tsc path alone cannot supply ownership.",
+        "evidence_refs": [
+          "unchanged_native",
+          "failure_review"
+        ],
+        "measurement_json_pointer": "/javascript",
+        "source_symbols": [
+          "impact_pair.nested_type_project",
+          "impact_pair.type_project_of",
+          "impact_pair.tsconfigs_for",
+          "verify.Verify.v_type_check",
+          "verify.Verify.generated_tsconfig"
+        ]
+      },
+      "proposed_change": {
+        "choose_one_qualified_route": [
+          {
+            "route": "tracked_root_tooling_project",
+            "owner_repository": "Arcanada-one/arcana-agent-system",
+            "change": "Commit a real root tsconfig.json and the reproducible compiler/Node-declaration dependency configuration covering exactly the two retained .cjs inputs; measure the resulting graph and project membership.",
+            "minimum_configuration": {
+              "compilerOptions": {
+                "allowJs": true,
+                "checkJs": true,
+                "noEmit": true
+              },
+              "files": [
+                ".github/graph-admission/tools/graph/inline_nest_harness.cjs",
+                ".github/graph-admission/tools/graph/metadata_contract_observer.cjs"
+              ]
+            },
+            "configuration_limit": "This is a proposed minimum, not a validated complete tsconfig or dependency set. The owner must pin a real TypeScript compiler and Node declarations, select compatible module/target settings, and address actual diagnostics without disabling JavaScript checking.",
+            "profile_fragment_after_project_exists": {
+              "deployables": {
+                ".": {
+                  "tsconfig": [
+                    "tsconfig.json"
+                  ]
+                }
+              }
+            },
+            "fragment_status": "Proposed only; it cannot close the present source gap before the tracked root project exists."
+          },
+          {
+            "route": "upstream_checked_coverage_rule",
+            "owner_repository": "Arcanada-one/arcanada-universal-program",
+            "change": "If compiler ownership belongs to the upstream bundled tool, qualify a precise rule that attributes and verifies these manifest-bound files through their real upstream compiler coverage, with a public/exported evidence boundary consumable by the existing verifier/gate.",
+            "requirements": [
+              "Exact source and project membership, compiler/toolchain identity, check output and binding to the signed bundle.",
+              "Equivalent decisions in producer and gate; missing, stale or mismatched coverage remains not_measured/refused.",
+              "No blanket vendored-code waiver, synthetic kind relabeling, fabricated compile success or assumption that a private upstream checkout is available.",
+              "Publish and authenticate any required verifier change through the owning signed-bundle process."
+            ]
+          }
+        ]
+      },
+      "acceptance_evidence_existing": {
+        "type_check_executed": false,
+        "project_gap_measured_for_entities": 2
+      },
+      "acceptance_evidence_required": [
+        "A new source tree or qualified upstream rule with an actually attributed compiler project for each of the two exact files.",
+        "Real compiler execution with allowJs and checkJs, retained compiler file listing proving both inputs were checked, and dependency-resolution diagnostics rather than fabricated declarations.",
+        "A bounded negative control in which a genuine type error or missing project membership prevents verified coverage.",
+        "Fresh producer and gate measurements on the changed range, with any new project/dependency entities included in impact and full-suite scope."
+      ]
+    },
+    {
+      "id": "shell-workflow-execution-closure",
+      "status": "all_29_entities_remain_open",
+      "owners": [
+        {
+          "repository": "Arcanada-one/arcana-agent-system",
+          "role": "Agent System component maintainers",
+          "access_basis": "Public candidate source and retained diagnostics; this handoff does not publish or apply a change."
+        },
+        {
+          "repository": "Arcanada-one/arcanada-universal-program",
+          "role": "Owning verifier and signed-bundle maintainers",
+          "access_basis": "Identity declared by the public vendored BUNDLE.json and caller workflow. No checkout or access to that repository is assumed or asserted."
+        }
+      ],
+      "current_untouched_source": {
+        "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+        "source_refs": [
+          "shell_analysis",
+          "workflow_shell_analysis",
+          "verification_driver"
+        ],
+        "entity_count": 29,
+        "shell_entity_count": 25,
+        "workflow_entity_count": 4,
+        "unknown_item_count": 797,
+        "entities": [
+          {
+            "entity": "code_unit:dev-tools/check-binary-name.sh",
+            "kind": "shell",
+            "source_path": "dev-tools/check-binary-name.sh",
+            "source_sha256": "9e2989d092169cca7c1a34bae800f94e462a6c8570706757570555041a1ce01d",
+            "unknown_item_count": 5,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/0/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/check-internal-versions.sh",
+            "kind": "shell",
+            "source_path": "dev-tools/check-internal-versions.sh",
+            "source_sha256": "03de3ebe63d9de1f55b97552189eff9fc3f88425e3e4547d7a1543771f60f06a",
+            "unknown_item_count": 9,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/1/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/check-workflow-triggers.sh",
+            "kind": "shell",
+            "source_path": "dev-tools/check-workflow-triggers.sh",
+            "source_sha256": "3606e4e98924fbb005f08204e15be5965029a69c25a790f9722f850335a9d5be",
+            "unknown_item_count": 2,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/2/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/release-bump-anchor.sh",
+            "kind": "shell",
+            "source_path": "dev-tools/release-bump-anchor.sh",
+            "source_sha256": "f0ddb791eba21aa9a4194ac241c6d71630f088012b44f492864b79de3a6008c5",
+            "unknown_item_count": 2,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/3/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+            "kind": "shell",
+            "source_path": "dev-tools/sec0030-governance-witness-capture.sh",
+            "source_sha256": "4d5c3acdfce68bc780168473b87ede7efce670d0b2ee8a2b009958e5aae01169",
+            "unknown_item_count": 114,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/4/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+            "kind": "shell",
+            "source_path": "dev-tools/sec0030-governance-witness-verify.sh",
+            "source_sha256": "36380332242072567358fbc78c8ff8a6ca9556648ddcf69435118631a56fccae",
+            "unknown_item_count": 40,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/5/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/smoke/arcana-smoke.sh",
+            "kind": "shell",
+            "source_path": "dev-tools/smoke/arcana-smoke.sh",
+            "source_sha256": "aced87a0b6a086977528a992925b31e9ad21dd3009f9b5898976570159a769c9",
+            "unknown_item_count": 27,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/6/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/arcana-smoke.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/arcana-smoke.bats",
+            "source_sha256": "aff2baf2b5b3f5f2b9539fbd2320232042303df71bd1b8a02dcf901684966e2f",
+            "unknown_item_count": 6,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/7/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/check-binary-name.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/check-binary-name.bats",
+            "source_sha256": "66ba361c353d3c6fbaa25c46d939b84272e26bea37ec97cd852fb83eac517d77",
+            "unknown_item_count": 32,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/8/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/check-env-declared.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/check-env-declared.bats",
+            "source_sha256": "ffd4f8aca8857813082b7036a81c668b48b90c4c9d204b895e9b481a0f317600",
+            "unknown_item_count": 12,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/9/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/check-internal-versions.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/check-internal-versions.bats",
+            "source_sha256": "1f610abcf73b6f13252b010d9d148eabc8c305c31ca325ad76f50027e90430ca",
+            "unknown_item_count": 7,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/10/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/check-workflow-triggers.bats",
+            "source_sha256": "8d5c7a9770168935eb69db00898e93c4cfbe37edacc728950eddfe2f7a182f18",
+            "unknown_item_count": 15,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/11/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/release-bump-anchor.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/release-bump-anchor.bats",
+            "source_sha256": "8f947cd5ebef1764abbd40e6aec3109ca9999414aa7a201746cc629b643e0113",
+            "unknown_item_count": 20,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/12/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/sec0030-governance-witness-capture.bats",
+            "source_sha256": "c2c2983cbc68685598463ed59b0034aad5fa28aa049ccddf5c61c614ef12a862",
+            "unknown_item_count": 38,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/13/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/sec0030-governance-witness.bats",
+            "source_sha256": "494edce6124eed455a26c5cfbbd2e2c463151033ff299022f0cdc8c6bd7b2d62",
+            "unknown_item_count": 33,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/14/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+            "source_sha256": "69f561c38b6e0a8c9aba65f6ab8d3f4b3cf32e67b698fddb061068247487babc",
+            "unknown_item_count": 3,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/15/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/sec0030-linux-attestation-contract.bats",
+            "source_sha256": "88f2c6744964dfa9874f12555a04e36bfb81b038ceae53273ccd91159a22e213",
+            "unknown_item_count": 3,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/16/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/sec0030-linux-containment-contract.bats",
+            "source_sha256": "d92e79d66b5a26ff743d4247b9bc6b0dc7f38435efe82720ba2c9a98a6d86fce",
+            "unknown_item_count": 11,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/17/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/sec0030-macos-native-contract.bats",
+            "source_sha256": "b70af6d03e9ca2e03fc39a087a218c4b1068257d62455ae9e6f24099e909d5b8",
+            "unknown_item_count": 5,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/18/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+            "kind": "shell",
+            "source_path": "dev-tools/tests/sec0030-release-governance.bats",
+            "source_sha256": "20b558f42ed72b29c2e981abbde0c15a3cff4392a1f10ba25eb97ec0d8dd7b67",
+            "unknown_item_count": 16,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/19/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:packaging/broker-lifecycle.sh",
+            "kind": "shell",
+            "source_path": "packaging/broker-lifecycle.sh",
+            "source_sha256": "4a45f29e6333d80f60c4a34490d4db09b44f3251310a48867633de454cc4a6f7",
+            "unknown_item_count": 182,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/20/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+            "kind": "shell",
+            "source_path": "packaging/tests/lifecycle-rehearsal.sh",
+            "source_sha256": "0263a06dac27ef3023f4bc0ab811e1b5cf652e8ffe24ad71602174f92fd3f613",
+            "unknown_item_count": 39,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/21/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:packaging/tests/linux-live-attestation.sh",
+            "kind": "shell",
+            "source_path": "packaging/tests/linux-live-attestation.sh",
+            "source_sha256": "e7859dc00bcd8c2f904ec6a5ca877f8099b18fe3cf43b10aeff9690c4670a49d",
+            "unknown_item_count": 19,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/22/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:packaging/tests/linux-live-containment.sh",
+            "kind": "shell",
+            "source_path": "packaging/tests/linux-live-containment.sh",
+            "source_sha256": "6a75b64a7ad5fa96ac213cdd30b0f0f799ac5017163fc28fd3387db99da313a2",
+            "unknown_item_count": 47,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/23/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:packaging/tests/macos-live-xpc-sandbox.sh",
+            "kind": "shell",
+            "source_path": "packaging/tests/macos-live-xpc-sandbox.sh",
+            "source_sha256": "5915fc5c4fd0c3460458683eedd4151ce23d82b066c77d49560d9418a596123d",
+            "unknown_item_count": 62,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/shell/24/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:.github/workflows/ci.yml",
+            "kind": "workflow",
+            "source_path": ".github/workflows/ci.yml",
+            "source_sha256": "bf7c689a398b73f5c1b9fb5e0452d29b68c7b520f6e2e9c8fb436a72b457033a",
+            "unknown_item_count": 9,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/workflows/0/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:.github/workflows/graph-admission-call.yml",
+            "kind": "workflow",
+            "source_path": ".github/workflows/graph-admission-call.yml",
+            "source_sha256": "6735cdc10fa4035a9e4fe4e6cf2b9c1370555d1002fdc578b3beda878530ea7f",
+            "unknown_item_count": 1,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/workflows/1/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:.github/workflows/graph-admission.yml",
+            "kind": "workflow",
+            "source_path": ".github/workflows/graph-admission.yml",
+            "source_sha256": "609addba4876fc0ac6aa2c5b25a948eb4f171f730f4a582c860411a688954123",
+            "unknown_item_count": 33,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/workflows/2/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          },
+          {
+            "entity": "code_unit:.github/workflows/release.yml",
+            "kind": "workflow",
+            "source_path": ".github/workflows/release.yml",
+            "source_sha256": "af851355b443d784e0c59c6ffaff0e2d5c1f20fede942d68156b0aee01b2f5e3",
+            "unknown_item_count": 5,
+            "evidence_ref": "unchanged_native",
+            "json_pointer": "/workflows/3/graph_attrs/shell_unknown",
+            "required_resolution": "Source-backed execution closure plus the native evidence required for this entity; remain not_measured while any required closure is unknown."
+          }
+        ]
+      },
+      "proven_cause": {
+        "summary": "The unchanged graph retains execution-closure uncertainty for every listed entity. Shell syntax preserves unknown closure even after successful parsing/lint; shell_behavior prioritizes shell_unknown before consuming native process evidence; workflow config_schema preserves caller closure even after valid bounded YAML shape.",
+        "evidence_refs": [
+          "unchanged_native",
+          "original_requirements",
+          "pinned_graph"
+        ],
+        "source_symbols": [
+          "shell_source.syntax",
+          "verify.Verify.v_shell_syntax",
+          "verify.Verify.v_shell_behavior",
+          "verify.Verify.v_workflow_config"
+        ],
+        "counting_rule": "25 shell entities and 4 workflow entities are distinct here. The shell syntax and shell behavior obligations overlap on the same 25 entities; do not add them as 50 distinct files or treat the number of unknown items as a bug count."
+      },
+      "proposed_change": {
+        "steps": [
+          "For each entity, use its evidence pointer to resolve each retained uncertainty against exact source: working directory transitions, sourced helpers, generated scripts, command/process substitutions, wrapper/interpreter options, Bats conditional membership and reusable-workflow callers.",
+          "Where source can be expressed with a bounded explicit call/context without changing behavior, prepare an owning-component repair. Where the source is valid but the analyzer cannot represent the construct, qualify a precise analyzer/model extension in the owning signed bundle.",
+          "Keep unsupported or genuinely dynamic cases explicitly unknown. Do not remove uncertainty flags merely to admit the candidate.",
+          "After closure is established, retain exact committed native process fixture evidence for shell behavior. Bats rows additionally require complete source-bound TAP membership, captured stream length/digest agreement and the original assertions."
+        ],
+        "scope": "The four-file patch may fix specific lint findings but does not close these 29 entities. A passing root full suite is distinct from the per-entity closure and process-evidence requirements."
+      },
+      "acceptance_evidence_existing": {
+        "shellcheck_verified": 22,
+        "shellcheck_failed": 3,
+        "complete_shell_syntax_not_measured": 22,
+        "complete_shell_syntax_failed": 3,
+        "workflow_bounded_shape_verified": 4,
+        "workflow_config_schema_not_measured": 4,
+        "workflow_native_fitness_verified": 2,
+        "workflow_native_fitness_failed": 2,
+        "graph_closure_unknown_for_all_29": true
+      },
+      "acceptance_evidence_required": [
+        "For each accepted entity, a regenerated exact-source graph with required closure resolved under the unchanged or independently qualified analyzer, including concrete helper/caller/context bindings.",
+        "Negative controls that an unbound helper, changed execution cwd, unsupported dynamic invocation, omitted Bats case or mismatched source keeps the relevant obligation unverified.",
+        "Native syntax/fitness and behavior evidence measured separately; committed CanaryResult/v2 process evidence and exact complete TAP where required by the existing consumer.",
+        "Producer and gate must agree on the same mandatory obligations and source range. No exemptions, skip-based closure, blanket full-suite substitution or unknown-to-pass conversion."
+      ]
+    },
+    {
+      "id": "python-signing-capability",
+      "status": "bounded_environment_remedy_demonstrated",
+      "owners": [
+        {
+          "repository": "Arcanada-one/arcana-agent-system",
+          "role": "Verifier/CI environment maintainer",
+          "access_basis": "Measured local executable builds and the public unchanged fixture tests."
+        }
+      ],
+      "current_untouched_source": {
+        "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+        "source_refs": [
+          "memory_signing_helper"
+        ],
+        "test_path": "dev-tools/tests/sec0030-governance-witness-capture.bats",
+        "test_source_sha256": "c2c2983cbc68685598463ed59b0034aad5fa28aa049ccddf5c61c614ef12a862",
+        "source_repair_needed_for_demonstrated_remedy": false
+      },
+      "proven_cause": {
+        "summary": "All three original-environment Bats failures reach the same AttributeError: the selected primary-runtime Python build has no fcntl.F_ADD_SEALS. Both tested builds expose memfd_create; the system build also exposes the sealing constants and successfully applies/readbacks seals.",
+        "evidence_refs": [
+          "original_filtered",
+          "original_filtered_tap",
+          "interpreter_capabilities",
+          "system_python_filtered",
+          "system_python_tap",
+          "diagnostic_integrity_review"
+        ],
+        "scope": "These observed executable builds only; no claim that Python 3.12 generally lacks the feature or that Python 3.13 is universally required."
+      },
+      "proposed_change": {
+        "change": "Declare and pin a compatible Linux Python interpreter in a new verifier environment; qualify all dependencies required by the complete profile before its next full measurement.",
+        "demonstrated_binary": {
+          "path": "/usr/bin/python3.13",
+          "sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9"
+        },
+        "demonstrated_environment_delta": {
+          "PATH": "Prepended a directory containing only python3 -> /usr/bin/python3; all other baseline variables and PATH entries retained."
+        },
+        "preserved_controls": [
+          "Existing Linux host condition, memfd sealing, disabled dumpability and core dumps, private-key FD handling, original Bats assertions and original mocked curl.",
+          "No hardcoded replacement fcntl values, key-to-path fallback or disabled signing controls."
+        ]
+      },
+      "acceptance_evidence_existing": {
+        "same_original_source_files": true,
+        "original_environment": {
+          "tests": 3,
+          "passed": 0,
+          "failed": 3,
+          "exit_code": 1
+        },
+        "system_python_subset": {
+          "tests": 3,
+          "passed": 3,
+          "failed": 0,
+          "exit_code": 0,
+          "nonsecret_requested_and_observed_seals": 15
+        },
+        "full_root_or_native_rerun_in_this_diagnostic": false
+      },
+      "acceptance_evidence_required": [
+        "A new preflight binding the chosen Python executable and required modules/dependencies, with positive memfd/seal capability evidence.",
+        "The original fixture tests must pass without test edits or skips in that exact new environment; retain the first failed environment/result independently.",
+        "The complete declared root/native profile must be measured separately after all required host capabilities are available. The three-test source-subset success cannot replace a full-suite result or close AF_UNIX/closure/admission obligations."
+      ]
+    },
+    {
+      "id": "qualified-local-ipc-host",
+      "status": "host_capability_not_available_here",
+      "owners": [
+        {
+          "repository": "Arcanada-one/arcana-agent-system",
+          "role": "Native-test and CI environment maintainer",
+          "access_basis": "Retained unprivileged host capability observation; no host enforcement change is proposed."
+        }
+      ],
+      "current_untouched_source": {
+        "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+        "source_refs": [
+          "broker_runtime",
+          "lifecycle_fixture"
+        ],
+        "broker_test": "inherited_listener_requires_exact_seqpacket_path",
+        "source_changes_proposed": false
+      },
+      "proven_cause": {
+        "summary": "An independent unprivileged probe on the measured host fails AF_UNIX stream and seqpacket bind with errno 1, Operation not permitted. This supports an environmental capability limitation at the operation exercised by broker/lifecycle fixtures, without proving all further fixture behavior would pass.",
+        "evidence_ref": "local_ipc_capability",
+        "observed_platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+        "observations": [
+          {
+            "probe": "unix-stream",
+            "operation": "bind",
+            "success": false,
+            "errno": 1,
+            "error": "Operation not permitted"
+          },
+          {
+            "probe": "unix-seqpacket",
+            "operation": "bind",
+            "success": false,
+            "errno": 1,
+            "error": "Operation not permitted"
+          }
+        ],
+        "limit": "The capability observation does not identify the specific host enforcement layer and is not a successful native fixture run."
+      },
+      "proposed_change": {
+        "change": "Use an existing authorized Linux test/CI host that supports the required unprivileged local AF_UNIX operations, retaining its environment identity and source pins. Measure the original isolated fixtures there.",
+        "preserved_controls": [
+          "Keep the current host enforcement unchanged.",
+          "Do not skip or weaken the socket-type/path checks, fake a listener, or relabel failed dependent entities as verified.",
+          "Use the original controlled fixture scope; no live broker installation, release or external service operation is authorized by this handoff."
+        ]
+      },
+      "acceptance_evidence_existing": {
+        "unix_stream_bind": false,
+        "unix_seqpacket_bind": false,
+        "environmental_refusal_preserved": true,
+        "full_native_success": false
+      },
+      "acceptance_evidence_required": [
+        "Positive unprivileged AF_UNIX SOCK_STREAM and SOCK_SEQPACKET bind probes on the proposed host, with retained OS/tool identity and observed results.",
+        "The existing inherited_listener_requires_exact_seqpacket_path test and controlled lifecycle rehearsal pass on the exact candidate; wrong socket type/path controls continue to reject.",
+        "Run the required complete declared profile on the qualified host and retain its complete result separately. Linux capability evidence does not establish macOS native behavior.",
+        "Preserve the first failed profile and its dependent-entity attribution; many failed entity rows caused by one root suite failure are not that many independently demonstrated code bugs."
+      ]
+    }
+  ],
+  "continuation_rule": {
+    "candidate_changes_applied_by_this_handoff": false,
+    "tests_or_native_verifier_rerun_by_this_handoff": false,
+    "published_by_this_handoff": false,
+    "original_evidence_preserved": true,
+    "ordering": [
+      "Use the bounded Python and host findings to prepare a qualified measurement environment.",
+      "Have owning components review the unapplied source patch and separately qualify checker/bundle, compiler ownership and closure repairs.",
+      "Rebuild the affected graph and obligations for the concrete resulting source, then measure its complete declared profile and source-preservation controls.",
+      "Only a conformant range-bound receipt whose mandatory evidence passes the existing gate may support admission; retain all adverse and not_measured outcomes."
+    ],
+    "scope_limit": "This handoff closes no roadmap item, grants no exemption, and does not assert access to the private Program repository, owner acceptance, hosted success or positive admission."
+  }
+}

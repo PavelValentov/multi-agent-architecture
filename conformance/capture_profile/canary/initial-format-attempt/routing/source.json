@@ -1,0 +1,44 @@
+{
+  "schema": "MeasuredGitSource/v1",
+  "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+  "dirty": false,
+  "repository_path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system",
+  "captured_at_utc": "2026-12-04T20:56:53.724964+00:00",
+  "producer": "run_capture_canary.py using unchanged public process_observation.run",
+  "producer_sha256": "5f1615a002bb7f1085a16f0c3d5b7ffbb47dfd6b5da67eb36fc3ed1578b466fb",
+  "native_observer_sha256": "2027f3ef66425a68e54d81d1cdc5d075457205ee94f934b822b8c12a0934422b",
+  "build_evidence": {
+    "path": "/workspace/scratch/2aaba4fd9922/native-build-compact/build.stdout.jsonl",
+    "sha256": "e8adc2a6ea691d6b8262db733ea1747e84e39adbbe8bcc2162f16a928794dfd7",
+    "bytes": 448382,
+    "artifact_binding": {
+      "package_id": "path+file:///workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli#arcana-agent@0.2.0",
+      "target": {
+        "kind": [
+          "lib"
+        ],
+        "crate_types": [
+          "lib"
+        ],
+        "name": "arcana_cli",
+        "src_path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/lib.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": true,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "0",
+        "debuginfo": 0,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": true
+      },
+      "executable": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/a7e424a735e642c9/out/arcana_cli-a7e424a735e642c9",
+      "fresh": false
+    }
+  },
+  "source_snapshot_sha256": "cf645bdabe3d161d6681a46ee8bd842cbb833f863f891ca4eb95f7d617859812",
+  "execution_scope": "One native fixture; writes temporary test-owned directories; no service deployment or live task"
+}

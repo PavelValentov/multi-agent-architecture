@@ -1,0 +1,202 @@
+
+running 19 tests
+test arcana_search::tests::render_summary_empty_results ... ok
+test arcana_search::tests::truncate_adds_ellipsis_past_cap ... ok
+test model_call::tests::schema_has_no_credential_or_redirect_property ... ok
+test arcana_search::tests::truncate_leaves_short_text_untouched ... ok
+test arcana_search::tests::render_summary_lists_source_and_score ... ok
+test path_guard::tests::check_permissive_default_allows_any ... ok
+test path_guard::tests::resolve_existing_absolute ... ok
+test path_guard::tests::resolve_collapses_traversal_through_a_directory_that_does_not_exist ... ok
+test path_guard::tests::resolve_existing_traversal_collapses ... ok
+test path_guard::tests::resolve_never_climbs_above_the_filesystem_root ... ok
+test path_guard::tests::resolve_root_parent_edge ... ok
+test path_guard::tests::resolve_nonexisting_in_existing_parent ... ok
+test path_guard::tests::check_allow_required_fail ... ok
+test path_guard::tests::check_allow_required_pass ... ok
+test path_guard::tests::check_deny_blocks_direct ... ok
+test path_guard::tests::check_deny_message_carries_pattern ... ok
+test path_guard::tests::check_deny_blocks_via_traversal ... ok
+test model_call::tests::schema_rejects_unknown_field ... ok
+test model_call::tests::schema_rejects_missing_model ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test arcana_search_schema_rejects_out_of_range_limit ... ok
+test arcana_search_empty_results_says_no_results ... ok
+test arcana_search_forwards_optional_params ... ok
+test arcana_search_upstream_error_becomes_execution_failed ... ok
+test arcana_search_schema_rejects_missing_query ... ok
+test arcana_search_200_renders_summary_and_metadata ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 12 tests
+test bash_schema_rejects_missing_command ... ok
+test a_quoted_integer_is_refused_and_the_message_carries_the_corrected_spelling ... ok
+test a_string_that_is_not_a_scalar_gets_no_spelling_it_cannot_use ... ok
+test bash_rejects_values_even_under_benign_environment_names ... ok
+test bash_with_rules_denies_configured_deny_command ... ok
+test bash_rejects_shell_and_loader_control_environment_names ... ok
+test bash_with_rules_allows_non_matching_command ... ok
+test bash_non_zero_exit_becomes_execution_failed ... ok
+test without_a_named_home_the_shell_falls_back_to_the_shared_tmp_path ... ok
+test bash_exit_zero_captures_stdout ... ok
+test the_shell_runs_with_the_home_the_caller_named ... ok
+test bash_timeout_aborts_long_command ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+
+
+running 4 tests
+test edit_fails_when_old_string_not_unique ... ok
+test edit_fails_when_old_string_not_found ... ok
+test edit_unique_substring_succeeds ... ok
+test edit_fails_when_file_missing ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test grep_schema_rejects_missing_pattern ... ok
+test grep_no_match_returns_empty ... ok
+test grep_matches_single_line_in_file ... ok
+test grep_recursive_walks_subdirs ... ok
+test grep_case_insensitive_flag_works ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test t1_unallowed_model_denied_at_rule_layer ... ok
+test t2_allowed_model_emits_audit_and_cost ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 5 tests
+test read_rejects_canonicalized_traversal ... ok
+test read_rejects_direct_etc_passwd ... ok
+test read_allows_when_no_deny_match ... ok
+test write_rejects_etc_passwd_variants ... ok
+test edit_rejects_etc_passwd_variants ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test read_schema_rejects_missing_path ... ok
+test read_missing_file_returns_execution_failed ... ok
+test read_rejects_oversized_file ... ok
+test read_existing_file_returns_content ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 4 tests
+test cascade_denies_unknown_tool ... ok
+test every_tool_schema_compiles ... ok
+test cascade_allows_valid_payload_for_every_tool ... ok
+test cascade_denies_malformed_payload_per_tool ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 10 tests
+test env_var_fallback_allows_when_host_included_child ... ignored, invoked as a subprocess by webfetch_env_var_fallback_gates_when_no_rule_layer
+test env_var_fallback_denies_when_host_excluded_child ... ignored, invoked as a subprocess by webfetch_env_var_fallback_gates_when_no_rule_layer
+
+running 1 test
+test env_var_fallback_denies_when_host_excluded_child ... test webfetch_schema_rejects_missing_url ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.01s
+
+ok
+test webfetch_non_get_method_rejected ... ok
+
+running 1 test
+test env_var_fallback_allows_when_host_included_child ... test webfetch_rule_layer_denies_host_outside_allowlist ... ok
+test webfetch_404_becomes_execution_failed ... ok
+test webfetch_body_over_cap_rejected ... ok
+test webfetch_200_returns_body ... ok
+test webfetch_rule_layer_allows_matching_host ... ok
+ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 9 filtered out; finished in 0.07s
+
+test webfetch_env_var_fallback_gates_when_no_rule_layer ... ok
+
+test result: ok. 8 passed; 0 failed; 2 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 10 tests
+test the_write_schema_shows_the_empty_content_flag ... ok
+test write_refuses_whitespace_only_content ... ok
+test the_audit_log_records_a_refused_empty_write_as_a_failure ... ok
+test write_schema_rejects_missing_content ... ok
+test write_allows_empty_content_when_asked_explicitly ... ok
+test write_creates_parent_dirs_when_requested ... ok
+test write_refuses_empty_content ... ok
+test write_creates_new_file ... ok
+test the_audit_log_records_how_many_bytes_a_write_wrote ... ok
+test write_overwrites_existing_file ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+[stderr]
+warning: unused workspace dependency `arcana-credential-broker`
+  --> Cargo.toml:34:1
+   |
+34 | arcana-credential-broker = { path = "crates/credential-broker", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `arcana-credential-broker`
+warning: unused workspace dependency `arcana-supervisor`
+  --> Cargo.toml:38:1
+   |
+38 | arcana-supervisor = { path = "crates/supervisor", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `arcana-supervisor`
+warning: workspace (manifest) generated 2 warnings
+   Compiling tokio v1.53.3
+   Compiling tokio-util v0.7.19
+   Compiling h2 v0.4.19
+   Compiling tower v0.5.3
+   Compiling tokio-rustls v0.26.4
+   Compiling tower-http v0.6.10
+   Compiling arcana-execution-boundary v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary)
+   Compiling hyper v1.11.1
+   Compiling deadpool v0.12.3
+   Compiling hyper-util v0.1.20
+   Compiling hyper-rustls v0.27.9
+   Compiling reqwest v0.13.1
+   Compiling wiremock v0.6.5
+   Compiling jsonschema v0.53.0
+   Compiling arcana-core v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core)
+   Compiling arcana-skills v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills)
+   Compiling arcana-connectors v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors)
+   Compiling arcana-tools v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools)
+    Finished `test` profile [unoptimized] target(s) in 22.29s
+     Running unittests src/lib.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/40a698331af3b4be/out/arcana_tools-40a698331af3b4be)
+     Running tests/arcana_search_tool.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/56cc1b9b1c3e1224/out/arcana_search_tool-56cc1b9b1c3e1224)
+     Running tests/bash_tool.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/face8cd3f239c381/out/bash_tool-face8cd3f239c381)
+     Running tests/edit_tool.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/c9052d44863e914d/out/edit_tool-c9052d44863e914d)
+     Running tests/grep_tool.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/9e2fe504220c5aeb/out/grep_tool-9e2fe504220c5aeb)
+     Running tests/model_call_capability.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/6078c1a6f18b8dfb/out/model_call_capability-6078c1a6f18b8dfb)
+     Running tests/path_guard.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/2efc0d546692d10e/out/path_guard-2efc0d546692d10e)
+     Running tests/read_tool.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/3f3a33fb6b657381/out/read_tool-3f3a33fb6b657381)
+     Running tests/schema_validation.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/a10d5c63db21deb9/out/schema_validation-a10d5c63db21deb9)
+     Running tests/webfetch_tool.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/1139ef5266eb6b8e/out/webfetch_tool-1139ef5266eb6b8e)
+     Running tests/write_tool.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-tools/fa92fa0f91955804/out/write_tool-fa92fa0f91955804)
+   Doc-tests arcana_tools

@@ -1,0 +1,28 @@
+{
+  "shellcheck": {
+    "release": "https://github.com/koalaman/shellcheck/releases/tag/v0.11.0",
+    "release_id": 237202770,
+    "published_at": "2025-08-04T00:27:19Z",
+    "tag": "v0.11.0",
+    "asset": {
+      "id": 279056942,
+      "name": "shellcheck-v0.11.0.linux.x86_64.tar.xz",
+      "url": "https://github.com/koalaman/shellcheck/releases/download/v0.11.0/shellcheck-v0.11.0.linux.x86_64.tar.xz",
+      "digest": "sha256:8c3be12b05d5c177a04c29e3c78ce89ac86f1595681cab149b65b97c4e227198",
+      "size": 2559196
+    }
+  },
+  "actionlint": {
+    "release": "https://github.com/rhysd/actionlint/releases/tag/v1.7.12",
+    "release_id": 303326868,
+    "published_at": "2026-03-30T17:49:21Z",
+    "tag": "v1.7.12",
+    "asset": {
+      "id": 384924896,
+      "name": "actionlint_1.7.12_linux_amd64.tar.gz",
+      "url": "https://github.com/rhysd/actionlint/releases/download/v1.7.12/actionlint_1.7.12_linux_amd64.tar.gz",
+      "digest": "sha256:8aca8db96f1b94770f1b0d72b6dddcb1ebb8123cb3712530b08cc387b349a3d8",
+      "size": 2353908
+    }
+  }
+}

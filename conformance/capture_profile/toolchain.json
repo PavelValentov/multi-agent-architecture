@@ -1,0 +1,56 @@
+{
+  "manifest_sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273",
+  "artifacts": [
+    {
+      "package": "rustc",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e",
+      "bytes": 84930740,
+      "directory": "/workspace/scratch/2aaba4fd9922/toolchain/rustc-1.100.1-x86_64-unknown-linux-gnu",
+      "install_exit": 0,
+      "install_output": "install: creating uninstall script at /workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/lib/rustlib/uninstall.sh\ninstall: installing component 'rustc'\n\n    rustc installed.\n\n"
+    },
+    {
+      "package": "cargo",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638",
+      "bytes": 10932160,
+      "directory": "/workspace/scratch/2aaba4fd9922/toolchain/cargo-1.100.1-x86_64-unknown-linux-gnu",
+      "install_exit": 0,
+      "install_output": "install: creating uninstall script at /workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/lib/rustlib/uninstall.sh\ninstall: installing component 'cargo'\n\n    cargo installed.\n\n"
+    },
+    {
+      "package": "rust-std",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1",
+      "bytes": 31378852,
+      "directory": "/workspace/scratch/2aaba4fd9922/toolchain/rust-std-1.100.1-x86_64-unknown-linux-gnu",
+      "install_exit": 0,
+      "install_output": "install: creating uninstall script at /workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/lib/rustlib/uninstall.sh\ninstall: installing component 'rust-std-x86_64-unknown-linux-gnu'\n\n    rust std installed.\n\n"
+    }
+  ],
+  "scope": "Official Rust1.100.1 archives verified against downloaded channel manifest; installed locally, no toolchain wrappers.",
+  "binary_identities": {
+    "cargo": {
+      "sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+      "version": "cargo 1.100.1 (3acc79c0c 2026-11-05)\nrelease: 1.100.1\ncommit-hash: 3acc79c0c841844675bc53a605922dbfc441e750\ncommit-date: 2026-11-05\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Debian 13.0.0 (trixie) [64-bit]\n"
+    },
+    "rustc": {
+      "sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+      "version": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n"
+    }
+  },
+  "bats": {
+    "tag": "v1.14.0",
+    "commit": "eb7f42f8d608ac693d7a4b67474f6714ea68cfc5",
+    "bin_sha256": "6b04c75d2657f2059dcd239a59be892d56c6b4603afdf1bc90a63f9ecbf70a7c",
+    "version": "Bats 1.14.0",
+    "source_url": "https://github.com/bats-core/bats-core/releases/tag/v1.14.0"
+  },
+  "compact_build_environment": {
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "reason": "Fit unchanged source/test selection within 20GB scratch disk; original failed attempt retained."
+  }
+}

@@ -1,0 +1,4 @@
+1..3
+ok 1 captures, validates, signs, and posts an exact governance witness
+ok 2 disables inherited xtrace before reading or expanding credentials
+ok 3 disables operator curl configuration before injecting authorization

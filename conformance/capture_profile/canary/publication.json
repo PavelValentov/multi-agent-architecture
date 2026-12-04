@@ -1,0 +1,71 @@
+{
+  "schema": "CaptureCanaryPublication/v1",
+  "observed_at_utc": "2026-12-04T21:21:56.570224+00:00",
+  "repository": "Arcanada-one/arcana-agent-system",
+  "pr": 299,
+  "branch": "architecture/read-only-output-20261204",
+  "expected_previous_head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "commit": "e09c52ba489c9a8628bc75926be536233a9528b0",
+  "tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511",
+  "parents": [
+    "31b8cbe5ac1a390f503522f694f2d41180d099e7"
+  ],
+  "published_using": "GitHub Git Data create_tree/create_commit and expected_sha guarded update_ref",
+  "branch_update_request": {
+    "expected_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "sha": "e09c52ba489c9a8628bc75926be536233a9528b0",
+    "force": false
+  },
+  "branch_update_result": {
+    "success": true
+  },
+  "files": [
+    {
+      "path": "receipts/architecture/capture-audit-20261204/plan.json",
+      "mode": "100644",
+      "git_blob": "412c32329c5ef2295fe20907c488c271399a00ed",
+      "bytes": 167016,
+      "sha256": "67fb828e1d2535c6dfd7d4d91e19107dffe5d255975c578a84d6072eb4665ff3",
+      "original": "measurement/routing/plan.json",
+      "original_bytes_match": true
+    },
+    {
+      "path": "receipts/architecture/capture-audit-20261204/result.json",
+      "mode": "100644",
+      "git_blob": "c07857c3c29f0b45aa19722fc701a655664b3197",
+      "bytes": 197547,
+      "sha256": "ef8a30c552c0783f2c29b89728a395b44eefc4f0b10238029b40d01b875f01e7",
+      "original": "measurement/routing/result.json",
+      "original_bytes_match": true
+    },
+    {
+      "path": "receipts/architecture/capture-audit-20261204/source.json",
+      "mode": "100644",
+      "git_blob": "ff45aa34706b92336c648b5544cd0c8fb5050be4",
+      "bytes": 1841,
+      "sha256": "75624bc74de87be44db79c33a2a4f182bd41b117d4bf3f1adbf5c98c289327e1",
+      "original": "measurement/routing/source.json",
+      "original_bytes_match": true
+    }
+  ],
+  "existing_source_files_preserved": 541,
+  "all_existing_git_entries_identical": true,
+  "native_committed_validation": "record-validation.json",
+  "full_profile_at_record_head": "../record/car.json",
+  "qualification": "Three measured canary evidence records are published. They are not a ChangeAdmissionReceipt and do not admit the PR. Historical record-validation.json was captured before branch movement; its branch_updated:false remains unchanged.",
+  "remote_readback": {
+    "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+    "number": 299,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0",
+    "merge_commit_sha": "006b605cbfdc8628302f618c5bcbbe68d1881c1b",
+    "changed_files": 18,
+    "commits": 6
+  },
+  "remote_readback_observed_at_utc": "2026-12-04T21:23:40.152760+00:00",
+  "ci_snapshot": "../ci-after-2026-12-04.json"
+}

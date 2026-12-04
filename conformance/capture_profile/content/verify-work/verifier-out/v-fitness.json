@@ -1,0 +1,93 @@
+{
+ "rules": {
+  "FR-01": {
+   "name": "no-transport-to-persistence",
+   "rule": "a transport-layer unit (*.controller.ts, *.gateway.ts, *.resolver.ts) must not import a persistence unit (prisma.service*, @prisma/client, *.repository.ts, typeorm)",
+   "severity": "failed",
+   "source": "imports edges of the head graph + the head import statements"
+  },
+  "FR-02": {
+   "name": "no-import-cycles",
+   "rule": "no strongly connected component of size > 1 over value imports (import type / export type excluded) among code units of one deployable",
+   "severity": "failed",
+   "source": "head sources (AST-lite import scan)"
+  },
+  "FR-03": {
+   "name": "module-boundary",
+   "rule": "a unit under src/<a>/ may import from src/<b>/ (a ≠ b) only through the module's exported surface: never another module's *.controller.ts / *.gateway.ts / *.processor.ts",
+   "severity": "failed",
+   "source": "imports edges of the head graph"
+  },
+  "FR-04": {
+   "name": "reuse-marker-resolves",
+   "rule": "a `reuse: @arcanada/<pkg>` marker must name a package declared as a dependency of the containing deployable or present as a workspace package (packages/*), or be registered in the exemption registry",
+   "severity": "failed",
+   "source": "reuse-marker imports edges of the head graph + package.json files at head"
+  },
+  "FR-05": {
+   "name": "deployable-boundary",
+   "rule": "a unit of deployable A must not import a unit of deployable B unless B is a shared package (kind library / shared_package)",
+   "severity": "failed",
+   "source": "imports + deploys_to edges of the head graph"
+  }
+ },
+ "baseline": "(auto-base-freeze: pre-existing findings at base frozen for this run; persist one with --freeze-baseline)",
+ "baseline_status": "valid",
+ "new": [],
+ "frozen": [],
+ "workflow_native": {
+  "code_unit:.github/workflows/ci.yml": {
+   "verdict": "verified",
+   "path": ".github/workflows/ci.yml",
+   "source_sha256": "bf7c689a398b73f5c1b9fb5e0452d29b68c7b520f6e2e9c8fb436a72b457033a",
+   "reason": "actionlint and bounded workflow safety rules passed",
+   "identity": {
+    "path": "/workspace/scratch/2aaba4fd9922/nonrust-tools/bin/actionlint",
+    "sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4"
+   },
+   "version": "1.7.12",
+   "exit_code": 0,
+   "output": ""
+  },
+  "code_unit:.github/workflows/graph-admission-call.yml": {
+   "verdict": "verified",
+   "path": ".github/workflows/graph-admission-call.yml",
+   "source_sha256": "6735cdc10fa4035a9e4fe4e6cf2b9c1370555d1002fdc578b3beda878530ea7f",
+   "reason": "actionlint and bounded workflow safety rules passed",
+   "identity": {
+    "path": "/workspace/scratch/2aaba4fd9922/nonrust-tools/bin/actionlint",
+    "sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4"
+   },
+   "version": "1.7.12",
+   "exit_code": 0,
+   "output": ""
+  },
+  "code_unit:.github/workflows/graph-admission.yml": {
+   "verdict": "failed",
+   "path": ".github/workflows/graph-admission.yml",
+   "source_sha256": "609addba4876fc0ac6aa2c5b25a948eb4f171f730f4a582c860411a688954123",
+   "reason": "actionlint rejected workflow",
+   "identity": {
+    "path": "/workspace/scratch/2aaba4fd9922/nonrust-tools/bin/actionlint",
+    "sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4"
+   },
+   "version": "1.7.12",
+   "exit_code": 1,
+   "output": "<stdin>:1577:54: property \"workflow_repository\" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]\n     |\n1577 |           CURRENT_EVALUATOR_WORKFLOW_REPOSITORY: ${{ job.workflow_repository }}\n     |                                                      ^~~~~~~~~~~~~~~~~~~~~~~\n<stdin>:1578:53: property \"workflow_file_path\" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]\n     |\n1578 |           CURRENT_EVALUATOR_WORKFLOW_FILE_PATH: ${{ job.workflow_file_path }}\n     |                                                     ^~~~~~~~~~~~~~~~~~~~~~\n<stdin>:1579:47: property \"workflow_ref\" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]\n     |\n1579 |           CURRENT_EVALUATOR_WORKFLOW_REF: ${{ job.workflow_ref }}\n     |                                               ^~~~~~~~~~~~~~~~\n<stdin>:1580:47: property \"workflow_sha\" is not defined in object type {check_run_id: number; container: {id: string; network: string}; services: {string => {id: string; network: string; ports: {string => string}}}; status: string} [expression]\n     |\n1580 |           CURRENT_EVALUATOR_WORKFLOW_SHA: ${{ job.workflow_sha }}\n     |                                               ^~~~~~~~~~~~~~~~\n"
+  },
+  "code_unit:.github/workflows/release.yml": {
+   "verdict": "failed",
+   "path": ".github/workflows/release.yml",
+   "source_sha256": "af851355b443d784e0c59c6ffaff0e2d5c1f20fede942d68156b0aee01b2f5e3",
+   "reason": "actionlint rejected workflow",
+   "identity": {
+    "path": "/workspace/scratch/2aaba4fd9922/nonrust-tools/bin/actionlint",
+    "sha256": "c872d6db8c6bf83a8eaa704fc93999f027d55dffbc63b8a6abdccb47df5f4cd4"
+   },
+   "version": "1.7.12",
+   "exit_code": 1,
+   "output": "<stdin>:175:9: shellcheck reported issue in this script: SC2251:info:13:1: This ! is not on a condition and skips errexit. Use `&& exit 1` instead, or make sure $? is checked [shellcheck]\n    |\n175 |         run: |\n    |         ^~~~\n"
+  }
+ },
+ "log": []
+}

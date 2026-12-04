@@ -1,0 +1,675 @@
+
+running 193 tests
+test demo::tests::canonical_receipt_numbers_match_ecmascript_json_stringify ... ok
+test demo::tests::parses_the_closed_identifier_only_measurement_input ... ok
+test demo::tests::rejects_an_invented_field_and_out_of_manifest_replays ... ok
+test demo::tests::driver_config_carries_the_parsed_measurement_to_the_real_driver_seam ... ok
+test demo::tests::emits_one_validated_json_record_for_a_closed_receipt ... ok
+test bootstrap::tests::assemble_at_denies_unregistered_tool_at_schema_layer ... ok
+test bootstrap::tests::local_identity_is_never_empty ... ok
+test effect::tests::a_declared_read_only_task_may_finish_without_changing_anything ... ok
+test effect::tests::a_claim_about_a_file_that_did_not_move_is_reported_as_unchanged ... ok
+test effect::tests::a_path_in_backticks_or_quotes_is_a_claim ... ok
+test effect::tests::a_new_file_moves_the_digest ... ok
+test effect::tests::a_negated_ignore_pattern_is_still_measured ... ok
+test effect::tests::an_incomplete_walk_is_the_third_verdict_and_refuses_nothing ... ok
+test effect::tests::a_run_that_only_read_refuses_completion ... ok
+test effect::tests::a_nested_gitignore_is_anchored_at_its_own_directory ... ok
+test effect::tests::a_gitignored_build_directory_is_not_an_effect ... ok
+test effect::tests::a_tree_that_did_not_change_digests_the_same_twice ... ok
+test effect::tests::deleting_a_file_is_a_change ... ok
+test effect::tests::glob_segments_match_the_way_git_does ... ok
+test effect::tests::prose_that_is_not_a_path_is_not_a_claim ... ok
+test effect::tests::git_internals_are_not_an_effect ... ok
+test effect::tests::rewriting_a_file_with_the_same_bytes_is_not_a_change ... ok
+test ground_truth::tests::no_grounding_adds_nothing_to_the_brief ... ok
+test ground_truth::tests::an_empty_file_refuses_the_run ... ok
+test effect::tests::the_runners_own_scratch_directory_is_not_an_effect ... ok
+test ground_truth::tests::a_missing_file_refuses_the_run ... ok
+test http_error::tests::a_nest_envelope_yields_its_message ... ok
+test ground_truth::tests::the_digest_is_over_the_bytes_that_reach_the_prompt ... ok
+test http_error::tests::a_non_json_body_is_reported_verbatim ... ok
+test http_error::tests::an_empty_body_adds_nothing ... ok
+test http_error::tests::a_validation_array_keeps_every_field_it_names ... ok
+test demo::tests::rejects_malformed_mismatched_or_leaky_receipts ... ok
+test http_error::tests::an_html_error_page_cannot_flood_the_terminal ... ok
+test http_error::tests::multiline_bodies_are_flattened_onto_one_line ... ok
+test http_error::tests::truncate_leaves_short_text_alone ... ok
+test http_error::tests::the_connectors_separate_errors_array_is_not_dropped ... ok
+test interrupt::tests::a_second_interrupt_of_the_same_turn_leaves ... ok
+test interrupt::tests::an_interrupt_with_no_turn_running_leaves ... ok
+test interrupt::tests::a_listener_that_never_registers_is_not_reported_as_installed ... ok
+test interrupt::tests::arming_hands_out_a_fresh_token_each_turn ... ok
+test interrupt::tests::dropping_the_guard_disarms_the_slot ... ok
+test interrupt::tests::an_operator_abort_exits_130_and_nothing_else_does ... ok
+test interrupt::tests::an_interrupt_after_the_turn_finished_leaves ... ok
+test interrupt::tests::the_first_interrupt_of_a_turn_cancels_it_instead_of_exiting ... ok
+test bootstrap::tests::assemble_at_tolerates_missing_permissions_toml ... ok
+test bootstrap::tests::assemble_at_wires_audit_log_at_state_dir ... ok
+test kb_read::tests::a_search_the_model_never_issues_is_reported_as_a_dispatch_problem ... ok
+test kb_read::tests::internal_error_variant_names_are_stripped_from_the_cause ... ok
+test kb_read::tests::a_search_that_never_completes_is_reported_as_a_failed_search ... ok
+test kb_read::tests::a_search_that_matches_nothing_is_a_result_not_a_failure ... ok
+test interrupt::tests::a_listener_that_does_not_answer_in_time_is_a_timeout ... ok
+test kb_read::tests::a_model_that_names_the_wrong_tool_can_correct_itself ... ok
+test learning_trace::tests::a_denied_call_is_a_step_but_not_a_capability ... ok
+test kb_read::tests::a_zero_hit_run_discards_the_models_ungrounded_prose ... ok
+test learning_trace::tests::a_failed_run_still_writes_a_trace_marked_negative ... ok
+test learning_trace::tests::a_run_that_changed_nothing_is_negative_however_it_ended ... ok
+test learning_trace::tests::a_run_whose_every_call_errored_carries_no_capability ... ok
+test learning_trace::tests::an_unmeasured_offset_says_so_rather_than_guessing ... ok
+test learning_trace::tests::cancelled_admission_is_a_step_but_never_an_executed_capability ... ok
+test learning_trace::tests::steps_are_ordered_and_paired_with_their_results ... ok
+test learning_trace::tests::the_offset_keeps_an_earlier_runs_steps_out_of_this_trace ... ok
+test learning_trace::tests::the_receipt_is_linked_by_digest ... ok
+test learning_trace::tests::the_capability_set_is_derived_from_a_log_the_real_executor_wrote ... ok
+test learning_trace::tests::the_two_witnesses_agree_on_a_healthy_run ... ok
+test learning_trace::tests::two_witnesses_that_disagree_make_the_trace_negative ... ok
+test learning_trace::tests::two_runs_of_one_work_item_are_two_files ... ok
+test login::tests::blank_issuer_override_falls_back_to_the_default ... ok
+test learning_trace::tests::verification_is_the_third_verdict_and_never_an_empty_pass ... ok
+test login::tests::issuer_defaults_when_unset ... ok
+test login::tests::issuer_override_drops_a_trailing_slash ... ok
+test models::tests::a_bare_array_is_no_longer_what_we_decode ... ok
+test models::tests::a_higher_authority_that_asks_for_tier_is_not_overruled_by_a_lower_one ... ok
+test models::tests::a_catalogued_free_model_is_labelled_free ... ok
+test models::tests::a_pinned_model_survives_a_provider_full_of_cheaper_ones ... ok
+test models::tests::a_sentinel_tariff_does_not_win_the_cheapest_first_ranking ... ok
+test models::tests::a_sentinel_tariff_is_never_rendered_as_money ... ok
+test models::tests::an_empty_or_blank_value_is_not_a_choice ... ok
+test models::tests::an_entry_missing_its_identity_fails_loudly ... ok
+test models::tests::a_small_provider_is_not_crowded_out_by_a_large_one ... ok
+test kb_read::tests::failed_first_search_still_consumes_the_only_attempt ... ok
+test models::tests::an_unpriced_model_is_not_shown_as_free ... ok
+test models::tests::cheapest_first_within_a_provider ... ok
+test models::tests::every_model_the_policy_routes_to_can_be_pinned ... ok
+test models::tests::no_row_in_the_live_catalogue_renders_a_negative_price ... ok
+test models::tests::nothing_configured_is_the_tier_policy_and_says_so ... ok
+test models::tests::caps_each_provider_independently ... ok
+test models::tests::pinning_an_absent_model_changes_nothing ... ok
+test models::tests::the_config_file_beats_the_legacy_state_file ... ok
+test models::tests::price_label_distinguishes_free_from_unknown ... ok
+test models::tests::the_environment_beats_both_files ... ok
+test models::tests::the_legacy_state_file_is_still_read_and_says_where_it_came_from ... ok
+test models::tests::the_flag_beats_every_other_source ... ok
+test models::tests::priced_providers_lead_the_shortlist ... ok
+test models::tests::the_tier_policy_can_be_asked_for_on_purpose_and_the_source_survives ... ok
+test models::tests::unpriced_models_sort_last_not_first ... ok
+test out::tests::a_closed_reader_is_recognised ... ok
+test models::tests::the_live_catalogue_body_decodes ... ok
+test out::tests::other_io_errors_are_not_treated_as_a_closed_reader ... ok
+test permission_prompt::tests::a_typo_in_the_override_keeps_the_bound_rather_than_removing_it ... ok
+test permission_prompt::tests::classify_answer_non_affirmative_denies ... ok
+test permission_prompt::tests::a_zero_budget_is_the_documented_unbounded_escape_hatch ... ok
+test permission_prompt::tests::an_idle_terminal_denies_instead_of_hanging ... ok
+test permission_prompt::tests::classify_answer_yes_variants_allow ... ok
+test permission_prompt::tests::prompt_timeout_reads_the_override ... ok
+test permission_prompt::tests::readline_prompt_denies_on_eof_when_queue_drained ... ok
+test permission_prompt::tests::readline_prompt_allows_when_mock_returns_yes ... ok
+test kb_read::tests::grounded_loop_fixes_query_and_namespace_and_cites_a_source ... ok
+test permission_prompt::tests::readline_prompt_denies_on_empty_line ... ok
+test permission_prompt::tests::render_prompt_includes_tool_name ... ok
+test repl::tests::a_mistyped_command_is_refused_rather_than_charged ... ok
+test permission_prompt::tests::readline_prompt_denies_on_no_then_allows_on_yes ... ok
+test repl::tests::a_task_that_merely_begins_with_a_slash_is_still_a_task ... ok
+test repl::tests::a_task_that_merely_contains_an_exit_word_is_not_an_exit ... ok
+test repl::tests::blank_and_whitespace_lines_are_skipped ... ok
+test repl::tests::exit_words_end_the_session_case_insensitively ... ok
+test repl::tests::ordinary_input_is_a_task_and_is_trimmed ... ok
+test repl::tests::slash_commands_are_handled_locally_and_never_billed ... ok
+test repl::tests::surrounding_whitespace_never_changes_what_a_line_means ... ok
+test run::tests::a_completed_run_that_executed_nothing_is_not_reported_as_completed ... ok
+test run::tests::a_completed_run_that_executed_reads_and_changed_nothing_is_no_effect ... ok
+test run::tests::a_completed_run_with_an_executed_tool_call_is_reported_as_completed ... ok
+test run::tests::a_declared_read_only_run_that_changed_nothing_still_completes ... ok
+test run::tests::a_failure_keeps_its_own_reason_rather_than_becoming_no_action ... ok
+test run::tests::a_run_that_never_started_is_not_reported_as_completed ... ok
+test run::tests::a_run_that_was_refused_says_what_refused_it_in_both_places ... ok
+test run::tests::an_empty_sandbox_home_is_released_and_a_used_one_is_kept ... ok
+test run::tests::the_done_marker_is_one_json_object_after_a_fixed_prefix ... ok
+test run::tests::the_marker_carries_the_effect_of_the_run ... ok
+test run::tests::the_sandbox_home_is_per_run_absolute_and_empty ... ok
+test run::tests::the_system_prompt_states_the_sink_exception_and_the_credential_free_lane ... ok
+test usage::tests::a_backwards_window_is_refused_before_the_request_is_sent ... ok
+test usage::tests::a_body_missing_a_report_field_fails_loudly_instead_of_reading_as_zero ... ok
+test run::tests::the_system_prompt_states_the_wire_format_and_every_registered_tool ... ok
+test usage::tests::a_counter_going_backwards_reports_zero_not_a_huge_number ... ok
+test usage::tests::a_date_that_does_not_exist_is_refused ... ok
+test usage::tests::a_window_wider_than_the_server_cap_is_refused_locally ... ok
+test usage::tests::a_malformed_date_names_the_flag_it_came_from ... ok
+test usage::tests::an_explicit_since_keeps_until_at_today ... ok
+test usage::tests::civil_date_conversion_round_trips_across_boundaries ... ok
+test usage::tests::exactly_the_cap_is_allowed ... ok
+test usage::tests::folding_nothing_yields_no_days_and_zero_totals ... ok
+test usage::tests::many_model_rows_fold_into_one_line_per_day ... ok
+test usage::tests::reports_the_delta_not_the_running_total ... ok
+test usage::tests::rows_are_deserialized_from_the_shape_the_route_actually_sends ... ok
+test usage::tests::sub_cent_spend_is_not_rounded_away_to_zero ... ok
+test usage::tests::the_default_window_is_thirty_days_ending_today ... ok
+test usage::tests::the_fixed_today_constant_is_the_date_it_claims ... ok
+test usage::tests::the_line_shows_both_this_turn_and_the_session_total ... ok
+test work_item::capture::audit_regression::prepare_reserves_measured_empty_audit_before_execution ... ok
+test work_item::capture::audit_tests::an_audit_symlink_cannot_substitute_another_runs_bytes ... ok
+test work_item::capture::audit_tests::a_real_denial_retains_audit_without_improving_native_outcome ... ok
+test work_item::capture::audit_tests::changed_audit_trace_or_foreign_snapshot_cannot_publish_an_index ... ok
+test work_item::capture::audit_tests::invocation_association_refuses_ambiguous_results_and_retains_unmatched_decisions ... ok
+test work_item::capture::audit_tests::overlapping_reads_keep_equal_invocation_ids_in_separate_audits ... ok
+test kb_read::tests::rejects_grounded_hits_when_final_answer_omits_source_path ... ok
+test work_item::capture::tests::a_changed_receipt_cannot_be_joined_to_the_original_trace ... ok
+test kb_read::tests::rejects_more_than_one_successful_search ... ok
+test work_item::capture::tests::absent_empty_and_whitespace_are_retained_as_distinct_delivery_refusals ... ok
+test work_item::capture::tests::an_existing_artifact_symlink_cannot_overwrite_its_target ... ok
+test work_item::capture::tests::existing_receipt_is_not_overwritten_and_task_text_is_not_a_filename ... ok
+test work_item::capture::tests::failure_after_answer_retention_does_not_publish_an_index ... ok
+test work_item::capture::tests::rejects_an_external_alias_into_the_workspace_before_creating_a_capture ... ok
+test work_item::capture::tests::publishing_the_index_never_replaces_an_existing_file ... ok
+test work_item::capture::tests::rejects_inside_missing_and_nondirectory_parents_without_creating_evidence ... ok
+test work_item::prompt_tests::a_read_only_brief_requests_the_assessment_without_a_mandatory_write ... ok
+test work_item::prompt_tests::the_artifact_brief_retains_its_delivery_and_contract_requirements ... ok
+test work_item::capture::integration_tests::actual_reads_retain_separate_bundles_and_protected_sources_after_capture ... ok
+test workspace::tests::a_git_alias_still_walks_past_the_stash_rule ... ok
+test workspace::tests::a_command_naming_a_path_outside_the_workspace_is_refused ... ok
+test workspace::tests::a_path_inside_the_workspace_is_allowed ... ok
+test workspace::tests::a_git_stash_that_only_reads_the_stack_is_allowed ... ok
+test workspace::tests::a_git_stash_that_changes_the_stack_is_refused_however_it_is_spelled ... ok
+test workspace::tests::a_path_inside_the_workspace_is_allowed_even_when_written_absolutely ... ok
+test workspace::tests::a_path_outside_the_workspace_is_refused_however_it_is_spelled ... ok
+test workspace::tests::a_refused_word_is_not_refused_as_an_argument ... ok
+test workspace::tests::a_relative_path_out_of_the_workspace_is_refused_with_the_way_to_write_it ... ok
+test workspace::tests::a_symlink_out_of_the_workspace_is_refused_by_its_target ... ok
+test workspace::tests::a_tool_the_policy_does_not_know_is_left_to_the_fail_closed_tail ... ok
+test workspace::tests::an_ordinary_command_inside_the_workspace_is_allowed ... ok
+test workspace::tests::an_oversized_command_is_refused_rather_than_analysed ... ok
+test workspace::tests::destructive_commands_are_refused_wherever_they_sit_in_the_line ... ok
+test workspace::tests::the_auto_allow_half_allows_and_never_denies ... ok
+test workspace::tests::the_boundary_half_denies_and_never_allows ... ok
+test workspace::tests::the_exception_is_one_path_and_not_the_device_directory ... ok
+test workspace::tests::the_sink_exception_does_not_reach_the_path_tools ... ok
+test workspace::tests::the_null_sink_is_permitted_wherever_a_command_names_it ... ok
+test workspace::tests::the_stash_refusal_names_the_subcommand_it_refused ... ok
+test work_item::capture::audit_tests::selected_capture_is_independent_of_global_log_and_legacy_routing ... ok
+test kb_read::tests::rejects_any_capability_except_arcana_search ... ok
+test kb_read::tests::two_different_failures_do_not_produce_the_same_message ... ok
+test work_item::capture::audit_tests::malformed_or_unreadable_audit_never_publishes_a_complete_capture ... ok
+test permission_prompt::tests::the_bound_does_not_cut_off_an_answer_that_arrives ... ok
+test interrupt::tests::start_returns_only_after_the_listener_has_registered ... ok
+
+test result: ok. 193 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 7 tests
+test broad_mode_names_permissions ... ok
+test symlink_names_type ... ok
+test oversized_names_size ... ok
+test directory_names_type ... ok
+test empty_names_size ... ok
+test fifo_refuses_without_writer ... ok
+test missing_names_absence ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 6 tests
+test live_requested_against_an_unapproved_origin_fails_and_invents_no_charge ... ok
+test live_requested_without_a_token_fails_instead_of_falling_back ... ok
+test an_offline_demo_states_that_nothing_was_charged ... ok
+test demo_still_refuses_when_the_tool_call_is_not_approved ... ok
+test demo_writes_its_audit_log_under_the_per_user_state_home ... ok
+test demo_completes_its_loop_when_the_tool_call_is_approved ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 6 tests
+test a_real_flag_used_without_the_flag_it_requires_is_a_finding ... ok
+test every_cli_invocation_in_the_docs_parses_with_the_real_definition ... ok
+test the_check_is_green_on_a_page_whose_commands_are_real ... ok
+test the_check_is_red_on_the_page_that_motivated_it ... ok
+test every_environment_allowance_is_still_used ... ok
+test every_environment_variable_in_the_docs_exists_in_the_source ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 5 tests
+test measurement_option_requires_an_explicit_live_run ... ok
+test prompt_stdin_requires_measurement_mode ... ok
+test measurement_requires_an_explicit_connector_and_model_route ... ok
+test prompt_stdin_is_consumed_without_echo_before_live_token_gate ... ok
+test measurement_never_falls_back_to_the_offline_demo ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 3 tests
+test kb_read_requires_a_query ... ok
+test kb_read_has_no_offline_model_fallback ... ok
+test kb_read_rejects_model_connector_replay_override ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test a_provider_without_the_device_grant_fails_closed ... ok
+test an_unreachable_issuer_is_reported_not_panicked ... ok
+test a_declined_request_stores_nothing ... ok
+test a_success_envelope_without_a_token_is_a_failure ... ok
+test polls_through_pending_then_stores_credentials ... ok
+test an_expired_code_tells_the_operator_to_get_a_new_one ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 2.11s
+
+
+running 2 tests
+test mc_ping_exits_2_on_empty_result_via_base_url_override ... ok
+test mc_ping_exits_0_on_healthy_result_via_base_url_override ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 9 tests
+test models_use_writes_configuration_and_not_run_state ... ok
+test the_config_file_survives_an_isolated_state_dir ... ok
+test the_flag_beats_the_environment ... ok
+test the_environment_beats_the_config_file ... ok
+test a_legacy_state_choice_is_still_honoured_and_reported_as_deprecated ... ok
+test the_tier_policy_can_be_asked_for_on_purpose ... ok
+test the_config_file_beats_the_legacy_state_file ... ok
+test the_environment_carries_the_model_into_an_isolated_state_dir ... ok
+test with_nothing_configured_the_run_says_the_tier_policy_will_choose ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 4 tests
+test every_dispatch_in_one_run_uses_the_resolved_model ... ok
+test the_receipt_records_both_the_model_and_who_chose_it ... ok
+test a_receipt_for_an_unconfigured_run_says_tier_policy_rather_than_a_model ... ok
+test without_a_choice_the_tiered_policy_still_routes_per_turn ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 12 tests
+test a_missing_token_says_so_rather_than_showing_a_stale_list ... ok
+test a_bare_array_is_reported_not_silently_accepted ... ok
+test an_empty_catalogue_is_an_error_not_a_blank_success ... ok
+test a_model_the_connector_cannot_dispatch_is_not_offered ... ok
+test the_chosen_model_reaches_the_agent_loop ... ok
+test lists_models_with_prices_and_marks_the_default ... ok
+test an_unreachable_connector_is_reported_not_panicked ... ok
+test prices_from_the_real_nested_shape_reach_the_screen ... ok
+test caps_the_list_at_ten_per_provider ... ok
+test a_saved_choice_persists_and_is_marked ... ok
+test use_accepts_a_model_the_curated_list_does_not_show ... ok
+test a_reader_that_stops_early_does_not_crash_the_command ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+
+
+running 3 tests
+test earlier_deny_short_circuits_before_prompt_fires ... ok
+test readline_prompt_terminates_deferring_cascade_with_deny_on_eof ... ok
+test readline_prompt_terminates_deferring_cascade_with_allow ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 14 tests
+test a_refusal_prints_its_code_once ... ok
+test a_detail_that_opens_with_a_different_code_is_untouched ... ok
+test a_runtime_value_is_a_value_and_not_a_sentence ... ok
+test every_typed_refusal_code_has_a_template ... ok
+test a_refusal_printed_with_a_prefix_this_program_never_uses_is_a_finding ... ok
+test a_done_marker_whose_reason_and_code_disagree_is_a_finding ... ok
+test the_check_is_green_on_the_lines_the_writers_produce ... ok
+test prose_is_left_to_the_prose_check ... ok
+test the_check_is_red_on_the_output_the_first_live_run_invented ... ok
+test the_check_is_green_when_the_detail_is_the_programs_own ... ok
+test the_refusal_codes_come_from_the_source_that_prints_them ... ok
+test the_done_marker_keys_come_from_the_writer ... ok
+test the_check_is_red_on_the_refusal_details_pr222_published ... ok
+test every_printed_line_in_the_docs_is_a_line_this_program_prints ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 14 tests
+test every_registered_agent_page_exists ... ok
+test a_default_the_flag_does_not_have_is_a_finding ... ok
+test a_relation_the_cli_does_not_have_is_a_finding ... ok
+test the_check_is_red_on_the_install_command_pr222_published ... ok
+test every_supported_literal_really_occurs_at_the_span_reported ... ok
+test the_page_splitter_keeps_fenced_lines_out_of_the_prose ... ok
+test a_command_mentioned_in_prose_is_not_an_instruction ... ok
+test an_agent_written_page_is_not_its_own_authority ... ok
+test the_check_is_green_on_the_install_command_the_repository_documents ... ok
+test a_command_is_supported_by_this_repository_or_it_is_a_finding ... ok
+test a_format_term_is_not_supported_by_an_unrelated_file ... ok
+test the_check_is_green_on_the_corrected_page ... ok
+test the_check_is_red_on_the_page_the_model_wrote ... ok
+test every_agent_written_page_is_supported_by_the_source ... ok
+
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+
+
+running 4 tests
+test regression_read_only_driver_prompt_requests_the_assessment_itself ... ok
+test regression_evidence_option_is_available_only_with_a_work_item ... ok
+test actual_read_keeps_legacy_effect_expectations_and_exact_final_text ... ok
+test selecting_evidence_does_not_bypass_authority_or_create_a_capture ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 16 tests
+test bare_invocation_is_no_longer_a_stub ... ok
+test a_session_with_no_turns_exits_zero ... ok
+test bare_invocation_opens_a_session ... ok
+test a_failed_turn_is_explained_in_words_not_just_a_variant_name ... ok
+test end_of_input_exits_cleanly_without_an_exit_word ... ok
+test a_session_whose_turn_failed_exits_non_zero ... ok
+test a_task_line_runs_the_agent_loop_and_prints_the_result ... ok
+test a_session_whose_turns_all_completed_exits_zero ... ok
+test an_explicit_deny_directive_is_honoured ... ok
+test input_after_an_exit_word_is_not_executed ... ok
+test one_failed_turn_among_several_still_exits_non_zero ... ok
+test blank_lines_are_skipped_without_ending_the_session ... ok
+test successive_tasks_run_against_one_session ... ok
+test without_an_approval_directive_the_tool_call_is_denied ... ok
+test the_verdict_line_is_no_longer_a_bare_variant_name ... ok
+test every_exit_word_ends_the_session ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 3 tests
+test the_prompt_says_a_cd_does_not_move_the_boundary ... ok
+test the_same_model_given_the_old_wording_retries_the_same_shape_and_never_copies_the_file ... ok
+test a_model_told_how_to_write_the_path_recovers_on_the_next_turn ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 5 tests
+test a_zero_budget_is_refused_with_a_sentence ... ok
+test a_budget_above_the_connector_limit_is_refused ... ok
+test no_flag_is_never_an_error ... ok
+test the_flag_reaches_the_driver ... ok
+test the_default_is_unchanged_when_the_flag_is_absent ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test the_prompt_offers_only_the_tools_the_contract_admits ... ok
+test a_tool_outside_the_contract_is_denied_and_the_refusal_is_on_disk ... ok
+test an_explicit_empty_contract_refuses_the_actual_write_effect ... ok
+test an_explicit_write_contract_performs_the_paired_effect ... ok
+test an_unbound_run_is_unchanged_by_this_layer ... ok
+test the_paired_negative_the_same_call_under_a_contract_that_admits_it_runs ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 5 tests
+test the_prompt_names_the_permitted_alternative_and_the_cost_of_ignoring_it ... ok
+test the_prompt_names_every_command_the_floor_refuses ... ok
+test what_the_prompt_says_about_a_command_is_what_the_floor_does_to_it ... ok
+test the_same_model_without_the_disclosure_reaches_for_rm_rf_and_loses_the_run ... ok
+test a_model_that_reads_the_prompt_clears_its_scratch_dir_without_losing_the_run ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 7 tests
+test a_declared_read_only_run_completes_with_an_untouched_tree ... ok
+test an_incidental_write_does_not_buy_a_run_out_of_its_own_claim ... ok
+test an_empty_probe_write_is_refused_before_it_can_change_the_tree ... ok
+test the_same_run_that_actually_writes_the_page_completes ... ok
+test a_run_that_only_filled_the_runners_own_scratch_directory_is_no_effect ... ok
+test a_run_that_only_read_and_then_claimed_a_file_is_no_effect ... ok
+test a_write_through_the_shell_is_an_effect_even_though_bash_is_not_a_write_tool ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 2 tests
+test every_shipped_tool_schema_is_closed ... ok
+test no_shipped_tool_takes_an_argument_named_like_the_wrapper_key ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 8 tests
+test run_help_says_it_is_always_live_and_costs_money ... ok
+test run_help_documents_the_model_budget_and_its_environment_variable ... ok
+test a_working_directory_that_does_not_exist_is_refused ... ok
+test an_empty_task_on_stdin_is_refused_before_any_dispatch ... ok
+test a_run_that_cannot_go_live_exits_non_zero ... ok
+test an_unapproved_connector_origin_stops_the_run_instead_of_going_offline ... ok
+test the_done_marker_is_the_last_line_and_parses_as_json ... ok
+test the_task_must_be_given_exactly_once ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 26 tests
+test a_fenced_bash_block_is_prose_and_creates_nothing ... ok
+test a_claim_of_success_with_zero_tool_calls_is_not_a_completed_run ... ok
+test a_destructive_command_is_refused_before_the_shell_is_spawned ... ok
+test a_refused_tool_call_does_not_count_as_an_executed_one ... ok
+test a_boundary_refusal_is_written_into_the_workspace_with_its_reason ... ok
+test a_destructive_command_denial_stays_terminal ... ok
+test a_shell_command_writing_outside_the_workspace_is_refused ... ok
+test a_relative_path_that_climbs_out_of_the_workspace_is_refused ... ok
+test a_write_outside_the_workspace_is_handed_back_and_the_model_can_stay_inside ... ok
+test a_rejected_call_is_still_recorded_as_denied_in_the_audit_log ... ok
+test re_sending_a_refused_call_unchanged_ends_the_run ... ok
+test an_unregistered_tool_is_refused_and_never_dispatched ... ok
+test the_destructive_floor_reason_never_reaches_the_model ... ok
+test the_rejected_call_is_told_to_the_model_and_names_the_violated_constraint ... ok
+test the_nudge_is_spent_once_and_does_not_loop_forever ... ok
+test a_schema_rejected_call_does_not_end_the_run_and_the_model_can_correct_it ... ok
+test every_tool_call_is_written_to_the_audit_log ... ok
+test an_unknown_tool_name_is_handed_back_and_the_model_can_pick_a_real_one ... ok
+test the_bash_tool_really_runs_and_leaves_the_file_on_disk ... ok
+test writing_outside_the_workspace_is_refused_and_writes_nothing ... ok
+test the_write_tool_really_writes_inside_the_workspace ... ok
+test the_loop_asks_once_for_action_and_a_model_that_then_acts_completes ... ok
+test the_exact_live_failure_is_reproduced_and_the_run_survives_it ... ok
+test the_shell_a_run_composes_gets_that_run_s_own_home ... ok
+test three_different_correctable_mistakes_do_not_end_the_run ... ok
+test a_tool_call_that_runs_clears_the_rejection_streak ... ok
+
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 7 tests
+test a_budget_under_the_elision_marker_is_refused ... ok
+test a_transcript_path_that_cannot_be_written_is_refused_before_the_run ... ok
+test no_flag_is_never_an_error ... ok
+test a_budget_above_this_runs_transcript_ceiling_is_refused ... ok
+test the_flags_reach_the_driver ... ok
+test a_headless_run_always_keeps_its_rejected_replies_in_the_workspace ... ok
+test the_default_is_unchanged_when_the_flag_is_absent ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test a_work_item_and_a_literal_prompt_cannot_both_be_given ... ok
+test a_foreign_work_item_is_refused_with_the_servers_reason ... ok
+test a_work_item_without_a_contract_digest_is_refused_before_any_model_call ... ok
+test with_no_contract_source_configured_the_run_says_what_would_fix_it ... ok
+test a_contract_the_source_does_not_hold_is_a_not_found_not_a_mismatch ... ok
+test a_contract_whose_bytes_do_not_hash_to_the_digest_is_refused_before_any_model_call ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 5 tests
+test a_self_declared_issuer_cannot_authorize_a_work_item ... ok
+test a_self_declared_current_generation_cannot_authorize_a_work_item ... ok
+test a_different_subject_in_digest_claims_does_not_supply_authority ... ok
+test another_tasks_valid_digest_cannot_supply_its_own_admission ... ok
+test argana_http_source_label_does_not_supply_admission_authority ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 12 tests
+test a_readiness_timeout_is_unknown_not_ready ... ignored, waits out the 30 s request budget
+test a_201_with_a_plausible_verdict_is_not_evidence_of_readiness ... ok
+test not_ready_is_refused_with_its_own_code_before_the_authority_gate ... ok
+test a_missing_contract_digest_keeps_its_precedence_and_asks_no_readiness ... ok
+test forbidden_is_not_an_empty_graph ... ok
+test a_digest_mismatch_keeps_its_precedence_and_asks_no_readiness ... ok
+test a_204_is_not_evidence_of_readiness ... ok
+test ready_with_fulfilled_dependencies_keeps_the_count_and_reaches_the_gate ... ok
+test ready_with_zero_dependencies_continues_to_the_authority_gate ... ok
+test a_verdict_that_contradicts_itself_is_unknown ... ok
+test incomplete_malformed_and_foreign_answers_are_unknown ... ok
+test every_non_200_status_is_unknown_readiness ... ok
+
+test result: ok. 11 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.27s
+
+
+running 1 test
+test an_interrupt_at_the_prompt_ends_the_session_with_130 ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test a_real_sigint_cancels_the_armed_turn_without_killing_the_process ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 7 tests
+test a_201_readiness_with_a_valid_looking_verdict_stays_unknown ... ok
+test readiness_outage_is_not_an_empty_dependency_set ... ok
+test malformed_task_identity_or_status_is_not_displayed ... ok
+test denied_and_missing_items_have_identical_output_and_no_readiness_probe ... ok
+test access_revoked_between_reads_suppresses_the_earlier_row ... ok
+test status_is_not_readiness_and_old_row_time_is_not_runtime_freshness ... ok
+test missing_malformed_wrong_item_and_inconsistent_readiness_stay_unknown ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+
+
+running 8 tests
+test watch_requires_bounded_arguments_before_network_access ... ok
+test three_terminal_outcomes_have_distinct_codes_and_text ... ok
+test unknown_task_shape_is_indeterminate_without_readiness_or_prompts ... ok
+test malformed_or_unavailable_readiness_cannot_complete_a_done_row ... ok
+test observes_transition_instead_of_treating_dependency_ready_as_done ... ok
+test deadline_includes_first_request_and_readiness_wait ... ok
+test deadline_never_turns_last_readiness_into_a_final_verdict ... ok
+test revoked_access_stops_on_either_read_and_suppresses_that_poll ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 6.85s
+
+
+running 9 tests
+test usage_without_a_token_refuses_rather_than_guessing_locally ... ok
+test an_impossible_window_is_refused_without_calling_the_server ... ok
+test the_session_prints_spend_for_each_turn ... ok
+test successive_turns_each_report_their_own_spend ... ok
+test usage_reports_an_unreachable_connector_rather_than_panicking ... ok
+test a_server_rejection_shows_what_the_server_said ... ok
+test usage_reports_the_connectors_numbers ... ok
+test usage_always_sends_the_window_the_route_requires ... ok
+test the_default_window_is_sent_even_when_the_user_passes_nothing ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 8 tests
+test build_script_resolves_git_paths_instead_of_guessing_them ... ok
+test version_flag_prints_clap_version_line ... ok
+test bare_invocation_no_longer_shows_a_stub_banner ... ok
+test a_dirty_build_says_so_and_a_clean_one_does_not ... ok
+test help_is_written_for_the_person_reading_it ... ok
+test version_subcommand_prints_version_sha_and_license ... ok
+test login_subcommand_is_no_longer_a_stub ... ok
+test login_output_omits_internal_task_ids ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 3 tests
+test whoami_deny_exits_2_and_audits_denied_layer ... ok
+test whoami_allow_creates_audit_log_with_whoami_and_allowed_records ... ok
+test whoami_allow_prints_identity_and_not_denied ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+[stderr]
+warning: unused workspace dependency `arcana-credential-broker`
+  --> Cargo.toml:34:1
+   |
+34 | arcana-credential-broker = { path = "crates/credential-broker", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `arcana-credential-broker`
+warning: unused workspace dependency `arcana-supervisor`
+  --> Cargo.toml:38:1
+   |
+38 | arcana-supervisor = { path = "crates/supervisor", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `arcana-supervisor`
+warning: workspace (manifest) generated 2 warnings
+   Compiling arcana-agent v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli)
+    Finished `test` profile [unoptimized] target(s) in 16.25s
+     Running unittests src/lib.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/00bfed894729f399/out/arcana_cli-00bfed894729f399)
+     Running unittests src/main.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/5fcd1bb000ba8709/out/arcana-5fcd1bb000ba8709)
+     Running tests/credential_file_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/89eeb6bc9df1073e/out/credential_file_smoke-89eeb6bc9df1073e)
+     Running tests/demo_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/6ae12f5cf3a2ed21/out/demo_smoke-6ae12f5cf3a2ed21)
+     Running tests/docs_truth.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/07fa502f8ce3fd47/out/docs_truth-07fa502f8ce3fd47)
+     Running tests/first_dispatch_measurement_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/a6ac36b0ddcb4dd4/out/first_dispatch_measurement_smoke-a6ac36b0ddcb4dd4)
+     Running tests/kb_read_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/c546d677aba3a3b1/out/kb_read_smoke-c546d677aba3a3b1)
+     Running tests/login_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/0e91201e32277637/out/login_smoke-0e91201e32277637)
+     Running tests/mc_ping_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/bb5d6287e051076d/out/mc_ping_smoke-bb5d6287e051076d)
+     Running tests/model_choice.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/d540a4b59e68ecb6/out/model_choice-d540a4b59e68ecb6)
+     Running tests/model_choice_dispatch.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/249f9cd97f171721/out/model_choice_dispatch-249f9cd97f171721)
+     Running tests/models_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/dbecf51802b977a9/out/models_smoke-dbecf51802b977a9)
+     Running tests/permission_prompt_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/9517bacf62a62797/out/permission_prompt_smoke-9517bacf62a62797)
+     Running tests/printed_output.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/136edee80abeb167/out/printed_output-136edee80abeb167)
+     Running tests/prose_claims.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/7cd06312649490e1/out/prose_claims-7cd06312649490e1)
+     Running tests/read_only_output.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/4c5615551dbf11a2/out/read_only_output-4c5615551dbf11a2)
+     Running tests/repl_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/4564bb9ab43ad29c/out/repl_smoke-4564bb9ab43ad29c)
+     Running tests/run_boundary_relative_path_recovery.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/eb00bb16b76d78e2/out/run_boundary_relative_path_recovery-eb00bb16b76d78e2)
+     Running tests/run_context_budget.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/fb2058e82058cf41/out/run_context_budget-fb2058e82058cf41)
+     Running tests/run_contract_allowlist.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/57a465d968f31eca/out/run_contract_allowlist-57a465d968f31eca)
+     Running tests/run_destructive_floor_prompt.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/878b23c310f47b64/out/run_destructive_floor_prompt-878b23c310f47b64)
+     Running tests/run_effect.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/4cc96346324672bf/out/run_effect-4cc96346324672bf)
+     Running tests/run_envelope_premise.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/77f54de03314bcf4/out/run_envelope_premise-77f54de03314bcf4)
+     Running tests/run_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/cb15898552e1952a/out/run_smoke-cb15898552e1952a)
+     Running tests/run_tool_execution.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/b1c8f9d283fb92ac/out/run_tool_execution-b1c8f9d283fb92ac)
+     Running tests/run_tool_result_budget.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/4d9e50851f836af1/out/run_tool_result_budget-4d9e50851f836af1)
+     Running tests/run_work_item.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/c7a1aa93abfe4941/out/run_work_item-c7a1aa93abfe4941)
+     Running tests/run_work_item_authority.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/93d21734c2304f51/out/run_work_item_authority-93d21734c2304f51)
+     Running tests/run_work_item_readiness.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/a0c4ab5decfe376b/out/run_work_item_readiness-a0c4ab5decfe376b)
+     Running tests/sigint_prompt_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/deb965092734a003/out/sigint_prompt_smoke-deb965092734a003)
+     Running tests/sigint_real_signal.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/019330aa7ce77eee/out/sigint_real_signal-019330aa7ce77eee)
+     Running tests/status_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/cec6ef81f434c9ab/out/status_smoke-cec6ef81f434c9ab)
+     Running tests/status_watch_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/eeb2e6fc677a1740/out/status_watch_smoke-eeb2e6fc677a1740)
+     Running tests/usage_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/4b40db15d03bf588/out/usage_smoke-4b40db15d03bf588)
+     Running tests/version.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/37993ecb708de20e/out/version-37993ecb708de20e)
+     Running tests/whoami_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/1c688fde71cc56e0/out/whoami_smoke-1c688fde71cc56e0)
+   Doc-tests arcana_cli

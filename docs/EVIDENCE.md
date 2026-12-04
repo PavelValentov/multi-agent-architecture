@@ -1,6 +1,6 @@
 # Evidence register
 
-**Updated: 4 December 2026.** Individual source checks are dated below. This register separates source observations from
+**Updated: 5 December 2026.** Individual source checks are dated below. This register separates source observations from
 the design proposed in this repository. External pages may change; GitHub links
 use immutable commits where available. Reading code or documentation is not a
 claim that its tests were rerun or its deployment was inspected.
@@ -287,6 +287,38 @@ remote results and actual checkout identity separately. The old v1/v2 profiles,
 scripts, corpora and native reports are unchanged; all 137 Python tests and six
 historical-corpus replay cases pass. This does not qualify the new captures for
 the old finite reader or establish an authenticated accepted task.
+
+**4–5 December verifier/canary follow-up:** the
+[explicit profile result](progress/CAPTURE-PROFILE-2026-12-04.md) measures ten
+declared caller suite groups at content commit `31b8cbe5` and the new record
+commit `e09c52ba489c9a8628bc75926be536233a9528b0`. The latter adds only three
+native canary records and preserves all prior source entries. Its audit canary
+is verified from committed evidence; the absent-test control remains failed
+despite process exit zero. Prior wrong-artifact and expectation-format attempts
+are retained.
+
+The [final actual profile](../conformance/capture_profile/record/summary.json)
+has eight passing Cargo groups, all 88 Bats cases passing, and broker/lifecycle
+failures at the local Unix-socket permission boundary. The receipt is conformant
+and bound but refused: 23 verified, 93 failed, zero aggregate not-measured and
+no exemptions. The root failure is attributed to 92 entities; this is not
+92 independent bugs. Thirty-one distinct entities retain an intermediate
+not-measured verifier observation despite their final failed verdicts. The
+[source/checker review](integration/capture-profile-source-review.md) identifies
+real JavaScript project coverage and shell/workflow closure gaps, pinned checker
+limitations and an unapplied four-file repair. The original failed build and
+three Python-build-dependent Bats failures remain visible; the corrected
+interpreter and frozen scope-description mismatch are explicitly recorded.
+
+The [new terminal hosted snapshot](../conformance/capture_profile/ci-after-2026-12-04.json)
+records successful aggregate `ci` on the exact record tree, seven passing
+checks, one graph-admission failure and one skipped check. `RECEIPT_MISSING`
+remains the hosted admission refusal; the local failed receipt is not submitted
+as affirmative evidence. Shipped main, historical finite profiles, authority,
+actual task acceptance and production intake are unchanged. This is native
+component execution and source review, not a deployed observation or owner
+acceptance. The [six historical replays](progress/capture-profile-compatibility-2026-12-04.json)
+retain four satisfied and two required refused outcomes with unchanged bytes.
 
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),

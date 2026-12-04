@@ -1,35 +1,40 @@
 # Implementation roadmap
 
-**Updated: 4 December 2026.** This is the progress tracker.
+**Updated: 5 December 2026.** This is the progress tracker.
 [EVOLUTION.md](EVOLUTION.md) retains the design rationale and stage exit conditions.
 
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
 **Completed here:** the reference design, public-consumer review, hardened local
 diagnostics, and concrete research/acceptance procedures through R4.
-**Latest native result:** the [dependency follow-up](docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md)
-updates draft PR299 from yanked `pin-project-lite 0.2.17` to non-yanked `0.2.19`.
-Actual Cargo resolution replaces only the version and checksum of that package.
-The exact new tree passes **99 native tests** on Rust 1.100.1, with one existing
-ignored test, formatting, workspace all-target Clippy and environment checks
-passing. Both phases restore exact main source bytes, modes and index. The
-[test/CI repair](docs/progress/CAPTURE-CI-2026-12-04.md), earlier producer results
-and their negative observations remain unchanged. These are component
-measurements; producer agreement, authority and actual task acceptance remain open.
+**Latest native result:** the [explicit-profile follow-up](docs/progress/CAPTURE-PROFILE-2026-12-04.md)
+executes all ten declared caller groups and publishes a source-bound audit
+canary in draft PR299. At record commit `e09c52ba`, eight of nine Cargo package
+groups and all **88 Bats tests** pass. The broker group and root lifecycle
+rehearsal fail on the measurement host's Unix-socket permission boundary.
+The actual receipt is conformant and bound, with **23 verified, 93 failed and
+zero aggregate not-measured entities**; the gate refuses. Group failure
+attribution does not mean 93 independent defects, and intermediate JavaScript,
+shell and workflow unknowns remain visible. Exact source bytes, modes, HEAD and
+index are preserved. The [earlier dependency correction](docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md),
+its 99 passing selected native tests, previous profiles and adverse results
+remain unchanged. These are component observations; actual task acceptance
+and producer/authority integration remain open.
 **Latest finite reader result:** the [explicit v2 reader](docs/progress/CAPTURE-V2-2026-12-04.md)
 connects five retained files to its exact original native report and independent
-criteria. The [new compatibility record](docs/progress/capture-dependency-compatibility-2026-12-04.json)
-confirms all **137 Python tests** and the same two satisfied captures plus one
-required `NoEffect` refusal for each v1/v2 profile. Reader code, source pins and
-old corpora remain unchanged; the fresh dependency-tree captures are separate
-native evidence without automatic admission through an older profile.
-**Current upstream CI:** the [terminal dependency snapshot](conformance/capture_ci/dependency-ci-after-2026-12-04.json)
+criteria. The [new compatibility record](docs/progress/capture-profile-compatibility-2026-12-04.json)
+confirms the same two satisfied captures plus one required `NoEffect` refusal
+for each v1/v2 profile. Reader code, source pins and old corpora remain unchanged;
+new producer observations do not acquire admission through an older finite profile.
+The [repository validation](docs/progress/capture-profile-validation-2026-12-04.json)
+records the current Python and documentation checks.
+**Current upstream CI:** the [terminal record-head snapshot](conformance/capture_profile/ci-after-2026-12-04.json)
 records **seven successful, one failed and one skipped check**. The aggregate
 `ci` workflow passes: security audit, lint/test and both platform jobs succeed
-on the newly measured tree. The separate graph-admission workflow still refuses
-with `RECEIPT_MISSING`. Actual local receipts are conformant and source-bound,
-but remain `paused_safe` with 14 verified and 102 not-measured entities; they
-are retained as diagnostics, not supplied as affirmative admission. See the
-[current source/admission review](docs/integration/capture-dependency-source-review.md).
+on the record candidate's exact tree. The separate graph-admission workflow
+still refuses with `RECEIPT_MISSING`. The newly measured full-profile receipt
+is `refused`; the earlier default-profile `paused_safe` diagnostics retain
+their original scope. Neither is supplied as affirmative admission. See the
+[current source/admission review](docs/integration/capture-profile-source-review.md).
 **Next integration:** R1.2b/R1.2c, resolve the existing candidate's producer/reader
 agreement and upstream admission requirements; R1.3 authority integration and
 adoption of the tested task-identity guard and read-only result handling can
@@ -40,9 +45,13 @@ effective-policy and production-intake requirements and reconcile component
 adoption. The prompt/output and isolated-audit producer changes remain an
 unmerged draft; both pinned v1 and explicit v2 finite criteria profiles are
 implemented. The identified PR299 test integration defects and yanked dependency
-are corrected on separately measured trees. Actual local admission diagnostics
-now identify the missing verifier coverage; existing reader profiles keep their
-original scope. Continue PR273/PR298/PR299 through their owning component's
+are corrected on separately measured trees. An actual committed canary now
+closes its listed audit obligation; source/checker repairs and a qualified host
+remain necessary for whole-change admission. The
+[bounded owner handoff](conformance/capture_profile/nonrust/next-actions.json)
+names the uncovered JavaScript project, shell/workflow closure and signed-bundle
+requirements. Existing reader profiles keep their original scope. Continue
+PR273/PR298/PR299 through their owning component's
 existing review and CI requirements. The
 [fresh audit/policy review](docs/integration/capture-audit-plan.md)
 records the unchanged shipped main and remaining policy/admission gates. The
@@ -81,7 +90,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-capture-ci-2026-12-04.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-capture-profile-2026-12-04.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 
@@ -190,7 +199,7 @@ build verification before claiming that CLI compatibility.
 | --- | --- | --- | --- |
 | R1.4a | Characterize native completion, capability enforcement, protected sources and retained output | ACCEPTED as component evidence | [Eleven native controls and seven original tests](conformance/read_only/README.md); actual driver/cascade/tools/audit with a scripted connector; no task grant or admitted work item |
 | R1.4b | Apply deterministic finite criteria to the retained component evidence | ACCEPTED as a local finite diagnostic | [Assessor and retained results](examples/read-only-acceptance/README.md): 24 focused regressions and eleven recorded-native assessments (2 satisfied, 8 refused, 1 unmeasured); task acceptance, authority, preventive enforcement and semantic correctness remain unassessed |
-| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — dependency correction measured; admission obligations recorded; finite v1/v2 readers preserved; actual task execution BLOCKED by R1.2/R1.3 | [Dependency/admission result](docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md) and [current component gates](docs/integration/capture-dependency-source-review.md); effective policy, production intake and owner adoption remain open |
+| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — explicit profile measured; committed canary verified; whole-change admission refused; finite v1/v2 readers preserved; actual task execution BLOCKED by R1.2/R1.3 | [Profile/canary result](docs/progress/CAPTURE-PROFILE-2026-12-04.md), [current component gates](docs/integration/capture-profile-source-review.md) and [bounded repair handoff](conformance/capture_profile/nonrust/next-actions.json); effective policy, production intake and owner adoption remain open |
 
 A `satisfied` local criterion assessment is not an accepted Arcanada task. The
 assessor consumes caller-supplied evidence and does not authenticate its issuer,
@@ -218,19 +227,25 @@ These are authored regression tests with shared-session peer review,
 not independent owner acceptance. Keep this count separate from the native
 upstream suites and actual CLI observations in the latest result.
 
-For R1.4c, continue from the [dependency/admission result](docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md)
-and [current source review](docs/integration/capture-dependency-source-review.md).
+For R1.4c, continue from the [profile/canary result](docs/progress/CAPTURE-PROFILE-2026-12-04.md)
+and [current source review](docs/integration/capture-profile-source-review.md).
 The original finite reader profiles and their corpora remain immutable; new
-captures need their own explicit qualification. The tested dependency correction
-changes only one lockfile package. The [actual admission diagnostic](conformance/capture_admission/README.md)
-uses the public vendored producer and gate; a private program checkout is not
-needed to obtain a draft receipt and measure the remaining requirements.
-Next, qualify the full-suite profile and real evidence for the observed
-JavaScript, workflow/shell and canary obligations. Preserve missing observations;
-a passing Cargo suite alone does not discharge those other requirements.
-Generate an eligible receipt for the finished content commit and deliver it
-through the supported, independently checked record tail. Reconcile component
-adoption with the owners. Production intake still needs authenticated provenance,
+captures need their own explicit qualification. The
+[actual profile measurements](conformance/capture_profile/README.md) use the
+public vendored producer and gate; a private program checkout is not needed
+for those diagnostics. They establish that another profile-only attempt cannot
+close the unchanged source/checker gaps. Continue the
+[concrete owner handoff](conformance/capture_profile/nonrust/next-actions.json):
+qualify the four-file source repair, establish real JavaScript compiler coverage,
+resolve workflow context and shell closure through the owning checker and
+separately qualified signed-bundle workflow, then measure all ten groups on a
+host supporting the required Unix sockets. Keep the working interpreter's actual
+sealing capabilities explicit. Preserve every adverse result and unresolved
+obligation; a successful caller suite cannot replace another required verifier.
+The committed canary verifies one audit module, not whole-change admission.
+Measure each new content revision and deliver an eligible receipt only through
+the supported, independently checked record tail. Reconcile component adoption
+with the owners. Production intake still needs authenticated provenance,
 trustworthy attempt association and delivery/recovery evidence. Accepted
 policy-source derivation, the admitted readable snapshot and actual task-run
 authority remain open. A local index or a paused change receipt cannot supply

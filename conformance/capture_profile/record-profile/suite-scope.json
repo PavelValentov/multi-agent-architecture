@@ -1,0 +1,1394 @@
+{
+  "schema": "LocalCallerSuiteDeclaration/v1",
+  "source": {
+    "repository": "Arcanada-one/arcana-agent-system",
+    "commit": "e09c52ba489c9a8628bc75926be536233a9528b0",
+    "tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511"
+  },
+  "qualification": {
+    "scope": "Complete declared locally available caller regression suites for this exact unprivileged Linux checkout, plus the separately declared nine Cargo package suites.",
+    "full_fallback_attribution": "The producer groups 92 fallback code units at root and attributes its complete-suite verdict to them. This grouping is not semantic per-file test coverage and does not measure each vendored tool or native platform implementation.",
+    "upstream_program_full_suite_complete": false,
+    "platform_native_complete": false,
+    "no_affirmative_admission": true,
+    "separate_obligations": "Shell/workflow closure, pinned native lint, CJS compiler coverage, process canary, provenance, owner adoption and task authority are not discharged by this declaration or a successful command list."
+  },
+  "execution_environment": {
+    "os": "Linux",
+    "effective_uid": "nonzero",
+    "repo_metadata": "Clean exact candidate checkout with complete base..head ancestry; git archive is not sufficient for smoke provenance and Git-based tests.",
+    "bounds": "verify.py owns the process group and enforces full_test_timeout_seconds=7200; this harness keeps children in that group.",
+    "dependencies": "Rust/Cargo 1.100.1 and locked offline crate cache; real Bats on PATH; Python 3.12 with jsonschema; Bash and ordinary local Unix tools. No install or network-enabled fallback is performed by this harness."
+  },
+  "environment_overrides": {
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "CARGO_NET_OFFLINE": "true",
+    "CARGO_BUILD_JOBS": "2",
+    "ARCANA_MC_LIVE": "0"
+  },
+  "profile_location_rule": "The active profile assumes sibling directories arcana-agent-system and multi-agent-architecture and a clean exact-head execution root. For another layout, resolve the root full_test script path before measuring and retain the resolved profile and its digest separately.",
+  "cargo_groups": [
+    {
+      "profile_key": "crates/cli",
+      "package": "arcana-agent",
+      "manifest_sha256": "4e4ed05a2d1a528451aa45b08d66da052db9e43421770b1bd2222690bc0881d7"
+    },
+    {
+      "profile_key": "crates/connectors",
+      "package": "arcana-connectors",
+      "manifest_sha256": "df8e05a959aff70068f320e5e3fa9942ebddca57e36f0a1197b1c7fa3184f9cc"
+    },
+    {
+      "profile_key": "crates/core",
+      "package": "arcana-core",
+      "manifest_sha256": "c4845d66e58aae29f8d6bfa110f21fe3a3911fa40f1fd3b8db828e6939f75ff9"
+    },
+    {
+      "profile_key": "crates/credential-broker",
+      "package": "arcana-credential-broker",
+      "manifest_sha256": "f495d6f7afb39a29c1a48ea74153f4d24fde635231ee6e77811519b42392d2b6"
+    },
+    {
+      "profile_key": "crates/execution-boundary",
+      "package": "arcana-execution-boundary",
+      "manifest_sha256": "df85ab75cfa052f6f0a32917fadffbab7bd8504e4008324829c89a6d7f7d3a1c"
+    },
+    {
+      "profile_key": "crates/mcp",
+      "package": "arcana-mcp",
+      "manifest_sha256": "a69b59699e6b68c6a2752ad7176159a2fd321b3332003260dc3a8c4992c64b29"
+    },
+    {
+      "profile_key": "crates/skills",
+      "package": "arcana-skills",
+      "manifest_sha256": "c11c359710eb0d5df46f0748e47c7f3b428d235289476d841e13588ce0412a7f"
+    },
+    {
+      "profile_key": "crates/supervisor",
+      "package": "arcana-supervisor",
+      "manifest_sha256": "d645b432f7aeb822b375005b67e0a3956b77fbbd63be649d124de47a47f631f4"
+    },
+    {
+      "profile_key": "crates/tools",
+      "package": "arcana-tools",
+      "manifest_sha256": "8e35ad75d5c36347865662751c3225930a8d8db5af88983a77b7bb131bd1d486"
+    }
+  ],
+  "execution_plan": [
+    {
+      "id": "source-input-contract-unittest",
+      "argv": [
+        "python3",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        ".github/graph-admission/tools/graph",
+        "-p",
+        "test_source_input_contract.py",
+        "-v"
+      ],
+      "scope": "Every discovered test in the only tracked Python test-function module; 30 declarations, execution count comes from unittest."
+    },
+    {
+      "id": "transition-fault-drill",
+      "argv": [
+        "python3",
+        "-B",
+        "dev-tools/aup-transition/fault_drill/fault_drill.py",
+        "--selftest"
+      ],
+      "scope": "Complete documented synthetic fault/replay/mutation/rule battery."
+    },
+    {
+      "id": "transition-cutover",
+      "argv": [
+        "python3",
+        "-B",
+        "dev-tools/aup-transition/cutover/drill.py",
+        "--selftest"
+      ],
+      "scope": "Complete documented simulated coordinator battery and read-only gate evaluation; no advance or cutover command."
+    },
+    {
+      "id": "transition-rebuild",
+      "argv": [
+        "python3",
+        "-B",
+        "dev-tools/aup-transition/rebuild/rebuild.py",
+        "--selftest"
+      ],
+      "scope": "Complete documented hermetic fixture/mutation/rule battery."
+    },
+    {
+      "id": "transition-data-gate",
+      "argv": [
+        "python3",
+        "-B",
+        "dev-tools/aup-transition/data_gate/consume_data_gate.py",
+        "--selftest"
+      ],
+      "scope": "Complete documented synthetic data-gate battery; no real receipt or state mutation."
+    },
+    {
+      "id": "internal-versions",
+      "argv": [
+        "bash",
+        "dev-tools/check-internal-versions.sh"
+      ],
+      "scope": "Unchanged manifest/version and publish-cycle guard; Cargo metadata is offline via the inherited override."
+    },
+    {
+      "id": "workflow-triggers",
+      "argv": [
+        "bash",
+        "dev-tools/check-workflow-triggers.sh"
+      ],
+      "scope": "Unchanged repository workflow-trigger check; separate from native actionlint and shell-closure obligations."
+    },
+    {
+      "id": "environment-declarations",
+      "argv": [
+        "python3",
+        "-B",
+        "dev-tools/check-env-declared.py"
+      ],
+      "scope": "Unchanged repository environment declarations guard."
+    },
+    {
+      "id": "build-release-cli",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--release",
+        "--package",
+        "arcana-agent",
+        "--bin",
+        "arcana",
+        "--target-dir",
+        "target"
+      ],
+      "native_output": "target/release/arcana",
+      "scope": "Real locked release build from the exact checked-out head; no debug substitution or symlink."
+    },
+    {
+      "id": "bats-all",
+      "argv": [
+        "bats",
+        "--formatter",
+        "tap",
+        "dev-tools/tests"
+      ],
+      "requires": [
+        "build-release-cli"
+      ],
+      "scope": "All 13 tracked Bats files, 88 declared bodies. The smoke harness uses local replay and preserves its optional-live SKIP. Name-availability behavior is exercised by local HTTP fixtures, not live registries."
+    },
+    {
+      "id": "build-debug-broker",
+      "argv": [
+        "cargo",
+        "build",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "--package",
+        "arcana-credential-broker",
+        "--bin",
+        "arcana-credential-broker",
+        "--target-dir",
+        "target"
+      ],
+      "native_output": "target/debug/arcana-credential-broker",
+      "scope": "Real locked broker build required by the unchanged unprivileged lifecycle rehearsal."
+    },
+    {
+      "id": "lifecycle-rehearsal",
+      "argv": [
+        "bash",
+        "packaging/tests/lifecycle-rehearsal.sh"
+      ],
+      "requires": [
+        "build-debug-broker"
+      ],
+      "scope": "Unprivileged real process/Unix-socket install, failed upgrade and binary/config rollback under task-created temporary ARCANA_ROOT in SERVICE_MODE=rehearsal; cleanup trap. No host manager activation."
+    },
+    {
+      "id": "lifecycle-bash-syntax",
+      "argv": [
+        "bash",
+        "-n",
+        "packaging/broker-lifecycle.sh",
+        "packaging/tests/lifecycle-rehearsal.sh"
+      ],
+      "scope": "Unchanged CI command for Bash syntax; does not replace pinned ShellCheck or closure evidence."
+    }
+  ],
+  "tracked_suite_inventory": {
+    "bats": [
+      {
+        "path": "dev-tools/tests/arcana-smoke.bats",
+        "sha256": "aff2baf2b5b3f5f2b9539fbd2320232042303df71bd1b8a02dcf901684966e2f",
+        "test_names": [
+          "harness exits 0 in replay mode (no live mesh)",
+          "emits a TAP version 13 header",
+          "emits a well-formed TAP plan line covering all rows",
+          "covers stages S0 through S5",
+          "records a tri-state SKIP row (SKIP != green)",
+          "the S1 deny stage asserts a Denied audit record naming the layer",
+          "the secret non-leak arm is present and green on an honest build",
+          "asserts the real audit log is untouched (isolation)",
+          "writes a JUnit XML file",
+          "the JUnit XML is well-formed and self-consistent",
+          "the JUnit failure count matches the TAP not-ok count"
+        ],
+        "declared_count": 11
+      },
+      {
+        "path": "dev-tools/tests/check-binary-name.bats",
+        "sha256": "66ba361c353d3c6fbaa25c46d939b84272e26bea37ec97cd852fb83eac517d77",
+        "test_names": [
+          "usage error with no arguments exits 2",
+          "free name on both crates.io and homebrew exits 0",
+          "a rate-limited or broken crates.io is never reported as free",
+          "an all-inconclusive run does not exit 0",
+          "a definite TAKEN outranks an unreachable sibling registry",
+          "the crates.io request carries a User-Agent",
+          "the fixture reproduces crates.io's measured User-Agent rule",
+          "name taken on crates.io exits 1 and reports TAKEN",
+          "checks multiple candidates in one invocation"
+        ],
+        "declared_count": 9
+      },
+      {
+        "path": "dev-tools/tests/check-env-declared.bats",
+        "sha256": "ffd4f8aca8857813082b7036a81c668b48b90c4c9d204b895e9b481a0f317600",
+        "test_names": [
+          "green: every read declared, every declaration read",
+          "red: a new read through a const, undeclared \u2014 the case the graph verifier cannot see",
+          "red: a const name shared by two modules resolves per file, not to the first one found",
+          "red: a python dev-tool read, undeclared",
+          "red: a declared name nothing reads is stale",
+          "red: no .env.example at all",
+          "this repository: every env read is declared in .env.example"
+        ],
+        "declared_count": 7
+      },
+      {
+        "path": "dev-tools/tests/check-internal-versions.bats",
+        "sha256": "1f610abcf73b6f13252b010d9d148eabc8c305c31ca325ad76f50027e90430ca",
+        "test_names": [
+          "the workspace as committed passes",
+          "an internal version left behind by a release bump fails",
+          "bumping the workspace without bumping the internal deps fails",
+          "renaming the section does not turn the check into a silent pass",
+          "versioning the cycle back edge fails, however it is spelled",
+          "deleting the back edge fails rather than passing vacuously"
+        ],
+        "declared_count": 6
+      },
+      {
+        "path": "dev-tools/tests/check-workflow-triggers.bats",
+        "sha256": "8d5c7a9770168935eb69db00898e93c4cfbe37edacc728950eddfe2f7a182f18",
+        "test_names": [
+          "the compliant fixture passes \u2014 the checker is not simply always red",
+          "R1: a branch filter on pull_request is refused, and named by line",
+          "R1: branches-ignore is the same defect written the other way round",
+          "R2: dropping the push filter is refused \u2014 R1 is not 'triggers are noise'",
+          "R2: a push filter that no longer covers main is refused",
+          "R3: a job narrowed to one event by equality is refused",
+          "R3: a negation widens rather than narrows, and stays allowed",
+          "a workflow whose triggers cannot be parsed fails rather than passes",
+          "a workflow with no on: block at all fails",
+          "this repository's own workflows comply",
+          "graph-admission is reachable from a pull request based on any branch"
+        ],
+        "declared_count": 11
+      },
+      {
+        "path": "dev-tools/tests/release-bump-anchor.bats",
+        "sha256": "8f947cd5ebef1764abbd40e6aec3109ca9999414aa7a201746cc629b643e0113",
+        "test_names": [
+          "the anchor is the commit that bumped the package version",
+          "an unrelated [workspace.dependencies] edit does not reset the clock",
+          "REMOVING an internal crate does not reset the clock either",
+          "a version with regex metacharacters is matched literally",
+          "a version no commit ever set fails loudly rather than printing nothing"
+        ],
+        "declared_count": 5
+      },
+      {
+        "path": "dev-tools/tests/sec0030-governance-witness-capture.bats",
+        "sha256": "c2c2983cbc68685598463ed59b0034aad5fa28aa049ccddf5c61c614ef12a862",
+        "test_names": [
+          "captures, validates, signs, and posts an exact governance witness",
+          "disables inherited xtrace before reading or expanding credentials",
+          "disables operator curl configuration before injecting authorization",
+          "refuses a caller-supplied future issuance time",
+          "refuses to sign when bounded governance reads exhaust the witness lifetime",
+          "refuses a hidden tag-ruleset bypass actor without posting",
+          "refuses an additional protected-environment reviewer without posting",
+          "refuses an environment whose administrators can bypass review",
+          "refuses an overflow deployment policy page",
+          "refuses an additional branch deployment policy"
+        ],
+        "declared_count": 10
+      },
+      {
+        "path": "dev-tools/tests/sec0030-governance-witness.bats",
+        "sha256": "494edce6124eed455a26c5cfbbd2e2c463151033ff299022f0cdc8c6bd7b2d62",
+        "test_names": [
+          "accepts an exact short-lived signed governance witness",
+          "rejects a witness whose manifest changed after signing",
+          "rejects an expired signed witness",
+          "rejects a signed witness containing a tag-ruleset bypass actor",
+          "rejects a correctly signed witness posted by the wrong account",
+          "rejects a signed witness for a different repository",
+          "rejects a signed witness containing an additional environment reviewer",
+          "rejects a witness after the pinned signing key retirement",
+          "does not fall back when the newest exact-type comment is invalid",
+          "accepts the newest valid comment without falling back to an older invalid one"
+        ],
+        "declared_count": 10
+      },
+      {
+        "path": "dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+        "sha256": "69f561c38b6e0a8c9aba65f6ab8d3f4b3cf32e67b698fddb061068247487babc",
+        "test_names": [
+          "macOS disable persists the override before unloading and proves endpoint absence",
+          "activation failure routes through the same terminal disable contract",
+          "Linux disable proves persistent unit state and endpoint absence"
+        ],
+        "declared_count": 3
+      },
+      {
+        "path": "dev-tools/tests/sec0030-linux-attestation-contract.bats",
+        "sha256": "88f2c6744964dfa9874f12555a04e36bfb81b038ceae53273ccd91159a22e213",
+        "test_names": [
+          "live attestation probe requires real seqpacket credentials and enforcing AppArmor",
+          "fd-handoff negative control expects the actual sender and wrong-label denial",
+          "probe reports ancillary security-label availability without substituting sampled identity",
+          "bounded sender timeout reaps a hanging helper"
+        ],
+        "declared_count": 4
+      },
+      {
+        "path": "dev-tools/tests/sec0030-linux-containment-contract.bats",
+        "sha256": "d92e79d66b5a26ff743d4247b9bc6b0dc7f38435efe82720ba2c9a98a6d86fce",
+        "test_names": [
+          "live containment probe uses a bounded nondelegated cgroup service",
+          "probe contains a causal process-group escape and cgroup teardown check",
+          "probe repeats and cleans only its uniquely named resources"
+        ],
+        "declared_count": 3
+      },
+      {
+        "path": "dev-tools/tests/sec0030-macos-native-contract.bats",
+        "sha256": "b70af6d03e9ca2e03fc39a087a218c4b1068257d62455ae9e6f24099e909d5b8",
+        "test_names": [
+          "macOS proof uses message-bound XPC audit-token code validation",
+          "macOS XPC controls include exact cdhash identity and zero-handler negatives",
+          "macOS entitlement control uses sandbox inheritance with paired positive controls",
+          "native PASS is emitted only after cleanup succeeds"
+        ],
+        "declared_count": 4
+      },
+      {
+        "path": "dev-tools/tests/sec0030-release-governance.bats",
+        "sha256": "20b558f42ed72b29c2e981abbde0c15a3cff4392a1f10ba25eb97ec0d8dd7b67",
+        "test_names": [
+          "release workflow carries no governance credential",
+          "preflight gates on machine-checkable facts with only the workflow token",
+          "the release path carries no human-signature requirement",
+          "release workflow grants only read access before the protected environment",
+          "release rechecks current main and dereferenced tag after attestations and before publication"
+        ],
+        "declared_count": 5
+      }
+    ],
+    "bats_file_count": 13,
+    "bats_declared_test_count": 88,
+    "python_test_functions": [
+      {
+        "path": ".github/graph-admission/tools/graph/test_source_input_contract.py",
+        "sha256": "0375aa691ac716011363a7c25ed470f5eacc5723cb144e1f98886ef4f3166d04",
+        "test_function_names": [
+          "test_explicit_positive_and_negative_controls_bind_every_file_and_runtime_field",
+          "test_manifest_matches_the_committed_source_input_schema",
+          "test_missing_input_consumer_control_or_nonregular_file_fails_closed",
+          "test_wrong_source_consumer_and_control_pins_refuse",
+          "test_consumer_requires_literal_declared_read_and_refuses_dynamic_or_unbound_reads",
+          "test_pathlib_constructor_requires_unambiguous_direct_pathlib_import",
+          "test_pathlib_alias_import_remains_a_supported_literal_constructor",
+          "test_untouched_file_anchor_remains_a_supported_literal_path",
+          "test_rebound_or_shadowed_file_anchor_cannot_attribute_pinned_paths",
+          "test_file_io_methods_require_a_compatible_path_object_receiver",
+          "test_open_apis_count_only_provable_read_modes_and_os_flags",
+          "test_imported_and_assigned_open_aliases_cannot_hide_an_extra_literal_read",
+          "test_real_imported_module_open_forms_remain_bound",
+          "test_unmutated_builtin_open_and_imported_builtin_open_remain_bound",
+          "test_reassigned_imported_module_names_and_aliases_are_unresolved",
+          "test_reader_and_module_names_shadowed_by_function_or_lambda_parameters_are_unresolved",
+          "test_reader_and_module_bindings_in_loop_with_and_exception_targets_are_unresolved",
+          "test_unsafe_loop_and_context_bindings_propagate_through_prior_aliases",
+          "test_redefinitions_deletions_and_open_member_mutations_fail_closed",
+          "test_builtin_open_mutation_invalidates_bare_and_captured_reader_aliases",
+          "test_unknown_fields_duplicate_members_and_partial_controls_refuse",
+          "test_escaping_paths_shell_and_unrelated_unittest_module_refuse",
+          "test_control_target_is_resolved_from_cwd_for_script_unittest_and_pytest",
+          "test_executor_refuses_cwd_decoy_before_starting_process",
+          "test_fi10_candidate_is_retained_but_not_promoted_without_byte_pins",
+          "test_graph_binds_only_paths_named_in_the_explicit_manifest",
+          "test_native_matrix_selects_literal_source_input_reader_and_source",
+          "test_executor_uses_pinned_interpreter_sanitized_environment_and_exact_oracle",
+          "test_real_consumer_positive_and_missing_input_negative_keep_unbound_entity_not_measured",
+          "test_source_input_verifier_enabled_fault_and_disabled_control"
+        ],
+        "declared_count": 30
+      }
+    ],
+    "selftest_cli_sources": [
+      {
+        "path": ".github/graph-admission/tools/graph/admit_change.py",
+        "sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21"
+      },
+      {
+        "path": ".github/graph-admission/tools/graph/build_graph.py",
+        "sha256": "684b6538e6ae240c1d404d9c784a797e7b92c0381bd6a46fd41eee189f14f452"
+      },
+      {
+        "path": ".github/graph-admission/tools/graph/ci_gate.py",
+        "sha256": "d3cdb59dc71bc8e56fb58a7035a0520e62547d23609c5e75f3bff6a4dcec35a0"
+      },
+      {
+        "path": ".github/graph-admission/tools/graph/contract_diff.py",
+        "sha256": "75be4d506ae76f22432541c29dbc5155f654d0d2ad33267330e02644118c7875"
+      },
+      {
+        "path": ".github/graph-admission/tools/graph/impact.py",
+        "sha256": "13c2f047ab6a7fcd33b7754a04bd38459f328d978f2e3f80365e66ec924dbede"
+      },
+      {
+        "path": ".github/graph-admission/tools/graph/readiness_check.py",
+        "sha256": "bcc2b9c986588c689a9ef015e04dcaf2e69971cf64c69e761138de70c19258a7"
+      },
+      {
+        "path": ".github/graph-admission/tools/graph/schema_check.py",
+        "sha256": "15bbe0b92c881a7c4bb62ccab533adcbed663dd6333416d5de889ac61f23472c"
+      },
+      {
+        "path": ".github/graph-admission/tools/graph/verify.py",
+        "sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265"
+      },
+      {
+        "path": "dev-tools/aup-transition/cutover/coordinator.py",
+        "sha256": "72faec46b89d14c1734d68d3debe4b21bfaa472bd5732b719fb15a16d58ab33a"
+      },
+      {
+        "path": "dev-tools/aup-transition/cutover/drill.py",
+        "sha256": "4c6c9a50e8e3320fa0cf4532dfd3cc695189370033895e7fdfd2940db3653f31"
+      },
+      {
+        "path": "dev-tools/aup-transition/data_gate/consume_data_gate.py",
+        "sha256": "03d944e7e4bb6dfc7eb1511affa2d67ad9ea1037a439349eaeae1daf6c806c50"
+      },
+      {
+        "path": "dev-tools/aup-transition/fault_drill/fault_drill.py",
+        "sha256": "2baeeb36730ed760060498448c61fea0ef4da708f7cadd7c1577959896367976"
+      },
+      {
+        "path": "dev-tools/aup-transition/rebuild/rebuild.py",
+        "sha256": "396bdc79fb68e959b58c07262be2664b7b11a88973f9a66b6a0d8d0801844210"
+      }
+    ],
+    "rust_test_source_candidates": [
+      {
+        "path": "crates/cli/src/bootstrap.rs",
+        "sha256": "5cf1f32946b89a38639cb54147a1dae137180e9933b3d987e9c60c37ccfb8f01"
+      },
+      {
+        "path": "crates/cli/src/demo.rs",
+        "sha256": "be422a08a4049458a7f7f381b9a23570db81d39b8cbc4652b5d35e988fd1e54e"
+      },
+      {
+        "path": "crates/cli/src/effect.rs",
+        "sha256": "544aa237cd1a4708a3440abdbdc596d3360b9b2f0b40086780650dd1df01e2d8"
+      },
+      {
+        "path": "crates/cli/src/ground_truth.rs",
+        "sha256": "2cc8da716e8fa84d1713a9666106e13f270b579b10e5ed71273070f9ab3b1dbe"
+      },
+      {
+        "path": "crates/cli/src/http_error.rs",
+        "sha256": "826b6cd42274108cae02b531bc8d2bd9d2546582503de2d2cf686023535b4a28"
+      },
+      {
+        "path": "crates/cli/src/interrupt.rs",
+        "sha256": "cd4575ab0fc27ac5ef3835a2f86c4cd6e59dca87a1b78e92ad70e9a06bbc2c62"
+      },
+      {
+        "path": "crates/cli/src/kb_read.rs",
+        "sha256": "dea8a52648d4a55b90e14d3c2ebbab75e4ecc0bbd177ba0ef1bb1c0af6c107d8"
+      },
+      {
+        "path": "crates/cli/src/learning_trace.rs",
+        "sha256": "c7bba6cb2c2fe22a7c5e8e62ad3cbf3aa626f5535e1b41ee9893d28b742b4132"
+      },
+      {
+        "path": "crates/cli/src/login.rs",
+        "sha256": "f36891925612124cd4a6213bad35322738cefca3ccc21060dc80c89b3a59e95a"
+      },
+      {
+        "path": "crates/cli/src/models.rs",
+        "sha256": "f43e92ec27e1386eb79ad138e553f5bba61ff0927ef9b7cff5b30c88b1b42515"
+      },
+      {
+        "path": "crates/cli/src/out.rs",
+        "sha256": "b3184b31aaec1f43ef7fe9547e9dc71afbc3c7f51c9b4d4821a09860d6223d7a"
+      },
+      {
+        "path": "crates/cli/src/permission_prompt.rs",
+        "sha256": "5bbfaf8a7c356280310e9da26b09f7f51f992c6bddb82622a8d40429c31f1edf"
+      },
+      {
+        "path": "crates/cli/src/repl.rs",
+        "sha256": "b626a88d6386c2e42b0b3192d938b3894fe637ea8ff922aab73e282f2dd26489"
+      },
+      {
+        "path": "crates/cli/src/run.rs",
+        "sha256": "7e2f1a47bdab039c260160c32494244dcb94477c0ddee85dfdb579287ae5fa8e"
+      },
+      {
+        "path": "crates/cli/src/usage.rs",
+        "sha256": "0500bffaa2d961acef26324a17150cfa7b1ebf20b49b699f4b6b2baef30a66a9"
+      },
+      {
+        "path": "crates/cli/src/work_item.rs",
+        "sha256": "780b10567b27ec258c27ed209190186694fdeb91f1ebbb4f7b2ce6f7d4387658"
+      },
+      {
+        "path": "crates/cli/src/work_item/capture.rs",
+        "sha256": "4b8125d56057fa346482207b930da58b02f7f8d497c62bb87e5dde4a974fcfd4"
+      },
+      {
+        "path": "crates/cli/src/work_item/capture_audit_regression.rs",
+        "sha256": "12e6743b28c74e5af0ab237634f30de07388ef7a350b14a5491a0ace96fffb67"
+      },
+      {
+        "path": "crates/cli/src/work_item/capture_integration_tests.rs",
+        "sha256": "3acf515b87e971b8df8a4d45ec11e20d92ca289b73100468e40d3301e20fb238"
+      },
+      {
+        "path": "crates/cli/src/work_item/tests/capture_audit_tests.rs",
+        "sha256": "447ef802bc2bbf33260dde36c023a39dd737b6c4fa2dbc9e96096c76cdb00f8c"
+      },
+      {
+        "path": "crates/cli/src/workspace.rs",
+        "sha256": "d1154c98cfe6c4f7b480d9226143f3803275553ae0a2a9a364358f24d2aef994"
+      },
+      {
+        "path": "crates/cli/tests/credential_file_smoke.rs",
+        "sha256": "e5a5d06bf923f664c6b08e0956a3e42dc5d691fb37451f7f4cd6bc74742a8185"
+      },
+      {
+        "path": "crates/cli/tests/demo_smoke.rs",
+        "sha256": "47d743f671f849d02d17fb1db3518c71fcfca0b2913bb08c965df93269bfe97f"
+      },
+      {
+        "path": "crates/cli/tests/docs_truth.rs",
+        "sha256": "3b26341151a07cbe32d74f54f4997499c5781eea4f2c957d25fcdc507a374296"
+      },
+      {
+        "path": "crates/cli/tests/first_dispatch_measurement_smoke.rs",
+        "sha256": "e8be047401faabf78edc56477a33fa3589b13fe014c235f18e3eee241a633dbb"
+      },
+      {
+        "path": "crates/cli/tests/kb_read_smoke.rs",
+        "sha256": "475875d5649c364a20025aff4823cf58634e55bce3123b267e21b3564666c5af"
+      },
+      {
+        "path": "crates/cli/tests/login_smoke.rs",
+        "sha256": "619b5f93cefec78b8cf755271bf74518533ccb07e9f67ac1656b8b99075fc320"
+      },
+      {
+        "path": "crates/cli/tests/mc_ping_smoke.rs",
+        "sha256": "c38435b144004b5f150e5a9362f6393fcc744cd89f60f620b641e34bd8504042"
+      },
+      {
+        "path": "crates/cli/tests/model_choice.rs",
+        "sha256": "c4d3e0024ad647d518cf23911ce54e58f87ca25d1addbe8366a37386b02a85ba"
+      },
+      {
+        "path": "crates/cli/tests/model_choice_dispatch.rs",
+        "sha256": "dbea15c7e31b95fe3f64741e78dd6b8c9f4559152d773974a553441f7bcb6a89"
+      },
+      {
+        "path": "crates/cli/tests/models_smoke.rs",
+        "sha256": "b3f7e5be4f40e6d00e14dcd9227de8e771a68ef00e908de5cfbe227a5c8c1699"
+      },
+      {
+        "path": "crates/cli/tests/permission_prompt_smoke.rs",
+        "sha256": "20bb81f942286549e7e657b8810ba697d6fb58822acae154af2d13bed6811b32"
+      },
+      {
+        "path": "crates/cli/tests/printed_output.rs",
+        "sha256": "7d50662e1db95f52de9c339e2a5b030ec1ea1209ba427ca57acba43f0849d07e"
+      },
+      {
+        "path": "crates/cli/tests/prose_claims.rs",
+        "sha256": "9b494831569470e73be86cfb5016b423935db422952b53dbede4d5f1dc945848"
+      },
+      {
+        "path": "crates/cli/tests/read_only_output.rs",
+        "sha256": "d649bb303f61821a522ae6e1918b451abf54d5f240dd9e7e9eac7c3fff5be0a3"
+      },
+      {
+        "path": "crates/cli/tests/repl_smoke.rs",
+        "sha256": "43f90329f02b1de48665d0c3f2332933e42d5e573e3343b50c0f2ad963e39f68"
+      },
+      {
+        "path": "crates/cli/tests/run_boundary_relative_path_recovery.rs",
+        "sha256": "06c665e2e1b729bc4ec16a02b4449f324b505199ea1205638e0ff9ead907736c"
+      },
+      {
+        "path": "crates/cli/tests/run_context_budget.rs",
+        "sha256": "458f9f239d012835fa5c9b13d4c33b5a884993e866f8435086176ed016cd7185"
+      },
+      {
+        "path": "crates/cli/tests/run_contract_allowlist.rs",
+        "sha256": "8036e64ae4482dcdd8f0a4504bcc9461f012125b3282e92ead8988e058e64a13"
+      },
+      {
+        "path": "crates/cli/tests/run_destructive_floor_prompt.rs",
+        "sha256": "1ef6e795e207e0ac90c3ff35a3c2c7ca7d1bacd146919fea2babd09da50e3220"
+      },
+      {
+        "path": "crates/cli/tests/run_effect.rs",
+        "sha256": "a121bcf0a95518deef3dcf38f3b1acdcbb6fc7c938c004e3a573b7156bdae48f"
+      },
+      {
+        "path": "crates/cli/tests/run_envelope_premise.rs",
+        "sha256": "444f729b908ca227bd59c1d0868832996766c6e71021ed4dc0ef9978ce94e7a5"
+      },
+      {
+        "path": "crates/cli/tests/run_smoke.rs",
+        "sha256": "a2923d4a96e405d08ee0295371dcba807b596d996d364960464f0dd53e1e7973"
+      },
+      {
+        "path": "crates/cli/tests/run_tool_execution.rs",
+        "sha256": "a3e52214079b69ccea4da9eb47bd83895e3488cf6bf49d276fe2ee60bfe0c621"
+      },
+      {
+        "path": "crates/cli/tests/run_tool_result_budget.rs",
+        "sha256": "11e057ebb5fae4a7bf7482b76597d11428abab5c17b931b12b77c76dc44d5de3"
+      },
+      {
+        "path": "crates/cli/tests/run_work_item.rs",
+        "sha256": "1d7e4c4ca46869c3c2ddae903ff2ad7550b0ef8a056eb14024aed12daf13b00e"
+      },
+      {
+        "path": "crates/cli/tests/run_work_item_authority.rs",
+        "sha256": "f79d590b26bc49f4f6b2279e7f4a77a2ce51f2a438beaecb184aefca519d1157"
+      },
+      {
+        "path": "crates/cli/tests/run_work_item_readiness.rs",
+        "sha256": "11c9b27a5a19527bf97ec76d7d119987ee43b6410852af9b39e64e750d608f54"
+      },
+      {
+        "path": "crates/cli/tests/sigint_prompt_smoke.rs",
+        "sha256": "02ad2cba6f3bed00b65c36c5e3e5e1fbe5a0d87ab962bc3ee886f5fffbda5361"
+      },
+      {
+        "path": "crates/cli/tests/sigint_real_signal.rs",
+        "sha256": "56fc331dc4573939cd1f137d30a33eff30f6179fc666b4c7e1a1e64eb2d7bfdc"
+      },
+      {
+        "path": "crates/cli/tests/status_smoke.rs",
+        "sha256": "801f69b862589820ae7d4a5fe75b9e047c7bc8fe59ce95cda286cb6751b5f858"
+      },
+      {
+        "path": "crates/cli/tests/status_watch_smoke.rs",
+        "sha256": "5b7a41a5de38e422389f3dc67905715f6a08e34397ed83f9006b95ff91c9c024"
+      },
+      {
+        "path": "crates/cli/tests/usage_smoke.rs",
+        "sha256": "a3095085a5258e5ed64c19e49c92e72753f097528f5d504913e9dccd6043f84f"
+      },
+      {
+        "path": "crates/cli/tests/version.rs",
+        "sha256": "6b83d54170a5dc3aa595078d271e7ad15b2f7fdf830418251101e16f73bec08d"
+      },
+      {
+        "path": "crates/cli/tests/whoami_smoke.rs",
+        "sha256": "3750f2324a67ab35e59650bb050c53c88c2bdc43f4b09121016a0fbfd3a0fe37"
+      },
+      {
+        "path": "crates/connectors/src/coworker.rs",
+        "sha256": "a68583fcb7fcbbb9278a890454cdfa340d383c6d40bf0022ba91095654064428"
+      },
+      {
+        "path": "crates/connectors/src/model_connector.rs",
+        "sha256": "9fed4072799afc06d5102d5f828a67d366fffeada754efd46f96bb4208959b97"
+      },
+      {
+        "path": "crates/connectors/src/ops_bot.rs",
+        "sha256": "0c2e2d27a18602704f5872f707e379664bd98afd57f762c1087c9ad2082bad0c"
+      },
+      {
+        "path": "crates/connectors/src/scrutator.rs",
+        "sha256": "9b7e1373a9c2b4a33053814be74cf3710ab43fbd31d83880f12bcb549906495e"
+      },
+      {
+        "path": "crates/connectors/tests/auth_arcana_client_credentials.rs",
+        "sha256": "670e3b7a160bfebd1c2c6468701f3fa7531a2b7b7ae3c961764d7777e57256f5"
+      },
+      {
+        "path": "crates/connectors/tests/contract_source_contract.rs",
+        "sha256": "2c2d8aeb819b74539beb76f35ca866973e53b1f5828a6a69e1c8b5ec9b2bbb2c"
+      },
+      {
+        "path": "crates/connectors/tests/coworker_subprocess.rs",
+        "sha256": "19944fe59e9226be30c36324c1a0aa27f3a815f84e864ba19dd81a039f1278d6"
+      },
+      {
+        "path": "crates/connectors/tests/credential_file.rs",
+        "sha256": "2daf0c44a66e719cc33478351179cf423ddd423bd5bc0cbde04732d1bdbefe76"
+      },
+      {
+        "path": "crates/connectors/tests/fetch_contract.rs",
+        "sha256": "7ca41a504b3141c10e6270c721421eff099e31c2be1a9f415f58d62330a2b4ed"
+      },
+      {
+        "path": "crates/connectors/tests/fetch_parent_range.rs",
+        "sha256": "87ff1b1cdd03bed7ddac10be86aae06cf48ef291ea6cbc9ce6d7b465c5e5a4e3"
+      },
+      {
+        "path": "crates/connectors/tests/idempotent_turn_retry.rs",
+        "sha256": "5601f4460fc5d7ceff28357821196031e194630577b2dcf9f06d5700a0bd9862"
+      },
+      {
+        "path": "crates/connectors/tests/live_scrutator.rs",
+        "sha256": "93ff9849e1aa0a7b35a3b7469a86b2c193173d2d21437bbd1ebe576c63c85fd3"
+      },
+      {
+        "path": "crates/connectors/tests/model_connector_contract.rs",
+        "sha256": "35d1640c7f8411c85a0115ead9d8bfa4c52d17423ea7e5535fcd167ca847be75"
+      },
+      {
+        "path": "crates/connectors/tests/model_connector_error_body_excerpt.rs",
+        "sha256": "6143cd841e6dc9fb3ff54d5074f9c842584de45ff180b08e05dd58ca5408b3ee"
+      },
+      {
+        "path": "crates/connectors/tests/model_connector_error_reporting.rs",
+        "sha256": "6e88186ef126ccf7d240ca64cffb1cbf1c40e2c0b29f6b1947c6f4537560d977"
+      },
+      {
+        "path": "crates/connectors/tests/muneral_contract.rs",
+        "sha256": "ececec447689ce7c612f1c032e9a469309f918c8c673efa50bd219da54b406fe"
+      },
+      {
+        "path": "crates/connectors/tests/ops_bot_contract.rs",
+        "sha256": "9893d2362a768b779fceb9db999e18dcc52bcc04086fa1b7bcbc1fa682fe34ff"
+      },
+      {
+        "path": "crates/connectors/tests/scrutator_contract.rs",
+        "sha256": "f818f460f7beb5eade1d423a76b4f24040d999ecab7edde8f577eb761f4d6baa"
+      },
+      {
+        "path": "crates/connectors/tests/scrutator_fetchconn.rs",
+        "sha256": "3c4771e8e3b44328eb18dd33e78b3a7e519ef893d3f3fbd80e39684ad1d6ef07"
+      },
+      {
+        "path": "crates/connectors/tests/skill_store_cutover.rs",
+        "sha256": "c33317ae94c383f5d448f59beb7d221d8d47bb4afe6004d69fb5ce4a56fff523"
+      },
+      {
+        "path": "crates/core/src/agent_loop.rs",
+        "sha256": "de71eeb230184ce25da8297a25c8e2a22b7fb374b9412c312db34cf67eebec26"
+      },
+      {
+        "path": "crates/core/src/connector.rs",
+        "sha256": "608c15f2d385fa1d23dff54473154d2737d6ea7b457fc2fff3ee81ace06fb5c9"
+      },
+      {
+        "path": "crates/core/src/execution.rs",
+        "sha256": "2fb05b4d6385a019e3ad983c8edae6205187bdcdbe2ee730834d120326f97ecd"
+      },
+      {
+        "path": "crates/core/src/hooks/audit.rs",
+        "sha256": "ceecf8362ee03bb2fb7331bde5506223e19af64d872e84dfb6b0e362d3804c31"
+      },
+      {
+        "path": "crates/core/src/kb/cache.rs",
+        "sha256": "e28d43fd854bbb8b24fd1895413caca75b13a5bff8ca6c7b9f83c11d406bde09"
+      },
+      {
+        "path": "crates/core/src/kb/cascade.rs",
+        "sha256": "6b1f74d5e3b093ac01799afe5b1bfd2c90494a26291cc7b40f9e5f1c3d621f58"
+      },
+      {
+        "path": "crates/core/src/kb/envelope.rs",
+        "sha256": "63ffd5ea921ce792c20015802509938729c11b469919742635e2c898e774a12c"
+      },
+      {
+        "path": "crates/core/src/kb/eval.rs",
+        "sha256": "3ba4dcb03378b191fac4a099617bab599ac47096e1fb1d1253bb00e20a1eec80"
+      },
+      {
+        "path": "crates/core/src/kb/metrics.rs",
+        "sha256": "6fbe18f4937a8ca28f4cdd21497c57ede199fed83d13243c4d556d41a00a67ab"
+      },
+      {
+        "path": "crates/core/src/kb/size_guard.rs",
+        "sha256": "5cb00f1876d9e12fe0ac56a8fd30365b84ca1888a3e88d7ad93b257238fecb62"
+      },
+      {
+        "path": "crates/core/src/kb/trust.rs",
+        "sha256": "2f03a25dd25c7ac596395a6654b0e646c3d06b69fb7eed8a924c0528e80b7071"
+      },
+      {
+        "path": "crates/core/src/lib.rs",
+        "sha256": "bbb1d5dfe4887474504ba0b17c9307ee084aeda45632fe6e1e8d6bb675b9b354"
+      },
+      {
+        "path": "crates/core/src/prompt_budget.rs",
+        "sha256": "f0b08045bf05ea71f7c03b6cf92479cb4321496068a76a624bfb05860a5a894a"
+      },
+      {
+        "path": "crates/core/tests/agent_loop_exhaustive.rs",
+        "sha256": "2a2a00aa9cff1c0957f1bbb1e0f016b9b0637da57db56a3fe886711fd4c2bfd7"
+      },
+      {
+        "path": "crates/core/tests/capability_cancellation.rs",
+        "sha256": "ab2d06dfd7c33701bfcd06dfa12f20a6fa3b762bfbffdfa988f565310ffca8e2"
+      },
+      {
+        "path": "crates/core/tests/capability_executor_security.rs",
+        "sha256": "f6d8c8cfec38f88bdc7f4cc784677f28e4e24f4a688e41ac00a02807e14e5717"
+      },
+      {
+        "path": "crates/core/tests/capstone_vertical_prototype.rs",
+        "sha256": "ae7938d5e167e37d401a826ca3a88070c7c0ff2ffd05a22acdeeb70443d8c27c"
+      },
+      {
+        "path": "crates/core/tests/common/mod.rs",
+        "sha256": "4e940de29f6f58bebf4422b8b96c000a8a2f007181ef40b67a164e62b3e6f772"
+      },
+      {
+        "path": "crates/core/tests/contract_allowlist_layer.rs",
+        "sha256": "6c331e99c1cf3c705be71f05610a87b1946fb0a1dcd27d8fb569775904c172bb"
+      },
+      {
+        "path": "crates/core/tests/contract_authority.rs",
+        "sha256": "d92a8c247518a35cab04198ebbb8ecae4b67db2565030f77e0c7d16a51d04532"
+      },
+      {
+        "path": "crates/core/tests/contract_binding.rs",
+        "sha256": "4ddb839497a3e159f866d37b9070642020ba40b81d484cc35feab5b75679b303"
+      },
+      {
+        "path": "crates/core/tests/cost_budget.rs",
+        "sha256": "36abf29a1a10c5fbf2b7bf3d004a6b0b1f644d1d31f100cddcf6625e326270b4"
+      },
+      {
+        "path": "crates/core/tests/dispatch_multi_model.rs",
+        "sha256": "41fa50731c1b232362d1fb38496e067b25b5e54caacf95dc7019931770a07108"
+      },
+      {
+        "path": "crates/core/tests/dispatch_policy.rs",
+        "sha256": "d83c41af616e497e0b9a524187122f29f505707b77f90168d305fb2f6a7998c9"
+      },
+      {
+        "path": "crates/core/tests/dispatch_request_max_turns.rs",
+        "sha256": "5e2fb3c4849bacd1097a49b940cc24009ac23b4359cadf0e13522fb12f6a82ca"
+      },
+      {
+        "path": "crates/core/tests/dispatch_request_model.rs",
+        "sha256": "cc2b0d5d90f347146d1af07f0fad5ceca0b35d61bc18a1f30148eb64e7dcff99"
+      },
+      {
+        "path": "crates/core/tests/driver_audit_inherited.rs",
+        "sha256": "7918dcd98c5191b9d5f0060ba54b8ac274781ed3a28d9accfbec325363f6fc05"
+      },
+      {
+        "path": "crates/core/tests/driver_completes_small_task.rs",
+        "sha256": "6a54482871c05ad844cae60c25c6c256a19b7d3f19fc3d052770e6a6cfa91edc"
+      },
+      {
+        "path": "crates/core/tests/driver_config_validation.rs",
+        "sha256": "c3aee7f5061631e3732aebbe39882e6d548560ec3594f21aa868a4576fe994cc"
+      },
+      {
+        "path": "crates/core/tests/driver_connector_retry.rs",
+        "sha256": "6c1d358e33dfa925a774e8f617500f7bc44728af3a1af0c11a4b40bf11c62a5c"
+      },
+      {
+        "path": "crates/core/tests/driver_context_window.rs",
+        "sha256": "0fc5a57ff58c9058d7d7f069841a5947d937872977c0659ccbe003e40af18ba4"
+      },
+      {
+        "path": "crates/core/tests/driver_cost_accounting.rs",
+        "sha256": "18f20c3d73f6023ffcceea935126331587bdb462438648d09405ddf2cadc3ea6"
+      },
+      {
+        "path": "crates/core/tests/driver_denied_calls.rs",
+        "sha256": "2a7815e5dd409848b3f081d65dde85b64d969402dd27b43022c015c77863ca56"
+      },
+      {
+        "path": "crates/core/tests/driver_edge_gateway_retry.rs",
+        "sha256": "5efb24b74447e923d254bb2f6b81541e7fac407ee770fd28849d47167c379937"
+      },
+      {
+        "path": "crates/core/tests/driver_flat_tool_call.rs",
+        "sha256": "b3503026f423f8ba11ed38c4a412386c8d73744cad037fa5101dd8dd2b39aff6"
+      },
+      {
+        "path": "crates/core/tests/driver_idempotent_turn.rs",
+        "sha256": "378c1e47aa43ef4ce4667c418d366a3df8b5cf8250d5e1b27fb9b5736c4e8d58"
+      },
+      {
+        "path": "crates/core/tests/driver_input_envelope.rs",
+        "sha256": "3e4fe887557a3a1004a4609c0f6bfbe0592ce91b0f2bbb9bc96c915a4f1d5a09"
+      },
+      {
+        "path": "crates/core/tests/driver_interpret.rs",
+        "sha256": "4762248de9fbe0a0dce53e50b38aec972f88c4b42b8a76f932b0538c4aa17b6e"
+      },
+      {
+        "path": "crates/core/tests/driver_operator_abort.rs",
+        "sha256": "655e0820c8cb9e427e02e396e081df1d0772468924d268098702af33607350ed"
+      },
+      {
+        "path": "crates/core/tests/driver_rejected_replies.rs",
+        "sha256": "ddf89405d1ee8698e5b8eb49836d7513ec0b2ddea52806870ea8410ea85fa517"
+      },
+      {
+        "path": "crates/core/tests/driver_reply_intake_cap.rs",
+        "sha256": "0bb2436f5a9624260367542663b4ba2c3984974f008f15c5eded5755deee9048"
+      },
+      {
+        "path": "crates/core/tests/driver_request_contract.rs",
+        "sha256": "cf5a5c2ba71f3a59c41233f15ce39a3eae6aed3f944c1ae7a654362f4f09926d"
+      },
+      {
+        "path": "crates/core/tests/driver_retry_denial_independence.rs",
+        "sha256": "5b08a0c6d1b423c5e6a511c7826e2d88e71ef37276c7b579f69ae058567559a7"
+      },
+      {
+        "path": "crates/core/tests/driver_schema_refusal_recovery.rs",
+        "sha256": "8a64f449c1c0f2c3bea44173d9649ecfa838eaf10835b3bb183599f1d1562aa3"
+      },
+      {
+        "path": "crates/core/tests/driver_surplus_closer.rs",
+        "sha256": "f02af899d2f71510ec6abad44205876b1f172d1e42d0acead5513912b8855962"
+      },
+      {
+        "path": "crates/core/tests/driver_terminal_mapping.rs",
+        "sha256": "7a84d48f6b4f8d1d9a4b950905e0c08ad7b96f8745054b8892b8f4fba8f07670"
+      },
+      {
+        "path": "crates/core/tests/driver_tool_call_attempt_counts.rs",
+        "sha256": "065f5203523c0acd566f957231ead22a3e26cc6743b993d924b278fb0697a113"
+      },
+      {
+        "path": "crates/core/tests/driver_tool_dialects.rs",
+        "sha256": "b3e27e842d3c722ae6b8a0304ae16f0a0c45c33e1596bf3d037fc694f7116595"
+      },
+      {
+        "path": "crates/core/tests/driver_tool_results_feedback.rs",
+        "sha256": "3123b73891738e2ba5101e64438720e5086dd7421ca5ead8fb127f5b423cd338"
+      },
+      {
+        "path": "crates/core/tests/driver_truncated_response.rs",
+        "sha256": "e8a42f1168bad7c218a1c4c23c45c9a4e8516e0d4a7473ad9a3099a097a25906"
+      },
+      {
+        "path": "crates/core/tests/driver_upstream_attempt_timeout.rs",
+        "sha256": "bd373197a3bfe060abf0ec22718527fdb3df2f8a48cc39b64aa8c611688473a5"
+      },
+      {
+        "path": "crates/core/tests/execution_invariant_replaceinput.rs",
+        "sha256": "8a4c41f94f72c3a4067bf2db8ec9e61d34107ddd82308fb75712e8e48a2eafb0"
+      },
+      {
+        "path": "crates/core/tests/execution_invariant_single_audit.rs",
+        "sha256": "122eb36ba551c1824414e763ca1f0924113d4b574777e82f98cf88f221587751"
+      },
+      {
+        "path": "crates/core/tests/first_dispatch_measurement.rs",
+        "sha256": "f0fd06872b488b9c4f5e510634184ddd64e5772fe82f913891bf7925573da7d7"
+      },
+      {
+        "path": "crates/core/tests/hook_bridge_layer.rs",
+        "sha256": "dc285535d10033b90736727b15935d67eaa3dabe5472568a610331ada3a85ce2"
+      },
+      {
+        "path": "crates/core/tests/hooks_audit.rs",
+        "sha256": "9c7161dab957b6bbebeeb35d8d89b486eff626f8b91ee02882d8824a6c6e0974"
+      },
+      {
+        "path": "crates/core/tests/hooks_cancel.rs",
+        "sha256": "6425e175920121a2dea66cfac0ec26d2fdc94f69b12bc3f8de25e2f7bcb4f767"
+      },
+      {
+        "path": "crates/core/tests/hooks_chain.rs",
+        "sha256": "c24bb2c0f94db895aec71199f2667038a9adab201ee14bbb8c10c0f33c5b6f1c"
+      },
+      {
+        "path": "crates/core/tests/hooks_cost_budget.rs",
+        "sha256": "909176023f1a03e820ea455cbec3f303c14003d2ed67d032149afb86a9aca46a"
+      },
+      {
+        "path": "crates/core/tests/hooks_ops_bot.rs",
+        "sha256": "7bc8bd5af6e29d4bc680dbe5c5ccec8955b917b4696b6f9372a8540dd8243e13"
+      },
+      {
+        "path": "crates/core/tests/hooks_trait.rs",
+        "sha256": "4dbb6c5db56633be53da8ed2d9061703318a73c1f323ec9b1fa427d116e95b56"
+      },
+      {
+        "path": "crates/core/tests/interactive_layer.rs",
+        "sha256": "cc9ecd9418eca00955f15eb658e8950021cf3ed68812b4b56533905f1454ce46"
+      },
+      {
+        "path": "crates/core/tests/permission_cascade.rs",
+        "sha256": "8a3dd38b8f891927242cd850f4ba73f1f0fc27918535f9cabe0ab244b8988f58"
+      },
+      {
+        "path": "crates/core/tests/rule_layer.rs",
+        "sha256": "9d2a6ec75dca8ecc3abd3f3b206a0aa5b351bdd00e4bf3e98265699422a7cfcb"
+      },
+      {
+        "path": "crates/core/tests/schema_layer.rs",
+        "sha256": "d013cf338c0831d5f39d705a55ca782626d8302c911c84884d1d17c680d4c272"
+      },
+      {
+        "path": "crates/credential-broker/src/bin/arcana-credential-broker.rs",
+        "sha256": "08a6fad6ce6d46b2ae209a0acba35aa0577ec10cab3c0a25b051faac7d091fc7"
+      },
+      {
+        "path": "crates/credential-broker/src/broker/broker_runtime.rs",
+        "sha256": "28f318adb25e0a6ddf92b83ba2099b4d7ee377201e5eba99f26a991d2aa5bf14"
+      },
+      {
+        "path": "crates/credential-broker/tests/authorization.rs",
+        "sha256": "433e8a79a94a923b5a6a8bf82dd82bf26779c9ba6b79f3dd4e566202250fc8ca"
+      },
+      {
+        "path": "crates/credential-broker/tests/ipc_broker.rs",
+        "sha256": "df2d737a4fe37e9841a49deed532daab6c5fe4a61e7bb2156263b07353b856a1"
+      },
+      {
+        "path": "crates/credential-broker/tests/packaging.rs",
+        "sha256": "a69424e03bdab27c8283c9bb49dc1ab218e30f1cfaf491f387b3823d0d37cf58"
+      },
+      {
+        "path": "crates/credential-broker/tests/separation.rs",
+        "sha256": "ad1b340dfad6abbfd2d8ad5bf7951451802b1a77540611ade8e663087a60cc0c"
+      },
+      {
+        "path": "crates/execution-boundary/src/process.rs",
+        "sha256": "570a219f4e7d4b28021ee3c89acf02c8c49f754f98c7ba0be08b7db644a40fc1"
+      },
+      {
+        "path": "crates/execution-boundary/tests/clean_env.rs",
+        "sha256": "bb51c9a8bb233d14277ce63884fba229ff0bf320fd90ab4a83eeebeaffa70418"
+      },
+      {
+        "path": "crates/execution-boundary/tests/process_boundary.rs",
+        "sha256": "c90a6c97fd0bed53376791149eaa605d612881f06e37219aabe3c97738cb06bd"
+      },
+      {
+        "path": "crates/execution-boundary/tests/pty_lifecycle.rs",
+        "sha256": "359aba3ecc10911f9bc61fbfbe264d5d510af5f02c0e10c31ad2cd8815ddefeb"
+      },
+      {
+        "path": "crates/execution-boundary/tests/quarantine.rs",
+        "sha256": "1b9ccc8ac1d1ff3cfcb6cc82eec0db5eb8173c7f7ad68d950426908b6c754b8a"
+      },
+      {
+        "path": "crates/execution-boundary/tests/spawn_gate.rs",
+        "sha256": "7806cbda9bead5ba598f302cec36121ebd41e2c69212213a24beceb83d6e2b1a"
+      },
+      {
+        "path": "crates/execution-boundary/tests/transcript.rs",
+        "sha256": "6da226266877e5e256f32605bd361a90564e459bece3a7590b5c68056cc57e29"
+      },
+      {
+        "path": "crates/mcp/src/bind_guard.rs",
+        "sha256": "c762022d2f3dec53955dd178a52f55213805735c393fe4cbf99ac32db5941aa1"
+      },
+      {
+        "path": "crates/mcp/tests/loopback_contract.rs",
+        "sha256": "516d8199f453aeca6d00ff01b50cb9af0b10cb68bb1098f0fb409837ac517858"
+      },
+      {
+        "path": "crates/mcp/tests/no_broker_dep.rs",
+        "sha256": "0b18027530df38f52df36e7a0ec45222a400c3a0567383ebf850d7fb2e399115"
+      },
+      {
+        "path": "crates/skills/tests/audit.rs",
+        "sha256": "5577154ee633f6e07030df9fc12148c570efddf514a04a75e8494a99cd30a1e4"
+      },
+      {
+        "path": "crates/skills/tests/builder.rs",
+        "sha256": "8b11fa342b26f7a3ab5eee353a3234f3d5f7d2b28fe6b316be7d4556882c0421"
+      },
+      {
+        "path": "crates/skills/tests/common/mod.rs",
+        "sha256": "551cf04a3a2f5a89d06177e59e815f775ead9c029902874f05fca2419b3c5b7e"
+      },
+      {
+        "path": "crates/skills/tests/discover.rs",
+        "sha256": "042efb1b0065a82350917a5a2e88fb803e815320dccee47708835bb54bdbf3d4"
+      },
+      {
+        "path": "crates/skills/tests/interpreter.rs",
+        "sha256": "c1ba0c73b5a1271b0e73edd0d276bd55df1ae72ae1c623ffd32319ca5da52ffb"
+      },
+      {
+        "path": "crates/skills/tests/maturity_gate.rs",
+        "sha256": "c7f0ef00caf47556eb4d11530f7cb296b27e7e51d079302b08912aa5964fe376"
+      },
+      {
+        "path": "crates/skills/tests/multi_model.rs",
+        "sha256": "4b41b33f353d7775764d15c1cc7ae003f57cafdd27f1e426a1c046ca8c08d37a"
+      },
+      {
+        "path": "crates/skills/tests/production_artifact.rs",
+        "sha256": "3ec05e25cf2206d9941fde22bfa4f9f421227685800faa5ac7f90f7f35189f39"
+      },
+      {
+        "path": "crates/skills/tests/reload.rs",
+        "sha256": "f4f4a492da252ea3745129603628bb1960483d44ef6399695f24df81f9644fc6"
+      },
+      {
+        "path": "crates/skills/tests/schema.rs",
+        "sha256": "f44a141c9d6ecdec16010ed74d5c7d9a83fd4a671b6dd8c10de43decae5b4859"
+      },
+      {
+        "path": "crates/skills/tests/smoke.rs",
+        "sha256": "68a38a87c918a9257ca230b16bed58f40dd218eaa472206318eac5cabd72ca24"
+      },
+      {
+        "path": "crates/skills/tests/source.rs",
+        "sha256": "e1dbca18c43ba5e5d94863430098c29d6cd0f7607145e2242013c39edf283d50"
+      },
+      {
+        "path": "crates/skills/tests/store.rs",
+        "sha256": "be1e6d9273fe67a4c1da60ca3cc90c3dbe39ee13cac26dd18395147b94fdc84d"
+      },
+      {
+        "path": "crates/supervisor/src/supervisor.rs",
+        "sha256": "3754de76b31e649c966734847df798f08724ce58eefc531b335710dd6609eb29"
+      },
+      {
+        "path": "crates/supervisor/tests/common/mod.rs",
+        "sha256": "ad9729255280477caf784b7b45c138f2c2910b1457b9bb8793d02fb716bdbb3b"
+      },
+      {
+        "path": "crates/supervisor/tests/supervisor_budgets.rs",
+        "sha256": "ff43322052563bc7c20e7457de0dead761232a9320fcf4ffc3a635e2446d29a4"
+      },
+      {
+        "path": "crates/supervisor/tests/supervisor_chaos.rs",
+        "sha256": "069a9c5409a908688df8f4a14362e7a95749d88645d41362074860946eed0673"
+      },
+      {
+        "path": "crates/supervisor/tests/supervisor_heartbeat.rs",
+        "sha256": "3f493eb1a679e41de5f9e22a4baf2180104150b924a74dda25d4b55cf6342566"
+      },
+      {
+        "path": "crates/supervisor/tests/supervisor_process_group.rs",
+        "sha256": "544a9167e13d5322fe6a6c634deec4daca218008385d91e458a57933d8a20e23"
+      },
+      {
+        "path": "crates/supervisor/tests/supervisor_restart.rs",
+        "sha256": "8b563721cd007f500c162e79848079c3b8102421ce8476a9eff6017a7ee373ae"
+      },
+      {
+        "path": "crates/supervisor/tests/supervisor_smoke.rs",
+        "sha256": "e757dc816ed9a1ca8ee3d5645adf925ceaebaf93bf41f5c35feba06ce482d460"
+      },
+      {
+        "path": "crates/supervisor/tests/supervisor_terminate.rs",
+        "sha256": "72562e99ba3b5a77c460819c34faf837699edb4901110494b5479aa1d0350b68"
+      },
+      {
+        "path": "crates/supervisor/tests/supervisor_wall_clock.rs",
+        "sha256": "e08a87a75e025896d79bd83fc6babe215f317123c47eea947f7ca36142cbad44"
+      },
+      {
+        "path": "crates/tools/src/arcana_search.rs",
+        "sha256": "6c4c88d3d86d916b50cdc957fa0ded68fdb35d72c45f663ff8f41f80b311aefb"
+      },
+      {
+        "path": "crates/tools/src/model_call.rs",
+        "sha256": "a5bd25498e80098d537b2166c9931c413604a45f4a933a2ae050c12e76f5d9b0"
+      },
+      {
+        "path": "crates/tools/src/path_guard.rs",
+        "sha256": "1e6713d399864fa7890058fc5339af881b7ac3e45980733c1d2b1e8bce7017f8"
+      },
+      {
+        "path": "crates/tools/tests/arcana_search_tool.rs",
+        "sha256": "4ed8cfac4a12e160e834c93ea783bcfbe628329ec6cfe4d348a692cf6f146686"
+      },
+      {
+        "path": "crates/tools/tests/bash_tool.rs",
+        "sha256": "8e3bd1cd810e3804b2ededaed09e3371ac5f6b9b111450d417af4d341e67a06a"
+      },
+      {
+        "path": "crates/tools/tests/common/mod.rs",
+        "sha256": "839ecc555e05116ace8d4a8f07b327e4a0a2e86357b4cba4d871113a3a48fda2"
+      },
+      {
+        "path": "crates/tools/tests/edit_tool.rs",
+        "sha256": "4c8db0719825ae5bdda1dd469062ad2f8c855199800b537f7c89af2abefac5d2"
+      },
+      {
+        "path": "crates/tools/tests/grep_tool.rs",
+        "sha256": "20d32ad13303193b3700ba3d4027c4dafac91c30ddebd5863b356ae87d16912d"
+      },
+      {
+        "path": "crates/tools/tests/model_call_capability.rs",
+        "sha256": "e2bb725285147c5299a6dc3b07de4dc2f896b7c41475e143b65e5c36198d5742"
+      },
+      {
+        "path": "crates/tools/tests/path_guard.rs",
+        "sha256": "e833785ad95b77ed3bd22f4c4a80d26161c1cf8720e26f0f52fd12b583de1fa0"
+      },
+      {
+        "path": "crates/tools/tests/read_tool.rs",
+        "sha256": "f2d3a1a2225164d25130b4cd6d90b89aa2a2f3b529e241c2db7bc62c014e538e"
+      },
+      {
+        "path": "crates/tools/tests/schema_validation.rs",
+        "sha256": "f50ed0d67b3e8a9e776038eb6b5daac43649083fafae837a36fa964b25dff3ab"
+      },
+      {
+        "path": "crates/tools/tests/webfetch_tool.rs",
+        "sha256": "b12709dc57e639ebe909ef741fa609440872360e3012725822db7356fa0430bb"
+      },
+      {
+        "path": "crates/tools/tests/write_tool.rs",
+        "sha256": "03d557d5cce69ebc867a2bd26317fee5ef0d12587cf6cc3cf839c676b0c4e14b"
+      }
+    ],
+    "inventory_limit": "Tracked declarations and lexical Rust candidates; no execution or semantic file-coverage claim."
+  },
+  "unexecuted_scopes": [
+    {
+      "id": "program-vendored-selftests",
+      "status": "not_measured",
+      "sources": [
+        {
+          "path": ".github/graph-admission/tools/graph/admit_change.py",
+          "sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21"
+        },
+        {
+          "path": ".github/graph-admission/tools/graph/build_graph.py",
+          "sha256": "684b6538e6ae240c1d404d9c784a797e7b92c0381bd6a46fd41eee189f14f452"
+        },
+        {
+          "path": ".github/graph-admission/tools/graph/ci_gate.py",
+          "sha256": "d3cdb59dc71bc8e56fb58a7035a0520e62547d23609c5e75f3bff6a4dcec35a0"
+        },
+        {
+          "path": ".github/graph-admission/tools/graph/contract_diff.py",
+          "sha256": "75be4d506ae76f22432541c29dbc5155f654d0d2ad33267330e02644118c7875"
+        },
+        {
+          "path": ".github/graph-admission/tools/graph/impact.py",
+          "sha256": "13c2f047ab6a7fcd33b7754a04bd38459f328d978f2e3f80365e66ec924dbede"
+        },
+        {
+          "path": ".github/graph-admission/tools/graph/readiness_check.py",
+          "sha256": "bcc2b9c986588c689a9ef015e04dcaf2e69971cf64c69e761138de70c19258a7"
+        },
+        {
+          "path": ".github/graph-admission/tools/graph/schema_check.py",
+          "sha256": "15bbe0b92c881a7c4bb62ccab533adcbed663dd6333416d5de889ac61f23472c"
+        },
+        {
+          "path": ".github/graph-admission/tools/graph/verify.py",
+          "sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265"
+        }
+      ],
+      "missing_inputs": [
+        {
+          "path": ".github/graph-admission/contracts/graph-verified-change/fixtures",
+          "tracked_at_candidate": false,
+          "exists_in_checkout": false
+        },
+        {
+          "path": ".github/graph-admission/contracts/readiness-receipt-fixtures",
+          "tracked_at_candidate": false,
+          "exists_in_checkout": false
+        },
+        {
+          "path": ".github/graph-admission/tools/graph/deploy_gate.py",
+          "tracked_at_candidate": false,
+          "exists_in_checkout": false
+        }
+      ],
+      "reason": "Program-level CLI selftests refer to fixture corpora and/or the complete signed Program bundle that are not vendored in this caller. The available source-input unittest is executed, but cannot substitute for those missing batteries. No CLI selftest is relabelled as passed."
+    },
+    {
+      "id": "coordinator-selftest-alias",
+      "status": "same-battery-via-canonical-entrypoint",
+      "path": "dev-tools/aup-transition/cutover/coordinator.py",
+      "reason": "The --selftest branch delegates to drill.main_from; the declared cutover/drill.py --selftest executes the canonical documented battery once."
+    },
+    {
+      "id": "linux-native-attestation-and-containment",
+      "status": "not_executed",
+      "paths": [
+        "packaging/tests/linux-live-attestation.sh",
+        "packaging/tests/linux-live-containment.sh"
+      ],
+      "reason": "Requires a qualified host and native privilege/isolation controls; this profile runs only their Bats source contracts, not these live native scripts."
+    },
+    {
+      "id": "macos-native-xpc-sandbox",
+      "status": "not_executed",
+      "paths": [
+        "packaging/tests/macos-live-xpc-sandbox.sh"
+      ],
+      "reason": "Current measurement host is Linux; Bats source contracts do not establish native macOS execution."
+    },
+    {
+      "id": "optional-live-model-connector",
+      "status": "not_executed",
+      "path": "dev-tools/smoke/arcana-smoke.sh",
+      "reason": "ARCANA_MC_LIVE=0 forces the documented local replay path. The existing optional live SKIP remains visible and is not counted as a live-service success."
+    },
+    {
+      "id": "live-package-name-availability",
+      "status": "not_executed",
+      "path": "dev-tools/check-binary-name.sh",
+      "reason": "All nine local-fixture behavior tests run within Bats. No current crates.io/Homebrew/apt namespace availability is claimed."
+    },
+    {
+      "id": "hosted-and-publish-gates",
+      "status": "separate-evidence",
+      "reason": "Hosted security audit, platform jobs, publish dry-run, changelog/release policy and actionlint/ShellCheck results are separate observations. This harness performs no package publication, tag, deployment or hosted workflow action."
+    }
+  ],
+  "measurement_inputs": {
+    "source_file_hashes": "Tracked suite inventory records exact file SHA-256; source commit/tree binds the full repository.",
+    "external_harness": "Each execution prints exact SHA-256 for root_suite.py, suite-scope.json and verify-profile.json; root records source preservation separately.",
+    "scope_status": "Declaration only until actual subprocess observations are retained. Command success does not claim change admission."
+  },
+  "content_source": {
+    "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+    "record_delta": "Exactly three original canary JSON files; native committed consumer validation in ../canary/record-validation.json"
+  }
+}

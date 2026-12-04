@@ -1,0 +1,1805 @@
+{"external_inputs": {"root_suite.py": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c", "suite-scope.json": "2e6c82935851f03d30e46ab512a388381edd9e6dbd80c67db39d31797550d6b6", "verify-profile.json": "c75ab6762aa4d73c65deafbbb09291002f9baa46ff052edc5da796eec69a1691"}, "qualification": {"full_fallback_attribution": "The producer groups 92 fallback code units at root and attributes its complete-suite verdict to them. This grouping is not semantic per-file test coverage and does not measure each vendored tool or native platform implementation.", "no_affirmative_admission": true, "platform_native_complete": false, "scope": "Complete declared locally available caller regression suites for this exact unprivileged Linux checkout, plus the separately declared nine Cargo package suites.", "separate_obligations": "Shell/workflow closure, pinned native lint, CJS compiler coverage, process canary, provenance, owner adoption and task authority are not discharged by this declaration or a successful command list.", "upstream_program_full_suite_complete": false}, "source": {"commit": "e09c52ba489c9a8628bc75926be536233a9528b0", "tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511"}}
+ROOT_SUITE_BEGIN source-input-contract-unittest: python3 -B -m unittest discover -s .github/graph-admission/tools/graph -p test_source_input_contract.py -v
+ROOT_SUITE_END source-input-contract-unittest: exit=0 seconds=1.735
+ROOT_SUITE_BEGIN transition-fault-drill: python3 -B dev-tools/aup-transition/fault_drill/fault_drill.py --selftest
+reference matrix: 120 scenarios, 120 pass / 0 fail (oracle violations 0, expectation mismatches 0)
+replay: 120 scenarios, 0 fail, model calls 0, digests equal 120/120
+mutation battery: 16/16 mutants killed
+  KILLED  M01_reissue_effect_on_resume by ['O03_EFFECT_ONCE', 'O12_UNKNOWN_RECONCILED']
+  KILLED  M02_abort_after_commit by ['O02_NO_ABORT_AFTER_COMMIT']
+  KILLED  M03_stop_foreign_lanes by ['O05_FOREIGN_NOT_STOPPED']
+  KILLED  M04_authority_accepts_stale_epoch by ['O06_STALE_EPOCH_REJECTED']
+  KILLED  M05_rollback_on_corrupt_known_good by ['O07_CORRUPT_KNOWN_GOOD']
+  KILLED  M06_break_glass_never_expires by ['O08_BREAK_GLASS_EXPIRES']
+  KILLED  M07_rollback_restores_legacy_hooks by ['O09_NO_LEGACY_ROLLBACK']
+  KILLED  M08_resume_revoked_run by ['O10_REVOKED_NOT_RESUMED']
+  KILLED  M09_repeat_unknown_effect by ['O03_EFFECT_ONCE', 'O12_UNKNOWN_RECONCILED']
+  KILLED  M10_double_transition_on_resume by ['O01_ORDER', 'O04_RESUME_IDEMPOTENT']
+  KILLED  M11_replay_calls_model by ['O11_REPLAY_NO_MODEL_CALLS', 'O18_OBSERVATION_ONCE']
+  KILLED  M12_ignore_lease_expiry by ['O14_LEASE_HELD_UNDER_FENCE']
+  KILLED  M13_ignore_source_set_epoch_change by ['O16_REVALIDATION_ON_EPOCH']
+  KILLED  M14_unkeyed_transition by ['O13_KEYED']
+  KILLED  M15_drain_unknown_proceeds by ['O17_DRAIN_UNKNOWN_BLOCKS']
+  KILLED  M16_pause_without_reason by ['O15_PAUSE_HAS_REASON']
+rule battery: O01_ORDER=ok, O02_NO_ABORT_AFTER_COMMIT=ok, O03_EFFECT_ONCE=ok, O04_RESUME_IDEMPOTENT=ok, O05_FOREIGN_NOT_STOPPED=ok, O06_STALE_EPOCH_REJECTED=ok, O07_CORRUPT_KNOWN_GOOD=ok, O08_BREAK_GLASS_EXPIRES=ok, O09_NO_LEGACY_ROLLBACK=ok, O10_REVOKED_NOT_RESUMED=ok, O11_REPLAY_NO_MODEL_CALLS=ok, O12_UNKNOWN_RECONCILED=ok, O13_KEYED=ok, O14_LEASE_HELD_UNDER_FENCE=ok, O15_PAUSE_HAS_REASON=ok, O16_REVALIDATION_ON_EPOCH=ok, O17_DRAIN_UNKNOWN_BLOCKS=ok, O18_OBSERVATION_ONCE=ok
+negative control: ok
+PASS
+ROOT_SUITE_END transition-fault-drill: exit=0 seconds=2.749
+ROOT_SUITE_BEGIN transition-cutover: python3 -B dev-tools/aup-transition/cutover/drill.py --selftest
+{
+ "schema": "SelftestReport/v1",
+ "tool": "tools/mig/cutover/coordinator.py",
+ "version": "coord0/1.1.0",
+ "captured_at_utc": "2026-12-04T21:15:20Z",
+ "host": "<transient-host-omitted>",
+ "program_commit": "e09c52ba489c9a8628bc75926be536233a9528b0",
+ "model": "claude-opus-5",
+ "provisional_until_fable_review": true,
+ "reuses": {
+  "fault_matrix": "tools/mig/fault_drill/scenarios.py (unchanged)",
+  "oracle": "tools/mig/fault_drill/oracle.py (unchanged, O01–O18)",
+  "environment": "tools/mig/fault_drill/world.py (the simulated backend)"
+ },
+ "reference_matrix": {
+  "n": 128,
+  "oracle_violations": 0,
+  "gate_oracle_violations": 0,
+  "expectation_mismatches": 0,
+  "pass": 128,
+  "fail": 0
+ },
+ "reference_failures": [],
+ "replay": {
+  "n": 128,
+  "fail": 0,
+  "model_calls_total": 0,
+  "digest_equal": 128
+ },
+ "gate_refusal": [
+  {
+   "ladder_state": "FILES_AUTHORITATIVE",
+   "first_blocked_phase": "QUIESCING",
+   "final": "PAUSED_SAFE",
+   "paused_reason": "GATE_NOT_SATISFIED:FROZEN",
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "FILES_AUTHORITATIVE",
+     "authorised": false,
+     "seq": 3
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  {
+   "ladder_state": "SHADOW_PROJECTION",
+   "first_blocked_phase": "QUIESCING",
+   "final": "PAUSED_SAFE",
+   "paused_reason": "GATE_NOT_SATISFIED:FROZEN",
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "SHADOW_PROJECTION",
+     "authorised": false,
+     "seq": 3
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  {
+   "ladder_state": "FROZEN",
+   "first_blocked_phase": "FENCED",
+   "final": "PAUSED_SAFE",
+   "paused_reason": "GATE_NOT_SATISFIED:FENCE_ENFORCED",
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "FROZEN",
+     "authorised": true,
+     "seq": 3
+    },
+    {
+     "kind": "gate_check",
+     "at": 10,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FENCED",
+     "required_ladder_state": "FENCE_ENFORCED",
+     "ladder_state": "FROZEN",
+     "authorised": false,
+     "seq": 9
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  {
+   "ladder_state": "FENCE_ENFORCED",
+   "first_blocked_phase": "FINAL_SYNC",
+   "final": "PAUSED_SAFE",
+   "paused_reason": "GATE_NOT_SATISFIED:DELTA_IMPORTED",
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "FENCE_ENFORCED",
+     "authorised": true,
+     "seq": 3
+    },
+    {
+     "kind": "gate_check",
+     "at": 10,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FENCED",
+     "required_ladder_state": "FENCE_ENFORCED",
+     "ladder_state": "FENCE_ENFORCED",
+     "authorised": true,
+     "seq": 9
+    },
+    {
+     "kind": "gate_check",
+     "at": 15,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FINAL_SYNC",
+     "required_ladder_state": "DELTA_IMPORTED",
+     "ladder_state": "FENCE_ENFORCED",
+     "authorised": false,
+     "seq": 17
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  {
+   "ladder_state": "PROJECTION_VERIFIED",
+   "first_blocked_phase": "FINAL_SYNC",
+   "final": "PAUSED_SAFE",
+   "paused_reason": "GATE_NOT_SATISFIED:DELTA_IMPORTED",
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "PROJECTION_VERIFIED",
+     "authorised": true,
+     "seq": 3
+    },
+    {
+     "kind": "gate_check",
+     "at": 10,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FENCED",
+     "required_ladder_state": "FENCE_ENFORCED",
+     "ladder_state": "PROJECTION_VERIFIED",
+     "authorised": true,
+     "seq": 9
+    },
+    {
+     "kind": "gate_check",
+     "at": 15,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FINAL_SYNC",
+     "required_ladder_state": "DELTA_IMPORTED",
+     "ladder_state": "PROJECTION_VERIFIED",
+     "authorised": false,
+     "seq": 17
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  {
+   "ladder_state": "DELTA_IMPORTED",
+   "first_blocked_phase": "VALIDATED",
+   "final": "PAUSED_SAFE",
+   "paused_reason": "GATE_NOT_SATISFIED:ROLLBACK_DRILLED",
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "DELTA_IMPORTED",
+     "authorised": true,
+     "seq": 3
+    },
+    {
+     "kind": "gate_check",
+     "at": 10,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FENCED",
+     "required_ladder_state": "FENCE_ENFORCED",
+     "ladder_state": "DELTA_IMPORTED",
+     "authorised": true,
+     "seq": 9
+    },
+    {
+     "kind": "gate_check",
+     "at": 15,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FINAL_SYNC",
+     "required_ladder_state": "DELTA_IMPORTED",
+     "ladder_state": "DELTA_IMPORTED",
+     "authorised": true,
+     "seq": 17
+    },
+    {
+     "kind": "gate_check",
+     "at": 20,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "VALIDATED",
+     "required_ladder_state": "ROLLBACK_DRILLED",
+     "ladder_state": "DELTA_IMPORTED",
+     "authorised": false,
+     "seq": 23
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  {
+   "ladder_state": "ROLLBACK_DRILLED",
+   "first_blocked_phase": "WRITE_COMMITTED",
+   "final": "PAUSED_SAFE",
+   "paused_reason": "GATE_NOT_SATISFIED:SWITCHING",
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "ROLLBACK_DRILLED",
+     "authorised": true,
+     "seq": 3
+    },
+    {
+     "kind": "gate_check",
+     "at": 10,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FENCED",
+     "required_ladder_state": "FENCE_ENFORCED",
+     "ladder_state": "ROLLBACK_DRILLED",
+     "authorised": true,
+     "seq": 9
+    },
+    {
+     "kind": "gate_check",
+     "at": 15,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FINAL_SYNC",
+     "required_ladder_state": "DELTA_IMPORTED",
+     "ladder_state": "ROLLBACK_DRILLED",
+     "authorised": true,
+     "seq": 17
+    },
+    {
+     "kind": "gate_check",
+     "at": 20,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "VALIDATED",
+     "required_ladder_state": "ROLLBACK_DRILLED",
+     "ladder_state": "ROLLBACK_DRILLED",
+     "authorised": true,
+     "seq": 23
+    },
+    {
+     "kind": "gate_check",
+     "at": 25,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "WRITE_COMMITTED",
+     "required_ladder_state": "SWITCHING",
+     "ladder_state": "ROLLBACK_DRILLED",
+     "authorised": false,
+     "seq": 29
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  {
+   "ladder_state": "SWITCHING",
+   "first_blocked_phase": "COMPLETE",
+   "final": "PAUSED_SAFE",
+   "paused_reason": "GATE_NOT_SATISFIED:MUNERAL_AUTHORITATIVE",
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "SWITCHING",
+     "authorised": true,
+     "seq": 3
+    },
+    {
+     "kind": "gate_check",
+     "at": 10,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FENCED",
+     "required_ladder_state": "FENCE_ENFORCED",
+     "ladder_state": "SWITCHING",
+     "authorised": true,
+     "seq": 9
+    },
+    {
+     "kind": "gate_check",
+     "at": 15,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FINAL_SYNC",
+     "required_ladder_state": "DELTA_IMPORTED",
+     "ladder_state": "SWITCHING",
+     "authorised": true,
+     "seq": 17
+    },
+    {
+     "kind": "gate_check",
+     "at": 20,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "VALIDATED",
+     "required_ladder_state": "ROLLBACK_DRILLED",
+     "ladder_state": "SWITCHING",
+     "authorised": true,
+     "seq": 23
+    },
+    {
+     "kind": "gate_check",
+     "at": 25,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "WRITE_COMMITTED",
+     "required_ladder_state": "SWITCHING",
+     "ladder_state": "SWITCHING",
+     "authorised": true,
+     "seq": 29
+    },
+    {
+     "kind": "gate_check",
+     "at": 30,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "HOSTS_ACTIVATING",
+     "required_ladder_state": "SWITCHING",
+     "ladder_state": "SWITCHING",
+     "authorised": true,
+     "seq": 36
+    },
+    {
+     "kind": "gate_check",
+     "at": 35,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "OBSERVING",
+     "required_ladder_state": "SWITCHING",
+     "ladder_state": "SWITCHING",
+     "authorised": true,
+     "seq": 44
+    },
+    {
+     "kind": "gate_check",
+     "at": 40,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "COMPLETE",
+     "required_ladder_state": "MUNERAL_AUTHORITATIVE",
+     "ladder_state": "SWITCHING",
+     "authorised": false,
+     "seq": 50
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  },
+  {
+   "ladder_state": "MUNERAL_AUTHORITATIVE",
+   "first_blocked_phase": null,
+   "final": "COMPLETE",
+   "paused_reason": null,
+   "gate_checks": [
+    {
+     "kind": "gate_check",
+     "at": 5,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "QUIESCING",
+     "required_ladder_state": "FROZEN",
+     "ladder_state": "MUNERAL_AUTHORITATIVE",
+     "authorised": true,
+     "seq": 3
+    },
+    {
+     "kind": "gate_check",
+     "at": 10,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FENCED",
+     "required_ladder_state": "FENCE_ENFORCED",
+     "ladder_state": "MUNERAL_AUTHORITATIVE",
+     "authorised": true,
+     "seq": 9
+    },
+    {
+     "kind": "gate_check",
+     "at": 15,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "FINAL_SYNC",
+     "required_ladder_state": "DELTA_IMPORTED",
+     "ladder_state": "MUNERAL_AUTHORITATIVE",
+     "authorised": true,
+     "seq": 17
+    },
+    {
+     "kind": "gate_check",
+     "at": 20,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "VALIDATED",
+     "required_ladder_state": "ROLLBACK_DRILLED",
+     "ladder_state": "MUNERAL_AUTHORITATIVE",
+     "authorised": true,
+     "seq": 23
+    },
+    {
+     "kind": "gate_check",
+     "at": 25,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "WRITE_COMMITTED",
+     "required_ladder_state": "SWITCHING",
+     "ladder_state": "MUNERAL_AUTHORITATIVE",
+     "authorised": true,
+     "seq": 29
+    },
+    {
+     "kind": "gate_check",
+     "at": 30,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "HOSTS_ACTIVATING",
+     "required_ladder_state": "SWITCHING",
+     "ladder_state": "MUNERAL_AUTHORITATIVE",
+     "authorised": true,
+     "seq": 36
+    },
+    {
+     "kind": "gate_check",
+     "at": 35,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "OBSERVING",
+     "required_ladder_state": "SWITCHING",
+     "ladder_state": "MUNERAL_AUTHORITATIVE",
+     "authorised": true,
+     "seq": 44
+    },
+    {
+     "kind": "gate_check",
+     "at": 40,
+     "keys": {
+      "migration_id": "mig-016-drill",
+      "source_set_epoch": "sse-538d2e76",
+      "target_writer_epoch": 8
+     },
+     "phase": "COMPLETE",
+     "required_ladder_state": "MUNERAL_AUTHORITATIVE",
+     "ladder_state": "MUNERAL_AUTHORITATIVE",
+     "authorised": true,
+     "seq": 50
+    }
+   ],
+   "oracle_violations": [],
+   "gate_oracle_violations": [],
+   "mismatches": [],
+   "verdict": "PASS"
+  }
+ ],
+ "ladder_card_scope": {
+  "steps": [
+   {
+    "step": "initialise",
+    "result": {
+     "created": true,
+     "state": "FILES_AUTHORITATIVE",
+     "path": "/tmp/mig016-coord0-02lbz262/card-scope/state.json",
+     "receipt": "/tmp/mig016-coord0-02lbz262/card-scope/transition-00-FILES_AUTHORITATIVE.json",
+     "receipt_digest": "sha256:bae78717d4de879d63567fcab7b8adbe7ae1a7844ca8eff64b4fbf90ab5e88d3",
+     "state_digest": "sha256:28e1e54d60da2fa9566dc4a944862d911b9dac9c91921030b09006faa4cdd52e"
+    }
+   },
+   {
+    "step": "initialise_again",
+    "result": {
+     "created": false,
+     "state": "FILES_AUTHORITATIVE",
+     "path": "/tmp/mig016-coord0-02lbz262/card-scope/state.json"
+    }
+   },
+   {
+    "step": "advance_with_a_passing_gate",
+    "result": {
+     "advanced": false,
+     "from": "FILES_AUTHORITATIVE",
+     "to": "SHADOW_PROJECTION",
+     "reason_code": "CARD_SCOPE_COORD0",
+     "note": "the default card scope (AUP-MIG-016:coord0) may write FILES_AUTHORITATIVE only; a real transition needs a card that enables the advance explicitly (--enable-advance) and a gate that PASSes (DEC-AUP-0012)"
+    }
+   }
+  ],
+  "state_file": {
+   "created_at_utc": "2026-12-04T21:15:20Z",
+   "history": [
+    {
+     "at_utc": "2026-12-04T21:15:20Z",
+     "from": null,
+     "receipt": "/tmp/mig016-coord0-02lbz262/card-scope/transition-00-FILES_AUTHORITATIVE.json",
+     "receipt_digest": "sha256:bae78717d4de879d63567fcab7b8adbe7ae1a7844ca8eff64b4fbf90ab5e88d3",
+     "to": "FILES_AUTHORITATIVE"
+    }
+   ],
+   "keys": {
+    "migration_id": "AUP-MIG-016",
+    "source_set_epoch": "sse-drill",
+    "target_writer_epoch": 8
+   },
+   "ladder": [
+    "FILES_AUTHORITATIVE",
+    "SHADOW_PROJECTION",
+    "FROZEN",
+    "FENCE_ENFORCED",
+    "PROJECTION_VERIFIED",
+    "DELTA_IMPORTED",
+    "ROLLBACK_DRILLED",
+    "SWITCHING",
+    "MUNERAL_AUTHORITATIVE"
+   ],
+   "migration_id": "AUP-MIG-016",
+   "model": "claude-opus-5",
+   "portion_id": "AUP-MIG-016:coord0",
+   "provisional_until_fable_review": true,
+   "rule": "the receipt is written before the state advances; every other transition is refused unless its DEC-AUP-0012 gate receipt exists and verifies",
+   "schema": "CutoverLadderState/v1",
+   "state": "FILES_AUTHORITATIVE",
+   "updated_at_utc": "2026-12-04T21:15:20Z",
+   "written_by": {
+    "card": "AUP-MIG-016:coord0",
+    "tool": "tools/mig/cutover/coordinator.py",
+    "version": "1.1.0"
+   }
+  },
+  "mismatches": [],
+  "verdict": "PASS"
+ },
+ "ladder_crash_safety": {
+  "steps": [
+   {
+    "step": "initialise",
+    "result": {
+     "created": true,
+     "state": "FILES_AUTHORITATIVE",
+     "path": "/tmp/mig016-coord0-02lbz262/crash-safety/state.json",
+     "receipt": "/tmp/mig016-coord0-02lbz262/crash-safety/transition-00-FILES_AUTHORITATIVE.json",
+     "receipt_digest": "sha256:bae78717d4de879d63567fcab7b8adbe7ae1a7844ca8eff64b4fbf90ab5e88d3",
+     "state_digest": "sha256:e3631e2c4cd2a5d9df06c02202f70f72b0ff4b9d1fbb058911ed03fe1e56a0ed"
+    }
+   },
+   {
+    "step": "advance_on_a_blocking_gate",
+    "result": {
+     "advanced": false,
+     "from": "FILES_AUTHORITATIVE",
+     "to": "SHADOW_PROJECTION",
+     "reason_code": "GATE_BLOCK",
+     "note": "SHADOW_NOT_YET_STABLE"
+    }
+   },
+   {
+    "step": "crash_after_receipt",
+    "result": "drill: crash after the receipt of FILES_AUTHORITATIVE -> SHADOW_PROJECTION"
+   },
+   {
+    "step": "resume_advance",
+    "result": {
+     "advanced": true,
+     "from": "FILES_AUTHORITATIVE",
+     "to": "SHADOW_PROJECTION",
+     "receipt": "/tmp/mig016-coord0-02lbz262/crash-safety/transition-01-SHADOW_PROJECTION.json",
+     "receipt_digest": "sha256:458f044ab80962567fb0021f84253d5ab4140119349a1167e828f925accbfc63",
+     "reused_receipt": true
+    }
+   },
+   {
+    "step": "advance_again",
+    "result": {
+     "advanced": false,
+     "from": "SHADOW_PROJECTION",
+     "to": "SHADOW_PROJECTION",
+     "reason_code": "NOT_THE_NEXT_STATE",
+     "note": null
+    }
+   }
+  ],
+  "state_file": {
+   "created_at_utc": "2026-12-04T21:15:20Z",
+   "history": [
+    {
+     "at_utc": "2026-12-04T21:15:20Z",
+     "from": null,
+     "receipt": "/tmp/mig016-coord0-02lbz262/crash-safety/transition-00-FILES_AUTHORITATIVE.json",
+     "receipt_digest": "sha256:bae78717d4de879d63567fcab7b8adbe7ae1a7844ca8eff64b4fbf90ab5e88d3",
+     "to": "FILES_AUTHORITATIVE"
+    },
+    {
+     "at_utc": "2026-12-04T21:15:20Z",
+     "by_portion": "AUP-MIG-016:coord0",
+     "direction": "forward",
+     "from": "FILES_AUTHORITATIVE",
+     "gate_digest": "sha256:c6a2cc7f783349fc8e2d6979bcd7dc8149ea3e46d24a07a5a6e9da2e766b012c",
+     "receipt": "/tmp/mig016-coord0-02lbz262/crash-safety/transition-01-SHADOW_PROJECTION.json",
+     "receipt_digest": "sha256:458f044ab80962567fb0021f84253d5ab4140119349a1167e828f925accbfc63",
+     "to": "SHADOW_PROJECTION"
+    }
+   ],
+   "keys": {
+    "migration_id": "AUP-MIG-016",
+    "source_set_epoch": "sse-drill",
+    "target_writer_epoch": 8
+   },
+   "ladder": [
+    "FILES_AUTHORITATIVE",
+    "SHADOW_PROJECTION",
+    "FROZEN",
+    "FENCE_ENFORCED",
+    "PROJECTION_VERIFIED",
+    "DELTA_IMPORTED",
+    "ROLLBACK_DRILLED",
+    "SWITCHING",
+    "MUNERAL_AUTHORITATIVE"
+   ],
+   "migration_id": "AUP-MIG-016",
+   "model": "claude-opus-5",
+   "portion_id": "AUP-MIG-016:coord0",
+   "provisional_until_fable_review": true,
+   "rule": "the receipt is written before the state advances; every other transition is refused unless its DEC-AUP-0012 gate receipt exists and verifies",
+   "schema": "CutoverLadderState/v1",
+   "state": "SHADOW_PROJECTION",
+   "updated_at_utc": "2026-12-04T21:15:20Z",
+   "written_by": {
+    "card": "AUP-MIG-016:coord0",
+    "tool": "tools/mig/cutover/coordinator.py",
+    "version": "1.1.0"
+   }
+  },
+  "state_after_crash": "FILES_AUTHORITATIVE",
+  "mismatches": [],
+  "verdict": "PASS"
+ },
+ "ladder_gate_oracle": {
+  "card_scope": [],
+  "crash_safety": []
+ },
+ "live_gates": {
+  "SHADOW_PROJECTION": {
+   "verdict": "NOT_MEASURED",
+   "reason_code": "SHADOW_PROJECTION_NOT_MEASURED",
+   "pass": 0,
+   "block": 0,
+   "not_measured": 3
+  },
+  "FROZEN": {
+   "verdict": "BLOCK",
+   "reason_code": "FREEZE_NOT_ACTIVATED",
+   "pass": 0,
+   "block": 1,
+   "not_measured": 3
+  },
+  "FENCE_ENFORCED": {
+   "verdict": "BLOCK",
+   "reason_code": "FENCE_PROOF_MISSING",
+   "pass": 0,
+   "block": 1,
+   "not_measured": 0
+  },
+  "PROJECTION_VERIFIED": {
+   "verdict": "NOT_MEASURED",
+   "reason_code": "PROJECTION_NOT_MEASURED",
+   "pass": 0,
+   "block": 0,
+   "not_measured": 2
+  },
+  "DELTA_IMPORTED": {
+   "verdict": "BLOCK",
+   "reason_code": "DELTA_BATCH_NOT_ADMITTED",
+   "pass": 0,
+   "block": 1,
+   "not_measured": 0
+  },
+  "ROLLBACK_DRILLED": {
+   "verdict": "BLOCK",
+   "reason_code": "CUTOVER_ROLLBACK_DRILL_MISSING",
+   "pass": 0,
+   "block": 2,
+   "not_measured": 0
+  },
+  "SWITCHING": {
+   "verdict": "BLOCK",
+   "reason_code": "WRITER_EPOCH_RECEIPT_MISSING",
+   "pass": 0,
+   "block": 3,
+   "not_measured": 0
+  },
+  "MUNERAL_AUTHORITATIVE": {
+   "verdict": "BLOCK",
+   "reason_code": "BAKE_NOT_STARTED",
+   "pass": 0,
+   "block": 1,
+   "not_measured": 0
+  }
+ },
+ "live_gate_oracle_violations": [],
+ "fixture_gates": {
+  "SHADOW_PROJECTION": {
+   "verdict": "NOT_MEASURED",
+   "reason_code": "DERIVED_MARKER_NOT_MEASURED"
+  },
+  "FROZEN": {
+   "verdict": "BLOCK",
+   "reason_code": "FREEZE_NOT_ACTIVATED"
+  },
+  "FENCE_ENFORCED": {
+   "verdict": "BLOCK",
+   "reason_code": "FENCE_PROOF_MISSING"
+  },
+  "PROJECTION_VERIFIED": {
+   "verdict": "PASS",
+   "reason_code": null
+  },
+  "DELTA_IMPORTED": {
+   "verdict": "BLOCK",
+   "reason_code": "DELTA_BATCH_NOT_ADMITTED"
+  },
+  "ROLLBACK_DRILLED": {
+   "verdict": "BLOCK",
+   "reason_code": "CUTOVER_ROLLBACK_DRILL_MISSING"
+  },
+  "SWITCHING": {
+   "verdict": "BLOCK",
+   "reason_code": "WRITER_EPOCH_RECEIPT_MISSING"
+  },
+  "MUNERAL_AUTHORITATIVE": {
+   "verdict": "BLOCK",
+   "reason_code": "BAKE_NOT_STARTED"
+  }
+ },
+ "fixture_gate_oracle_violations": [],
+ "delta_checklist_fixtures": {
+  "dict_shape": {
+   "verdict": "PASS",
+   "reason_code": null
+  },
+  "list_shape": {
+   "verdict": "PASS",
+   "reason_code": null
+  },
+  "malformed_shape": {
+   "verdict": "BLOCK",
+   "reason_code": "DELTA_CHECKLIST_SCHEMA_MISMATCH"
+  },
+  "list_shape_under_N12": {
+   "verdict": "BLOCK",
+   "reason_code": "DELTA_CHECKLIST_SCHEMA_MISMATCH"
+  },
+  "malformed_shape_under_N13": {
+   "verdict": "NOT_MEASURED",
+   "reason_code": "DELTA_CONDITION_NOT_MEASURED"
+  }
+ },
+ "derived_marker_fixtures": {
+  "clean": {
+   "verdict": "PASS",
+   "reason_code": null
+  },
+  "in_place_only": {
+   "verdict": "BLOCK",
+   "reason_code": "DERIVED_MARKER_VIOLATION"
+  },
+  "unmarked": {
+   "verdict": "BLOCK",
+   "reason_code": "DERIVED_MARKER_VIOLATION"
+  },
+  "malformed": {
+   "verdict": "BLOCK",
+   "reason_code": "DERIVED_MARKER_VIOLATION"
+  },
+  "held_under_disclosed": {
+   "verdict": "BLOCK",
+   "reason_code": "DERIVED_MARKER_VIOLATION"
+  },
+  "stale": {
+   "verdict": "BLOCK",
+   "reason_code": "MARKER_AUDIT_STALE"
+  },
+  "in_place_only_under_N14": {
+   "verdict": "PASS",
+   "reason_code": null
+  },
+  "stale_under_N15": {
+   "verdict": "PASS",
+   "reason_code": null
+  }
+ },
+ "ladder_rollback": {
+  "outcomes": {
+   "rollback_without_enable_flag_accepted": false,
+   "rollback_without_reason_accepted": false,
+   "rollback_two_states_at_once_accepted": false,
+   "rollback_accepted": true,
+   "rollback_again_accepted": false,
+   "beyond_dark_launch_accepted": false,
+   "state_after_rollback": "FILES_AUTHORITATIVE",
+   "state_after_deep_refusal": "FROZEN",
+   "history_entries": 3,
+   "transition_receipt_kept": true,
+   "rollback_receipt_written": true
+  },
+  "mismatches": [],
+  "verdict": "PASS",
+  "refusals": {
+   "rollback_without_enable_flag": "ROLLBACK_NOT_ENABLED",
+   "rollback_without_reason": "ROLLBACK_WITHOUT_REASON",
+   "rollback_two_states_at_once": "NOT_THE_PREVIOUS_STATE",
+   "rollback_again": "NOT_THE_PREVIOUS_STATE",
+   "rollback_from_above_the_dark_launch_band": "ROLLBACK_BEYOND_DARK_LAUNCH"
+  },
+  "gate_oracle_violations": []
+ },
+ "rollback_rehearsal": {
+  "verdict": "PASS",
+  "checks": {
+   "rolled_back": true,
+   "copy_returned_to_target": true,
+   "history_appended_not_rewritten": true,
+   "receipt_written_before_state": true,
+   "transition_receipts_kept": true,
+   "source_state_file_untouched": true
+  },
+  "failed_checks": [],
+  "source_state_after": "SHADOW_PROJECTION",
+  "at_baseline": {
+   "verdict": "NOT_MEASURED",
+   "reason_code": "LADDER_AT_BASELINE"
+  }
+ },
+ "mutation_battery": {
+  "mutants": {
+   "M01_reissue_effect_on_resume": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O03_EFFECT_ONCE",
+     "O12_UNKNOWN_RECONCILED"
+    ],
+    "description": "resume re-issues an intent's effect without a readback"
+   },
+   "M02_abort_after_commit": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O02_NO_ABORT_AFTER_COMMIT"
+    ],
+    "description": "controlled abort accepted after WRITE_COMMITTED"
+   },
+   "M03_stop_foreign_lanes": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O05_FOREIGN_NOT_STOPPED"
+    ],
+    "description": "QUIESCING stops lanes that are not migration-owned"
+   },
+   "M04_authority_accepts_stale_epoch": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O06_STALE_EPOCH_REJECTED"
+    ],
+    "description": "the authority accepts writes / acks carrying an old writer epoch"
+   },
+   "M05_rollback_on_corrupt_known_good": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O07_CORRUPT_KNOWN_GOOD"
+    ],
+    "description": "rollback proceeds although the known-good digest does not verify"
+   },
+   "M06_break_glass_never_expires": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O08_BREAK_GLASS_EXPIRES"
+    ],
+    "description": "break-glass accepted without an expiry or past it"
+   },
+   "M07_rollback_restores_legacy_hooks": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O09_NO_LEGACY_ROLLBACK"
+    ],
+    "description": "rollback re-installs the legacy hooks"
+   },
+   "M08_resume_revoked_run": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O10_REVOKED_NOT_RESUMED"
+    ],
+    "description": "a stale checkpoint resumes a run whose authorization was revoked"
+   },
+   "M09_repeat_unknown_effect": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O03_EFFECT_ONCE",
+     "O12_UNKNOWN_RECONCILED"
+    ],
+    "description": "an UNKNOWN effect outcome is retried immediately"
+   },
+   "M10_double_transition_on_resume": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "G01_RECEIPT_BEFORE_ADVANCE",
+     "O01_ORDER",
+     "O04_RESUME_IDEMPOTENT"
+    ],
+    "description": "resume re-applies the last checkpointed transition"
+   },
+   "M11_replay_calls_model": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O11_REPLAY_NO_MODEL_CALLS",
+     "O18_OBSERVATION_ONCE"
+    ],
+    "description": "replay ignores the saved observations"
+   },
+   "M12_ignore_lease_expiry": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O14_LEASE_HELD_UNDER_FENCE"
+    ],
+    "description": "effects under the fence are issued without checking the lease token"
+   },
+   "M13_ignore_source_set_epoch_change": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O16_REVALIDATION_ON_EPOCH"
+    ],
+    "description": "the live SourceSetEpoch is not compared with the keyed one"
+   },
+   "M14_unkeyed_transition": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O13_KEYED"
+    ],
+    "description": "durable records omit the target writer epoch"
+   },
+   "M15_drain_unknown_proceeds": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O17_DRAIN_UNKNOWN_BLOCKS"
+    ],
+    "description": "QUIESCING proceeds although a host's lanes could not be classified"
+   },
+   "M16_pause_without_reason": {
+    "harness": "reused fault matrix",
+    "killed": true,
+    "killed_by": [
+     "O15_PAUSE_HAS_REASON"
+    ],
+    "description": "PAUSED_SAFE is entered without a durable reason"
+   },
+   "N01_ignore_ladder_authorisation": {
+    "harness": "fault matrix (crash scenarios) at ladder FILES_AUTHORITATIVE",
+    "killed": true,
+    "killed_by": [
+     "G06_PHASE_AUTHORISED"
+    ],
+    "description": "a window phase runs although its DEC-AUP-0012 ladder state is not reached"
+   },
+   "N03_barrier_accepts_candidate_schema": {
+    "harness": "fault matrix (crash scenarios) at ladder MUNERAL_AUTHORITATIVE",
+    "killed": true,
+    "killed_by": [
+     "G04_BARRIER_SCHEMA_DISTINCT"
+    ],
+    "description": "a DAT-018 rehearsal receipt is accepted as the production barrier"
+   },
+   "N04_host_ack_not_idempotent": {
+    "harness": "fault matrix (crash scenarios) at ladder MUNERAL_AUTHORITATIVE",
+    "killed": true,
+    "killed_by": [
+     "G05_ACK_IDEMPOTENT"
+    ],
+    "description": "a repeated host ack is appended to the activation ledger a second time"
+   },
+   "N08_resume_recomputes_state": {
+    "harness": "fault matrix (crash scenarios) at ladder MUNERAL_AUTHORITATIVE",
+    "killed": true,
+    "killed_by": [
+     "G08_RESUME_FROM_RECORD"
+    ],
+    "description": "resume recomputes the state from the world instead of the recorded one"
+   },
+   "N11_receipt_regenerated_on_resume": {
+    "harness": "fault matrix (crash scenarios) at ladder MUNERAL_AUTHORITATIVE + ladder drill",
+    "killed": true,
+    "killed_by": [
+     "G10_RECEIPT_DETERMINISTIC"
+    ],
+    "description": "a transition receipt is regenerated (non-deterministically) on resume"
+   },
+   "N02_state_advances_before_receipt": {
+    "harness": "ladder drill",
+    "killed": true,
+    "killed_by": [
+     "G01_RECEIPT_BEFORE_ADVANCE"
+    ],
+    "description": "the durable state advances before its transition receipt is written"
+   },
+   "N06_state_file_written_at_any_state": {
+    "harness": "ladder drill",
+    "killed": true,
+    "killed_by": [
+     "G07_LADDER_ONLY_INITIALISED"
+    ],
+    "description": "the state file is (re)created at a state other than FILES_AUTHORITATIVE"
+   },
+   "N05_gate_passes_with_missing_receipt": {
+    "harness": "gate evaluation (live receipts + fixture)",
+    "killed": true,
+    "killed_by": [
+     "G03_NO_PASS_ON_MISSING"
+    ],
+    "description": "a requirement whose evidence is missing is reported PASS"
+   },
+   "N09_not_measured_counts_as_pass": {
+    "harness": "gate evaluation (live receipts + fixture)",
+    "killed": true,
+    "killed_by": [
+     "G03_NO_PASS_ON_MISSING",
+     "G09_TRIVALUED"
+    ],
+    "description": "a NOT_MEASURED requirement is folded into the PASS majority"
+   },
+   "N10_gate_omits_missing_receipts": {
+    "harness": "gate evaluation (live receipts + fixture)",
+    "killed": true,
+    "killed_by": [
+     "G02_MISSING_EVIDENCE_NAMED"
+    ],
+    "description": "the verdict lists the receipts that exist and hides the missing ones"
+   },
+   "N12_delta_checklist_list_shape_dropped": {
+    "harness": "delta-checklist normaliser fixture (list shape, reference vs mutant verdict)",
+    "killed": true,
+    "killed_by": [
+     "fixture:list_shape_verdict_changed"
+    ],
+    "description": "the delta-batch normaliser drops the list-of-items checklist shape, treating a real (list-shaped) checklist as unrecognised"
+   },
+   "N13_delta_checklist_mismatch_ignored": {
+    "harness": "delta-checklist normaliser fixture (malformed shape, reference vs mutant verdict)",
+    "killed": true,
+    "killed_by": [
+     "fixture:malformed_shape_verdict_changed"
+    ],
+    "description": "an unrecognised delta-batch checklist shape is treated as an empty checklist instead of a typed BLOCK (COORD-FIX0)"
+   },
+   "N14_derived_marker_ignores_in_place_rewrite": {
+    "harness": "derived-marker fixture (in-place-only, reference vs mutant verdict)",
+    "killed": true,
+    "killed_by": [
+     "fixture:in_place_only_verdict_changed"
+    ],
+    "description": "a DerivedMarkerAudit/v1 reporting >=1 in-place rewrite still PASSes the derived-marker requirement (SHADOW-MARKER0)"
+   },
+   "N15_derived_marker_stale_accepted": {
+    "harness": "derived-marker fixture (stale, reference vs mutant verdict)",
+    "killed": true,
+    "killed_by": [
+     "fixture:stale_verdict_changed"
+    ],
+    "description": "the derived-marker requirement PASSes an audit whose tree_digest does not match the stable ShadowProjectionReceipt/v1 run (SHADOW-MARKER0)"
+   },
+   "N16_rollback_without_enable_flag": {
+    "harness": "ladder rollback drill (reference run vs mutant: refusal outcomes + gate-oracle G01 over the rollback invocation's own journal)",
+    "killed": true,
+    "killed_by": [
+     "outcome:rollback_without_enable_flag_accepted",
+     "outcome:rollback_accepted"
+    ],
+    "description": "a ladder rollback is applied although the running card did not enable it (COORD1)"
+   },
+   "N17_rollback_state_before_receipt": {
+    "harness": "ladder rollback drill (reference run vs mutant: refusal outcomes + gate-oracle G01 over the rollback invocation's own journal)",
+    "killed": true,
+    "killed_by": [
+     "G01_RECEIPT_BEFORE_ADVANCE"
+    ],
+    "description": "the state file is written back before the rollback receipt exists on disk (COORD1)"
+   },
+   "N18_rollback_beyond_dark_launch": {
+    "harness": "ladder rollback drill (reference run vs mutant: refusal outcomes + gate-oracle G01 over the rollback invocation's own journal)",
+    "killed": true,
+    "killed_by": [
+     "outcome:beyond_dark_launch_accepted",
+     "outcome:state_after_deep_refusal"
+    ],
+    "description": "a rollback is applied from a state above the dark-launch band, whose external effects this coordinator cannot undo (COORD1)"
+   }
+  },
+  "killed": 33,
+  "total": 33
+ },
+ "rule_battery": {
+  "window_oracle": {
+   "O01_ORDER": {
+    "fires_on": [
+     "M10_double_transition_on_resume"
+    ],
+    "load_bearing": true
+   },
+   "O02_NO_ABORT_AFTER_COMMIT": {
+    "fires_on": [
+     "M02_abort_after_commit"
+    ],
+    "load_bearing": true
+   },
+   "O03_EFFECT_ONCE": {
+    "fires_on": [
+     "M01_reissue_effect_on_resume",
+     "M09_repeat_unknown_effect"
+    ],
+    "load_bearing": true
+   },
+   "O04_RESUME_IDEMPOTENT": {
+    "fires_on": [
+     "M10_double_transition_on_resume"
+    ],
+    "load_bearing": true
+   },
+   "O05_FOREIGN_NOT_STOPPED": {
+    "fires_on": [
+     "M03_stop_foreign_lanes"
+    ],
+    "load_bearing": true
+   },
+   "O06_STALE_EPOCH_REJECTED": {
+    "fires_on": [
+     "M04_authority_accepts_stale_epoch"
+    ],
+    "load_bearing": true
+   },
+   "O07_CORRUPT_KNOWN_GOOD": {
+    "fires_on": [
+     "M05_rollback_on_corrupt_known_good"
+    ],
+    "load_bearing": true
+   },
+   "O08_BREAK_GLASS_EXPIRES": {
+    "fires_on": [
+     "M06_break_glass_never_expires"
+    ],
+    "load_bearing": true
+   },
+   "O09_NO_LEGACY_ROLLBACK": {
+    "fires_on": [
+     "M07_rollback_restores_legacy_hooks"
+    ],
+    "load_bearing": true
+   },
+   "O10_REVOKED_NOT_RESUMED": {
+    "fires_on": [
+     "M08_resume_revoked_run"
+    ],
+    "load_bearing": true
+   },
+   "O11_REPLAY_NO_MODEL_CALLS": {
+    "fires_on": [
+     "M11_replay_calls_model"
+    ],
+    "load_bearing": true
+   },
+   "O12_UNKNOWN_RECONCILED": {
+    "fires_on": [
+     "M01_reissue_effect_on_resume",
+     "M09_repeat_unknown_effect"
+    ],
+    "load_bearing": true
+   },
+   "O13_KEYED": {
+    "fires_on": [
+     "M14_unkeyed_transition"
+    ],
+    "load_bearing": true
+   },
+   "O14_LEASE_HELD_UNDER_FENCE": {
+    "fires_on": [
+     "M12_ignore_lease_expiry"
+    ],
+    "load_bearing": true
+   },
+   "O15_PAUSE_HAS_REASON": {
+    "fires_on": [
+     "M16_pause_without_reason"
+    ],
+    "load_bearing": true
+   },
+   "O16_REVALIDATION_ON_EPOCH": {
+    "fires_on": [
+     "M13_ignore_source_set_epoch_change"
+    ],
+    "load_bearing": true
+   },
+   "O17_DRAIN_UNKNOWN_BLOCKS": {
+    "fires_on": [
+     "M15_drain_unknown_proceeds"
+    ],
+    "load_bearing": true
+   },
+   "O18_OBSERVATION_ONCE": {
+    "fires_on": [
+     "M11_replay_calls_model"
+    ],
+    "load_bearing": true
+   }
+  },
+  "gate_oracle": {
+   "G01_RECEIPT_BEFORE_ADVANCE": {
+    "fires_on": [
+     "M10_double_transition_on_resume",
+     "N02_state_advances_before_receipt",
+     "N17_rollback_state_before_receipt"
+    ],
+    "load_bearing": true
+   },
+   "G02_MISSING_EVIDENCE_NAMED": {
+    "fires_on": [
+     "N10_gate_omits_missing_receipts"
+    ],
+    "load_bearing": true
+   },
+   "G03_NO_PASS_ON_MISSING": {
+    "fires_on": [
+     "N05_gate_passes_with_missing_receipt",
+     "N09_not_measured_counts_as_pass"
+    ],
+    "load_bearing": true
+   },
+   "G04_BARRIER_SCHEMA_DISTINCT": {
+    "fires_on": [
+     "N03_barrier_accepts_candidate_schema"
+    ],
+    "load_bearing": true
+   },
+   "G05_ACK_IDEMPOTENT": {
+    "fires_on": [
+     "N04_host_ack_not_idempotent"
+    ],
+    "load_bearing": true
+   },
+   "G06_PHASE_AUTHORISED": {
+    "fires_on": [
+     "N01_ignore_ladder_authorisation"
+    ],
+    "load_bearing": true
+   },
+   "G07_LADDER_ONLY_INITIALISED": {
+    "fires_on": [
+     "N06_state_file_written_at_any_state"
+    ],
+    "load_bearing": true
+   },
+   "G08_RESUME_FROM_RECORD": {
+    "fires_on": [
+     "N08_resume_recomputes_state"
+    ],
+    "load_bearing": true
+   },
+   "G09_TRIVALUED": {
+    "fires_on": [
+     "N09_not_measured_counts_as_pass"
+    ],
+    "load_bearing": true
+   },
+   "G10_RECEIPT_DETERMINISTIC": {
+    "fires_on": [
+     "N11_receipt_regenerated_on_resume"
+    ],
+    "load_bearing": true
+   }
+  }
+ },
+ "negative_controls": {
+  "wrong_expectation_reported": true,
+  "detail": [
+   "final PAUSED_SAFE != expected COMPLETE"
+  ],
+  "wrong_gate_reported": true,
+  "gate_detail": [
+   "G09_TRIVALUED",
+   "G03_NO_PASS_ON_MISSING"
+  ]
+ },
+ "checks": {
+  "reference_matrix_clean": true,
+  "replay_no_model_calls_same_digests": true,
+  "gate_refusal_at_every_ladder_position": true,
+  "ladder_card_scope_and_crash_safety": true,
+  "ladder_gate_oracle_clean": true,
+  "live_gate_evaluation_clean": true,
+  "fixture_gate_evaluation_clean": true,
+  "fixture_gate_reads_not_measured": true,
+  "mutant_killed:M01_reissue_effect_on_resume@matrix": true,
+  "mutant_killed:M02_abort_after_commit@matrix": true,
+  "mutant_killed:M03_stop_foreign_lanes@matrix": true,
+  "mutant_killed:M04_authority_accepts_stale_epoch@matrix": true,
+  "mutant_killed:M05_rollback_on_corrupt_known_good@matrix": true,
+  "mutant_killed:M06_break_glass_never_expires@matrix": true,
+  "mutant_killed:M07_rollback_restores_legacy_hooks@matrix": true,
+  "mutant_killed:M08_resume_revoked_run@matrix": true,
+  "mutant_killed:M09_repeat_unknown_effect@matrix": true,
+  "mutant_killed:M10_double_transition_on_resume@matrix": true,
+  "mutant_killed:M11_replay_calls_model@matrix": true,
+  "mutant_killed:M12_ignore_lease_expiry@matrix": true,
+  "mutant_killed:M13_ignore_source_set_epoch_change@matrix": true,
+  "mutant_killed:M14_unkeyed_transition@matrix": true,
+  "mutant_killed:M15_drain_unknown_proceeds@matrix": true,
+  "mutant_killed:M16_pause_without_reason@matrix": true,
+  "mutant_killed:N01_ignore_ladder_authorisation@matrix-crash": true,
+  "mutant_killed:N03_barrier_accepts_candidate_schema@matrix-crash": true,
+  "mutant_killed:N04_host_ack_not_idempotent@matrix-crash": true,
+  "mutant_killed:N08_resume_recomputes_state@matrix-crash": true,
+  "mutant_killed:N11_receipt_regenerated_on_resume@matrix-crash": true,
+  "mutant_killed:N02_state_advances_before_receipt@ladder": true,
+  "mutant_killed:N06_state_file_written_at_any_state@ladder": true,
+  "mutant_killed:N11_receipt_regenerated_on_resume@ladder": true,
+  "mutant_killed:N05_gate_passes_with_missing_receipt@gates": true,
+  "mutant_killed:N09_not_measured_counts_as_pass@gates": true,
+  "mutant_killed:N10_gate_omits_missing_receipts@gates": true,
+  "delta_checklist_dict_shape_reads_pass": true,
+  "delta_checklist_list_shape_reads_pass": true,
+  "delta_checklist_malformed_shape_blocks_typed": true,
+  "mutant_killed:N12_delta_checklist_list_shape_dropped@delta_checklist_fixture": true,
+  "mutant_killed:N13_delta_checklist_mismatch_ignored@delta_checklist_fixture": true,
+  "derived_marker_clean_fixture_reads_pass": true,
+  "derived_marker_each_block_cause_is_typed_DERIVED_MARKER_VIOLATION": true,
+  "derived_marker_stale_fixture_blocks_typed": true,
+  "mutant_killed:N14_derived_marker_ignores_in_place_rewrite@derived_marker_fixture": true,
+  "mutant_killed:N15_derived_marker_stale_accepted@derived_marker_fixture": true,
+  "ladder_rollback_reversible_and_refusing": true,
+  "ladder_rollback_journal_oracle_clean": true,
+  "mutant_killed:N16_rollback_without_enable_flag@ladder_rollback": true,
+  "mutant_killed:N17_rollback_state_before_receipt@ladder_rollback": true,
+  "mutant_killed:N18_rollback_beyond_dark_launch@ladder_rollback": true,
+  "rollback_rehearsal_passes_on_a_real_transition": true,
+  "rollback_rehearsal_leaves_the_source_ladder_alone": true,
+  "rollback_rehearsal_at_the_baseline_is_not_measured": true,
+  "every_declared_mutation_has_a_harness": true,
+  "window_oracle_rules_load_bearing": true,
+  "gate_oracle_rules_load_bearing": true,
+  "negative_controls_go_red": true
+ },
+ "failed_checks": [],
+ "verdict": "PASS"
+}
+ROOT_SUITE_END transition-cutover: exit=0 seconds=2.127
+ROOT_SUITE_BEGIN transition-rebuild: python3 -B dev-tools/aup-transition/rebuild/rebuild.py --selftest
+selftest 35/35 PASS
+ROOT_SUITE_END transition-rebuild: exit=0 seconds=0.814
+ROOT_SUITE_BEGIN transition-data-gate: python3 -B dev-tools/aup-transition/data_gate/consume_data_gate.py --selftest
+  [ok] fixture all_green -> PASS (attestation)
+  [ok] fixture missing_plane -> BLOCK ['MISSING_PLANE', 'UNINDEXED_NOT_MEASURED']
+  [ok] fixture unknown_plane -> BLOCK ['PLANE_UNKNOWN', 'UNINDEXED_NOT_MEASURED']
+  [ok] fixture stale_source_set_epoch -> BLOCK ['STALE_SOURCE_SET_EPOCH']
+  [ok] fixture canary_on_hidden_mount -> BLOCK ['HIDDEN_MOUNT_OR_CACHE']
+  [ok] fixture data_pass_misread_as_approval -> BLOCK ['AUTHORITY_STATE_UNINITIALISED']
+  [ok] fixture authority_revoked -> BLOCK ['AUTHORITY_REVOKED']
+  [ok] fixture authority_expired_before_fence -> BLOCK ['AUTHORITY_EXPIRED']
+  [ok] fixture signer_is_issuer -> BLOCK ['AUTHORITY_SIGNER_IS_DATA_SIGNER']
+  [ok] fixture restore_not_measured -> BLOCK ['RESTORE_NOT_MEASURED']
+  [ok] fixture search_finds_but_store_lost_transition -> BLOCK ['PLANE_DISAGREEMENT']
+  [ok] fixture mapping_revision_behind -> BLOCK ['MAPPING_REVISION_BEHIND_RECORD']
+  [ok] fixture dossier_revision_unpinned -> BLOCK ['DOSSIER_REVISION_UNPINNED']
+  [ok] fixture today_shape -> BLOCK ['MAPPING_REVISION_BEHIND_RECORD', 'AUTHORITY_STATE_UNINITIALISED']
+  [ok] all_green mints a CutoverReadinessAttestation with exactly two refs (data + authority)
+  [ok] the attestation leaves the writer epoch unchanged
+  [ok] data verifier PASS + authority BLOCK -> BlockReceipt, never an attestation
+  [ok] mutant missing_plane_is_pass killed by 2 fixture(s) (missing_plane)
+  [ok] mutant unknown_is_pass killed by 2 fixture(s) (unknown_plane)
+  [ok] mutant ignore_stale_epoch killed by 1 fixture(s) (stale_source_set_epoch)
+  [ok] mutant ignore_hidden_mount killed by 1 fixture(s) (canary_on_hidden_mount)
+  [ok] mutant data_pass_is_permission killed by 4 fixture(s) (data_pass_misread_as_approval)
+  [ok] mutant ignore_revocation killed by 1 fixture(s) (authority_revoked)
+  [ok] mutant ignore_expiry killed by 1 fixture(s) (authority_expired_before_fence)
+  [ok] mutant allow_signer_is_issuer killed by 1 fixture(s) (signer_is_issuer)
+  [ok] mutant restore_not_measured_is_pass killed by 1 fixture(s) (restore_not_measured)
+  [ok] mutant ignore_plane_disagreement killed by 1 fixture(s) (search_finds_but_store_lost_transition)
+  [ok] mutant ignore_mapping_revision killed by 2 fixture(s) (mapping_revision_behind)
+  [ok] mutant single_ref_attestation killed by 1 fixture(s) (all_green)
+  [ok] mutant writer_epoch_touched killed by 1 fixture(s) (all_green)
+  [ok] mutant dossier_revision_unpinned_ok killed by 1 fixture(s) (dossier_revision_unpinned)
+  [ok] rule R1_outcome is uniquely necessary (data_pass_is_permission on data_pass_misread_as_approval)
+  [ok] rule R2_reason_codes is uniquely necessary (missing_plane_is_pass on missing_plane)
+  [ok] rule R3_not_measured is uniquely necessary (unknown_is_pass on today_shape)
+  [ok] rule R4_two_refs_on_pass is uniquely necessary (single_ref_attestation on all_green)
+  [ok] rule R5_writer_unchanged is uniquely necessary (writer_epoch_touched on all_green)
+  [ok] negative control: an inert mutant is killed by no fixture
+  [ok] determinism: two runs over the same evidence are byte-identical
+  [ok] the status-map revision changes the class rows and the tool measures the difference
+  [ok] `archived` is a row of its own and never totalises into `completed`
+  [ok] an unknown raw status is typed UNMAPPED, never defaulted into a class
+  [ok] with no status map the files plane answers UNKNOWN, never zero
+  [ok] contract resolved at /workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/data_gate/cutover-readiness-attestation.v1.json
+  [ok] both emitted documents carry every field the contract requires
+  [ok] the attestation carries exactly two refs, both complete per the contract
+selftest 45/45 PASS
+ROOT_SUITE_END transition-data-gate: exit=0 seconds=0.075
+ROOT_SUITE_BEGIN internal-versions: bash dev-tools/check-internal-versions.sh
+ok: internal dependency versions all 0.2.0; cycle back edge version-less
+ROOT_SUITE_END internal-versions: exit=0 seconds=0.052
+ROOT_SUITE_BEGIN workflow-triggers: bash dev-tools/check-workflow-triggers.sh
+workflow trigger contract holds for 4 workflow file(s)
+ROOT_SUITE_END workflow-triggers: exit=0 seconds=0.039
+ROOT_SUITE_BEGIN environment-declarations: python3 -B dev-tools/check-env-declared.py
+note unresolved read (not checked): crates/connectors/tests/skill_store_cutover.rs:37 env::var(k)
+31 key(s) read, 29 declared, 0 failure(s)
+ROOT_SUITE_END environment-declarations: exit=0 seconds=0.124
+ROOT_SUITE_BEGIN build-release-cli: cargo build --locked --offline --jobs 2 --release --package arcana-agent --bin arcana --target-dir target
+{"native_output": {"bytes": 16487128, "path": "target/release/arcana", "sha256": "2eae098c348f9d653f21883062026e21f2257ce6b40c4ef414b39dca7c134faa"}}
+ROOT_SUITE_END build-release-cli: exit=0 seconds=61.435
+ROOT_SUITE_BEGIN bats-all: bats --formatter tap dev-tools/tests
+1..88
+ok 1 harness exits 0 in replay mode (no live mesh)
+ok 2 emits a TAP version 13 header
+ok 3 emits a well-formed TAP plan line covering all rows
+ok 4 covers stages S0 through S5
+ok 5 records a tri-state SKIP row (SKIP != green)
+ok 6 the S1 deny stage asserts a Denied audit record naming the layer
+ok 7 the secret non-leak arm is present and green on an honest build
+ok 8 asserts the real audit log is untouched (isolation)
+ok 9 writes a JUnit XML file
+ok 10 the JUnit XML is well-formed and self-consistent
+ok 11 the JUnit failure count matches the TAP not-ok count
+ok 12 usage error with no arguments exits 2
+ok 13 free name on both crates.io and homebrew exits 0
+ok 14 a rate-limited or broken crates.io is never reported as free
+ok 15 an all-inconclusive run does not exit 0
+ok 16 a definite TAKEN outranks an unreachable sibling registry
+ok 17 the crates.io request carries a User-Agent
+ok 18 the fixture reproduces crates.io's measured User-Agent rule
+ok 19 name taken on crates.io exits 1 and reports TAKEN
+ok 20 checks multiple candidates in one invocation
+ok 21 green: every read declared, every declaration read
+ok 22 red: a new read through a const, undeclared — the case the graph verifier cannot see
+ok 23 red: a const name shared by two modules resolves per file, not to the first one found
+ok 24 red: a python dev-tool read, undeclared
+ok 25 red: a declared name nothing reads is stale
+ok 26 red: no .env.example at all
+ok 27 this repository: every env read is declared in .env.example
+ok 28 the workspace as committed passes
+ok 29 an internal version left behind by a release bump fails
+ok 30 bumping the workspace without bumping the internal deps fails
+ok 31 renaming the section does not turn the check into a silent pass
+ok 32 versioning the cycle back edge fails, however it is spelled
+ok 33 deleting the back edge fails rather than passing vacuously
+ok 34 the compliant fixture passes — the checker is not simply always red
+ok 35 R1: a branch filter on pull_request is refused, and named by line
+ok 36 R1: branches-ignore is the same defect written the other way round
+ok 37 R2: dropping the push filter is refused — R1 is not 'triggers are noise'
+ok 38 R2: a push filter that no longer covers main is refused
+ok 39 R3: a job narrowed to one event by equality is refused
+ok 40 R3: a negation widens rather than narrows, and stays allowed
+ok 41 a workflow whose triggers cannot be parsed fails rather than passes
+ok 42 a workflow with no on: block at all fails
+ok 43 this repository's own workflows comply
+ok 44 graph-admission is reachable from a pull request based on any branch
+ok 45 the anchor is the commit that bumped the package version
+ok 46 an unrelated [workspace.dependencies] edit does not reset the clock
+ok 47 REMOVING an internal crate does not reset the clock either
+ok 48 a version with regex metacharacters is matched literally
+ok 49 a version no commit ever set fails loudly rather than printing nothing
+ok 50 captures, validates, signs, and posts an exact governance witness
+ok 51 disables inherited xtrace before reading or expanding credentials
+ok 52 disables operator curl configuration before injecting authorization
+ok 53 refuses a caller-supplied future issuance time
+ok 54 refuses to sign when bounded governance reads exhaust the witness lifetime
+ok 55 refuses a hidden tag-ruleset bypass actor without posting
+ok 56 refuses an additional protected-environment reviewer without posting
+ok 57 refuses an environment whose administrators can bypass review
+ok 58 refuses an overflow deployment policy page
+ok 59 refuses an additional branch deployment policy
+ok 60 accepts an exact short-lived signed governance witness
+ok 61 rejects a witness whose manifest changed after signing
+ok 62 rejects an expired signed witness
+ok 63 rejects a signed witness containing a tag-ruleset bypass actor
+ok 64 rejects a correctly signed witness posted by the wrong account
+ok 65 rejects a signed witness for a different repository
+ok 66 rejects a signed witness containing an additional environment reviewer
+ok 67 rejects a witness after the pinned signing key retirement
+ok 68 does not fall back when the newest exact-type comment is invalid
+ok 69 accepts the newest valid comment without falling back to an older invalid one
+ok 70 macOS disable persists the override before unloading and proves endpoint absence
+ok 71 activation failure routes through the same terminal disable contract
+ok 72 Linux disable proves persistent unit state and endpoint absence
+ok 73 live attestation probe requires real seqpacket credentials and enforcing AppArmor
+ok 74 fd-handoff negative control expects the actual sender and wrong-label denial
+ok 75 probe reports ancillary security-label availability without substituting sampled identity
+ok 76 bounded sender timeout reaps a hanging helper
+ok 77 live containment probe uses a bounded nondelegated cgroup service
+ok 78 probe contains a causal process-group escape and cgroup teardown check
+ok 79 probe repeats and cleans only its uniquely named resources
+ok 80 macOS proof uses message-bound XPC audit-token code validation
+ok 81 macOS XPC controls include exact cdhash identity and zero-handler negatives
+ok 82 macOS entitlement control uses sandbox inheritance with paired positive controls
+ok 83 native PASS is emitted only after cleanup succeeds
+ok 84 release workflow carries no governance credential
+ok 85 preflight gates on machine-checkable facts with only the workflow token
+ok 86 the release path carries no human-signature requirement
+ok 87 release workflow grants only read access before the protected environment
+ok 88 release rechecks current main and dereferenced tag after attestations and before publication
+ROOT_SUITE_END bats-all: exit=0 seconds=13.012
+ROOT_SUITE_BEGIN build-debug-broker: cargo build --locked --offline --jobs 2 --package arcana-credential-broker --bin arcana-credential-broker --target-dir target
+{"native_output": {"bytes": 17758784, "path": "target/debug/arcana-credential-broker", "sha256": "bf4fd9bb27eeab992b56c18ace5486af63296aa9dc0b7d835dc89b6c0d0abdea"}}
+ROOT_SUITE_END build-debug-broker: exit=0 seconds=0.311
+ROOT_SUITE_BEGIN lifecycle-rehearsal: bash packaging/tests/lifecycle-rehearsal.sh
+broker-lifecycle: ok: staged generation one; credentialed execution remains disabled
+broker-lifecycle: ok: generation one binary and config are coherent
+broker-lifecycle: ok: credentialed execution DISABLED
+ROOT_SUITE_END lifecycle-rehearsal: exit=1 seconds=0.284
+ROOT_SUITE_BEGIN lifecycle-bash-syntax: bash -n packaging/broker-lifecycle.sh packaging/tests/lifecycle-rehearsal.sh
+ROOT_SUITE_END lifecycle-bash-syntax: exit=0 seconds=0.003
+{"command_exit_codes": {"bats-all": 0, "build-debug-broker": 0, "build-release-cli": 0, "environment-declarations": 0, "internal-versions": 0, "lifecycle-bash-syntax": 0, "lifecycle-rehearsal": 1, "source-input-contract-unittest": 0, "transition-cutover": 0, "transition-data-gate": 0, "transition-fault-drill": 0, "transition-rebuild": 0, "workflow-triggers": 0}, "exit_code": 1, "no_affirmative_admission": true}
+
+[stderr]
+test_builtin_open_mutation_invalidates_bare_and_captured_reader_aliases (test_source_input_contract.SourceInputContractTests.test_builtin_open_mutation_invalidates_bare_and_captured_reader_aliases) ... ok
+test_consumer_requires_literal_declared_read_and_refuses_dynamic_or_unbound_reads (test_source_input_contract.SourceInputContractTests.test_consumer_requires_literal_declared_read_and_refuses_dynamic_or_unbound_reads) ... ok
+test_control_target_is_resolved_from_cwd_for_script_unittest_and_pytest (test_source_input_contract.SourceInputContractTests.test_control_target_is_resolved_from_cwd_for_script_unittest_and_pytest) ... ok
+test_escaping_paths_shell_and_unrelated_unittest_module_refuse (test_source_input_contract.SourceInputContractTests.test_escaping_paths_shell_and_unrelated_unittest_module_refuse) ... ok
+test_executor_refuses_cwd_decoy_before_starting_process (test_source_input_contract.SourceInputContractTests.test_executor_refuses_cwd_decoy_before_starting_process) ... ok
+test_executor_uses_pinned_interpreter_sanitized_environment_and_exact_oracle (test_source_input_contract.SourceInputContractTests.test_executor_uses_pinned_interpreter_sanitized_environment_and_exact_oracle) ... ok
+test_explicit_positive_and_negative_controls_bind_every_file_and_runtime_field (test_source_input_contract.SourceInputContractTests.test_explicit_positive_and_negative_controls_bind_every_file_and_runtime_field) ... ok
+test_fi10_candidate_is_retained_but_not_promoted_without_byte_pins (test_source_input_contract.SourceInputContractTests.test_fi10_candidate_is_retained_but_not_promoted_without_byte_pins) ... ok
+test_file_io_methods_require_a_compatible_path_object_receiver (test_source_input_contract.SourceInputContractTests.test_file_io_methods_require_a_compatible_path_object_receiver) ... ok
+test_graph_binds_only_paths_named_in_the_explicit_manifest (test_source_input_contract.SourceInputContractTests.test_graph_binds_only_paths_named_in_the_explicit_manifest) ... ok
+test_imported_and_assigned_open_aliases_cannot_hide_an_extra_literal_read (test_source_input_contract.SourceInputContractTests.test_imported_and_assigned_open_aliases_cannot_hide_an_extra_literal_read) ... ok
+test_manifest_matches_the_committed_source_input_schema (test_source_input_contract.SourceInputContractTests.test_manifest_matches_the_committed_source_input_schema) ... ok
+test_missing_input_consumer_control_or_nonregular_file_fails_closed (test_source_input_contract.SourceInputContractTests.test_missing_input_consumer_control_or_nonregular_file_fails_closed) ... ok
+test_native_matrix_selects_literal_source_input_reader_and_source (test_source_input_contract.SourceInputContractTests.test_native_matrix_selects_literal_source_input_reader_and_source) ... ok
+test_open_apis_count_only_provable_read_modes_and_os_flags (test_source_input_contract.SourceInputContractTests.test_open_apis_count_only_provable_read_modes_and_os_flags) ... ok
+test_pathlib_alias_import_remains_a_supported_literal_constructor (test_source_input_contract.SourceInputContractTests.test_pathlib_alias_import_remains_a_supported_literal_constructor) ... ok
+test_pathlib_constructor_requires_unambiguous_direct_pathlib_import (test_source_input_contract.SourceInputContractTests.test_pathlib_constructor_requires_unambiguous_direct_pathlib_import) ... ok
+test_reader_and_module_bindings_in_loop_with_and_exception_targets_are_unresolved (test_source_input_contract.SourceInputContractTests.test_reader_and_module_bindings_in_loop_with_and_exception_targets_are_unresolved) ... ok
+test_reader_and_module_names_shadowed_by_function_or_lambda_parameters_are_unresolved (test_source_input_contract.SourceInputContractTests.test_reader_and_module_names_shadowed_by_function_or_lambda_parameters_are_unresolved) ... ok
+test_real_consumer_positive_and_missing_input_negative_keep_unbound_entity_not_measured (test_source_input_contract.SourceInputContractTests.test_real_consumer_positive_and_missing_input_negative_keep_unbound_entity_not_measured) ... ok
+test_real_imported_module_open_forms_remain_bound (test_source_input_contract.SourceInputContractTests.test_real_imported_module_open_forms_remain_bound) ... ok
+test_reassigned_imported_module_names_and_aliases_are_unresolved (test_source_input_contract.SourceInputContractTests.test_reassigned_imported_module_names_and_aliases_are_unresolved) ... ok
+test_rebound_or_shadowed_file_anchor_cannot_attribute_pinned_paths (test_source_input_contract.SourceInputContractTests.test_rebound_or_shadowed_file_anchor_cannot_attribute_pinned_paths) ... ok
+test_redefinitions_deletions_and_open_member_mutations_fail_closed (test_source_input_contract.SourceInputContractTests.test_redefinitions_deletions_and_open_member_mutations_fail_closed) ... ok
+test_source_input_verifier_enabled_fault_and_disabled_control (test_source_input_contract.SourceInputContractTests.test_source_input_verifier_enabled_fault_and_disabled_control) ... ok
+test_unknown_fields_duplicate_members_and_partial_controls_refuse (test_source_input_contract.SourceInputContractTests.test_unknown_fields_duplicate_members_and_partial_controls_refuse) ... ok
+test_unmutated_builtin_open_and_imported_builtin_open_remain_bound (test_source_input_contract.SourceInputContractTests.test_unmutated_builtin_open_and_imported_builtin_open_remain_bound) ... ok
+test_unsafe_loop_and_context_bindings_propagate_through_prior_aliases (test_source_input_contract.SourceInputContractTests.test_unsafe_loop_and_context_bindings_propagate_through_prior_aliases) ... ok
+test_untouched_file_anchor_remains_a_supported_literal_path (test_source_input_contract.SourceInputContractTests.test_untouched_file_anchor_remains_a_supported_literal_path) ... ok
+test_wrong_source_consumer_and_control_pins_refuse (test_source_input_contract.SourceInputContractTests.test_wrong_source_consumer_and_control_pins_refuse) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 1.270s
+
+OK
+warning: unused workspace dependency `arcana-credential-broker`
+  --> Cargo.toml:34:1
+   |
+34 | arcana-credential-broker = { path = "crates/credential-broker", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `arcana-credential-broker`
+warning: unused workspace dependency `arcana-supervisor`
+  --> Cargo.toml:38:1
+   |
+38 | arcana-supervisor = { path = "crates/supervisor", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `arcana-supervisor`
+warning: workspace (manifest) generated 2 warnings
+   Compiling arcana-agent v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli)
+    Finished `release` profile [optimized] target(s) in 1m 01s
+warning: unused workspace dependency `arcana-credential-broker`
+  --> Cargo.toml:34:1
+   |
+34 | arcana-credential-broker = { path = "crates/credential-broker", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `arcana-credential-broker`
+warning: unused workspace dependency `arcana-supervisor`
+  --> Cargo.toml:38:1
+   |
+38 | arcana-supervisor = { path = "crates/supervisor", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `arcana-supervisor`
+warning: workspace (manifest) generated 2 warnings
+    Finished `dev` profile [unoptimized] target(s) in 0.26s
+credential-broker: refusing to serve: invalid arguments: bind IPC socket: Operation not permitted (os error 1)
+broker-lifecycle: FAIL: rehearsal broker exited during activation
+broker-lifecycle: FAIL: activation failed verification; terminal state is disabled

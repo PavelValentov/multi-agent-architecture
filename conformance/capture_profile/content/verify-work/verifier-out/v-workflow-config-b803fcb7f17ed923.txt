@@ -1,0 +1,19 @@
+{
+ "config_schema_verdict": "not_measured",
+ "detail": "workflow shell caller closure not measured: job changelog step 1: command/process substitution closure is unresolved; job lint-test step 9: line 1: wrapper execution scope/options unresolved; job lint-test step 9: line 2: wrapper execution scope/options unresolved; job lint-test step 9: line 3: missing literal helper dev-tools/tests; job network-exposure-lint: reusable/opaque shell context; job platform-isolation step 5: line 1: unsupported loader/interpreter options; job platform-native-negative-controls step 2: command/process substitution closure is unresolved; job release-pending step 1: command/process substitution closure is unresolved; job security-audit: reusable/opaque shell context; 9 workflow shell-caller uncertainty item(s) remain separate from YAML schema validation and are retained in graph closure evidence",
+ "shell_closure": {
+  "verdict": "not_measured",
+  "unknown": [
+   "job changelog step 1: command/process substitution closure is unresolved",
+   "job lint-test step 9: line 1: wrapper execution scope/options unresolved",
+   "job lint-test step 9: line 2: wrapper execution scope/options unresolved",
+   "job lint-test step 9: line 3: missing literal helper dev-tools/tests",
+   "job network-exposure-lint: reusable/opaque shell context",
+   "job platform-isolation step 5: line 1: unsupported loader/interpreter options",
+   "job platform-native-negative-controls step 2: command/process substitution closure is unresolved",
+   "job release-pending step 1: command/process substitution closure is unresolved",
+   "job security-audit: reusable/opaque shell context"
+  ],
+  "disposition": "retained separately; no shell execution or closure claim"
+ }
+}

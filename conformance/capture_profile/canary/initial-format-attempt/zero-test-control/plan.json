@@ -1,0 +1,3899 @@
+{
+  "schema": "CanaryPlan/v2",
+  "id": "capture-audit-routing-zero-test-control",
+  "owner": "multi-agent-architecture fixture observation",
+  "environment": "isolated-local-native-fixture",
+  "read_only": false,
+  "producer_repository": "/workspace/scratch/2aaba4fd9922/arcana-agent-system",
+  "subject": {
+    "schema": "GitCanarySubject/v1",
+    "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+    "evidence": {
+      "path": "source.json",
+      "sha256": "93c9f6c6662b57279950e68185dcfa2efb66c0708196039e4dce636a06dbee1c",
+      "source_field": "commit"
+    }
+  },
+  "probes": [
+    {
+      "id": "capture-audit-zero-test-control",
+      "kind": "process",
+      "argv": [
+        "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/a7e424a735e642c9/out/arcana_cli-a7e424a735e642c9",
+        "--exact",
+        "work_item::capture::audit_tests::selected_capture_is_independent_of_global_log_and_legacy_routing__absent_control",
+        "--nocapture",
+        "--test-threads=1"
+      ],
+      "cwd": ".",
+      "env_keys": [
+        "PATH",
+        "TMPDIR"
+      ],
+      "timeout_seconds": 60,
+      "capture_limit_bytes": 1048576,
+      "expect": {
+        "exit_codes": [
+          0
+        ],
+        "stdout_contains": [
+          "running 1 test",
+          "test result: ok. 1 passed; 0 failed; 0 ignored;",
+          "\"case\":\"cold-shared-canary-and-legacy-routing\"",
+          "\"cold_global_offset\":null",
+          "\"cold_selected_offset\":0",
+          "\"cold_selected_unbounded\":false",
+          "\"global_canary_unchanged_by_selected_run\":true",
+          "\"legacy_shared_log_grew\":true",
+          "\"captures_unchanged_after_global_append_and_removal\":true",
+          "\"protected_after_sha256\":\"dc1696174fd59d6f727b1edf046382da3d214f3456bd2fa6bbd55eca54274c4f\"",
+          "\"task_acceptance\":\"not_assessed\""
+        ],
+        "stderr_contains": []
+      },
+      "executable_sha256": "776407e241385ed7dd609f078ffce1b11d4b194df20114e201db08207299ce32",
+      "execution_files": [
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.cargo/audit.toml",
+          "sha256": "a515e2371a8af2edb3d64c8bf1aebfadc940bc651168a6d8d1e5ebec4ea157f2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.env.example",
+          "sha256": "4c638a76741ffaeeba8a50ba024fa249b72eb105afdc6b3d7e8dd3f79d9115ce",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/CODEOWNERS",
+          "sha256": "a3ce40b16e3ffb80e8e2f62f269ea5ab36e9f7a31f44d8984622ba939e90fcf8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/dependabot.yml",
+          "sha256": "0c29646329cba506b7fd4809396b0d04da11c7285ba4c2b589d5f0d320ec3983",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/BUNDLE.json",
+          "sha256": "69f358a70f0c9b408076109f45f0844add39b76b992376a2ad032aa6d241036c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/BUNDLE.json.sig",
+          "sha256": "e693a97df785eff573840a250ab02c30da4db8535aec67748b39a04ee3f06f11",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/SIGNING-KEY.pub",
+          "sha256": "c288311cfcb97939fd4af0b075f2cc239632862a20f08a2cfeb8f0644a770f8c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/contracts/graph-verified-change/admission-gate.v1.json",
+          "sha256": "83cb38cc60bc280fd3cf7f36d884acffab3952354eb054ea0a1b63bb25d071d8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/contracts/graph-verified-change/bundle-signing-key.pub",
+          "sha256": "c288311cfcb97939fd4af0b075f2cc239632862a20f08a2cfeb8f0644a770f8c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/contracts/graph-verified-change/change-admission-receipt.v1.json",
+          "sha256": "37d26b1581899d17f9cbcdc792cc8f37f5d2beafe6ffadaabacfbbc0f3b5c734",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/contracts/graph-verified-change/relationship-graph.v1.json",
+          "sha256": "69a28a2311d645e6c4d3815dc28df1cd80c86032d3a5364ce09bd91237379fb4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/contracts/graph-verified-change/source-input-contract.v1.json",
+          "sha256": "584da9ecefa596c141a92934aba6173160820992c349dd4b16999404b0d0b067",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/contracts/graph-verified-change/stage-evidence.v1.json",
+          "sha256": "339dcff4cd1e1915b9712387658f5ba9bee1667240f3f1d593423cd97d33d65e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/contracts/graph-verified-change/verifier-matrix.v1.json",
+          "sha256": "fe71fdf795fe2c88556e53fa446e8a67696461b9fbed33297badbaff8cede274",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/contracts/readiness-receipt-v1.schema.json",
+          "sha256": "9726c7cfbff3b3ae732eba91154409014f369c89c65315400d923ef5a2cac158",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/governance/decisions/DEC-AUP-0167.md",
+          "sha256": "2a901098cf76366eae4159f7c254830ec10619be79205bb283fc6568b50355e6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/ci/stage_userpath.py",
+          "sha256": "e3a14d1dee8fe1719889b3896f4f4e298799df501250bb05d08d366d466da63a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/admit_change.py",
+          "sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/build_graph.py",
+          "sha256": "684b6538e6ae240c1d404d9c784a797e7b92c0381bd6a46fd41eee189f14f452",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/canary_evidence.py",
+          "sha256": "3d0bc25118bab348846e4c067d4570535996a95df2479af715e6d1df2b689cea",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/ci_gate.py",
+          "sha256": "d3cdb59dc71bc8e56fb58a7035a0520e62547d23609c5e75f3bff6a4dcec35a0",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/ci_selection.py",
+          "sha256": "37f03532c7515548b5d9a23b8dab0b538788439a5b7ab72ddb96d2a03e5ef18f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/contract_diff.py",
+          "sha256": "75be4d506ae76f22432541c29dbc5155f654d0d2ad33267330e02644118c7875",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/fixture_contracts.py",
+          "sha256": "d0dc7ce4a2c43bc101ed2d369ec522c145d48fe8a696667dcd14c0e19d71951e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/full_suite_ci.py",
+          "sha256": "170332cff90f341fa6d381ecad3e216e29072883c1c902144bfde1988551c637",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/impact.py",
+          "sha256": "13c2f047ab6a7fcd33b7754a04bd38459f328d978f2e3f80365e66ec924dbede",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/impact_pair.py",
+          "sha256": "163979afb4493b7e6e747d7594f212439050ef347a2749514b4c43a0b60ebc7f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+          "sha256": "3e4c786d14a4519bbce01d963e45581ce19eda48fb810655be56b6b196e9e083",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+          "sha256": "8bba8db622af8abc9d06c15722153bb62a1fbea03dc117313c49640745ddc917",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/metadata_contract_proof.py",
+          "sha256": "6d1592d8fd28a4c7f5f8db25b308ce56126f88aaf0c7624fe2b670d4aa8f34bb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/native_projection.py",
+          "sha256": "b76326d47bf082f43818e9bf29881e0a13b50f7c2796afc53d40bb0a6f06e137",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/nest_bootstrap.py",
+          "sha256": "93f21237bb4400bf5286452b7957093df0fcebe943eb65c0d4097595797d5f1e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/nest_fixture_scope.py",
+          "sha256": "f63a2f8b74279de0b5c70d4bd10ee07480ecead99fcf45e60ed8f1490a647a34",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/origin_association.py",
+          "sha256": "78ea54f5ab290f09620b06411dea66e27652036312bea199c18215fc4b5f97d6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/process_observation.py",
+          "sha256": "2027f3ef66425a68e54d81d1cdc5d075457205ee94f934b822b8c12a0934422b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/python_contracts.py",
+          "sha256": "242b914917749f2df845dcab8ad665c7010bb16a862d77252261d7e4758fa47c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/python_search_path.py",
+          "sha256": "86b402a52fe622bf254474599c006dbc161448fe68d81b6fbd6b23c4798e114c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/readiness_check.py",
+          "sha256": "bcc2b9c986588c689a9ef015e04dcaf2e69971cf64c69e761138de70c19258a7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/schema_check.py",
+          "sha256": "15bbe0b92c881a7c4bb62ccab533adcbed663dd6333416d5de889ac61f23472c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/selected_dependency.py",
+          "sha256": "8043718706bea7ada4bf4b1e364dd9b51166effdadd62b975072cb06fde6d033",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/selected_dependency_fitness.py",
+          "sha256": "0de833030ae29db2246e2d49f92e4c5338a3f25e13a2ee96b21559f9280d93bc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/selected_dependency_replay.py",
+          "sha256": "8e24dfe5b193c2434cad44934bf79917a40d28a7bd201a5be52530dccc549b01",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/selected_dependency_runner.py",
+          "sha256": "e32e84a8eb3f478ae98bbd5848231994e066ac2cacba0e30ca427ea0477cba56",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/shell_source.py",
+          "sha256": "acc86acd43ee67811c0a562159e073adb5d6a37e50279988e0005845f2da2cf9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/shell_workflow.py",
+          "sha256": "2758dbafb35c37bf34d39f7d207a0806bc53ade092c9da30054dfa056d4afc11",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/source_input_contract.py",
+          "sha256": "3e0a8e9105e7b548903d005c2353ec70311aa388676480352df0332cc3f4e94a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/sshsig.py",
+          "sha256": "c599bd4a27a19aa975cef8a208e5f629ba9f8bfee61e4c13168322ca02ef59ff",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/test_source_input_contract.py",
+          "sha256": "0375aa691ac716011363a7c25ed470f5eacc5723cb144e1f98886ef4f3166d04",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/verify.py",
+          "sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/workflow_config.py",
+          "sha256": "bef3f824ab4a1b675ae30879de65bd0dd3cf5697c924af446caddd7a2ce73eeb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/sec0030-governance-witness.pub",
+          "sha256": "f19d278b64b41585ba6a0eb1b786de9deb8aec096aa2b0609c0a31226dc1dc79",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/workflows/ci.yml",
+          "sha256": "bf7c689a398b73f5c1b9fb5e0452d29b68c7b520f6e2e9c8fb436a72b457033a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/workflows/graph-admission-call.yml",
+          "sha256": "6735cdc10fa4035a9e4fe4e6cf2b9c1370555d1002fdc578b3beda878530ea7f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/workflows/graph-admission.yml",
+          "sha256": "609addba4876fc0ac6aa2c5b25a948eb4f171f730f4a582c860411a688954123",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/workflows/release.yml",
+          "sha256": "af851355b443d784e0c59c6ffaff0e2d5c1f20fede942d68156b0aee01b2f5e3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.gitignore",
+          "sha256": "cf65bce025e9a9efed0a620e18599b9d889f03e7aa256ab17ee8876a87744673",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/AGENTS.md",
+          "sha256": "5b48836da8aabcd2910c189a743ede3a4c7f1738464d3a7e91daa9c343484aab",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/CHANGELOG.md",
+          "sha256": "11ea1c00a4a43115fddf887c9bdc9484d5c329900cf8e1e39bd7261d7a1b12b7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/Cargo.lock",
+          "sha256": "71701b3f419924ea1372f107109f1ba7692942fcb09496c2509e613a5aecbffe",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/Cargo.toml",
+          "sha256": "dc0f2a2f03426a0e7fc8ba7d9bcafb43efcb248a4f921e52105e5450fc25db9f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/LICENSE-APACHE",
+          "sha256": "269913f36ee0aad0c3563c32c55847c0f43da7fe4d412f754df253ca22293f75",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/LICENSE-MIT",
+          "sha256": "9f2b00f6de7819867bdc33db00dbe2cbc70f7cbe9563732b2ba5b79f2ddb587b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/README.md",
+          "sha256": "8d39c12dc721554387accd6f038a3086009768048f632979fc910ff4af7626ca",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/SECURITY.md",
+          "sha256": "dc5a2de9a9de843cdc97f53ce0c58425ac85a70ee32f93f3c94f4ee848a9965e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/accepted-risk.yml",
+          "sha256": "2fa470f3e9203d9620ebf86c35ad2c72a5eddd46ae42337d00ae8a9927b07ec6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/auth.dependencies.yaml",
+          "sha256": "feb4724f05fbb426157d7d826b90a6bd5dc26bbf68572384820333dd39b53958",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/Cargo.toml",
+          "sha256": "4e4ed05a2d1a528451aa45b08d66da052db9e43421770b1bd2222690bc0881d7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/build.rs",
+          "sha256": "d55f7d48efc1f6a0833cb9da95e19d3d32840b767daee1dec39fbc74541b4e06",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/bootstrap.rs",
+          "sha256": "5cf1f32946b89a38639cb54147a1dae137180e9933b3d987e9c60c37ccfb8f01",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/cli.rs",
+          "sha256": "93a6ceb634e1cdf30abefe33a9e9c4f40c55559a308ba2ddfff8825cbc1197fd",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/demo.rs",
+          "sha256": "be422a08a4049458a7f7f381b9a23570db81d39b8cbc4652b5d35e988fd1e54e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/effect.rs",
+          "sha256": "544aa237cd1a4708a3440abdbdc596d3360b9b2f0b40086780650dd1df01e2d8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/ground_truth.rs",
+          "sha256": "2cc8da716e8fa84d1713a9666106e13f270b579b10e5ed71273070f9ab3b1dbe",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/http_error.rs",
+          "sha256": "826b6cd42274108cae02b531bc8d2bd9d2546582503de2d2cf686023535b4a28",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/interrupt.rs",
+          "sha256": "cd4575ab0fc27ac5ef3835a2f86c4cd6e59dca87a1b78e92ad70e9a06bbc2c62",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/kb_read.rs",
+          "sha256": "dea8a52648d4a55b90e14d3c2ebbab75e4ecc0bbd177ba0ef1bb1c0af6c107d8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/learning_trace.rs",
+          "sha256": "c7bba6cb2c2fe22a7c5e8e62ad3cbf3aa626f5535e1b41ee9893d28b742b4132",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/lib.rs",
+          "sha256": "aed9dbb1ea1feec8d70393afdd574816f72495fb577bbca51735ece921f1dc9d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/login.rs",
+          "sha256": "f36891925612124cd4a6213bad35322738cefca3ccc21060dc80c89b3a59e95a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/main.rs",
+          "sha256": "b472bdd0d52dae1d4e16455e30af22ba49de55837eaf0ce7adb759c01ff4d4bf",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/models.rs",
+          "sha256": "f43e92ec27e1386eb79ad138e553f5bba61ff0927ef9b7cff5b30c88b1b42515",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/out.rs",
+          "sha256": "b3184b31aaec1f43ef7fe9547e9dc71afbc3c7f51c9b4d4821a09860d6223d7a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/permission_prompt.rs",
+          "sha256": "5bbfaf8a7c356280310e9da26b09f7f51f992c6bddb82622a8d40429c31f1edf",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/receipt.rs",
+          "sha256": "f997d442fb89397809daa8030a28ad2b123bebd8331fb91b33b4cb491e27bee9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/repl.rs",
+          "sha256": "b626a88d6386c2e42b0b3192d938b3894fe637ea8ff922aab73e282f2dd26489",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/run.rs",
+          "sha256": "7e2f1a47bdab039c260160c32494244dcb94477c0ddee85dfdb579287ae5fa8e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/status.rs",
+          "sha256": "e394e5a00b7771ed4fe96d91b1e92c13f7e943aaf487741f08c6ac5211608def",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/status_watch.rs",
+          "sha256": "0911bed790f2a8789a0e78b527486d5710defcd76e724ff3e8d16c3cd1f62fe5",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/usage.rs",
+          "sha256": "0500bffaa2d961acef26324a17150cfa7b1ebf20b49b699f4b6b2baef30a66a9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/work_item.rs",
+          "sha256": "780b10567b27ec258c27ed209190186694fdeb91f1ebbb4f7b2ce6f7d4387658",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/work_item/capture.rs",
+          "sha256": "4b8125d56057fa346482207b930da58b02f7f8d497c62bb87e5dde4a974fcfd4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/work_item/capture_audit_regression.rs",
+          "sha256": "12e6743b28c74e5af0ab237634f30de07388ef7a350b14a5491a0ace96fffb67",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/work_item/capture_integration_tests.rs",
+          "sha256": "3acf515b87e971b8df8a4d45ec11e20d92ca289b73100468e40d3301e20fb238",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/work_item/tests/capture_audit_tests.rs",
+          "sha256": "447ef802bc2bbf33260dde36c023a39dd737b6c4fa2dbc9e96096c76cdb00f8c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/workspace.rs",
+          "sha256": "d1154c98cfe6c4f7b480d9226143f3803275553ae0a2a9a364358f24d2aef994",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/credential_file_smoke.rs",
+          "sha256": "e5a5d06bf923f664c6b08e0956a3e42dc5d691fb37451f7f4cd6bc74742a8185",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/demo_smoke.rs",
+          "sha256": "47d743f671f849d02d17fb1db3518c71fcfca0b2913bb08c965df93269bfe97f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/docs_truth.rs",
+          "sha256": "3b26341151a07cbe32d74f54f4997499c5781eea4f2c957d25fcdc507a374296",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/first_dispatch_measurement_smoke.rs",
+          "sha256": "e8be047401faabf78edc56477a33fa3589b13fe014c235f18e3eee241a633dbb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/connectors-catalog.json",
+          "sha256": "935c7766db24b7316cab5101df1bf3c2e40b5b6aee256d033f0f14c1542dfaf0",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/docs-truth/pr-214-page.md",
+          "sha256": "7135c9c94421ef2f20bc26d49c3bb36cac3411c1046c9a4782403c641d24f20f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/printed-output/a2-292-run1-output.md",
+          "sha256": "c5da3b70d8f4f3fdae570de800f68917bf5f5dbe03dc854ec758d2357e55bdd2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/printed-output/pr222-refusal-details-fixed.md",
+          "sha256": "7d331e2232430773faacff84176fcd04030da8ac9fea2fef12d64de3a7c9e4e9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/printed-output/pr222-refusal-details.md",
+          "sha256": "2da61d0ab95236e89e6059609b6970400c5ddef3580b8cb7bed090affc8e70b7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/prose-claims/pr222-page-install-fixed.md",
+          "sha256": "ecbd4ebd5eb6720b641d284d737405c5e1807d03cd294ae157738e9e66692a23",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/prose-claims/pr222-page.md",
+          "sha256": "8e2a27d7444ea5b1cc6b8f097a99d6cbf8baa2b11f47445b2f4fc8f52d43ae0a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/prose-claims/run3-page-corrected.md",
+          "sha256": "fdea4d26944570c5b28fc9c3ef005935887c7564619941fff34f22464212c2c9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/fixtures/prose-claims/run3-page.md",
+          "sha256": "379c77a9aa3a1f2af4285375492e42e4e750cce9ed5cbf4adea37c418f98588c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/kb_read_smoke.rs",
+          "sha256": "475875d5649c364a20025aff4823cf58634e55bce3123b267e21b3564666c5af",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/login_smoke.rs",
+          "sha256": "619b5f93cefec78b8cf755271bf74518533ccb07e9f67ac1656b8b99075fc320",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/mc_ping_smoke.rs",
+          "sha256": "c38435b144004b5f150e5a9362f6393fcc744cd89f60f620b641e34bd8504042",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/model_choice.rs",
+          "sha256": "c4d3e0024ad647d518cf23911ce54e58f87ca25d1addbe8366a37386b02a85ba",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/model_choice_dispatch.rs",
+          "sha256": "dbea15c7e31b95fe3f64741e78dd6b8c9f4559152d773974a553441f7bcb6a89",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/models_smoke.rs",
+          "sha256": "b3f7e5be4f40e6d00e14dcd9227de8e771a68ef00e908de5cfbe227a5c8c1699",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/permission_prompt_smoke.rs",
+          "sha256": "20bb81f942286549e7e657b8810ba697d6fb58822acae154af2d13bed6811b32",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/printed_output.rs",
+          "sha256": "7d50662e1db95f52de9c339e2a5b030ec1ea1209ba427ca57acba43f0849d07e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/prose_claims.rs",
+          "sha256": "9b494831569470e73be86cfb5016b423935db422952b53dbede4d5f1dc945848",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/read_only_output.rs",
+          "sha256": "d649bb303f61821a522ae6e1918b451abf54d5f240dd9e7e9eac7c3fff5be0a3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/repl_smoke.rs",
+          "sha256": "43f90329f02b1de48665d0c3f2332933e42d5e573e3343b50c0f2ad963e39f68",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_boundary_relative_path_recovery.rs",
+          "sha256": "06c665e2e1b729bc4ec16a02b4449f324b505199ea1205638e0ff9ead907736c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_context_budget.rs",
+          "sha256": "458f9f239d012835fa5c9b13d4c33b5a884993e866f8435086176ed016cd7185",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_contract_allowlist.rs",
+          "sha256": "8036e64ae4482dcdd8f0a4504bcc9461f012125b3282e92ead8988e058e64a13",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_destructive_floor_prompt.rs",
+          "sha256": "1ef6e795e207e0ac90c3ff35a3c2c7ca7d1bacd146919fea2babd09da50e3220",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_effect.rs",
+          "sha256": "a121bcf0a95518deef3dcf38f3b1acdcbb6fc7c938c004e3a573b7156bdae48f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_envelope_premise.rs",
+          "sha256": "444f729b908ca227bd59c1d0868832996766c6e71021ed4dc0ef9978ce94e7a5",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_smoke.rs",
+          "sha256": "a2923d4a96e405d08ee0295371dcba807b596d996d364960464f0dd53e1e7973",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_tool_execution.rs",
+          "sha256": "a3e52214079b69ccea4da9eb47bd83895e3488cf6bf49d276fe2ee60bfe0c621",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_tool_result_budget.rs",
+          "sha256": "11e057ebb5fae4a7bf7482b76597d11428abab5c17b931b12b77c76dc44d5de3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_work_item.rs",
+          "sha256": "1d7e4c4ca46869c3c2ddae903ff2ad7550b0ef8a056eb14024aed12daf13b00e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_work_item_authority.rs",
+          "sha256": "f79d590b26bc49f4f6b2279e7f4a77a2ce51f2a438beaecb184aefca519d1157",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/run_work_item_readiness.rs",
+          "sha256": "11c9b27a5a19527bf97ec76d7d119987ee43b6410852af9b39e64e750d608f54",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/sigint_prompt_smoke.rs",
+          "sha256": "02ad2cba6f3bed00b65c36c5e3e5e1fbe5a0d87ab962bc3ee886f5fffbda5361",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/sigint_real_signal.rs",
+          "sha256": "56fc331dc4573939cd1f137d30a33eff30f6179fc666b4c7e1a1e64eb2d7bfdc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/status_smoke.rs",
+          "sha256": "801f69b862589820ae7d4a5fe75b9e047c7bc8fe59ce95cda286cb6751b5f858",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/status_watch_smoke.rs",
+          "sha256": "5b7a41a5de38e422389f3dc67905715f6a08e34397ed83f9006b95ff91c9c024",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/usage_smoke.rs",
+          "sha256": "a3095085a5258e5ed64c19e49c92e72753f097528f5d504913e9dccd6043f84f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/version.rs",
+          "sha256": "6b83d54170a5dc3aa595078d271e7ad15b2f7fdf830418251101e16f73bec08d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/tests/whoami_smoke.rs",
+          "sha256": "3750f2324a67ab35e59650bb050c53c88c2bdc43f4b09121016a0fbfd3a0fe37",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/Cargo.toml",
+          "sha256": "df8e05a959aff70068f320e5e3fa9942ebddca57e36f0a1197b1c7fa3184f9cc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/auth_arcana.rs",
+          "sha256": "9538dba7e5d64ef2bb02399d4b3827db92c217be87b1db6a2d5826f4b12fa7b8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/contract_source.rs",
+          "sha256": "0dc6cc4e2f71ee21fca11eb604a70b2a889301050a327daf12d12d5409ba13dd",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/coworker.rs",
+          "sha256": "a68583fcb7fcbbb9278a890454cdfa340d383c6d40bf0022ba91095654064428",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/credential_file.rs",
+          "sha256": "c350905f124eb0d694cda106441c4a85c1dd84ac3baf4da08686b05da8e578e8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/lib.rs",
+          "sha256": "c643b5072520027a5fe7ef135c956fbcb1f0b36765beb92ef4ecca4a39a95e54",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/model_connector.rs",
+          "sha256": "9fed4072799afc06d5102d5f828a67d366fffeada754efd46f96bb4208959b97",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/muneral.rs",
+          "sha256": "af9902e7cc9e796269dcdbb49bccb447322fbdf62cec9e08a98f3285790fc7f6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/ops_bot.rs",
+          "sha256": "0c2e2d27a18602704f5872f707e379664bd98afd57f762c1087c9ad2082bad0c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/src/scrutator.rs",
+          "sha256": "9b7e1373a9c2b4a33053814be74cf3710ab43fbd31d83880f12bcb549906495e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/auth_arcana_client_credentials.rs",
+          "sha256": "670e3b7a160bfebd1c2c6468701f3fa7531a2b7b7ae3c961764d7777e57256f5",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/contract_source_contract.rs",
+          "sha256": "2c2d8aeb819b74539beb76f35ca866973e53b1f5828a6a69e1c8b5ec9b2bbb2c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/coworker_subprocess.rs",
+          "sha256": "19944fe59e9226be30c36324c1a0aa27f3a815f84e864ba19dd81a039f1278d6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/credential_file.rs",
+          "sha256": "2daf0c44a66e719cc33478351179cf423ddd423bd5bc0cbde04732d1bdbefe76",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/fetch_contract.rs",
+          "sha256": "7ca41a504b3141c10e6270c721421eff099e31c2be1a9f415f58d62330a2b4ed",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/fetch_parent_range.rs",
+          "sha256": "87ff1b1cdd03bed7ddac10be86aae06cf48ef291ea6cbc9ce6d7b465c5e5a4e3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/idempotent_turn_retry.rs",
+          "sha256": "5601f4460fc5d7ceff28357821196031e194630577b2dcf9f06d5700a0bd9862",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/live_scrutator.rs",
+          "sha256": "93ff9849e1aa0a7b35a3b7469a86b2c193173d2d21437bbd1ebe576c63c85fd3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/model_connector_contract.rs",
+          "sha256": "35d1640c7f8411c85a0115ead9d8bfa4c52d17423ea7e5535fcd167ca847be75",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/model_connector_error_body_excerpt.rs",
+          "sha256": "6143cd841e6dc9fb3ff54d5074f9c842584de45ff180b08e05dd58ca5408b3ee",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/model_connector_error_reporting.rs",
+          "sha256": "6e88186ef126ccf7d240ca64cffb1cbf1c40e2c0b29f6b1947c6f4537560d977",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/muneral_contract.rs",
+          "sha256": "ececec447689ce7c612f1c032e9a469309f918c8c673efa50bd219da54b406fe",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/ops_bot_contract.rs",
+          "sha256": "9893d2362a768b779fceb9db999e18dcc52bcc04086fa1b7bcbc1fa682fe34ff",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/scrutator_contract.rs",
+          "sha256": "f818f460f7beb5eade1d423a76b4f24040d999ecab7edde8f577eb761f4d6baa",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/scrutator_fetchconn.rs",
+          "sha256": "3c4771e8e3b44328eb18dd33e78b3a7e519ef893d3f3fbd80e39684ad1d6ef07",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors/tests/skill_store_cutover.rs",
+          "sha256": "c33317ae94c383f5d448f59beb7d221d8d47bb4afe6004d69fb5ce4a56fff523",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/Cargo.toml",
+          "sha256": "c4845d66e58aae29f8d6bfa110f21fe3a3911fa40f1fd3b8db828e6939f75ff9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/agent_loop.rs",
+          "sha256": "de71eeb230184ce25da8297a25c8e2a22b7fb374b9412c312db34cf67eebec26",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/agent_loop/in_flight.rs",
+          "sha256": "f367576821ec29e64ca0d2f4f7f1ee7b3cefbd962c9fbe35e333be1b371d773b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/agent_loop/recovery.rs",
+          "sha256": "f242ce2d28b1635f9768bebc2b7a5387a48a6d69f632c4d764546cd6a9557719",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/connector.rs",
+          "sha256": "608c15f2d385fa1d23dff54473154d2737d6ea7b457fc2fff3ee81ace06fb5c9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/contract.rs",
+          "sha256": "01dfd7a43e4276acaacff1e6c84169e08c7263d7ca6c260bdb587d0dd637f1b4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/contract_authority.rs",
+          "sha256": "64282f26222445871b112c85a14ba94f9c936c34bc782d2c1832feff20751d7e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/cost.rs",
+          "sha256": "3ee3e9b05639345932ab504dc2b3a16e0f2502b2ba92d8da46f53a803d13294c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/dispatch.rs",
+          "sha256": "2b9f3674f34ce6327714c69f0353a8a6875ff7a73720e40a548f6dedcdfffbc7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/execution.rs",
+          "sha256": "2fb05b4d6385a019e3ad983c8edae6205187bdcdbe2ee730834d120326f97ecd",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/hooks/audit.rs",
+          "sha256": "ceecf8362ee03bb2fb7331bde5506223e19af64d872e84dfb6b0e362d3804c31",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/hooks/cost_budget.rs",
+          "sha256": "62e83d59408b10172745ce17e3b97c561be87f5631381ba441d9c8698b32411b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/hooks/mod.rs",
+          "sha256": "3fa5d1443caa3a5fd43684db6df31fcb91d7671acc313939fac6be362cc9a2db",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/hooks/ops_bot.rs",
+          "sha256": "9b28754ea0357d6e0e6b1e8523019d84d62d7bbfe9ec6c510da9a7c953d10b9b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/kb/cache.rs",
+          "sha256": "e28d43fd854bbb8b24fd1895413caca75b13a5bff8ca6c7b9f83c11d406bde09",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/kb/cascade.rs",
+          "sha256": "6b1f74d5e3b093ac01799afe5b1bfd2c90494a26291cc7b40f9e5f1c3d621f58",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/kb/envelope.rs",
+          "sha256": "63ffd5ea921ce792c20015802509938729c11b469919742635e2c898e774a12c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/kb/eval.rs",
+          "sha256": "3ba4dcb03378b191fac4a099617bab599ac47096e1fb1d1253bb00e20a1eec80",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/kb/metrics.rs",
+          "sha256": "6fbe18f4937a8ca28f4cdd21497c57ede199fed83d13243c4d556d41a00a67ab",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/kb/mod.rs",
+          "sha256": "340a4e522a12118f121c3791c91aee6547cac462a9bcdeb4aea93d47b81f1e8d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/kb/size_guard.rs",
+          "sha256": "5cb00f1876d9e12fe0ac56a8fd30365b84ca1888a3e88d7ad93b257238fecb62",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/kb/trust.rs",
+          "sha256": "2f03a25dd25c7ac596395a6654b0e646c3d06b69fb7eed8a924c0528e80b7071",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/lib.rs",
+          "sha256": "bbb1d5dfe4887474504ba0b17c9307ee084aeda45632fe6e1e8d6bb675b9b354",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/permission/contract.rs",
+          "sha256": "aa3fc8e541ac9674f003b9c47596b40611370bd461260f46627e5dad5485df10",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/permission/hook_bridge.rs",
+          "sha256": "5869ceffff6cf880cf0540cc2d9068f66fd0f34c06a5df9265dc876892be0611",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/permission/interactive.rs",
+          "sha256": "18001093533c097cb9da436e7cc440cca9b779d784a8d3307485b6bc5a71978a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/permission/mod.rs",
+          "sha256": "c3dbcebccf1c13c4c3995d5c71ab89bf884e428aef49c64cc31d458470138c39",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/permission/rule.rs",
+          "sha256": "91e3593186d212ee31f56409d22a2f2f9d1b868e8eb31c8c09f8ad8275099e95",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/permission/schema.rs",
+          "sha256": "1fb26c2faeccd9759f76188044f18603342373bba6ed8b113d79e5788b5b627c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/prompt_budget.rs",
+          "sha256": "f0b08045bf05ea71f7c03b6cf92479cb4321496068a76a624bfb05860a5a894a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/tool.rs",
+          "sha256": "2fe08a109f4a817ee801575ecdc1e4d6b21b62ae503367f3f36b762cb25f5626",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/src/tool_dialect.rs",
+          "sha256": "efa0e181c3e99a3c7aa2c0977a5c3a3d0aa171afca3b69ad034f4e831c4fc42b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/agent_loop_exhaustive.rs",
+          "sha256": "2a2a00aa9cff1c0957f1bbb1e0f016b9b0637da57db56a3fe886711fd4c2bfd7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/capability_cancellation.rs",
+          "sha256": "ab2d06dfd7c33701bfcd06dfa12f20a6fa3b762bfbffdfa988f565310ffca8e2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/capability_executor_security.rs",
+          "sha256": "f6d8c8cfec38f88bdc7f4cc784677f28e4e24f4a688e41ac00a02807e14e5717",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/capstone_vertical_prototype.rs",
+          "sha256": "ae7938d5e167e37d401a826ca3a88070c7c0ff2ffd05a22acdeeb70443d8c27c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/common/mod.rs",
+          "sha256": "4e940de29f6f58bebf4422b8b96c000a8a2f007181ef40b67a164e62b3e6f772",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/contract_allowlist_layer.rs",
+          "sha256": "6c331e99c1cf3c705be71f05610a87b1946fb0a1dcd27d8fb569775904c172bb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/contract_authority.rs",
+          "sha256": "d92a8c247518a35cab04198ebbb8ecae4b67db2565030f77e0c7d16a51d04532",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/contract_binding.rs",
+          "sha256": "4ddb839497a3e159f866d37b9070642020ba40b81d484cc35feab5b75679b303",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/cost_budget.rs",
+          "sha256": "36abf29a1a10c5fbf2b7bf3d004a6b0b1f644d1d31f100cddcf6625e326270b4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/dispatch_multi_model.rs",
+          "sha256": "41fa50731c1b232362d1fb38496e067b25b5e54caacf95dc7019931770a07108",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/dispatch_policy.rs",
+          "sha256": "d83c41af616e497e0b9a524187122f29f505707b77f90168d305fb2f6a7998c9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/dispatch_request_max_turns.rs",
+          "sha256": "5e2fb3c4849bacd1097a49b940cc24009ac23b4359cadf0e13522fb12f6a82ca",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/dispatch_request_model.rs",
+          "sha256": "cc2b0d5d90f347146d1af07f0fad5ceca0b35d61bc18a1f30148eb64e7dcff99",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_audit_inherited.rs",
+          "sha256": "7918dcd98c5191b9d5f0060ba54b8ac274781ed3a28d9accfbec325363f6fc05",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_completes_small_task.rs",
+          "sha256": "6a54482871c05ad844cae60c25c6c256a19b7d3f19fc3d052770e6a6cfa91edc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_config_validation.rs",
+          "sha256": "c3aee7f5061631e3732aebbe39882e6d548560ec3594f21aa868a4576fe994cc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_connector_retry.rs",
+          "sha256": "6c1d358e33dfa925a774e8f617500f7bc44728af3a1af0c11a4b40bf11c62a5c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_context_window.rs",
+          "sha256": "0fc5a57ff58c9058d7d7f069841a5947d937872977c0659ccbe003e40af18ba4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_cost_accounting.rs",
+          "sha256": "18f20c3d73f6023ffcceea935126331587bdb462438648d09405ddf2cadc3ea6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_denied_calls.rs",
+          "sha256": "2a7815e5dd409848b3f081d65dde85b64d969402dd27b43022c015c77863ca56",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_edge_gateway_retry.rs",
+          "sha256": "5efb24b74447e923d254bb2f6b81541e7fac407ee770fd28849d47167c379937",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_flat_tool_call.rs",
+          "sha256": "b3503026f423f8ba11ed38c4a412386c8d73744cad037fa5101dd8dd2b39aff6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_idempotent_turn.rs",
+          "sha256": "378c1e47aa43ef4ce4667c418d366a3df8b5cf8250d5e1b27fb9b5736c4e8d58",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_input_envelope.rs",
+          "sha256": "3e4fe887557a3a1004a4609c0f6bfbe0592ce91b0f2bbb9bc96c915a4f1d5a09",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_interpret.rs",
+          "sha256": "4762248de9fbe0a0dce53e50b38aec972f88c4b42b8a76f932b0538c4aa17b6e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_operator_abort.rs",
+          "sha256": "655e0820c8cb9e427e02e396e081df1d0772468924d268098702af33607350ed",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_rejected_replies.rs",
+          "sha256": "ddf89405d1ee8698e5b8eb49836d7513ec0b2ddea52806870ea8410ea85fa517",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_reply_intake_cap.rs",
+          "sha256": "0bb2436f5a9624260367542663b4ba2c3984974f008f15c5eded5755deee9048",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_request_contract.rs",
+          "sha256": "cf5a5c2ba71f3a59c41233f15ce39a3eae6aed3f944c1ae7a654362f4f09926d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_retry_denial_independence.rs",
+          "sha256": "5b08a0c6d1b423c5e6a511c7826e2d88e71ef37276c7b579f69ae058567559a7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_schema_refusal_recovery.rs",
+          "sha256": "8a64f449c1c0f2c3bea44173d9649ecfa838eaf10835b3bb183599f1d1562aa3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_surplus_closer.rs",
+          "sha256": "f02af899d2f71510ec6abad44205876b1f172d1e42d0acead5513912b8855962",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_terminal_mapping.rs",
+          "sha256": "7a84d48f6b4f8d1d9a4b950905e0c08ad7b96f8745054b8892b8f4fba8f07670",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_tool_call_attempt_counts.rs",
+          "sha256": "065f5203523c0acd566f957231ead22a3e26cc6743b993d924b278fb0697a113",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_tool_dialects.rs",
+          "sha256": "b3e27e842d3c722ae6b8a0304ae16f0a0c45c33e1596bf3d037fc694f7116595",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_tool_results_feedback.rs",
+          "sha256": "3123b73891738e2ba5101e64438720e5086dd7421ca5ead8fb127f5b423cd338",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_truncated_response.rs",
+          "sha256": "e8a42f1168bad7c218a1c4c23c45c9a4e8516e0d4a7473ad9a3099a097a25906",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/driver_upstream_attempt_timeout.rs",
+          "sha256": "bd373197a3bfe060abf0ec22718527fdb3df2f8a48cc39b64aa8c611688473a5",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/execution_invariant_replaceinput.rs",
+          "sha256": "8a4c41f94f72c3a4067bf2db8ec9e61d34107ddd82308fb75712e8e48a2eafb0",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/execution_invariant_single_audit.rs",
+          "sha256": "122eb36ba551c1824414e763ca1f0924113d4b574777e82f98cf88f221587751",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/first_dispatch_measurement.rs",
+          "sha256": "f0fd06872b488b9c4f5e510634184ddd64e5772fe82f913891bf7925573da7d7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/fixtures/a2-216-tool-call-wrapper-reply.txt",
+          "sha256": "aae119cf6e8d95a5ecd93a82134b327af0d7283968842c8a77bab8a7cb2cde8b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/fixtures/a2-219-flat-arguments-reply.txt",
+          "sha256": "4ad17891419e6a6a067a3824f17614f6dfad21fa9a5a1071e47c394c97df2bbf",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/fixtures/a2-219-no-name-reply.txt",
+          "sha256": "37996f7203a3907b26555c4c6ecfe9e383c2534ab6e4f72dae00bd0ad6d51d39",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/fixtures/a2-248-surplus-brace-reply.txt",
+          "sha256": "252d444b5fe0ddd653f3892ca644765048f4354dacc845dfd99af54ec4e46e10",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/fixtures/a2-253-envelope-object-reply.txt",
+          "sha256": "79386f6245776295d4325faa1362e64aa94ba440fe8cd45eaac99a9672ca2341",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/fixtures/a2-253-envelope-string-reply.txt",
+          "sha256": "1b27c8e72760360c4a84ecc406cafb73e15f97c5d5b2068b3c1f93fbbd54c185",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/hook_bridge_layer.rs",
+          "sha256": "dc285535d10033b90736727b15935d67eaa3dabe5472568a610331ada3a85ce2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/hooks_audit.rs",
+          "sha256": "9c7161dab957b6bbebeeb35d8d89b486eff626f8b91ee02882d8824a6c6e0974",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/hooks_cancel.rs",
+          "sha256": "6425e175920121a2dea66cfac0ec26d2fdc94f69b12bc3f8de25e2f7bcb4f767",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/hooks_chain.rs",
+          "sha256": "c24bb2c0f94db895aec71199f2667038a9adab201ee14bbb8c10c0f33c5b6f1c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/hooks_cost_budget.rs",
+          "sha256": "909176023f1a03e820ea455cbec3f303c14003d2ed67d032149afb86a9aca46a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/hooks_ops_bot.rs",
+          "sha256": "7bc8bd5af6e29d4bc680dbe5c5ccec8955b917b4696b6f9372a8540dd8243e13",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/hooks_trait.rs",
+          "sha256": "4dbb6c5db56633be53da8ed2d9061703318a73c1f323ec9b1fa427d116e95b56",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/interactive_layer.rs",
+          "sha256": "cc9ecd9418eca00955f15eb658e8950021cf3ed68812b4b56533905f1454ce46",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/permission_cascade.rs",
+          "sha256": "8a3dd38b8f891927242cd850f4ba73f1f0fc27918535f9cabe0ab244b8988f58",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/rule_layer.rs",
+          "sha256": "9d2a6ec75dca8ecc3abd3f3b206a0aa5b351bdd00e4bf3e98265699422a7cfcb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core/tests/schema_layer.rs",
+          "sha256": "d013cf338c0831d5f39d705a55ca782626d8302c911c84884d1d17c680d4c272",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/Cargo.toml",
+          "sha256": "f495d6f7afb39a29c1a48ea74153f4d24fde635231ee6e77811519b42392d2b6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/src/audit.rs",
+          "sha256": "203c3d683e25c34991039d44709d765b36d4e636b86ce20bb53616452ca7071b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/src/bin/arcana-credential-broker.rs",
+          "sha256": "08a6fad6ce6d46b2ae209a0acba35aa0577ec10cab3c0a25b051faac7d091fc7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/src/broker/broker_runtime.rs",
+          "sha256": "28f318adb25e0a6ddf92b83ba2099b4d7ee377201e5eba99f26a991d2aa5bf14",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/src/ledger.rs",
+          "sha256": "0324f196e6547fd8234e0da9dcb116984b1aca11e654f2b248aa625e050e7b18",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/src/lib.rs",
+          "sha256": "d12aa1f60113f1c86fe76c990c6a57b164d41cfa9d7bbab54ab565e6fbd91dfd",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/src/policy.rs",
+          "sha256": "baec74bbdddd5310b178d410f2a3c2e9557eaf2abe828d603d0d7609ab7a8ed6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/src/protocol.rs",
+          "sha256": "ea410553280645247ef82af3d0d2c5d0819a1f8c22eda39b79c44d57e0ef4ece",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/tests/authorization.rs",
+          "sha256": "433e8a79a94a923b5a6a8bf82dd82bf26779c9ba6b79f3dd4e566202250fc8ca",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/tests/ipc_broker.rs",
+          "sha256": "df2d737a4fe37e9841a49deed532daab6c5fe4a61e7bb2156263b07353b856a1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/tests/packaging.rs",
+          "sha256": "a69424e03bdab27c8283c9bb49dc1ab218e30f1cfaf491f387b3823d0d37cf58",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/credential-broker/tests/separation.rs",
+          "sha256": "ad1b340dfad6abbfd2d8ad5bf7951451802b1a77540611ade8e663087a60cc0c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/Cargo.toml",
+          "sha256": "df85ab75cfa052f6f0a32917fadffbab7bd8504e4008324829c89a6d7f7d3a1c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/src/codec.rs",
+          "sha256": "7095ba169a22a448fe3766bee9029aa37a2332ed0421e46f92d087deb9439dc6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/src/env_policy.rs",
+          "sha256": "7a0e7166d56ea723b775c622fbae68d1deb7bae723f47baca9967663c6f12dd2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/src/lib.rs",
+          "sha256": "fdb44602c1c232c954644b49aec80bc739691fb4b4d41917c9f37ce48f736981",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/src/process.rs",
+          "sha256": "570a219f4e7d4b28021ee3c89acf02c8c49f754f98c7ba0be08b7db644a40fc1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/src/scanner.rs",
+          "sha256": "001562a0a0904f4c7348961f10b23209b41114591f383a4cee5c562ab9ef428b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/src/transcript.rs",
+          "sha256": "455a9c1ddd97fafb93540b28132b1d886cb592afa10978511945968d2b2c7a78",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/tests/clean_env.rs",
+          "sha256": "bb51c9a8bb233d14277ce63884fba229ff0bf320fd90ab4a83eeebeaffa70418",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/tests/process_boundary.rs",
+          "sha256": "c90a6c97fd0bed53376791149eaa605d612881f06e37219aabe3c97738cb06bd",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/tests/pty_lifecycle.rs",
+          "sha256": "359aba3ecc10911f9bc61fbfbe264d5d510af5f02c0e10c31ad2cd8815ddefeb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/tests/quarantine.rs",
+          "sha256": "1b9ccc8ac1d1ff3cfcb6cc82eec0db5eb8173c7f7ad68d950426908b6c754b8a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/tests/spawn_gate.rs",
+          "sha256": "7806cbda9bead5ba598f302cec36121ebd41e2c69212213a24beceb83d6e2b1a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary/tests/transcript.rs",
+          "sha256": "6da226266877e5e256f32605bd361a90564e459bece3a7590b5c68056cc57e29",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/Cargo.toml",
+          "sha256": "a69b59699e6b68c6a2752ad7176159a2fd321b3332003260dc3a8c4992c64b29",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/src/bind_guard.rs",
+          "sha256": "c762022d2f3dec53955dd178a52f55213805735c393fe4cbf99ac32db5941aa1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/src/builtins.rs",
+          "sha256": "727b1301d908c183e6e353f1edf00fc49e9391c2962fca6cfd9769e794148c8a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/src/envelope.rs",
+          "sha256": "02d4370208e1e23e6b3dd2f5e2808005af8557b8c249c6bdf8eec7c7d17b8241",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/src/http.rs",
+          "sha256": "12bb151f4dcc1c43cff27e6729298484735f431bbaf98a27d12ae398c555306a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/src/lib.rs",
+          "sha256": "d45079cd88ecee00335fe2ee012be15547343f4b2eda84b520fed1bd7d02ac11",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/src/server.rs",
+          "sha256": "a30e85dfe4a23c8819ff5a860551b452efaa8dd735b7e938876014eacc25539b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/src/suspend.rs",
+          "sha256": "622bda0915ad3c624af3ef2c9f97b13b43ad6d687dde402a018dbffa0381e4e1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/tests/loopback_contract.rs",
+          "sha256": "516d8199f453aeca6d00ff01b50cb9af0b10cb68bb1098f0fb409837ac517858",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/mcp/tests/no_broker_dep.rs",
+          "sha256": "0b18027530df38f52df36e7a0ec45222a400c3a0567383ebf850d7fb2e399115",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/Cargo.toml",
+          "sha256": "c11c359710eb0d5df46f0748e47c7f3b428d235289476d841e13588ce0412a7f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/README.md",
+          "sha256": "fd1a34bc59d13ff2c62631e5f8a18ac5e7b869178bb7a0775ef3f73d343c020a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/data/skills-kb-discovery-probe.json",
+          "sha256": "a568ac9631c86ff90fc4bf5b893f70a7113cbf851e0991c59acb16d087165633",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/src/builder.rs",
+          "sha256": "8836adaff042bc65acb687f4ff453ebf1ddb0a1a7e3df848892ddf134dd73079",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/src/interpreter.rs",
+          "sha256": "e92ba943c3a9cde4e375224c368e9daf629bdc4d2693a97713c84946a870947b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/src/lib.rs",
+          "sha256": "b3655bd3fb592089db1c24adb7440e8db225c6fda8f3a67717935ba0d07bc8e7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/src/plan.rs",
+          "sha256": "ebb28063e89ec1248ee0f28556cf999a5ac0c3884f4038c545c76ea07d02e319",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/src/source.rs",
+          "sha256": "dfbea9734690dc95fe19ba2683c84b37e49f6ad07c3d557893760f3818d16076",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/src/store.rs",
+          "sha256": "7ef6e52b889decd9ebfa9fd61c6f5e9110b920f79fe1144fbc1f164e54973c7c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/audit.rs",
+          "sha256": "5577154ee633f6e07030df9fc12148c570efddf514a04a75e8494a99cd30a1e4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/builder.rs",
+          "sha256": "8b11fa342b26f7a3ab5eee353a3234f3d5f7d2b28fe6b316be7d4556882c0421",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/common/mod.rs",
+          "sha256": "551cf04a3a2f5a89d06177e59e815f775ead9c029902874f05fca2419b3c5b7e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/discover.rs",
+          "sha256": "042efb1b0065a82350917a5a2e88fb803e815320dccee47708835bb54bdbf3d4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/interpreter.rs",
+          "sha256": "c1ba0c73b5a1271b0e73edd0d276bd55df1ae72ae1c623ffd32319ca5da52ffb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/maturity_gate.rs",
+          "sha256": "c7f0ef00caf47556eb4d11530f7cb296b27e7e51d079302b08912aa5964fe376",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/multi_model.rs",
+          "sha256": "4b41b33f353d7775764d15c1cc7ae003f57cafdd27f1e426a1c046ca8c08d37a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/production_artifact.rs",
+          "sha256": "3ec05e25cf2206d9941fde22bfa4f9f421227685800faa5ac7f90f7f35189f39",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/reload.rs",
+          "sha256": "f4f4a492da252ea3745129603628bb1960483d44ef6399695f24df81f9644fc6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/schema.rs",
+          "sha256": "f44a141c9d6ecdec16010ed74d5c7d9a83fd4a671b6dd8c10de43decae5b4859",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/smoke.rs",
+          "sha256": "68a38a87c918a9257ca230b16bed58f40dd218eaa472206318eac5cabd72ca24",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/source.rs",
+          "sha256": "e1dbca18c43ba5e5d94863430098c29d6cd0f7607145e2242013c39edf283d50",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills/tests/store.rs",
+          "sha256": "be1e6d9273fe67a4c1da60ca3cc90c3dbe39ee13cac26dd18395147b94fdc84d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/Cargo.toml",
+          "sha256": "d645b432f7aeb822b375005b67e0a3956b77fbbd63be649d124de47a47f631f4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/src/bin/heartbeat-child.rs",
+          "sha256": "4acae5b209c6263c0cae8aab267d4c10f7cc656429331a30b1015ff0f4b83509",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/src/error.rs",
+          "sha256": "172aca8f22e4467b3c6b3c04750c6dac8a74971892121e605f8453cc58fe72ac",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/src/heartbeat.rs",
+          "sha256": "ae9a0c1c8c744facdd38f82b07d511098ed572aa1f82179824e78eccb6e0d713",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/src/lib.rs",
+          "sha256": "dc73d9255ccb20a09ecfa93b7faf1c5492b5e5e1820c47a3e176dedf654757c6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/src/policy.rs",
+          "sha256": "980a5544268899323a9d3c857d2980cd9f43c23cb97eb12d35e1077ef8b728c6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/src/spawn.rs",
+          "sha256": "4916dad034812b9ca2ded26008b0278ba1bb4c594396dedcd2bbf8f2b6f7a7fb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/src/supervisor.rs",
+          "sha256": "3754de76b31e649c966734847df798f08724ce58eefc531b335710dd6609eb29",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/src/terminate.rs",
+          "sha256": "9131db491366721b3abc15517e03f028e3aa42699aacb1a7dddc14aaacf9cceb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/common/mod.rs",
+          "sha256": "ad9729255280477caf784b7b45c138f2c2910b1457b9bb8793d02fb716bdbb3b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/supervisor_budgets.rs",
+          "sha256": "ff43322052563bc7c20e7457de0dead761232a9320fcf4ffc3a635e2446d29a4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/supervisor_chaos.rs",
+          "sha256": "069a9c5409a908688df8f4a14362e7a95749d88645d41362074860946eed0673",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/supervisor_heartbeat.rs",
+          "sha256": "3f493eb1a679e41de5f9e22a4baf2180104150b924a74dda25d4b55cf6342566",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/supervisor_process_group.rs",
+          "sha256": "544a9167e13d5322fe6a6c634deec4daca218008385d91e458a57933d8a20e23",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/supervisor_restart.rs",
+          "sha256": "8b563721cd007f500c162e79848079c3b8102421ce8476a9eff6017a7ee373ae",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/supervisor_smoke.rs",
+          "sha256": "e757dc816ed9a1ca8ee3d5645adf925ceaebaf93bf41f5c35feba06ce482d460",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/supervisor_terminate.rs",
+          "sha256": "72562e99ba3b5a77c460819c34faf837699edb4901110494b5479aa1d0350b68",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor/tests/supervisor_wall_clock.rs",
+          "sha256": "e08a87a75e025896d79bd83fc6babe215f317123c47eea947f7ca36142cbad44",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/Cargo.toml",
+          "sha256": "8e35ad75d5c36347865662751c3225930a8d8db5af88983a77b7bb131bd1d486",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/arcana_search.rs",
+          "sha256": "6c4c88d3d86d916b50cdc957fa0ded68fdb35d72c45f663ff8f41f80b311aefb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/bash.rs",
+          "sha256": "203e1304ffc9cc7cc946c08041c665c830fbfb3e77a6955a329a28906f81e4fd",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/edit.rs",
+          "sha256": "867bee507433154461e5243a226895455e611f89e3670dada4810f8d04920fc3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/grep.rs",
+          "sha256": "d9e561609d7c1f58ebc82bb96d2c8b50ca677aaf71b665dd53e3ad1a0267bd56",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/lib.rs",
+          "sha256": "bdb6b614fa161a36cb6200490ea469d97bc3f44a2acd6973fde14da232d07d6e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/model_call.rs",
+          "sha256": "a5bd25498e80098d537b2166c9931c413604a45f4a933a2ae050c12e76f5d9b0",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/path_guard.rs",
+          "sha256": "1e6713d399864fa7890058fc5339af881b7ac3e45980733c1d2b1e8bce7017f8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/read.rs",
+          "sha256": "6fd85d6e693833fd6a0a25f8531cfbb5a156ac46888dee5aa1d190bd10849e1b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/webfetch.rs",
+          "sha256": "348d2738e51e76ef24943e82ae20ad37404a72b03cd0d495cb123a55bf768da4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/src/write.rs",
+          "sha256": "01c67af72573690bdeb336816671b269d73ca82861a5e416ff42231b083bd6d1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/arcana_search_tool.rs",
+          "sha256": "4ed8cfac4a12e160e834c93ea783bcfbe628329ec6cfe4d348a692cf6f146686",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/bash_tool.rs",
+          "sha256": "8e3bd1cd810e3804b2ededaed09e3371ac5f6b9b111450d417af4d341e67a06a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/common/mod.rs",
+          "sha256": "839ecc555e05116ace8d4a8f07b327e4a0a2e86357b4cba4d871113a3a48fda2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/edit_tool.rs",
+          "sha256": "4c8db0719825ae5bdda1dd469062ad2f8c855199800b537f7c89af2abefac5d2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/grep_tool.rs",
+          "sha256": "20d32ad13303193b3700ba3d4027c4dafac91c30ddebd5863b356ae87d16912d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/model_call_capability.rs",
+          "sha256": "e2bb725285147c5299a6dc3b07de4dc2f896b7c41475e143b65e5c36198d5742",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/path_guard.rs",
+          "sha256": "e833785ad95b77ed3bd22f4c4a80d26161c1cf8720e26f0f52fd12b583de1fa0",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/read_tool.rs",
+          "sha256": "f2d3a1a2225164d25130b4cd6d90b89aa2a2f3b529e241c2db7bc62c014e538e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/schema_validation.rs",
+          "sha256": "f50ed0d67b3e8a9e776038eb6b5daac43649083fafae837a36fa964b25dff3ab",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/webfetch_tool.rs",
+          "sha256": "b12709dc57e639ebe909ef741fa609440872360e3012725822db7356fa0430bb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools/tests/write_tool.rs",
+          "sha256": "03d557d5cce69ebc867a2bd26317fee5ef0d12587cf6cc3cf839c676b0c4e14b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/deny.toml",
+          "sha256": "7cdf24160877f2d01c57893a25cb9d69ac46d47d9875b235c3ceca28177c4cb0",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/README.md",
+          "sha256": "3396324ec6f24be5f847401dd3e4bb7b53813a9e131d6358aa66380e7aba8e1d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/cutover/README.md",
+          "sha256": "dc9fc8314394df7615d2c2e9aa01bf123c4cadf268b0fc2fc1bc741512dea7f1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/cutover/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/cutover/backends.py",
+          "sha256": "5c46df46c1ae3438995f6cf8d266bdc383a60f7727a5a02292e02bdd7b4814c3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/cutover/coordinator.py",
+          "sha256": "72faec46b89d14c1734d68d3debe4b21bfaa472bd5732b719fb15a16d58ab33a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/cutover/drill.py",
+          "sha256": "4c6c9a50e8e3320fa0cf4532dfd3cc695189370033895e7fdfd2940db3653f31",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/cutover/gate_oracle.py",
+          "sha256": "67b5d1960b2b001cd2522de79d1a62094007557ae49df6cb1b9d068b3f9f3732",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/cutover/gates.py",
+          "sha256": "3016f038643e1c662bb01e1daa26768b585c3502c324bcfeedae2af3fbabe7dc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/data_gate/README.md",
+          "sha256": "2ec8d544f6dad35721df3058a73a0a4621a0b91946ca3d0604a6a5602e461c4a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/data_gate/TOOL.md",
+          "sha256": "3caa05c0382b19eb177e0c8a6d9afa5150bf26be5579e0095eb07e7fe192fe11",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/data_gate/consume_data_gate.py",
+          "sha256": "03d944e7e4bb6dfc7eb1511affa2d67ad9ea1037a439349eaeae1daf6c806c50",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/data_gate/cutover-readiness-attestation.v1.json",
+          "sha256": "6f7a7fe6b5676be9a7d693f7f60605fcf41b6bf861f41e94afb3339cb9670689",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/fault_drill/README.md",
+          "sha256": "0e632d13468a9fd57f0e7d699be13c34b0e1be309b6c18edb4343354cce70006",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/fault_drill/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/fault_drill/coordinator.py",
+          "sha256": "7d0d6026d98c625f2aadcd171c6629884bf7162e051264f2605af7ae0ee7052c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/fault_drill/fault_drill.py",
+          "sha256": "2baeeb36730ed760060498448c61fea0ef4da708f7cadd7c1577959896367976",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/fault_drill/oracle.py",
+          "sha256": "422b333beb62f565a92c94aa819772292695a7ec89d61a6f9945bfa507ffb658",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/fault_drill/scenarios.py",
+          "sha256": "b267fedbd429375855f470a85eba532f1688cacc1ca4dffc3199617e23cc64f2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/fault_drill/world.py",
+          "sha256": "f5a467a51dbe24f94d44cb31f3b28faa21c6ef9853a47cfe649cec4850336ae6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/rebuild/README.md",
+          "sha256": "228b03173fd04bdf0bb8a109cd7c0cf693254a97f05e899426798345aafadd16",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/rebuild/__init__.py",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/rebuild/backend.py",
+          "sha256": "89b071bd35bbe51330ba55cb1cd7af39e828ae89227c436953712fcac7738355",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/rebuild/core.py",
+          "sha256": "0010a902ffc5b0545c7ebb8c70e2782ab2363c179d7b8884f1a032215104c2a9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/rebuild/fixtures.py",
+          "sha256": "aa566a0240163a0f2a72a7ef9d96717896e1637f8be36f380542df8b6285de10",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/rebuild/oracle.py",
+          "sha256": "71dc0ca14d0bdf8642992aff8c0cd478d76f81025507e190997abbde78378868",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/rebuild/package.py",
+          "sha256": "73f2162a1d9316d6626bfbacc54cd410389f205ec86ff8b59d19701a55fc2e29",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/aup-transition/rebuild/rebuild.py",
+          "sha256": "396bdc79fb68e959b58c07262be2664b7b11a88973f9a66b6a0d8d0801844210",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/check-binary-name.sh",
+          "sha256": "9e2989d092169cca7c1a34bae800f94e462a6c8570706757570555041a1ce01d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/check-env-declared.py",
+          "sha256": "0fc6a5fcd2467a877b697b5c479b7e187ead0fa11d8ba2ff5bf24d55536585db",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/check-internal-versions.sh",
+          "sha256": "03de3ebe63d9de1f55b97552189eff9fc3f88425e3e4547d7a1543771f60f06a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/check-workflow-triggers.sh",
+          "sha256": "3606e4e98924fbb005f08204e15be5965029a69c25a790f9722f850335a9d5be",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/prose-review/review.py",
+          "sha256": "cb37cc02d7d1a2f8ce23342ce0c7003e6baf14ba308603af595fff430f590d54",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/release-bump-anchor.sh",
+          "sha256": "f0ddb791eba21aa9a4194ac241c6d71630f088012b44f492864b79de3a6008c5",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-governance-witness-capture.sh",
+          "sha256": "4d5c3acdfce68bc780168473b87ede7efce670d0b2ee8a2b009958e5aae01169",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-governance-witness-verify.sh",
+          "sha256": "36380332242072567358fbc78c8ff8a6ca9556648ddcf69435118631a56fccae",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-ssh-sign-from-fd.py",
+          "sha256": "d157683639b493890ca7aaf1f9a885ea1f4b1df03f592e229abebc4913b84795",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/smoke/arcana-smoke.sh",
+          "sha256": "aced87a0b6a086977528a992925b31e9ad21dd3009f9b5898976570159a769c9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/smoke/fixtures/README.md",
+          "sha256": "9dde1464472b295dd54c80283c1619adff228364ba9c82b1ca90c2ad25a6e9e7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/smoke/fixtures/mc-error.json",
+          "sha256": "67d6cc7040dc30a49cbbce3cf1af2294edf1bb980402cbc2cd7724b7abec6513",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/smoke/fixtures/mc-success.json",
+          "sha256": "a6af890e5660cb0bf4b4c0e771bf147153fb34c769b386bd8726d287a8d67e70",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/smoke/mc_replay_server.py",
+          "sha256": "2bceeadf34647b9ba905b9cbaaf1684ae6e00e7393a65d2f233ebdb8ce8e95cc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/smoke/mutation-matrix.md",
+          "sha256": "490d086d315ea9508a94c30275e03db7060e27e53147800e86d177894b8e05a2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/arcana-smoke.bats",
+          "sha256": "aff2baf2b5b3f5f2b9539fbd2320232042303df71bd1b8a02dcf901684966e2f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/check-binary-name.bats",
+          "sha256": "66ba361c353d3c6fbaa25c46d939b84272e26bea37ec97cd852fb83eac517d77",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/check-env-declared.bats",
+          "sha256": "ffd4f8aca8857813082b7036a81c668b48b90c4c9d204b895e9b481a0f317600",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/check-internal-versions.bats",
+          "sha256": "1f610abcf73b6f13252b010d9d148eabc8c305c31ca325ad76f50027e90430ca",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/check-workflow-triggers.bats",
+          "sha256": "8d5c7a9770168935eb69db00898e93c4cfbe37edacc728950eddfe2f7a182f18",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/fixtures/brew/formula/taken-name.json",
+          "sha256": "e9102d707031160ecf08fcfbdceb3c9abdf1a4300eb8d1dda7be6dd0e2313c9a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/fixtures/crates_io/crates/taken-name",
+          "sha256": "abaf5a7a6e3eb25cc183de10fec955dcf63d0abadabe051525315caaf343ef0f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/release-bump-anchor.bats",
+          "sha256": "8f947cd5ebef1764abbd40e6aec3109ca9999414aa7a201746cc629b643e0113",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/sec0030-governance-witness-capture.bats",
+          "sha256": "c2c2983cbc68685598463ed59b0034aad5fa28aa049ccddf5c61c614ef12a862",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/sec0030-governance-witness.bats",
+          "sha256": "494edce6124eed455a26c5cfbbd2e2c463151033ff299022f0cdc8c6bd7b2d62",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+          "sha256": "69f561c38b6e0a8c9aba65f6ab8d3f4b3cf32e67b698fddb061068247487babc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/sec0030-linux-attestation-contract.bats",
+          "sha256": "88f2c6744964dfa9874f12555a04e36bfb81b038ceae53273ccd91159a22e213",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/sec0030-linux-containment-contract.bats",
+          "sha256": "d92e79d66b5a26ff743d4247b9bc6b0dc7f38435efe82720ba2c9a98a6d86fce",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/sec0030-macos-native-contract.bats",
+          "sha256": "b70af6d03e9ca2e03fc39a087a218c4b1068257d62455ae9e6f24099e909d5b8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/tests/sec0030-release-governance.bats",
+          "sha256": "20b558f42ed72b29c2e981abbde0c15a3cff4392a1f10ba25eb97ec0d8dd7b67",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/explanation/README.md",
+          "sha256": "36966ca5d7a36a4202cbdc868805acea0f38fb743a5dea2c5e68ec07c3675aea",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/explanation/capability-execution-boundary.md",
+          "sha256": "c8e3cc40d9f37693f762243467a1cc1b06225fa5c2b20de332c5b6694f9f1ce6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/explanation/provider-capability-gap-deepseek.md",
+          "sha256": "fc6df4b17a4752ad21a3b25aff701da423a9b4eaaa864283122ca2c9bc5a1534",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/explanation/sigint-readiness.md",
+          "sha256": "c9f20ba4d46ae67406f08c0f915ec7144d674d6612d095c4a10ba5e6c330df8d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/README.md",
+          "sha256": "6a70681140784150f27bde6149f8720e80bd978888af53fcdeea7fd57768be00",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/configure-permissions.md",
+          "sha256": "433ba592da7876f1b119d430951c30ebb09ac7b25fc71ab86fbe466ba4bb7306",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/credential-incident-recovery.md",
+          "sha256": "4df35d1cb4ac2cb8883ffc16b238dc0c7bde4584dd601baeacbe6f802e717209",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/deployment.md",
+          "sha256": "f31e4c8945c7d8579a05ba5129c4c521b119b4aac9fcb8ce251d42ebd4c0bc4e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/gotchas.md",
+          "sha256": "8b0a81a178caf1ac1d8a19b2f4446003a924d4cbbf480bc81006936eea440e77",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/install.md",
+          "sha256": "038e5dd85636c9c6d597ddda00cf60fb4430f477584206bfeb612e18a0576914",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/run-one-task-unattended.md",
+          "sha256": "bfb0af5adc6c3afa84c3f4a78657cc78036e4a0a0dd640ad24180581344b8b89",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/run-work-item-under-kc2-contract.md",
+          "sha256": "15b1233256703c9194b480cf040d2dc7a3be180e48117d0bf574b38a06d8bacc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/testing.md",
+          "sha256": "e0eb93bddcfa67db0f37878d57f71c52f66fd30a24274c6f24f44f7379d6cddd",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/how-to/work-item-status.md",
+          "sha256": "3ce70089730c93c7dfca1d94dfa6d94083e1d39feb69d6d200964a19ab58488c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/README.md",
+          "sha256": "32d858ac841aa9532524126b0f6a637fc61d87a3afe7f5242dc06b49a2b9671f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/image_001.jpg",
+          "sha256": "cc465026041e941637e12e2d83c7f83da4bede10a1610f52de81ffdb904e5be4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/image_002.jpg",
+          "sha256": "6d188f39e690b3d87dc66a8fa9e2a62883a0d91b7dcba8ed81ae09b200c514ed",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/image_003.jpg",
+          "sha256": "3fb1b97be9ad91a66052864a603e2a46548b6573c94a39b0f03b5d1fafb098d8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/image_004.jpg",
+          "sha256": "f3cdb782a102ee4ac6d6a0873b00cc00fbfb7107a703b0ad3bc4438a24eccfe1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/image_005.jpg",
+          "sha256": "43cb3bcb3163fdd3019dde06f63f1918fb74717dcda35e8165949ad2068fd8cb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/Инварианты корректности распределённого исполнения.md",
+          "sha256": "960e092f5740393c185dead72ae4a21405d0abb691ca6e09570ce0b3fc828294",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/Распределение смыслов Assembly по проектам Арканады.md",
+          "sha256": "22ccd9d2fc496f1826a60faf2f5bb0501d7a3f41a605d7f5d1a517426f3232ff",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/origin/Смысловая карта диалога — Assembly.md",
+          "sha256": "dfe164bfaa3ddb0fe2856c13e89bacecf4aadd3af5372745a186a587ccd93194",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/reference/README.md",
+          "sha256": "db1b3e10bd326da3b1bb16944464d6c2dd591d52984f89752adc4d646b884de3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/reference/architecture.md",
+          "sha256": "4c8c6a2abe5fb8411d17bc500722021af66fb9c54a22033b8b8e8fe1c6e34b5c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/reference/cli-exit-codes.md",
+          "sha256": "8c2a708cb58d5231d2ba4d7e48d8b89ada382ed6965249889419c6348569d6f4",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/reference/execution-boundary.md",
+          "sha256": "02d1e517b71f1e918aed214d0e9967dbf9c6e7c1b7569a5065222b5b74aaf0de",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/reference/mcp-server.md",
+          "sha256": "baf914a7c9f85ef068ef38db2d6a7caff56735cb4014388f5d6771fd37f3aadf",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/reference/permissions-toml.md",
+          "sha256": "12f91e590e43a8d3d6569a76b4250d7b6cd54a3f52782e993527f6e560caf3c7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/reference/supervisor.md",
+          "sha256": "961461039db59d74f3b018132e8c200f1b5fb0bdf6be5432e61395e4fe828bf3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/docs/tutorials/README.md",
+          "sha256": "bfde4fddce5e01a802128db187d22c44d79515ed009e1f4ce52b7c62b8df6483",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/documentation/archive/arcana-agent-system/.gitkeep",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/broker-lifecycle.sh",
+          "sha256": "4a45f29e6333d80f60c4a34490d4db09b44f3251310a48867633de454cc4a6f7",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/linux/arcana-credential-broker.service",
+          "sha256": "95e92d67ee5a6fef13af218515a3c153f3d9d95c0e23e3ae890a2c32016fdbbf",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/linux/arcana-credential-broker.socket",
+          "sha256": "1dd8a24b5345fa60195c56ede8c0944bdeb0d7496714bc88e5ca814d738b16f6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/linux/arcana-credential-broker.tmpfiles.conf",
+          "sha256": "fa6801bc0d6c3992bb0773045f10b41a5cfb5f9c6672b76abb45c88dbf9da781",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/macos/one.arcanada.credential-broker.plist",
+          "sha256": "c64ca64bf1fc1f948f1461869fed9ede58c72b91f524ad053fe0bb3a0c243c0a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/policy/capability-policy.example.toml",
+          "sha256": "2fd150f9988580e99fe747e09a2ab7ffa9b134a4f667252710500023829a223b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/linux-hostile-descendant.py",
+          "sha256": "0259dff9588bfa31117edc0ac1506c357e2a22a84734029a4fc985a924ed1e1a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/linux-seqpacket-attestation.py",
+          "sha256": "eaa74bf933640135f8a97ab05742d6089e32d10aadde1c66a6a1104643e42bfb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/linux-seqpacket-sender.c",
+          "sha256": "e582048242a5b030406e6c81cf4a74dc11540562ac9ee193e43fc0236a2d87d5",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/macos-sandbox-child.c",
+          "sha256": "1f969d216e8615a770eac83d594f0b9cb2939a2df5fdca55b1e9963ff0aa72a1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/macos-sandbox-parent.c",
+          "sha256": "363af73ce51db7d417fd02704c25ac94313c0f2e7da669f729337045c2dd2e4d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/macos-xpc-client.c",
+          "sha256": "58505df955861ff1d05e0a1fdc1541b18c4e641e7b59293664bea0f8db4ccfb3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/macos-xpc-server.c",
+          "sha256": "b8dbea428f3554ca61a6b374782ee5733dbe068593b7a80b4b7905c4215e5b5d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/sec0030-apparmor.profile.in",
+          "sha256": "1d9b6e9fdba5c958cbf87c24ada323cb56bbecfd8c817712ecaeb645439dee25",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/sec0030-code-signing-openssl.cnf",
+          "sha256": "aabfb2cfaf877b8f40f25f3551bd062eb082b0cc44fba6044f803e7037c4dd1f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/sec0030-launch-agent.plist.in",
+          "sha256": "271dd5beade397fca555326ab8eb43c6efbf6309cd574df45d50d741e479de8a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/sec0030-sandbox-child.entitlements",
+          "sha256": "c5863c5669a795b20159d804a33b3721c55949864f6301e0d4f82142d99d0c8c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/fixtures/sec0030-sandbox-parent.entitlements",
+          "sha256": "2029dc93bcf7d42441f95e6dfa64b98af67e71d4a168542fd208c6e84da6af17",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/lifecycle-rehearsal.sh",
+          "sha256": "0263a06dac27ef3023f4bc0ab811e1b5cf652e8ffe24ad71602174f92fd3f613",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/linux-live-attestation.sh",
+          "sha256": "e7859dc00bcd8c2f904ec6a5ca877f8099b18fe3cf43b10aeff9690c4670a49d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/linux-live-containment.sh",
+          "sha256": "6a75b64a7ad5fa96ac213cdd30b0f0f799ac5017163fc28fd3387db99da313a2",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/packaging/tests/macos-live-xpc-sandbox.sh",
+          "sha256": "5915fc5c4fd0c3460458683eedd4151ce23d82b066c77d49560d9418a596123d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/e1002-file-guard/plan.json",
+          "sha256": "4e1e61329f8b305246c51a65c3f8c0a6b1708d79dc5b08332695ccfe06205101",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/e1002-file-guard/result.json",
+          "sha256": "485bfe5bdaaedbc3f5ce68a901b0ec30a20b7677d0894c42692d1c63ea520752",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/e1002-file-guard/source.json",
+          "sha256": "f32f85ca981c0131774b749068f584d655c61f718d8ef4b0ba561f5ded888c87",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/A2-106/cargo-audit-after.txt",
+          "sha256": "66180d9b2fa61f24a16fdcecb9a046691235d5319f459a77ffd810dc06cbc74a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/A2-106/cargo-audit-before.txt",
+          "sha256": "a17f1bb57f3d97c309f080d76abe5f7624d0a2b947d7c2ae0a63e42a2adfe583",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/A2-106/cargo-test.txt",
+          "sha256": "987b7a20c4f67f5ce938ab2b7ffd261323dd33381c52ae85d4749375f187ba42",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/A2-106/receipt.json",
+          "sha256": "4c3547ae566c7cb03612f0f9aa268d8221917fa15dc17c7f72454c2c676cfd39",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/A2-202/cargo-clippy-fmt.txt",
+          "sha256": "af6a493418486d04f228d54742673684ce3f408d89840d343fb6161777d63601",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/A2-202/cargo-test.txt",
+          "sha256": "eb8ded423c53013f2fbb6137b44a2826ea0f527253eba7b4d682b33e9ea400a3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/A2-202/live-run.txt",
+          "sha256": "30e45c80f45d31c4cea88b30edc71f9f84e0626c09c800fd2a667a8e66665a2e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/A2-202/receipt.json",
+          "sha256": "73dbf4b2f5f7be090625f45ae6afec9f36b43b2b40d98fca2efb2a2a6ba34300",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-kc2-local-canary/canary-plan-frozen.json",
+          "sha256": "77d2ea12416dd787fc4d33451d4299606b857346f7755e37636ab1fe8daa7277",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-kc2-local-canary/canary-result-frozen.json",
+          "sha256": "5042fd816ced67784cc1413887b7ce2fbf5fca27f896666467c3621909e82937",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-kc2-local-canary/measured-source.json",
+          "sha256": "54e16a2c5e3e59f547fd080c667925f4d4a3ee79f3e90e13c7b10a1635709a88",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-rust-prerequisite-local-canary/canary-plan-frozen.json",
+          "sha256": "651e474b1aebabbc84e04c3b14cf5b1741ab8a9a8e456c8fabd4611045488d3d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-rust-prerequisite-local-canary/canary-result-measured.json",
+          "sha256": "ce97316ff1d848edc1de939bc7873f625bfb875f5c092fe6420c7cbc866b1e3c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-rust-prerequisite-local-canary/measured-source.json",
+          "sha256": "bea97204da4d9f2431c500ead659170ea4f95ce5d5b031096af869c56d67645c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-sigint-local-canary/canary-plan-frozen.json",
+          "sha256": "eca02c12407ac798cbd147f00f3d2c18914177db670eae2af1cd7189ec4d196e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-sigint-local-canary/canary-result-measured.json",
+          "sha256": "5222fdb7e22b65642a7e7b38a8e37838f2afe1aa87e1bfd6e4beccd2eb5a12ef",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/aras-sigint-local-canary/measured-source.json",
+          "sha256": "6db328ed1001380c8c279494a6fc7df87647a32d020e82283090ee5bb3c46a50",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/bundle-refresh-8681292.json",
+          "sha256": "efe307f3453429c0f95f95f5c0b4aa4a061e10b7de3928f0794f34c0db3fcd8f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-4e70087c.json",
+          "sha256": "f6b53d18922bc007f0c5ff8c171d9dfb798719948f7f74260d8c6177ea6b8b12",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-A2-399-bundle-4860a78.json",
+          "sha256": "e13f8a20c6d7a61843a38d5144fb82e8e23e2af11735d70dd982836fda280c2c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-A2-DRIFT-5a1d666d-bundle-ce356591.json",
+          "sha256": "eefe2df167fdfc7e0bda8efd9ec42dc9cd9267783b2becf1437062c8808ad71e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-ARAS-9338-main.json",
+          "sha256": "937c7ac47a486865fb8d7e08dc84abb3dd9bb01c6099530bb214fecce551171c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-ARAS-9338-step.json",
+          "sha256": "af43584779ee7d21826be0f75d92d63c7ce64d515df82844d84ba677f60f0606",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-ARAS-RDY-01.json",
+          "sha256": "3ac59adcffb1fb91f01f1ca2e3c5970a73cbff0c7aaab6fe36a26e14df6e433d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-ARAS252-634.json",
+          "sha256": "fcc8a44285323aadf8c5f314594a7594a4c4400b63510525c671f78ccc138b53",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-ARAS267-9271.json",
+          "sha256": "20a350f5c5ab550e9a03207ff140186af924c7c1a654f37875cd2929b295cb8e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-BUNDLE-DRIFT-db9784ba.json",
+          "sha256": "64d86c795082990ef641d2d447761d927647a5e8909f0f8d11f1d32e83101985",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-003.json",
+          "sha256": "f08dcf06010c70f9c0195c9b381f69e4ab66ef039312873a1a7aee4cab37ee76",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-003b.json",
+          "sha256": "74418a869a3dc9331e14a49a658fd7193f7d4771a174fb110ca4485986553e7c",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-203.json",
+          "sha256": "9ba19f464c50b4e06f0fc7d3181c120ed13419a6c3f03871fd29b8b20b5e18b5",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-204.json",
+          "sha256": "8935a1fe28795190a96e949fec36fa6f9e2adb9ec69f664a8bfd8a8cfffc5fe6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-204c5.json",
+          "sha256": "08b379964f099643725bdaa148617c9e41315f0d6f1f7109d9a23432bb1db3fe",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-208.json",
+          "sha256": "3fb4f6eea6850f5413b62874eb8007997073000a72bbccbe793836816a1368df",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-212.json",
+          "sha256": "e38997f0ebbda7d9c96716c0f3225fca76ab4ea62cb7c69eed62ed6058d497ab",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-216.json",
+          "sha256": "676c56c4327c93540c2797b2a2a61afa9c3eb2db059d5c2bf7d7a93cdeb3ec2e",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-218.json",
+          "sha256": "40967d491a639b6df2d684e28c023f622692b191ad7ad6af49c2035217d00de3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-219.json",
+          "sha256": "baada3d7895b9fd26af81ebe9327fd7ab8a355747d36128cee5096caa78cc975",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-225.json",
+          "sha256": "fd7472e06c38250fac2730307ea8345b2939fa0c401e95cff7c2c92263262ee6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-230.json",
+          "sha256": "6f3c72a7c03f47bd911ede189763e0ec6798791b471abed704b667b1bc0f2dff",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-234.json",
+          "sha256": "771c93c08d2811a7f4ea40c3ad350e3a5387d3668b40fef0f010157f54a454bf",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-238.json",
+          "sha256": "94517aaf247e538d3a499b165bb79ad574d9d29af783c7d9c0bb8b380771a879",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-241.json",
+          "sha256": "b610ce2dea6e4ebdb1049d7c0cfa3826a30b7cca7b2518a81e7a0d2d5163a010",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-245.json",
+          "sha256": "9a0b23acc2a8dd627dabed1243529218ec33d83c4693e40e513355f32a22c175",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-248.json",
+          "sha256": "26d07eb38b313733f516eb7f0ea0fca2064ad002ba61e789ab7d0cc395ca48e8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-249.json",
+          "sha256": "a3bbb504bbea7aa8e94e53d110f549039bc10935df16c9163565f78b1848976f",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-253.json",
+          "sha256": "fef7d7c6c86d712748040f52ab9c53d1139cc32b3edb8a4e9d21e6f212ccc60d",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-256b.json",
+          "sha256": "2f2497e166ccc00c6ec4fa9fbfc1c0bcf829fb88bec6c9f8e374356c00e46a54",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-259.json",
+          "sha256": "d0572ca3d128ca7bc28ddf36056e5fc855b1dd9c11b1ac424a3685c312367354",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-272.json",
+          "sha256": "34f00f2284d7bbc045f731d2fe3a5ec0eb47efbd0ce39c06eac5c62932f3909b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-276.json",
+          "sha256": "a717552782349678d331fd8757fb69e7f66749edd2bd248aba86137f6daf22fc",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-278-20260924T192600Z.json",
+          "sha256": "26ef8c6a73a9525037f040a101b1303e5c261630fa25327ed38ad330c05e2bd3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-285-20260924T201627Z.json",
+          "sha256": "fa36f74a3c15a970d74d784af5ce02a993010189e7cdd7b6de81313d98ca812a",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-287.json",
+          "sha256": "b82c64c2d48a1339d2c1ee68a1d9ba689e96f858ee2f729091653a5a64bf2a75",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-290-20260924T224545Z.json",
+          "sha256": "0dcea5d95737d1bf89653d7a6ec8fe8e401715b089f2611c84e10b2fb89d5481",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-292-20260924T232032Z.json",
+          "sha256": "8b9894e8f55d31c6c4cabb4decfe28f47149e400f3eef75d77264b72150b4dbf",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-296.json",
+          "sha256": "b3a985374f8b5708294f306f95a4a4ce2900534a5ea9dca6b6886d82c3a21e60",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-297-20260925T005326Z.json",
+          "sha256": "3581237b3513790ce2b782fc4c751c9060632a233a14f0b6dd630babcbaecc69",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-297b-20260925T014220Z.json",
+          "sha256": "3cd203c8a16f8846be37bcaeab04d44758f8f60d6ae68825c8b9745c02916257",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-297c.json",
+          "sha256": "eff47a49b18095b8cad022caab76e6441e3397ed0b22d5d63ed7c6d665445e16",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-a2-361.json",
+          "sha256": "f97cb39820fc720301ff63fce5b1d9a960624021241284f79e4b4546eb3fd335",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-bundle-46cbdc0.json",
+          "sha256": "d8e3a38f36fe45caba5e45436aef952e4166106d01d2d7286ca74eb68d74a0c9",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-bundle-5fde907.json",
+          "sha256": "78db8d3672c0d85a9d2891e434610a226498f1af01850a3c173e75ac572cfbc5",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-bundle-966bcf3.json",
+          "sha256": "61b279ed156077243d57cd90ede70d404211faf814fe04d10d6d2fa9c06c5994",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-bundle-a81a6d5.json",
+          "sha256": "033bf32b01b3d9231a3f465745bd67fc059184b0da8dc400b507cd909a390a4b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-cancelled-capability.json",
+          "sha256": "987d88498e977b3114e17796bcf1ee321d733dc3a9146940c1a155c3b8cb1d98",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-credential-file-guard.json",
+          "sha256": "dbbb101cad833f3dc7834ad657121dc22fa222f7d27d50c912c8470a55635ee8",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-ddae-chrono-risk.json",
+          "sha256": "18e24e098d4b8883a5faf780aaab0e9199f76ee7ba4bef79775a0dbc8a9f6e1b",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-empty-contract.json",
+          "sha256": "506f210f7a7c23218277b86ff0f06e4e712150d0859e0667b3646ee6007f8cb0",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-kcp-0023-actions-read.json",
+          "sha256": "6c59c6d1824e5a265c9ea0da2eec3e5b6a1e1944e99e5fb1639cb75cb2f624f1",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-kcp-0023-bundle-refresh.json",
+          "sha256": "9a16f6bae63e407bffbdc6cbdc615a460359812fba40b06f36af8b77f274e664",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-macos-15-runners.json",
+          "sha256": "f8890a723857c8c55964eb77691c4105ac3a928b85bd2373c89298f2952b8ff6",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-rust-assertions.json",
+          "sha256": "667a9ad882178f08fda64121315de6d3521fdcc36bbcaca522cd478c3ec74ebd",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-work-item-status.json",
+          "sha256": "43cd58605a3668b530078be2e089df4b2fc491e1a71acc33c3eed304d7a0a6cb",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/graph/change-admission-work-item-watch.json",
+          "sha256": "e209217d6f415b90d1c2fef5ec2bf41a167e134a436c962177396a4fcf0786c3",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/rust-toolchain.toml",
+          "sha256": "8a7c4635d5100b3006ddc92cffe0a579f4c326b651d95d1fe956094675484716",
+          "attribution": {
+            "kind": "product_source"
+          }
+        },
+        {
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/a7e424a735e642c9/out/arcana_cli-a7e424a735e642c9",
+          "sha256": "776407e241385ed7dd609f078ffce1b11d4b194df20114e201db08207299ce32",
+          "attribution": {
+            "kind": "system_executable",
+            "source_id": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/a7e424a735e642c9/out/arcana_cli-a7e424a735e642c9",
+            "version": "sha256:776407e241385ed7dd609f078ffce1b11d4b194df20114e201db08207299ce32"
+          }
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+          "sha256": "cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662",
+          "attribution": {
+            "kind": "system_executable",
+            "source_id": "/usr/lib/x86_64-linux-gnu/libc.so.6",
+            "version": "sha256:cc7377e8816cefadbb4ee083f5387f67a4a883d90bc273160842a6ac075af662"
+          }
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+          "sha256": "30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af",
+          "attribution": {
+            "kind": "system_executable",
+            "source_id": "/usr/lib/x86_64-linux-gnu/libgcc_s.so.1",
+            "version": "sha256:30c61ab012a4241bed033725a09b61f5fdd3bb7df95ee852d0b096520524c7af"
+          }
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+          "sha256": "6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3",
+          "attribution": {
+            "kind": "system_executable",
+            "source_id": "/usr/lib/x86_64-linux-gnu/libm.so.6",
+            "version": "sha256:6d567d53e895273ca14a1f9dc164fc6c8d39aed2f60aa46a733c2784228915f3"
+          }
+        },
+        {
+          "path": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+          "sha256": "8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21",
+          "attribution": {
+            "kind": "system_executable",
+            "source_id": "/usr/lib/x86_64-linux-gnu/ld-linux-x86-64.so.2",
+            "version": "sha256:8642358c60bdf4579911381070c69cc7b1a447809b73d483ce799c4421609d21"
+          }
+        }
+      ],
+      "artifacts": [],
+      "entities": [
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs"
+      ],
+      "mutating": true
+    }
+  ],
+  "scope": "The fixture creates and removes temporary files; protected product source is unchanged",
+  "expectations_origin": "Frozen from source assertions and one-test libtest contract before execution"
+}

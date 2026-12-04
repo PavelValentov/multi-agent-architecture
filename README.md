@@ -3,7 +3,7 @@
 **A reference architecture for work guided by knowledge, bounded by authority,
 and completed with evidence.**
 
-Revised **4 December 2026**, informed by the public Knowledge Contract and
+Revised **5 December 2026**, informed by the public Knowledge Contract and
 Arcanada Agent System sources. This repository contains an architectural design,
 an evaluation plan and bounded diagnostic tooling. It is not an orchestration
 framework or a deployment claim.
@@ -22,8 +22,10 @@ five stages accepted**. `python3 scripts/check_roadmap.py` derives these counts
 from the declarations; an active component proposal leaves its integration gate
 open.
 
-Start with the [dependency and admission result](docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md),
-the [current dependency/admission review](docs/integration/capture-dependency-source-review.md),
+Start with the [measured profile and committed canary result](docs/progress/CAPTURE-PROFILE-2026-12-04.md),
+the [current verifier/source review](docs/integration/capture-profile-source-review.md),
+the [dependency and admission result](docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md),
+the [earlier dependency/admission review](docs/integration/capture-dependency-source-review.md),
 the [test and CI repair result](docs/progress/CAPTURE-CI-2026-12-04.md),
 the [earlier test/CI source review](docs/integration/capture-ci-source-review.md),
 the [explicit capture-v2 reader result](docs/progress/CAPTURE-V2-2026-12-04.md),
@@ -110,6 +112,8 @@ replace that state. The April study is preserved through
 | [Capture dependency correction](conformance/capture_ci/DEPENDENCY-2026-12-04.md) | Single-package Cargo resolution, exact new tree and 99 native test passes |
 | [Actual change-admission diagnostic](conformance/capture_admission/README.md) | Source-bound draft receipts, preserved ancestry failure and measured missing verification obligations |
 | [Current dependency/admission review](docs/integration/capture-dependency-source-review.md) | Primary replacement sources, hosted checks and supported receipt-record binding |
+| [Measured verifier profile and canary](conformance/capture_profile/README.md) | Ten actual declared groups, committed audit canary, preserved profile refusals and exact reproduction |
+| [Current profile/source review](docs/integration/capture-profile-source-review.md) | Source/checker and environment causes, remaining type/closure obligations and bounded owner handoff |
 | [Capture source/admission refresh](docs/integration/capture-acceptance-source-review.md) | Unchanged runtime proposals, current admission gaps and the newer proposed Custodium research programme |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Runtime conformance](docs/integration/runtime-conformance.md) | Actual consumer, authority, read-only, receipt and effect-measurement gaps; owning-component work |

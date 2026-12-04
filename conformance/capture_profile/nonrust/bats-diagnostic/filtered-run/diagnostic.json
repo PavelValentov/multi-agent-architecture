@@ -1,0 +1,124 @@
+{
+  "schema": "GovernanceCaptureBatsDiagnostic/v1",
+  "head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "argv": [
+    "bats",
+    "--formatter",
+    "tap",
+    "--print-output-on-failure",
+    "--filter",
+    "^(captures, validates, signs, and posts an exact governance witness|disables inherited xtrace before reading or expanding credentials|disables operator curl configuration before injecting authorization)$",
+    "dev-tools/tests/sec0030-governance-witness-capture.bats"
+  ],
+  "cwd": "/workspace/scratch/2aaba4fd9922/arcana-agent-system",
+  "started_at_utc": "2026-12-04T21:08:08.970279+00:00",
+  "finished_at_utc": "2026-12-04T21:08:09.939578+00:00",
+  "duration_seconds": 0.969,
+  "exit_code": 1,
+  "timed_out": false,
+  "environment": {
+    "PATH": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/workspace/scratch/2aaba4fd9922/nonrust-tools/bin:/workspace/scratch/2aaba4fd9922/toolchain/bats-core/bin:/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "CARGO_HOME": "/workspace/scratch/2aaba4fd9922/native-cargo-home",
+    "CARGO_TARGET_DIR": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "RUST_BACKTRACE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_ASKPASS": "/bin/false",
+    "SSH_ASKPASS": "/bin/false",
+    "XDG_CONFIG_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-config",
+    "XDG_DATA_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-data",
+    "XDG_STATE_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-state",
+    "XDG_CACHE_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-cache"
+  },
+  "environment_from_preflight_sha256": "b117ded88c126fe8040485bb89cd4210f93d21bc755cd70020c23148e2e63b80",
+  "source_files": {
+    "dev-tools/tests/sec0030-governance-witness-capture.bats": {
+      "bytes": 10645,
+      "sha256": "c2c2983cbc68685598463ed59b0034aad5fa28aa049ccddf5c61c614ef12a862"
+    },
+    "dev-tools/sec0030-governance-witness-capture.sh": {
+      "bytes": 13411,
+      "sha256": "4d5c3acdfce68bc780168473b87ede7efce670d0b2ee8a2b009958e5aae01169"
+    },
+    "dev-tools/sec0030-governance-witness-verify.sh": {
+      "bytes": 7200,
+      "sha256": "36380332242072567358fbc78c8ff8a6ca9556648ddcf69435118631a56fccae"
+    },
+    "dev-tools/sec0030-ssh-sign-from-fd.py": {
+      "bytes": 3472,
+      "sha256": "d157683639b493890ca7aaf1f9a885ea1f4b1df03f592e229abebc4913b84795"
+    }
+  },
+  "tools": {
+    "bats": {
+      "path": "/workspace/scratch/2aaba4fd9922/toolchain/bats-core/bin/bats",
+      "sha256": "6b04c75d2657f2059dcd239a59be892d56c6b4603afdf1bc90a63f9ecbf70a7c"
+    },
+    "bash": {
+      "path": "/usr/bin/bash",
+      "sha256": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f"
+    },
+    "python3": {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5"
+    },
+    "jq": {
+      "path": "/usr/bin/jq",
+      "sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be"
+    },
+    "ssh-keygen": {
+      "path": "/usr/bin/ssh-keygen",
+      "sha256": "4a16f170f7c80d6643d3ffada36d396c9d7b1d63238a218628e37af38d6107c0"
+    },
+    "timeout": {
+      "path": "/usr/bin/timeout",
+      "sha256": "6ca1891dfc0b05d7680770c2884c0391b92467c7bb6500a5c84677e6481739f1"
+    },
+    "curl": {
+      "path": "/usr/bin/curl",
+      "sha256": "52e9ceef96bd7c7dd4c2c9d8ac4c5f466c563dc0d16817720518b430da7a94b7"
+    }
+  },
+  "streams": {
+    "stdout": {
+      "bytes": 1865,
+      "sha256": "62d7103fb7fe953cc3e53e0e2ac66d21d0416dabf02b680544827193c6644bcb",
+      "withheld_private_key_material": false,
+      "path": "stdout.txt"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "withheld_private_key_material": false,
+      "path": "stderr.txt"
+    }
+  },
+  "source_preservation": {
+    "head_before": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "head_after": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "tracked_files": 541,
+    "comparison": {
+      "head": true,
+      "tree": true,
+      "symbolic_ref": true,
+      "status": true,
+      "index_sha256": true,
+      "listing_sha256": true,
+      "tracked_files": true
+    },
+    "unchanged": true
+  },
+  "scope": "Three exact original Bats tests only; their original fixture curl/date commands and disposable synthetic credentials; no real outbound request or source mutation.",
+  "first_full_profile_result_preserved": true
+}

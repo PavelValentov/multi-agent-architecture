@@ -1,0 +1,222 @@
+{
+ "schema": "AdmissionGateReceipt/v1",
+ "gate_receipt_id": "gate-20261204T211818Z",
+ "captured_at_utc": "2026-12-04T21:18:18Z",
+ "producer": {
+  "tool": "tools/graph/admit_change.py",
+  "version": "1.0.0"
+ },
+ "model": "claude-opus-5",
+ "provisional_until_fable_review": true,
+ "decision_ref": "DEC-AUP-0008",
+ "policy": {
+  "path": "contracts/graph-verified-change/admission-gate.v1.json",
+  "id": "admission-gate.v1",
+  "digest": "sha256:8f82b7878048ceebe7dc25781a5f49030c2e46d76543d94de2af7d0174616bb6"
+ },
+ "repo": {
+  "name": "Arcanada-one/arcana-agent-system",
+  "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system"
+ },
+ "range": {
+  "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "head": "e09c52ba489c9a8628bc75926be536233a9528b0",
+  "commits": 6,
+  "files": [
+   {
+    "path": ".env.example",
+    "status": "M"
+   },
+   {
+    "path": "CHANGELOG.md",
+    "status": "M"
+   },
+   {
+    "path": "Cargo.lock",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/cli.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/learning_trace.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/main.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/run.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/work_item.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/work_item/capture.rs",
+    "status": "A"
+   },
+   {
+    "path": "crates/cli/src/work_item/capture_audit_regression.rs",
+    "status": "A"
+   },
+   {
+    "path": "crates/cli/src/work_item/capture_integration_tests.rs",
+    "status": "A"
+   },
+   {
+    "path": "crates/cli/src/work_item/tests/capture_audit_tests.rs",
+    "status": "A"
+   },
+   {
+    "path": "crates/cli/tests/read_only_output.rs",
+    "status": "A"
+   },
+   {
+    "path": "docs/how-to/run-one-task-unattended.md",
+    "status": "M"
+   },
+   {
+    "path": "docs/how-to/run-work-item-under-kc2-contract.md",
+    "status": "M"
+   },
+   {
+    "path": "receipts/architecture/capture-audit-20261204/plan.json",
+    "status": "A"
+   },
+   {
+    "path": "receipts/architecture/capture-audit-20261204/result.json",
+    "status": "A"
+   },
+   {
+    "path": "receipts/architecture/capture-audit-20261204/source.json",
+    "status": "A"
+   }
+  ]
+ },
+ "receipts": [
+  {
+   "path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/car.json",
+   "digest": "sha256:b9a71f35b31e6ad2ca8012a1e7a20237ac8d14704a5b3c0eeef8fa23fabbd37e",
+   "receipt_id": "car-verify-20261204T211410Z-e09c52ba",
+   "bound": true,
+   "reason": "diff 6df7a605e608..e09c52ba489c",
+   "schema_verdict": "conformant",
+   "schema_codes": [],
+   "decision_exemptions": {
+    "enforcement": "off",
+    "problems": []
+   },
+   "entity_counts": {
+    "verified": 23,
+    "failed": 93,
+    "not_measured": 0,
+    "exempted": 0
+   },
+   "admission": "refused"
+  }
+ ],
+ "checks": [
+  {
+   "id": "C08",
+   "code": "VERDICT_FAILED",
+   "verdict": "refuse",
+   "detail": "car.json: 93 entity(ies) failed without an exemption",
+   "entities": [
+    "code_unit:.github/graph-admission/tools/ci/stage_userpath.py",
+    "code_unit:.github/graph-admission/tools/graph/admit_change.py",
+    "code_unit:.github/graph-admission/tools/graph/build_graph.py",
+    "code_unit:.github/graph-admission/tools/graph/canary_evidence.py",
+    "code_unit:.github/graph-admission/tools/graph/ci_gate.py",
+    "code_unit:.github/graph-admission/tools/graph/ci_selection.py",
+    "code_unit:.github/graph-admission/tools/graph/contract_diff.py",
+    "code_unit:.github/graph-admission/tools/graph/fixture_contracts.py",
+    "code_unit:.github/graph-admission/tools/graph/full_suite_ci.py",
+    "code_unit:.github/graph-admission/tools/graph/impact.py",
+    "code_unit:.github/graph-admission/tools/graph/impact_pair.py",
+    "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+    "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+    "code_unit:.github/graph-admission/tools/graph/metadata_contract_proof.py",
+    "code_unit:.github/graph-admission/tools/graph/native_projection.py",
+    "code_unit:.github/graph-admission/tools/graph/nest_bootstrap.py",
+    "code_unit:.github/graph-admission/tools/graph/nest_fixture_scope.py",
+    "code_unit:.github/graph-admission/tools/graph/origin_association.py",
+    "code_unit:.github/graph-admission/tools/graph/process_observation.py",
+    "code_unit:.github/graph-admission/tools/graph/python_contracts.py",
+    "code_unit:.github/graph-admission/tools/graph/python_search_path.py",
+    "code_unit:.github/graph-admission/tools/graph/readiness_check.py",
+    "code_unit:.github/graph-admission/tools/graph/schema_check.py",
+    "code_unit:.github/graph-admission/tools/graph/selected_dependency.py",
+    "code_unit:.github/graph-admission/tools/graph/selected_dependency_fitness.py",
+    "code_unit:.github/graph-admission/tools/graph/selected_dependency_replay.py",
+    "code_unit:.github/graph-admission/tools/graph/selected_dependency_runner.py",
+    "code_unit:.github/graph-admission/tools/graph/shell_source.py",
+    "code_unit:.github/graph-admission/tools/graph/shell_workflow.py",
+    "code_unit:.github/graph-admission/tools/graph/source_input_contract.py",
+    "code_unit:.github/graph-admission/tools/graph/sshsig.py",
+    "code_unit:.github/graph-admission/tools/graph/test_source_input_contract.py",
+    "code_unit:.github/graph-admission/tools/graph/verify.py",
+    "code_unit:.github/graph-admission/tools/graph/workflow_config.py",
+    "code_unit:.github/workflows/ci.yml",
+    "code_unit:.github/workflows/graph-admission-call.yml",
+    "code_unit:.github/workflows/graph-admission.yml",
+    "code_unit:.github/workflows/release.yml",
+    "code_unit:dev-tools/aup-transition/cutover/__init__.py",
+    "code_unit:dev-tools/aup-transition/cutover/backends.py"
+   ]
+  },
+  {
+   "id": "C11",
+   "code": "ADMISSION_NOT_ADMITTED",
+   "verdict": "refuse",
+   "detail": "car.json: admission.verdict='refused'"
+  }
+ ],
+ "work_item_evidence": {
+  "enforcement": "off",
+  "enforcement_source": "caller repository: the evidence ledger lives in the program repository (admission-gate.v1.json → work_item_evidence.enforcement_values.off). Pass --enforcement explicitly to override.",
+  "entries": [],
+  "status": "not_measured"
+ },
+ "automated_author": {
+  "eligible": false,
+  "receipt_path": null,
+  "author_match": {
+   "matched": false,
+   "reason": "no pull_request event payload was supplied to the gate"
+  }
+ },
+ "record_commits": {
+  "rule": "contracts/graph-verified-change/trailing-record-commits.v1.md",
+  "receipt_heads": [
+   "e09c52ba489c9a8628bc75926be536233a9528b0"
+  ],
+  "trailing_commits": [],
+  "admitted_paths": {
+   "receipts": [],
+   "derived": [],
+   "work_item_evidence": []
+  },
+  "edited_after_receipt_head": [],
+  "derived_verification": {
+   "verdict": null,
+   "why": "no declared path"
+  },
+  "work_item_evidence_ledger": {
+   "dir": null,
+   "paths": [],
+   "comparison_anchors": {}
+  }
+ },
+ "verdict": "refuse",
+ "reason_codes": [
+  "ADMISSION_NOT_ADMITTED",
+  "VERDICT_FAILED"
+ ],
+ "exit_code": 5,
+ "rule": "«Нет receipt — нет мержа». A change is admitted into a program-owned repository only when a ChangeAdmissionReceipt/v1 exists that is conformant, fresh, bound to exactly this change, whose every affected entity carries a tri-valued verdict, and whose admission verdict is admitted or admitted_with_exemptions. The receipt is evidence attached to the Work Item — never a status, never a checkbox in a pull-request description.",
+ "disabled_checks": []
+}

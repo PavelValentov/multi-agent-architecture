@@ -1,0 +1,208 @@
+{
+  "schema": "CaptureMeasurementInputPreservation/v1",
+  "checked_at_utc": "2026-12-04T21:21:56.570224+00:00",
+  "observations": [
+    {
+      "observation": "content",
+      "head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "inputs": [
+        {
+          "name": "driver",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/measure.py",
+          "expected_sha256": "1b5914318fa082baea2a53537619694de74fd7c875df025d4e4fdfb28b632005",
+          "observed_after_sha256": "1b5914318fa082baea2a53537619694de74fd7c875df025d4e4fdfb28b632005",
+          "expected_bytes": 8867,
+          "observed_after_bytes": 8867,
+          "match": true
+        },
+        {
+          "name": "profile",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/verify-profile.json",
+          "expected_sha256": "a2e1d8d51d613aeb12af4d178610ed5a9c02de755bd6c664ae094e3368c5e7a0",
+          "observed_after_sha256": "a2e1d8d51d613aeb12af4d178610ed5a9c02de755bd6c664ae094e3368c5e7a0",
+          "expected_bytes": 2523,
+          "observed_after_bytes": 2523,
+          "match": true
+        },
+        {
+          "name": "root_suite",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/root_suite.py",
+          "expected_sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c",
+          "observed_after_sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c",
+          "expected_bytes": 7576,
+          "observed_after_bytes": 7576,
+          "match": true
+        },
+        {
+          "name": "bundle_manifest",
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/BUNDLE.json",
+          "expected_sha256": "69f358a70f0c9b408076109f45f0844add39b76b992376a2ad032aa6d241036c",
+          "observed_after_sha256": "69f358a70f0c9b408076109f45f0844add39b76b992376a2ad032aa6d241036c",
+          "expected_bytes": 10786,
+          "observed_after_bytes": 10786,
+          "match": true
+        },
+        {
+          "name": "producer",
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/verify.py",
+          "expected_sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265",
+          "observed_after_sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265",
+          "expected_bytes": 350709,
+          "observed_after_bytes": 350709,
+          "match": true
+        },
+        {
+          "name": "gate",
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/admit_change.py",
+          "expected_sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21",
+          "observed_after_sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21",
+          "expected_bytes": 526470,
+          "observed_after_bytes": 526470,
+          "match": true
+        },
+        {
+          "name": "cargo",
+          "path": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin/cargo",
+          "expected_sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+          "observed_after_sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+          "expected_bytes": 36097152,
+          "observed_after_bytes": 36097152,
+          "match": true
+        },
+        {
+          "name": "rustc",
+          "path": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin/rustc",
+          "expected_sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+          "observed_after_sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+          "expected_bytes": 647384,
+          "observed_after_bytes": 647384,
+          "match": true
+        },
+        {
+          "name": "root_logged:root_suite.py",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/root_suite.py",
+          "expected_sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c",
+          "observed_after_sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c",
+          "match": true
+        },
+        {
+          "name": "root_logged:suite-scope.json",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/suite-scope.json",
+          "expected_sha256": "048deee28e8dce4e077ce42545ac847960bb267e092b21bc21b8ef6e77a48d18",
+          "observed_after_sha256": "048deee28e8dce4e077ce42545ac847960bb267e092b21bc21b8ef6e77a48d18",
+          "match": true
+        },
+        {
+          "name": "root_logged:verify-profile.json",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/verify-profile.json",
+          "expected_sha256": "a2e1d8d51d613aeb12af4d178610ed5a9c02de755bd6c664ae094e3368c5e7a0",
+          "observed_after_sha256": "a2e1d8d51d613aeb12af4d178610ed5a9c02de755bd6c664ae094e3368c5e7a0",
+          "match": true
+        }
+      ],
+      "all_match": true
+    },
+    {
+      "observation": "record",
+      "head": "e09c52ba489c9a8628bc75926be536233a9528b0",
+      "inputs": [
+        {
+          "name": "driver",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/measure.py",
+          "expected_sha256": "1b5914318fa082baea2a53537619694de74fd7c875df025d4e4fdfb28b632005",
+          "observed_after_sha256": "1b5914318fa082baea2a53537619694de74fd7c875df025d4e4fdfb28b632005",
+          "expected_bytes": 8867,
+          "observed_after_bytes": 8867,
+          "match": true
+        },
+        {
+          "name": "profile",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/record-profile/verify-profile.json",
+          "expected_sha256": "c75ab6762aa4d73c65deafbbb09291002f9baa46ff052edc5da796eec69a1691",
+          "observed_after_sha256": "c75ab6762aa4d73c65deafbbb09291002f9baa46ff052edc5da796eec69a1691",
+          "expected_bytes": 2538,
+          "observed_after_bytes": 2538,
+          "match": true
+        },
+        {
+          "name": "root_suite",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/record-profile/root_suite.py",
+          "expected_sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c",
+          "observed_after_sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c",
+          "expected_bytes": 7576,
+          "observed_after_bytes": 7576,
+          "match": true
+        },
+        {
+          "name": "bundle_manifest",
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/BUNDLE.json",
+          "expected_sha256": "69f358a70f0c9b408076109f45f0844add39b76b992376a2ad032aa6d241036c",
+          "observed_after_sha256": "69f358a70f0c9b408076109f45f0844add39b76b992376a2ad032aa6d241036c",
+          "expected_bytes": 10786,
+          "observed_after_bytes": 10786,
+          "match": true
+        },
+        {
+          "name": "producer",
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/verify.py",
+          "expected_sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265",
+          "observed_after_sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265",
+          "expected_bytes": 350709,
+          "observed_after_bytes": 350709,
+          "match": true
+        },
+        {
+          "name": "gate",
+          "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/admit_change.py",
+          "expected_sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21",
+          "observed_after_sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21",
+          "expected_bytes": 526470,
+          "observed_after_bytes": 526470,
+          "match": true
+        },
+        {
+          "name": "cargo",
+          "path": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin/cargo",
+          "expected_sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+          "observed_after_sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+          "expected_bytes": 36097152,
+          "observed_after_bytes": 36097152,
+          "match": true
+        },
+        {
+          "name": "rustc",
+          "path": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin/rustc",
+          "expected_sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+          "observed_after_sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+          "expected_bytes": 647384,
+          "observed_after_bytes": 647384,
+          "match": true
+        },
+        {
+          "name": "root_logged:root_suite.py",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/record-profile/root_suite.py",
+          "expected_sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c",
+          "observed_after_sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c",
+          "match": true
+        },
+        {
+          "name": "root_logged:suite-scope.json",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/record-profile/suite-scope.json",
+          "expected_sha256": "2e6c82935851f03d30e46ab512a388381edd9e6dbd80c67db39d31797550d6b6",
+          "observed_after_sha256": "2e6c82935851f03d30e46ab512a388381edd9e6dbd80c67db39d31797550d6b6",
+          "match": true
+        },
+        {
+          "name": "root_logged:verify-profile.json",
+          "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/record-profile/verify-profile.json",
+          "expected_sha256": "c75ab6762aa4d73c65deafbbb09291002f9baa46ff052edc5da796eec69a1691",
+          "observed_after_sha256": "c75ab6762aa4d73c65deafbbb09291002f9baa46ff052edc5da796eec69a1691",
+          "match": true
+        }
+      ],
+      "all_match": true
+    }
+  ],
+  "all_match": true,
+  "scope": "Post-run byte comparisons against preflight and root-logged digests. This checks input preservation, not the authority or trust of an external measurer."
+}

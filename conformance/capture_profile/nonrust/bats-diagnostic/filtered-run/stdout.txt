@@ -1,0 +1,35 @@
+1..3
+not ok 1 captures, validates, signs, and posts an exact governance witness
+# (in test file dev-tools/tests/sec0030-governance-witness-capture.bats, line 135)
+#   `[ "$status" -eq 0 ]' failed
+# Last output:
+# Traceback (most recent call last):
+#   File "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-ssh-sign-from-fd.py", line 111, in <module>
+#     main()
+#   File "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-ssh-sign-from-fd.py", line 71, in main
+#     fcntl.F_ADD_SEALS,
+#     ^^^^^^^^^^^^^^^^^
+# AttributeError: module 'fcntl' has no attribute 'F_ADD_SEALS'
+not ok 2 disables inherited xtrace before reading or expanding credentials
+# (in test file dev-tools/tests/sec0030-governance-witness-capture.bats, line 170)
+#   `[ "$status" -eq 0 ]' failed
+# Last output:
+# + set -euo pipefail
+# Traceback (most recent call last):
+#   File "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-ssh-sign-from-fd.py", line 111, in <module>
+#     main()
+#   File "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-ssh-sign-from-fd.py", line 71, in main
+#     fcntl.F_ADD_SEALS,
+#     ^^^^^^^^^^^^^^^^^
+# AttributeError: module 'fcntl' has no attribute 'F_ADD_SEALS'
+not ok 3 disables operator curl configuration before injecting authorization
+# (in test file dev-tools/tests/sec0030-governance-witness-capture.bats, line 181)
+#   `[ "$status" -eq 0 ]' failed
+# Last output:
+# Traceback (most recent call last):
+#   File "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-ssh-sign-from-fd.py", line 111, in <module>
+#     main()
+#   File "/workspace/scratch/2aaba4fd9922/arcana-agent-system/dev-tools/sec0030-ssh-sign-from-fd.py", line 71, in main
+#     fcntl.F_ADD_SEALS,
+#     ^^^^^^^^^^^^^^^^^
+# AttributeError: module 'fcntl' has no attribute 'F_ADD_SEALS'

@@ -1,0 +1,293 @@
+{
+  "schema": "RetainedCanaryArtifactIndex/v1",
+  "entries": [
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/ldd.stderr.txt",
+      "retained_path": "initial-bin-attempt/ldd.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/ldd.stdout.txt",
+      "retained_path": "initial-bin-attempt/ldd.stdout.txt",
+      "bytes": 230,
+      "sha256": "8393b323034b33246051d586891f67d18d1487613976e15e8974c85d17e6fbcc",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/routing/plan.json",
+      "retained_path": "initial-bin-attempt/routing/plan.json",
+      "bytes": 166590,
+      "sha256": "de7642f94c09d89cdc0e2c9f95bdea1d67c3830c707fd263d08271882a247889",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/routing/result.json",
+      "retained_path": "initial-bin-attempt/routing/result.json",
+      "bytes": 197076,
+      "sha256": "beea4f3d320be679fa3ace51956de8f074402e71f25d8bbf814ba63ea66034ef",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/routing/source.json",
+      "retained_path": "initial-bin-attempt/routing/source.json",
+      "bytes": 1835,
+      "sha256": "bfc1cbb4e370d49dee9697739b69bdf391277ea4d4dd99cd4c545c4441e22a94",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/routing/validation.json",
+      "retained_path": "initial-bin-attempt/routing/validation.json",
+      "bytes": 707,
+      "sha256": "b2da4261729b51653e83167db997c8cb438c9df1725e408e235341ea14825b4f",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/run_capture_canary.py",
+      "retained_path": "initial-bin-attempt/run_capture_canary.py",
+      "bytes": 13532,
+      "sha256": "c1c20c8bb82e16291c986ae21639acafae8abad38966f79f6786025f1bbd4340",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/source-after.json",
+      "retained_path": "initial-bin-attempt/source-after.json",
+      "bytes": 142204,
+      "sha256": "cf645bdabe3d161d6681a46ee8bd842cbb833f863f891ca4eb95f7d617859812",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/source-before.json",
+      "retained_path": "initial-bin-attempt/source-before.json",
+      "bytes": 142204,
+      "sha256": "cf645bdabe3d161d6681a46ee8bd842cbb833f863f891ca4eb95f7d617859812",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/summary.json",
+      "retained_path": "initial-bin-attempt/summary.json",
+      "bytes": 2922,
+      "sha256": "76a3c929ce0b8c6592f450e30c705e569fa40978a541e5192f8b79932ac20685",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/zero-test-control/plan.json",
+      "retained_path": "initial-bin-attempt/zero-test-control/plan.json",
+      "bytes": 166626,
+      "sha256": "40b234ea1424b20e2f91d0f384a09603de59e8868dcb71ac14e42ea456f2ccc3",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/zero-test-control/result.json",
+      "retained_path": "initial-bin-attempt/zero-test-control/result.json",
+      "bytes": 197107,
+      "sha256": "ec8896dfd8906a537e045b26687a44329c78df600b5490851341a12a49932091",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/zero-test-control/source.json",
+      "retained_path": "initial-bin-attempt/zero-test-control/source.json",
+      "bytes": 1835,
+      "sha256": "8cf16eebf8cfcf96276f546aaf6be1b5035f18a90a12f7bc3ec24d3a0f8a440b",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation/zero-test-control/validation.json",
+      "retained_path": "initial-bin-attempt/zero-test-control/validation.json",
+      "bytes": 717,
+      "sha256": "5fa67c491132e2c2c8495558c1c1ea5ac7b1a9927e7ba3343649ea8ca0b798b2",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/ldd.stderr.txt",
+      "retained_path": "initial-format-attempt/ldd.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/ldd.stdout.txt",
+      "retained_path": "initial-format-attempt/ldd.stdout.txt",
+      "bytes": 297,
+      "sha256": "83228b2a3a948986a6953b8008d1e825114b8e4f108b6347fef1454c12cda285",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/routing/plan.json",
+      "retained_path": "initial-format-attempt/routing/plan.json",
+      "bytes": 167009,
+      "sha256": "b17e09f645ca104cec644036a4362473a8ea574a08b0274ddb5da243403d93cc",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/routing/result.json",
+      "retained_path": "initial-format-attempt/routing/result.json",
+      "bytes": 197537,
+      "sha256": "79bae86e81f415c533892f1dbf36014b4f8054d664210665a58af074043f546e",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/routing/source.json",
+      "retained_path": "initial-format-attempt/routing/source.json",
+      "bytes": 1841,
+      "sha256": "333a4f81c7cad705efed7ec181faf0462285eb127dc929dde19457c5b4b1002d",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/routing/validation.json",
+      "retained_path": "initial-format-attempt/routing/validation.json",
+      "bytes": 707,
+      "sha256": "b2da4261729b51653e83167db997c8cb438c9df1725e408e235341ea14825b4f",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/run_capture_canary.py",
+      "retained_path": "initial-format-attempt/run_capture_canary.py",
+      "bytes": 13535,
+      "sha256": "5f1615a002bb7f1085a16f0c3d5b7ffbb47dfd6b5da67eb36fc3ed1578b466fb",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/source-after.json",
+      "retained_path": "initial-format-attempt/source-after.json",
+      "bytes": 142204,
+      "sha256": "cf645bdabe3d161d6681a46ee8bd842cbb833f863f891ca4eb95f7d617859812",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/source-before.json",
+      "retained_path": "initial-format-attempt/source-before.json",
+      "bytes": 142204,
+      "sha256": "cf645bdabe3d161d6681a46ee8bd842cbb833f863f891ca4eb95f7d617859812",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/summary.json",
+      "retained_path": "initial-format-attempt/summary.json",
+      "bytes": 2928,
+      "sha256": "7513308dea2d3a1ff6d6a8ed644d7412f240a3aa9c55cd9b467b3defdc53b61d",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/zero-test-control/plan.json",
+      "retained_path": "initial-format-attempt/zero-test-control/plan.json",
+      "bytes": 167045,
+      "sha256": "f59ce38ec64b9a1c477929b1d4edec73f9b900695862f246ddbdcf052c357776",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/zero-test-control/result.json",
+      "retained_path": "initial-format-attempt/zero-test-control/result.json",
+      "bytes": 197577,
+      "sha256": "5f5273a54fb680e2ad83ffd77cac4122c67dafef8afcc463ffc4de2f0b5c190f",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/zero-test-control/source.json",
+      "retained_path": "initial-format-attempt/zero-test-control/source.json",
+      "bytes": 1841,
+      "sha256": "93c9f6c6662b57279950e68185dcfa2efb66c0708196039e4dce636a06dbee1c",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-corrected/zero-test-control/validation.json",
+      "retained_path": "initial-format-attempt/zero-test-control/validation.json",
+      "bytes": 717,
+      "sha256": "5fa67c491132e2c2c8495558c1c1ea5ac7b1a9927e7ba3343649ea8ca0b798b2",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/ldd.stderr.txt",
+      "retained_path": "measurement/ldd.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/ldd.stdout.txt",
+      "retained_path": "measurement/ldd.stdout.txt",
+      "bytes": 297,
+      "sha256": "eb5115d4e181d9452d957c54e76d5030f7d4864d58ebda998d4ea24a90b9624a",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/routing/plan.json",
+      "retained_path": "measurement/routing/plan.json",
+      "bytes": 167016,
+      "sha256": "67fb828e1d2535c6dfd7d4d91e19107dffe5d255975c578a84d6072eb4665ff3",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/routing/result.json",
+      "retained_path": "measurement/routing/result.json",
+      "bytes": 197547,
+      "sha256": "ef8a30c552c0783f2c29b89728a395b44eefc4f0b10238029b40d01b875f01e7",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/routing/source.json",
+      "retained_path": "measurement/routing/source.json",
+      "bytes": 1841,
+      "sha256": "75624bc74de87be44db79c33a2a4f182bd41b117d4bf3f1adbf5c98c289327e1",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/routing/validation.json",
+      "retained_path": "measurement/routing/validation.json",
+      "bytes": 711,
+      "sha256": "6e8810cff313991c9bd889c1918152f3b5ff438bc6483431f20ae948b4acb765",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/source-after.json",
+      "retained_path": "measurement/source-after.json",
+      "bytes": 142204,
+      "sha256": "cf645bdabe3d161d6681a46ee8bd842cbb833f863f891ca4eb95f7d617859812",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/source-before.json",
+      "retained_path": "measurement/source-before.json",
+      "bytes": 142204,
+      "sha256": "cf645bdabe3d161d6681a46ee8bd842cbb833f863f891ca4eb95f7d617859812",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/summary.json",
+      "retained_path": "measurement/summary.json",
+      "bytes": 2932,
+      "sha256": "d1354806e165b6b624d19d9d5961c4dc9bf46860580971a8c210ab1f53dad1f0",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/zero-test-control/plan.json",
+      "retained_path": "measurement/zero-test-control/plan.json",
+      "bytes": 167052,
+      "sha256": "e2f8fbc4283654e1e7a5422ea90cc967135c7e2a1ee0ec0b8be7a42ed6e602d6",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/zero-test-control/result.json",
+      "retained_path": "measurement/zero-test-control/result.json",
+      "bytes": 197583,
+      "sha256": "4426b7821eeee4735831bc14cdc42793163825687324cf07d8d205fe5d6fe54b",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/zero-test-control/source.json",
+      "retained_path": "measurement/zero-test-control/source.json",
+      "bytes": 1841,
+      "sha256": "bc70d801177f5b4b6c54f0df911a89034b06799fde47457fdd7ca901f5312c9d",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/canary-observation-final/zero-test-control/validation.json",
+      "retained_path": "measurement/zero-test-control/validation.json",
+      "bytes": 717,
+      "sha256": "5fa67c491132e2c2c8495558c1c1ea5ac7b1a9927e7ba3343649ea8ca0b798b2",
+      "original_byte_match": true
+    }
+  ],
+  "original_plans_results_source_records_unmodified": true
+}

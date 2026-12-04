@@ -1,0 +1,30 @@
+{
+  "checked_at_utc": "2026-12-04 20:52:41 UTC",
+  "official_context_reference": "https://docs.github.com/en/actions/reference/workflows-and-actions/contexts#job-context",
+  "official_context_source": {
+    "url": "https://github.com/github/docs/blob/28d27064d49fe856efee59fbaa017c0c0d4aa2ff/content/actions/reference/workflows-and-actions/contexts.md",
+    "commit": "28d27064d49fe856efee59fbaa017c0c0d4aa2ff",
+    "blob_sha": "065688ade7244858e6d766b4900c0b3d47f5090d"
+  },
+  "documented_job_identity_properties": [
+    "job.workflow_ref",
+    "job.workflow_sha",
+    "job.workflow_repository",
+    "job.workflow_file_path"
+  ],
+  "documented_scope": "GitHub.com, including executing reusable-workflow identity; unavailable on GitHub Enterprise Server",
+  "latest_public_actionlint_release": {
+    "url": "https://github.com/rhysd/actionlint/releases/tag/v1.7.12",
+    "tag": "v1.7.12",
+    "published_at": "2026-03-30T17:49:21Z"
+  },
+  "classification": "The observed v1.7.12 rejection is a context-type coverage gap; no newer released binary was discovered. No pin or workflow was changed.",
+  "credential_review": {
+    "sources": "Public source byte snapshots only",
+    "possible_token_marker_values": [
+      "github_pat_SYNTHETIC_DO_NOT_LOG"
+    ],
+    "private_key_material_found": false,
+    "note": "Two source string literals refer to a private-key header, but no key block or generated fixture key is retained; analyzer environment was cleared before running subprocesses."
+  }
+}

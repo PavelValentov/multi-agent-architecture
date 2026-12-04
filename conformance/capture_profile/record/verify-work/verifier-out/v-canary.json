@@ -1,0 +1,31 @@
+{
+ "sources": [
+  {
+   "path": "receipts/architecture/capture-audit-20261204/result.json",
+   "committed_at_head": true,
+   "errors": [],
+   "subject": {
+    "schema": "GitCanarySubject/v1",
+    "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+    "evidence": {
+     "path": "source.json",
+     "sha256": "75624bc74de87be44db79c33a2a4f182bd41b117d4bf3f1adbf5c98c289327e1",
+     "source_field": "commit"
+    }
+   },
+   "environment": "isolated-local-native-fixture",
+   "captured_at_utc": "2026-12-04T20:58:00.673875+00:00",
+   "freshness_not_measured": []
+  }
+ ],
+ "verdicts": {
+  "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": [
+   "verified",
+   "canary capture-audit-routing-routing (post) on isolated-local-native-fixture: Actual owned process termination and original-plan assertions; escaped descendants are not proven absent"
+  ]
+ },
+ "log": [
+  "verified     code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs  canary capture-audit-routing-routing (post) on isolated-local-native-fixture: Actual owned process termination and original-plan assertions; escaped descendants"
+ ]
+}

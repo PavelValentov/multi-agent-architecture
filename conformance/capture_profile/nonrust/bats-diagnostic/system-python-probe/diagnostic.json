@@ -1,0 +1,91 @@
+{
+  "schema": "GovernanceCaptureBatsInterpreterDiagnostic/v1",
+  "source_commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "source_files": {
+    "dev-tools/tests/sec0030-governance-witness-capture.bats": {
+      "bytes": 10645,
+      "sha256": "c2c2983cbc68685598463ed59b0034aad5fa28aa049ccddf5c61c614ef12a862",
+      "git_mode": "100644"
+    },
+    "dev-tools/sec0030-governance-witness-capture.sh": {
+      "bytes": 13411,
+      "sha256": "4d5c3acdfce68bc780168473b87ede7efce670d0b2ee8a2b009958e5aae01169",
+      "git_mode": "100755"
+    },
+    "dev-tools/sec0030-governance-witness-verify.sh": {
+      "bytes": 7200,
+      "sha256": "36380332242072567358fbc78c8ff8a6ca9556648ddcf69435118631a56fccae",
+      "git_mode": "100755"
+    },
+    "dev-tools/sec0030-ssh-sign-from-fd.py": {
+      "bytes": 3472,
+      "sha256": "d157683639b493890ca7aaf1f9a885ea1f4b1df03f592e229abebc4913b84795",
+      "git_mode": "100755"
+    }
+  },
+  "shared_checkout_written": false,
+  "execution_tree": "Four exact files exported from pinned Git objects into a disposable directory; not a full source-tree/admission run.",
+  "argv": [
+    "bats",
+    "--formatter",
+    "tap",
+    "--print-output-on-failure",
+    "--filter",
+    "^(captures, validates, signs, and posts an exact governance witness|disables inherited xtrace before reading or expanding credentials|disables operator curl configuration before injecting authorization)$",
+    "dev-tools/tests/sec0030-governance-witness-capture.bats"
+  ],
+  "cwd": "/tmp/capture-bats-python-probe-vtrt1les/source",
+  "started_at_utc": "2026-12-04T21:10:57.690211+00:00",
+  "finished_at_utc": "2026-12-04T21:10:58.862468+00:00",
+  "duration_seconds": 1.172,
+  "environment": {
+    "PATH": "/tmp/capture-bats-python-probe-vtrt1les/bin:/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/workspace/scratch/2aaba4fd9922/nonrust-tools/bin:/workspace/scratch/2aaba4fd9922/toolchain/bats-core/bin:/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "CARGO_HOME": "/workspace/scratch/2aaba4fd9922/native-cargo-home",
+    "CARGO_TARGET_DIR": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "RUST_BACKTRACE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_ASKPASS": "/bin/false",
+    "SSH_ASKPASS": "/bin/false",
+    "XDG_CONFIG_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-config",
+    "XDG_DATA_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-data",
+    "XDG_STATE_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-state",
+    "XDG_CACHE_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-cache"
+  },
+  "preflight_sha256": "b117ded88c126fe8040485bb89cd4210f93d21bc755cd70020c23148e2e63b80",
+  "environment_delta": {
+    "PATH": "Prepended a directory containing only python3 -> /usr/bin/python3; all other baseline variables and PATH entries retained."
+  },
+  "selected_python_real_path": "/usr/bin/python3.13",
+  "selected_python_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+  "exit_code": 0,
+  "timed_out": false,
+  "streams": {
+    "stdout": {
+      "bytes": 220,
+      "sha256": "5e6d019cf176bb47128b7321f887d1701cb102375ada47cb1ddd96d8cb3c0660",
+      "withheld_private_key_material": false,
+      "path": "stdout.txt"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "withheld_private_key_material": false,
+      "path": "stderr.txt"
+    }
+  },
+  "exported_source_bytes_unchanged": true,
+  "scope": "Only the same three original Bats tests, with their original fixture curl/date commands and disposable synthetic credentials. No real outbound request, source repair, policy override, or full root/native rerun.",
+  "first_full_profile_and_exact_environment_results_preserved": true
+}

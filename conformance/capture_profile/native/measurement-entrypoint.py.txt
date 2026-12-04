@@ -1,0 +1,56 @@
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import time
+from datetime import datetime, timezone
+
+ROOT = Path(__file__).resolve().parent
+REPO = ROOT / 'arcana-agent-system'
+OUT = ROOT / 'native-build-compact'
+OUT.mkdir(exist_ok=True)
+TOOLCHAIN = ROOT / 'toolchain/rust-1.100.1/bin'
+env = {
+    'PATH': ':'.join([str(TOOLCHAIN), str(Path(sys.executable).parent), '/usr/local/bin', '/usr/bin', '/bin']),
+    'CARGO_HOME': str(ROOT / 'native-cargo-home'),
+    'CARGO_TARGET_DIR': str(REPO / 'target'), 'CARGO_BUILD_JOBS': '2',
+    'CARGO_INCREMENTAL': '0', 'CARGO_PROFILE_DEV_DEBUG': '0', 'CARGO_PROFILE_TEST_DEBUG': '0',
+    'CARGO_NET_OFFLINE': 'true', 'LANG':'C.UTF-8', 'LC_ALL':'C.UTF-8',
+    'PYTHONDONTWRITEBYTECODE':'1', 'GIT_OPTIONAL_LOCKS':'0',
+    'GIT_CONFIG_NOSYSTEM':'1', 'GIT_CONFIG_GLOBAL':'/dev/null',
+    'GIT_TERMINAL_PROMPT':'0', 'GIT_ASKPASS':'/bin/false',
+}
+cmd = [str(TOOLCHAIN / 'cargo'), 'test', '--locked', '--offline', '--workspace', '--no-run', '--message-format=json']
+before = subprocess.check_output(['git','status','--porcelain=v1'], cwd=REPO, env=env)
+if before:
+    raise SystemExit('candidate source must start clean')
+start = datetime.now(timezone.utc).isoformat()
+tick = time.monotonic()
+with (OUT/'build.stdout.jsonl').open('wb') as out, (OUT/'build.stderr.log').open('wb') as err:
+    p = subprocess.run(cmd, cwd=REPO, env=env, stdout=out, stderr=err, timeout=2400)
+artifacts = []
+for line in (OUT/'build.stdout.jsonl').read_text().splitlines():
+    try:
+        d = json.loads(line)
+    except ValueError:
+        continue
+    if d.get('reason') == 'compiler-artifact' and d.get('executable'):
+        exe = Path(d['executable'])
+        artifacts.append({'target':d['target'], 'package_id':d['package_id'],
+                          'profile':d['profile'], 'executable':str(exe),
+                          'bytes':exe.stat().st_size,'sha256':hashlib.sha256(exe.read_bytes()).hexdigest()})
+result = {'argv':cmd,'cwd':str(REPO),'environment':env,'started_at_utc':start,
+          'finished_at_utc':datetime.now(timezone.utc).isoformat(),
+          'duration_seconds':round(time.monotonic()-tick,3),'exit_code':p.returncode,
+          'commit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=REPO,env=env,text=True).strip(),
+          'source_status_after':subprocess.check_output(['git','status','--porcelain=v1'],cwd=REPO,env=env,text=True),
+          'artifacts':artifacts,'streams':{}}
+for name in ('build.stdout.jsonl','build.stderr.log'):
+    raw=(OUT/name).read_bytes()
+    result['streams'][name]={'bytes':len(raw),'sha256':hashlib.sha256(raw).hexdigest()}
+(OUT/'build.json').write_text(json.dumps(result,indent=2)+'\n')
+print(json.dumps({k:result[k] for k in ('exit_code','duration_seconds','source_status_after')}),flush=True)
+print(json.dumps([a for a in artifacts if a['target']['name']=='arcana']),flush=True)
+sys.exit(p.returncode)

@@ -1,0 +1,72 @@
+{
+  "schema": "GovernanceCaptureBatsDiagnosticReview/v1",
+  "classification": "selected_interpreter_build_missing_required_fcntl_seal_api",
+  "bounded_remedy_demonstrated": "same three tests pass with system Python and unchanged original source bytes",
+  "first_full_profile_unchanged": true,
+  "checks": {
+    "initial_test_exit_is_failure": true,
+    "initial_source_preserved": true,
+    "same_source_file_bytes": true,
+    "system_python_test_exit_is_success": true,
+    "exported_source_preserved": true,
+    "initial_tap_has_exactly_three_failures": true,
+    "system_tap_has_exactly_three_successes": true,
+    "filtered-run_stdout_hash_matches": true,
+    "filtered-run_stdout_bytes_match": true,
+    "filtered-run_stderr_hash_matches": true,
+    "filtered-run_stderr_bytes_match": true,
+    "system-python-probe_stdout_hash_matches": true,
+    "system-python-probe_stdout_bytes_match": true,
+    "system-python-probe_stderr_hash_matches": true,
+    "system-python-probe_stderr_bytes_match": true,
+    "no_private_key_pem_blocks": true,
+    "python_syntax_valid": true
+  },
+  "artifacts": {
+    "README.md": {
+      "bytes": 6834,
+      "sha256": "5a0be7d75ba453b0436076f24d1e870c214ea68ef24a9bc940b996966e1f115b"
+    },
+    "diagnose.py": {
+      "bytes": 5201,
+      "sha256": "3dcea4a63ec36410b0d48317df13d1a1e7330fba653a7397e1a797f65b133229"
+    },
+    "filtered-run/diagnostic.json": {
+      "bytes": 4982,
+      "sha256": "e281619255dbec24eb9512912c03901e73046e1a91d9b5624e6aecc2b4573575"
+    },
+    "filtered-run/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "filtered-run/stdout.txt": {
+      "bytes": 1865,
+      "sha256": "62d7103fb7fe953cc3e53e0e2ac66d21d0416dabf02b680544827193c6644bcb"
+    },
+    "probe_interpreters.py": {
+      "bytes": 8004,
+      "sha256": "232a694452baf2372a0ff0caab84b9c906227a8cdcde37a876a7f9fb2b692a3c"
+    },
+    "system-python-probe/capability-probe.py": {
+      "bytes": 1059,
+      "sha256": "122f3cb1e6ef4e49f873e7bca77d4cb6e0eaab1512e8ea752118a7e78321b1fb"
+    },
+    "system-python-probe/diagnostic.json": {
+      "bytes": 4245,
+      "sha256": "9e792239429a1cb03d23e4059b8749e0cb5f5559c07aa3c40435c446ec752a48"
+    },
+    "system-python-probe/interpreter-capabilities.json": {
+      "bytes": 5575,
+      "sha256": "26bcb442d2996ce2a5826e3cc4114a96c711163de8719528124e526117a826e2"
+    },
+    "system-python-probe/stderr.txt": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "system-python-probe/stdout.txt": {
+      "bytes": 220,
+      "sha256": "5e6d019cf176bb47128b7321f887d1701cb102375ada47cb1ddd96d8cb3c0660"
+    }
+  },
+  "limit": "No full root or native rerun; no admission success claim. File hashes bind the retained package at review time."
+}

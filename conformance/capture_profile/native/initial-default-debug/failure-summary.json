@@ -1,0 +1,32 @@
+{
+  "schema": "NativeBuildAttempt/v1",
+  "status": "environment_failure",
+  "cause": "ENOSPC: 20 GB filesystem filled by unstripped debug test outputs and incremental cache",
+  "command": [
+    "cargo",
+    "test",
+    "--locked",
+    "--offline",
+    "--workspace",
+    "--no-run",
+    "--message-format=json"
+  ],
+  "process_result": "Cargo reported rustc-LLVM IO failure; build wrapper could not complete build.json because disk was full",
+  "artifacts": {
+    "build.stderr.log": {
+      "bytes": 12288,
+      "sha256": "de27a87850376d56fdbbaa0f2f894eb8e0b239c755a24a10082f0b9b2b2fc1df"
+    },
+    "build.json": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "build.stdout.jsonl": {
+      "bytes": 387010,
+      "sha256": "fa0dc2af49334e456fe7e6e700dfd7dc7de2bcbb45fc56e5e4ac70a219d0aad5"
+    }
+  },
+  "candidate": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "source_status_after": "",
+  "retry": "Same source and locked dependencies with CARGO_INCREMENTAL=0 and CARGO_PROFILE_DEV_DEBUG=0 and CARGO_PROFILE_TEST_DEBUG=0; native code and test selection unchanged."
+}

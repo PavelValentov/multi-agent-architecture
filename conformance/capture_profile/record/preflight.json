@@ -1,0 +1,211 @@
+{
+  "schema": "CaptureProfileMeasurement/v1",
+  "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "head": "e09c52ba489c9a8628bc75926be536233a9528b0",
+  "head_tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511",
+  "inputs": {
+    "driver": {
+      "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/measure.py",
+      "bytes": 8867,
+      "sha256": "1b5914318fa082baea2a53537619694de74fd7c875df025d4e4fdfb28b632005"
+    },
+    "profile": {
+      "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/record-profile/verify-profile.json",
+      "bytes": 2538,
+      "sha256": "c75ab6762aa4d73c65deafbbb09291002f9baa46ff052edc5da796eec69a1691"
+    },
+    "root_suite": {
+      "path": "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/record-profile/root_suite.py",
+      "bytes": 7576,
+      "sha256": "6a9ff41591b05df359c6e06b27d4956a8b45db88172a69db399aee600f6a274c"
+    },
+    "bundle_manifest": {
+      "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/BUNDLE.json",
+      "bytes": 10786,
+      "sha256": "69f358a70f0c9b408076109f45f0844add39b76b992376a2ad032aa6d241036c"
+    },
+    "producer": {
+      "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/verify.py",
+      "bytes": 350709,
+      "sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265"
+    },
+    "gate": {
+      "path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/admit_change.py",
+      "bytes": 526470,
+      "sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21"
+    },
+    "cargo": {
+      "path": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin/cargo",
+      "bytes": 36097152,
+      "sha256": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f"
+    },
+    "rustc": {
+      "path": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin/rustc",
+      "bytes": 647384,
+      "sha256": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df"
+    }
+  },
+  "environment": {
+    "PATH": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin:/usr/bin:/workspace/scratch/2aaba4fd9922/nonrust-tools/bin:/workspace/scratch/2aaba4fd9922/toolchain/bats-core/bin:/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "CARGO_HOME": "/workspace/scratch/2aaba4fd9922/native-cargo-home",
+    "CARGO_TARGET_DIR": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "RUST_BACKTRACE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_ASKPASS": "/bin/false",
+    "SSH_ASKPASS": "/bin/false",
+    "XDG_CONFIG_HOME": "/workspace/scratch/2aaba4fd9922/profile-record-observation/xdg-config",
+    "XDG_DATA_HOME": "/workspace/scratch/2aaba4fd9922/profile-record-observation/xdg-data",
+    "XDG_STATE_HOME": "/workspace/scratch/2aaba4fd9922/profile-record-observation/xdg-state",
+    "XDG_CACHE_HOME": "/workspace/scratch/2aaba4fd9922/profile-record-observation/xdg-cache"
+  },
+  "profile": {
+    "schema": "VerifyProfile/v1",
+    "deployables": {
+      ".": {
+        "full_test": [
+          "python3",
+          "-B",
+          "../multi-agent-architecture/conformance/capture_profile/record-profile/root_suite.py",
+          "--repo",
+          "."
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/cli": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-agent"
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/connectors": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-connectors"
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/core": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-core"
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/credential-broker": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-credential-broker"
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/execution-boundary": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-execution-boundary"
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/mcp": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-mcp"
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/skills": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-skills"
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/supervisor": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-supervisor"
+        ],
+        "full_test_timeout_seconds": 7200
+      },
+      "crates/tools": {
+        "full_test": [
+          "cargo",
+          "test",
+          "--locked",
+          "--offline",
+          "--jobs",
+          "2",
+          "-p",
+          "arcana-tools"
+        ],
+        "full_test_timeout_seconds": 7200
+      }
+    }
+  },
+  "canary_paths": [
+    "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/architecture/capture-audit-20261204/result.json"
+  ],
+  "credential_environment_inherited": false,
+  "native_suites_execute_now": true,
+  "statement": "Explicit diagnostic profile; no exemption or affirmative admission supplied."
+}

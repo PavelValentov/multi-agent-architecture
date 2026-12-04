@@ -1,0 +1,43 @@
+{
+ "config_schema_verdict": "not_measured",
+ "detail": "workflow shell caller closure not measured: job graph-admission step 10: checkout root or source-affecting workflow environment unresolved; job graph-admission step 10: heredoc/group/function/brace expansion closure is unresolved; job graph-admission step 11: checkout root or source-affecting workflow environment unresolved; job graph-admission step 11: command/process substitution closure is unresolved; job graph-admission step 12: checkout root or source-affecting workflow environment unresolved; job graph-admission step 12: command/process substitution closure is unresolved; job graph-admission step 14: checkout root or source-affecting workflow environment unresolved; job graph-admission step 15: checkout root or source-affecting workflow environment unresolved; job graph-admission step 16: checkout root or source-affecting workflow environment unresolved; job graph-admission step 16: heredoc/group/function/brace expansion closure is unresolved; job graph-admission step 19: checkout root or source-affecting workflow environment unresolved; job graph-admission step 19: command/process substitution closure is unresolved; job graph-admission step 1: command/process substitution closure is unresolved; job graph-admission step 20: checkout root or source-affecting workflow environment unresolved; job graph-admission step 20: heredoc/group/function/brace expansion closure is unresolved; job graph-admission step 21: checkout root or source-affecting workflow environment unresolved; job graph-admission step 21: line 1: unsupported interpreter script/module/stdin dispatch closure; job graph-admission step 22: checkout root or source-affecting workflow environment unresolved; job graph-admission step 22: command/process substitution closure is unresolved; job graph-admission step 23: checkout root or source-affecting workflow environment unresolved; job graph-admission step 23: heredoc/group/function/brace expansion closure is unresolved; job graph-admission step 24: checkout root or source-affecting workflow environment unresolved; job graph-admission step 24: line 11: unsupported interpreter script/module/stdin dispatch closure; job graph-admission step 25: checkout root or source-affecting workflow environment unresolved; job graph-admission step 25: heredoc/group/function/brace expansion closure is unresolved; job graph-admission step 26: checkout root or source-affecting workflow environment unresolved; job graph-admission step 26: heredoc/group/function/brace expansion closure is unresolved; job graph-admission step 28: checkout root or source-affecting workflow environment unresolved; job graph-admission step 2: heredoc/group/function/brace expansion closure is unresolved; job graph-admission step 4: line 1: unsupported interpreter script/module/stdin dispatch closure; job graph-admission step 5: command/process substitution closure is unresolved; job graph-admission step 9: checkout root or source-affecting workflow environment unresolved; job graph-admission step 9: command/process substitution closure is unresolved; 33 workflow shell-caller uncertainty item(s) remain separate from YAML schema validation and are retained in graph closure evidence",
+ "shell_closure": {
+  "verdict": "not_measured",
+  "unknown": [
+   "job graph-admission step 10: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 10: heredoc/group/function/brace expansion closure is unresolved",
+   "job graph-admission step 11: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 11: command/process substitution closure is unresolved",
+   "job graph-admission step 12: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 12: command/process substitution closure is unresolved",
+   "job graph-admission step 14: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 15: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 16: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 16: heredoc/group/function/brace expansion closure is unresolved",
+   "job graph-admission step 19: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 19: command/process substitution closure is unresolved",
+   "job graph-admission step 1: command/process substitution closure is unresolved",
+   "job graph-admission step 20: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 20: heredoc/group/function/brace expansion closure is unresolved",
+   "job graph-admission step 21: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 21: line 1: unsupported interpreter script/module/stdin dispatch closure",
+   "job graph-admission step 22: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 22: command/process substitution closure is unresolved",
+   "job graph-admission step 23: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 23: heredoc/group/function/brace expansion closure is unresolved",
+   "job graph-admission step 24: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 24: line 11: unsupported interpreter script/module/stdin dispatch closure",
+   "job graph-admission step 25: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 25: heredoc/group/function/brace expansion closure is unresolved",
+   "job graph-admission step 26: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 26: heredoc/group/function/brace expansion closure is unresolved",
+   "job graph-admission step 28: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 2: heredoc/group/function/brace expansion closure is unresolved",
+   "job graph-admission step 4: line 1: unsupported interpreter script/module/stdin dispatch closure",
+   "job graph-admission step 5: command/process substitution closure is unresolved",
+   "job graph-admission step 9: checkout root or source-affecting workflow environment unresolved",
+   "job graph-admission step 9: command/process substitution closure is unresolved"
+  ],
+  "disposition": "retained separately; no shell execution or closure claim"
+ }
+}

@@ -1,0 +1,722 @@
+{
+  "schema": "CaptureProfileHostedCI/v1",
+  "observed_at_utc": "2026-12-04T21:23:40.152760+00:00",
+  "repository": "Arcanada-one/arcana-agent-system",
+  "head": "e09c52ba489c9a8628bc75926be536233a9528b0",
+  "pr": {
+    "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+    "number": 299,
+    "state": "open",
+    "merged": false,
+    "mergeable": true,
+    "draft": true,
+    "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0",
+    "merge_commit_sha": "006b605cbfdc8628302f618c5bcbbe68d1881c1b",
+    "changed_files": 18,
+    "commits": 6
+  },
+  "checks": [
+    {
+      "id": 145365406831,
+      "name": "release-pending",
+      "status": "completed",
+      "conclusion": "skipped",
+      "started_at": "2026-12-04T21:08:46Z",
+      "completed_at": "2026-12-04T21:08:45Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425669670/job/145365406831",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    },
+    {
+      "id": 145365404592,
+      "name": "network-exposure-lint / network-exposure-lint",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T21:08:48Z",
+      "completed_at": "2026-12-04T21:09:04Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425669670/job/145365404592",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    },
+    {
+      "id": 145365404517,
+      "name": "security-audit / security-audit (rust_cargo)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T21:08:47Z",
+      "completed_at": "2026-12-04T21:12:57Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425669670/job/145365404517",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    },
+    {
+      "id": 145365404411,
+      "name": "platform-contract-mock / macos",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T21:08:50Z",
+      "completed_at": "2026-12-04T21:14:10Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425669670/job/145365404411",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    },
+    {
+      "id": 145365404318,
+      "name": "platform-native-negative-controls / macos-xpc-sandbox",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T21:08:48Z",
+      "completed_at": "2026-12-04T21:09:02Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425669670/job/145365404318",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    },
+    {
+      "id": 145365404311,
+      "name": "changelog",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T21:08:48Z",
+      "completed_at": "2026-12-04T21:09:02Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425669670/job/145365404311",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    },
+    {
+      "id": 145365404238,
+      "name": "platform-contract-mock / linux",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T21:08:47Z",
+      "completed_at": "2026-12-04T21:13:01Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425669670/job/145365404238",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    },
+    {
+      "id": 145365403830,
+      "name": "lint-test",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-04T21:08:47Z",
+      "completed_at": "2026-12-04T21:18:56Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425669670/job/145365403830",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    },
+    {
+      "id": 145365398392,
+      "name": "graph-admission / graph-admission",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-04T21:08:47Z",
+      "completed_at": "2026-12-04T21:09:06Z",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47425667436/job/145365398392",
+      "head_sha": "e09c52ba489c9a8628bc75926be536233a9528b0"
+    }
+  ],
+  "conclusion_counts": {
+    "skipped": 1,
+    "success": 7,
+    "failure": 1
+  },
+  "workflow_runs": [
+    {
+      "id": 47425669670,
+      "name": "ci",
+      "status": "completed",
+      "conclusion": "success",
+      "run_number": 1259,
+      "jobs_url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/actions/runs/47425669670/jobs",
+      "logs_url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/actions/runs/47425669670/logs",
+      "workflow_id": 277933831
+    },
+    {
+      "id": 47425667436,
+      "name": "graph-admission",
+      "status": "completed",
+      "conclusion": "failure",
+      "run_number": 431,
+      "jobs_url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/actions/runs/47425667436/jobs",
+      "logs_url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/actions/runs/47425667436/logs",
+      "workflow_id": 351455202
+    }
+  ],
+  "ci_jobs": [
+    {
+      "id": 145365403830,
+      "name": "lint-test",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47425669670,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "cargo fmt",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "cargo clippy",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "cargo test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "the workspace can still be published",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "internal dependency versions and the publish cycle",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "every pull request can be checked, whatever it is based on",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "every environment variable the code reads is declared in .env.example",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "SEC-0030 governance and platform control contracts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 145365404238,
+      "name": "platform-contract-mock / linux",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47425669670,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Common contract and platform identity probes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build live broker executable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Rehearse live install, failed upgrade, and binary-plus-config rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Validate lifecycle shell",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 145365404311,
+      "name": "changelog",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47425669670,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "a user-facing source change needs a CHANGELOG line",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        }
+      ]
+    },
+    {
+      "id": 145365404318,
+      "name": "platform-native-negative-controls / macos-xpc-sandbox",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47425669670,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Prove XPC message identity and inherited App Sandbox denials",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Confirm exact launchd test resource cleanup",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        }
+      ]
+    },
+    {
+      "id": 145365404411,
+      "name": "platform-contract-mock / macos",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47425669670,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Run dtolnay/rust-toolchain@4cda84d5c5c54efe2404f9d843567869ab1699d4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Common contract and platform identity probes",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Build live broker executable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Rehearse live install, failed upgrade, and binary-plus-config rollback",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Validate lifecycle shell",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7
+        },
+        {
+          "name": "Post Run actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15
+        }
+      ]
+    },
+    {
+      "id": 145365404517,
+      "name": "security-audit / security-audit (rust_cargo)",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47425669670,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Checkout consumer repo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Checkout Datarim gate scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Presence-gate (SECURITY.md at repo root)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Validate accepted-risk.yml schema (if present)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Setup Rust toolchain (rust_cargo profile only)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Setup Node toolchain (typescript_pnpm profile only)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 7
+        },
+        {
+          "name": "Provision shellcheck (framework profile only)",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 8
+        },
+        {
+          "name": "Assert toolchain preconditions",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9
+        },
+        {
+          "name": "Run stack-specific audit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10
+        },
+        {
+          "name": "audit complete",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Checkout Datarim gate scripts",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21
+        },
+        {
+          "name": "Post Checkout consumer repo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23
+        }
+      ]
+    },
+    {
+      "id": 145365404592,
+      "name": "network-exposure-lint / network-exposure-lint",
+      "status": "completed",
+      "conclusion": "success",
+      "run_id": 47425669670,
+      "logs_url": null,
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1
+        },
+        {
+          "name": "Validate immutable Datarim ref",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2
+        },
+        {
+          "name": "Checkout target repo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3
+        },
+        {
+          "name": "Checkout Datarim linter",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4
+        },
+        {
+          "name": "Install yq",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5
+        },
+        {
+          "name": "Run lint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6
+        },
+        {
+          "name": "Post Checkout Datarim linter",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11
+        },
+        {
+          "name": "Post Checkout target repo",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13
+        }
+      ]
+    },
+    {
+      "id": 145365406831,
+      "name": "release-pending",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_id": 47425669670,
+      "logs_url": null,
+      "steps": null
+    }
+  ],
+  "decoded_log_observations": [
+    {
+      "job_id": 145365398392,
+      "decoded_log_utf8_bytes": 112978,
+      "decoded_log_utf8_sha256": "d11ffdec6a08dc2f46efeaaa55953c37d0d1d803152e9790d35f92e35e9db944",
+      "source": "GitHub Actions job-log API decoded text",
+      "checkout_excerpts": [
+        "2026-12-04T21:08:52.4699145Z e09c52ba489c9a8628bc75926be536233a9528b0",
+        "2026-12-04T21:08:52.5584382Z HEAD is now at e09c52b test(capture): retain source-bound audit routing canary",
+        "2026-12-04T21:08:52.5671995Z e09c52ba489c9a8628bc75926be536233a9528b0"
+      ],
+      "command_excerpts": [],
+      "admission_excerpts": [
+        "2026-12-04T21:09:01.5608577Z - reason codes: AUTOMATED_AUTHOR_NOT_ELIGIBLE, RECEIPT_MISSING",
+        "2026-12-04T21:09:01.5622597Z - **admit** `AUTOMATED_AUTHOR_NOT_ELIGIBLE` — login/id/type 'Arcanada'/275027503/'User' matches no registered automated author (dependabot[bot]); the head branch name 'architecture/read-only-output-20261204' is not evidence of authorship",
+        "2026-12-04T21:09:01.5624196Z - **refuse** `RECEIPT_MISSING` — no ChangeAdmissionReceipt/v1 bound to 6df7a605e608..e09c52ba489c (0 candidate receipt(s) examined)"
+      ]
+    },
+    {
+      "job_id": 145365403830,
+      "decoded_log_utf8_bytes": 326699,
+      "decoded_log_utf8_sha256": "7ae88cd1fe6c5bd8dc0c051188deb9fe7851eb274d1fb734d279fd048ded21c1",
+      "source": "GitHub Actions job-log API decoded text",
+      "checkout_excerpts": [
+        "2026-12-04T21:08:50.5911117Z HEAD is now at 006b605 Merge e09c52ba489c9a8628bc75926be536233a9528b0 into 6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "2026-12-04T21:08:50.5936216Z 006b605cbfdc8628302f618c5bcbbe68d1881c1b"
+      ],
+      "command_excerpts": [
+        "2026-12-04T21:10:10.9723697Z ##[group]Run cargo test --workspace",
+        "2026-12-04T21:10:10.9724047Z \u001b[36;1mcargo test --workspace\u001b[0m"
+      ],
+      "admission_excerpts": []
+    },
+    {
+      "job_id": 145365404238,
+      "decoded_log_utf8_bytes": 277108,
+      "decoded_log_utf8_sha256": "607977f570bf23fdefda7afb1c21f9869e14fd6562f01c48729f48098dea14c2",
+      "source": "GitHub Actions job-log API decoded text",
+      "checkout_excerpts": [
+        "2026-12-04T21:08:51.0724227Z HEAD is now at 006b605 Merge e09c52ba489c9a8628bc75926be536233a9528b0 into 6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "2026-12-04T21:08:51.0842320Z 006b605cbfdc8628302f618c5bcbbe68d1881c1b"
+      ],
+      "command_excerpts": [
+        "2026-12-04T21:08:52.0200967Z ##[group]Run cargo test --locked --workspace",
+        "2026-12-04T21:08:52.0201369Z \u001b[36;1mcargo test --locked --workspace\u001b[0m",
+        "2026-12-04T21:12:51.2237959Z ##[group]Run bash packaging/tests/lifecycle-rehearsal.sh",
+        "2026-12-04T21:12:51.2238744Z \u001b[36;1mbash packaging/tests/lifecycle-rehearsal.sh\u001b[0m"
+      ],
+      "admission_excerpts": []
+    },
+    {
+      "job_id": 145365404411,
+      "decoded_log_utf8_bytes": 283267,
+      "decoded_log_utf8_sha256": "06b6f1797e68900068ca914b73ce851610cf332141414fbd273d03c768eac717",
+      "source": "GitHub Actions job-log API decoded text",
+      "checkout_excerpts": [
+        "2026-12-04T21:08:56.2922970Z HEAD is now at 006b605 Merge e09c52ba489c9a8628bc75926be536233a9528b0 into 6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "2026-12-04T21:08:56.3217590Z 006b605cbfdc8628302f618c5bcbbe68d1881c1b"
+      ],
+      "command_excerpts": [
+        "2026-12-04T21:08:58.0243940Z ##[group]Run cargo test --locked --workspace",
+        "2026-12-04T21:08:58.0244290Z \u001b[36;1mcargo test --locked --workspace\u001b[0m",
+        "2026-12-04T21:13:55.8478180Z ##[group]Run bash packaging/tests/lifecycle-rehearsal.sh",
+        "2026-12-04T21:13:55.8478620Z \u001b[36;1mbash packaging/tests/lifecycle-rehearsal.sh\u001b[0m"
+      ],
+      "admission_excerpts": []
+    },
+    {
+      "job_id": 145365404517,
+      "decoded_log_utf8_bytes": 117477,
+      "decoded_log_utf8_sha256": "05758b8ed30d3ed2b4c2a629e53200a6543f527c523c26d53d661e9885e5fd14",
+      "source": "GitHub Actions job-log API decoded text",
+      "checkout_excerpts": [
+        "2026-12-04T21:08:50.2128674Z HEAD is now at 006b605 Merge e09c52ba489c9a8628bc75926be536233a9528b0 into 6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "2026-12-04T21:08:50.2215527Z 006b605cbfdc8628302f618c5bcbbe68d1881c1b"
+      ],
+      "command_excerpts": [
+        "2026-12-04T21:08:52.5346020Z \u001b[36;1m    cargo audit --deny warnings\u001b[0m",
+        "2026-12-04T21:08:52.5346251Z \u001b[36;1m    cargo deny check advisories licenses\u001b[0m"
+      ],
+      "admission_excerpts": []
+    }
+  ],
+  "source_identity": {
+    "git_objects": [
+      {
+        "commit": "e09c52ba489c9a8628bc75926be536233a9528b0",
+        "tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511",
+        "parents": [
+          "31b8cbe5ac1a390f503522f694f2d41180d099e7"
+        ]
+      },
+      {
+        "commit": "006b605cbfdc8628302f618c5bcbbe68d1881c1b",
+        "tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511",
+        "parents": [
+          "6df7a605e608c68e031e5d11323b29e70058c4bf",
+          "e09c52ba489c9a8628bc75926be536233a9528b0"
+        ]
+      }
+    ],
+    "ordinary_ci_checkout": "006b605cbfdc8628302f618c5bcbbe68d1881c1b",
+    "graph_admission_checkout": "e09c52ba489c9a8628bc75926be536233a9528b0",
+    "ordinary_ci_tree_equals_record_candidate": true,
+    "interpretation": "Job association is confirmed by actual checkout log excerpts and local fetched immutable Git objects. Security tooling has a separate checkout; the consumer checkout above is the candidate."
+  },
+  "admission": {
+    "blocking_reason": "RECEIPT_MISSING",
+    "eligible_change_admission_receipts_examined": 0,
+    "canary_record_is_change_admission_receipt": false,
+    "local_failed_receipt_submitted_as_affirmative_admission": false
+  },
+  "qualification": "All terminal results are observed on the record head. Hosted success is not substituted into the failed local profile. These job logs are publicly retrievable; their decoded UTF-8 hashes and selected relevant excerpts are retained here, not their full runner/setup output."
+}

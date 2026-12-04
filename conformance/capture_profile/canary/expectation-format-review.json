@@ -1,0 +1,64 @@
+{
+  "schema": "CaptureCanaryExpectedDigestFormatReview/v1",
+  "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "status": "source-derived correction proposed; previous failures retained unchanged",
+  "original_expected_digest": "dc1696174fd59d6f727b1edf046382da3d214f3456bd2fa6bbd55eca54274c4f",
+  "correct_source_serialization": "sha256:dc1696174fd59d6f727b1edf046382da3d214f3456bd2fa6bbd55eca54274c4f",
+  "source": [
+    {
+      "path": "crates/cli/src/work_item/tests/capture_audit_tests.rs",
+      "sha256": "447ef802bc2bbf33260dde36c023a39dd737b6c4fa2dbc9e96096c76cdb00f8c",
+      "relevant_lines": [
+        {
+          "line": 29,
+          "text": "const SEED: &[u8] = b\"# Source protected across audit retention\\n\";"
+        },
+        {
+          "line": 357,
+          "text": "            \"protected_after_sha256\":digest_of(&protected_after),"
+        },
+        {
+          "line": 796,
+          "text": "            \"protected_after_sha256\":digest_of(&protected_after),"
+        }
+      ]
+    },
+    {
+      "path": "crates/cli/src/work_item/capture.rs",
+      "sha256": "4b8125d56057fa346482207b930da58b02f7f8d497c62bb87e5dde4a974fcfd4",
+      "relevant_lines": [
+        {
+          "line": 14,
+          "text": "use arcana_core::contract::digest_of;"
+        }
+      ]
+    },
+    {
+      "path": "crates/core/src/contract.rs",
+      "sha256": "01dfd7a43e4276acaacff1e6c84169e08c7263d7ca6c260bdb587d0dd637f1b4",
+      "relevant_lines": [
+        {
+          "line": 50,
+          "text": "pub const DIGEST_ALGO_PREFIX: &str = \"sha256:\";"
+        },
+        {
+          "line": 71,
+          "text": "    let Some(hex) = value.strip_prefix(DIGEST_ALGO_PREFIX) else {"
+        },
+        {
+          "line": 82,
+          "text": "pub fn digest_of(bytes: &[u8]) -> String {"
+        },
+        {
+          "line": 86,
+          "text": "    let mut hex = String::with_capacity(DIGEST_ALGO_PREFIX.len() + DIGEST_HEX_LEN);"
+        },
+        {
+          "line": 87,
+          "text": "    hex.push_str(DIGEST_ALGO_PREFIX);"
+        }
+      ]
+    }
+  ],
+  "reason": "Source constant SEED has same bytes; digest_of prefixes DIGEST_ALGO_PREFIX. Earlier plan contained correct mathematical hash but an incorrect serialized-field expectation. No native implementation/assertion changes are proposed."
+}

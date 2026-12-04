@@ -1,0 +1,2037 @@
+{
+  "schema": "MeasuredCaptureProfileSummary/v1",
+  "evidence_class": "derived summary of retained unchanged native component/admission observations",
+  "source": {
+    "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+    "tracked_files": 541,
+    "source_bytes_modes_head_index_unchanged": true,
+    "preservation": {
+      "head": true,
+      "tree": true,
+      "symbolic_ref": true,
+      "status": true,
+      "index_sha256": true,
+      "listing_sha256": true,
+      "tracked_files": true
+    }
+  },
+  "native_producer": {
+    "receipt": "car.json",
+    "receipt_id": "car-verify-20261204T205608Z-31b8cbe5",
+    "exit_code": 1,
+    "admission": "refused",
+    "entity_counts": {
+      "failed": 93,
+      "verified": 22,
+      "not_measured": 1
+    },
+    "exemptions": [],
+    "duration_seconds": 537.964
+  },
+  "native_gate": {
+    "result": "gate.json",
+    "exit_code": 5,
+    "verdict": "refuse",
+    "receipt_schema_verdict": "conformant",
+    "receipt_bound": true,
+    "reason_codes": [
+      "ADMISSION_NOT_ADMITTED",
+      "NOT_MEASURED_WITHOUT_EXEMPTION",
+      "VERDICT_FAILED"
+    ],
+    "checks": [
+      {
+        "id": "C08",
+        "code": "VERDICT_FAILED",
+        "verdict": "refuse",
+        "detail": "car.json: 93 entity(ies) failed without an exemption"
+      },
+      {
+        "id": "C09",
+        "code": "NOT_MEASURED_WITHOUT_EXEMPTION",
+        "verdict": "paused_safe",
+        "detail": "car.json: 1 entity(ies) not_measured without an exemption"
+      },
+      {
+        "id": "C11",
+        "code": "ADMISSION_NOT_ADMITTED",
+        "verdict": "refuse",
+        "detail": "car.json: admission.verdict='refused'"
+      }
+    ],
+    "duration_seconds": 58.749
+  },
+  "full_suite_groups": {
+    "total": 10,
+    "rust_groups": 9,
+    "rust_verified": 8,
+    "rust_failed": 1,
+    "root_verdict": "failed",
+    "groups": [
+      {
+        "id": "v-global-fallback-test-root",
+        "command": "python3 -B ../multi-agent-architecture/conformance/capture_profile/root_suite.py --repo .",
+        "exit_code": 1,
+        "duration_s": 286.87,
+        "summary": "complete fallback suite: failed",
+        "timeout_seconds": 7200,
+        "entities": [
+          "code_unit:.github/graph-admission/tools/ci/stage_userpath.py",
+          "code_unit:.github/graph-admission/tools/graph/admit_change.py",
+          "code_unit:.github/graph-admission/tools/graph/build_graph.py",
+          "code_unit:.github/graph-admission/tools/graph/canary_evidence.py",
+          "code_unit:.github/graph-admission/tools/graph/ci_gate.py",
+          "code_unit:.github/graph-admission/tools/graph/ci_selection.py",
+          "code_unit:.github/graph-admission/tools/graph/contract_diff.py",
+          "code_unit:.github/graph-admission/tools/graph/fixture_contracts.py",
+          "code_unit:.github/graph-admission/tools/graph/full_suite_ci.py",
+          "code_unit:.github/graph-admission/tools/graph/impact.py",
+          "code_unit:.github/graph-admission/tools/graph/impact_pair.py",
+          "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+          "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+          "code_unit:.github/graph-admission/tools/graph/metadata_contract_proof.py",
+          "code_unit:.github/graph-admission/tools/graph/native_projection.py",
+          "code_unit:.github/graph-admission/tools/graph/nest_bootstrap.py",
+          "code_unit:.github/graph-admission/tools/graph/nest_fixture_scope.py",
+          "code_unit:.github/graph-admission/tools/graph/origin_association.py",
+          "code_unit:.github/graph-admission/tools/graph/process_observation.py",
+          "code_unit:.github/graph-admission/tools/graph/python_contracts.py",
+          "code_unit:.github/graph-admission/tools/graph/python_search_path.py",
+          "code_unit:.github/graph-admission/tools/graph/readiness_check.py",
+          "code_unit:.github/graph-admission/tools/graph/schema_check.py",
+          "code_unit:.github/graph-admission/tools/graph/selected_dependency.py",
+          "code_unit:.github/graph-admission/tools/graph/selected_dependency_fitness.py",
+          "code_unit:.github/graph-admission/tools/graph/selected_dependency_replay.py",
+          "code_unit:.github/graph-admission/tools/graph/selected_dependency_runner.py",
+          "code_unit:.github/graph-admission/tools/graph/shell_source.py",
+          "code_unit:.github/graph-admission/tools/graph/shell_workflow.py",
+          "code_unit:.github/graph-admission/tools/graph/source_input_contract.py",
+          "code_unit:.github/graph-admission/tools/graph/sshsig.py",
+          "code_unit:.github/graph-admission/tools/graph/test_source_input_contract.py",
+          "code_unit:.github/graph-admission/tools/graph/verify.py",
+          "code_unit:.github/graph-admission/tools/graph/workflow_config.py",
+          "code_unit:.github/workflows/ci.yml",
+          "code_unit:.github/workflows/graph-admission-call.yml",
+          "code_unit:.github/workflows/graph-admission.yml",
+          "code_unit:.github/workflows/release.yml",
+          "code_unit:dev-tools/aup-transition/cutover/__init__.py",
+          "code_unit:dev-tools/aup-transition/cutover/backends.py",
+          "code_unit:dev-tools/aup-transition/cutover/coordinator.py",
+          "code_unit:dev-tools/aup-transition/cutover/drill.py",
+          "code_unit:dev-tools/aup-transition/cutover/gate_oracle.py",
+          "code_unit:dev-tools/aup-transition/cutover/gates.py",
+          "code_unit:dev-tools/aup-transition/data_gate/consume_data_gate.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/__init__.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/coordinator.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/fault_drill.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/oracle.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/scenarios.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/world.py",
+          "code_unit:dev-tools/aup-transition/rebuild/__init__.py",
+          "code_unit:dev-tools/aup-transition/rebuild/backend.py",
+          "code_unit:dev-tools/aup-transition/rebuild/core.py",
+          "code_unit:dev-tools/aup-transition/rebuild/fixtures.py",
+          "code_unit:dev-tools/aup-transition/rebuild/oracle.py",
+          "code_unit:dev-tools/aup-transition/rebuild/package.py",
+          "code_unit:dev-tools/aup-transition/rebuild/rebuild.py",
+          "code_unit:dev-tools/check-binary-name.sh",
+          "code_unit:dev-tools/check-env-declared.py",
+          "code_unit:dev-tools/check-internal-versions.sh",
+          "code_unit:dev-tools/check-workflow-triggers.sh",
+          "code_unit:dev-tools/prose-review/review.py",
+          "code_unit:dev-tools/release-bump-anchor.sh",
+          "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+          "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+          "code_unit:dev-tools/sec0030-ssh-sign-from-fd.py",
+          "code_unit:dev-tools/smoke/arcana-smoke.sh",
+          "code_unit:dev-tools/smoke/fixtures/mc-error.json",
+          "code_unit:dev-tools/smoke/fixtures/mc-success.json",
+          "code_unit:dev-tools/smoke/mc_replay_server.py",
+          "code_unit:dev-tools/tests/arcana-smoke.bats",
+          "code_unit:dev-tools/tests/check-binary-name.bats",
+          "code_unit:dev-tools/tests/check-env-declared.bats",
+          "code_unit:dev-tools/tests/check-internal-versions.bats",
+          "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+          "code_unit:dev-tools/tests/release-bump-anchor.bats",
+          "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+          "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+          "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+          "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+          "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+          "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+          "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+          "code_unit:packaging/broker-lifecycle.sh",
+          "code_unit:packaging/macos/one.arcanada.credential-broker.plist",
+          "code_unit:packaging/tests/fixtures/linux-hostile-descendant.py",
+          "code_unit:packaging/tests/fixtures/linux-seqpacket-attestation.py",
+          "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+          "code_unit:packaging/tests/linux-live-attestation.sh",
+          "code_unit:packaging/tests/linux-live-containment.sh",
+          "code_unit:packaging/tests/macos-live-xpc-sandbox.sh"
+        ],
+        "entity_counts": {
+          "failed": 92
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-root.public-derived.txt",
+        "output_classification": "disclosure-filtered derived view, not raw stream",
+        "original_output_reference": "verify-work/verifier-out/v-global-fallback-test-root.txt"
+      },
+      {
+        "id": "v-global-fallback-test-crates-cli",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-agent",
+        "exit_code": 0,
+        "duration_s": 41.48,
+        "summary": "complete fallback suite: verified",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/cli"
+        ],
+        "entity_counts": {
+          "verified": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 193,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 9,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 12,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 14,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 14,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 16,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 26,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 11,
+            "failed": 0,
+            "ignored": 1,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 9,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 432,
+          "failed": 0,
+          "ignored": 1,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      },
+      {
+        "id": "v-global-fallback-test-crates-connectors",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-connectors",
+        "exit_code": 0,
+        "duration_s": 31.15,
+        "summary": "complete fallback suite: verified",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/connectors"
+        ],
+        "entity_counts": {
+          "verified": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-connectors.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 43,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 1,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 10,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 3,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 16,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 9,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 10,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 143,
+          "failed": 0,
+          "ignored": 4,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      },
+      {
+        "id": "v-global-fallback-test-crates-core",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-core",
+        "exit_code": 0,
+        "duration_s": 15.71,
+        "summary": "complete fallback suite: verified",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/core"
+        ],
+        "entity_counts": {
+          "verified": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-core.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 101,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 11,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 12,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 13,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 9,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 9,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 10,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 14,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 3,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 371,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      },
+      {
+        "id": "v-global-fallback-test-crates-credential-broker",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-credential-broker",
+        "exit_code": 101,
+        "duration_s": 1.62,
+        "summary": "complete fallback suite: failed",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/credential-broker"
+        ],
+        "entity_counts": {
+          "failed": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-credential-broker.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "FAILED",
+            "passed": 3,
+            "failed": 1,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 3,
+          "failed": 1,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      },
+      {
+        "id": "v-global-fallback-test-crates-execution-boundary",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-execution-boundary",
+        "exit_code": 0,
+        "duration_s": 10.89,
+        "summary": "complete fallback suite: verified",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/execution-boundary"
+        ],
+        "entity_counts": {
+          "verified": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-execution-boundary.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 11,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 18,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 22,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 9,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 70,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      },
+      {
+        "id": "v-global-fallback-test-crates-mcp",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-mcp",
+        "exit_code": 0,
+        "duration_s": 28.41,
+        "summary": "complete fallback suite: verified",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/mcp"
+        ],
+        "entity_counts": {
+          "verified": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-mcp.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 7,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 12,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      },
+      {
+        "id": "v-global-fallback-test-crates-skills",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-skills",
+        "exit_code": 0,
+        "duration_s": 19.79,
+        "summary": "complete fallback suite: verified",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/skills"
+        ],
+        "entity_counts": {
+          "verified": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-skills.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 12,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 37,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      },
+      {
+        "id": "v-global-fallback-test-crates-supervisor",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-supervisor",
+        "exit_code": 0,
+        "duration_s": 12.53,
+        "summary": "complete fallback suite: verified",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/supervisor"
+        ],
+        "entity_counts": {
+          "verified": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-supervisor.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 12,
+          "failed": 0,
+          "ignored": 0,
+          "measured": 0,
+          "filtered_out": 0
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      },
+      {
+        "id": "v-global-fallback-test-crates-tools",
+        "command": "cargo test --locked --offline --jobs 2 -p arcana-tools",
+        "exit_code": 0,
+        "duration_s": 23.85,
+        "summary": "complete fallback suite: verified",
+        "timeout_seconds": 7200,
+        "entities": [
+          "deployable_unit:crates/tools"
+        ],
+        "entity_counts": {
+          "verified": 1
+        },
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-tools.txt",
+        "rust_harness_summaries": [
+          {
+            "outcome": "ok",
+            "passed": 19,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 6,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 12,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 2,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 5,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 4,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 9
+          },
+          {
+            "outcome": "ok",
+            "passed": 1,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 9
+          },
+          {
+            "outcome": "ok",
+            "passed": 8,
+            "failed": 0,
+            "ignored": 2,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 10,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          },
+          {
+            "outcome": "ok",
+            "passed": 0,
+            "failed": 0,
+            "ignored": 0,
+            "measured": 0,
+            "filtered_out": 0
+          }
+        ],
+        "rust_harness_totals": {
+          "passed": 81,
+          "failed": 0,
+          "ignored": 2,
+          "measured": 0,
+          "filtered_out": 18
+        },
+        "count_qualification": "Sums actual libtest summary rows in this group output; not a claim that later suites ran after a failure."
+      }
+    ]
+  },
+  "root_suite": {
+    "output_ref": "verify-work/verifier-out/v-global-fallback-test-root.public-derived.txt",
+    "declared_command_count": 13,
+    "successful_commands": 11,
+    "failed_commands": 2,
+    "commands": [
+      {
+        "id": "source-input-contract-unittest",
+        "command": "python3 -B -m unittest discover -s .github/graph-admission/tools/graph -p test_source_input_contract.py -v",
+        "exit_code": 0,
+        "duration_seconds": 2.005
+      },
+      {
+        "id": "transition-fault-drill",
+        "command": "python3 -B dev-tools/aup-transition/fault_drill/fault_drill.py --selftest",
+        "exit_code": 0,
+        "duration_seconds": 2.928
+      },
+      {
+        "id": "transition-cutover",
+        "command": "python3 -B dev-tools/aup-transition/cutover/drill.py --selftest",
+        "exit_code": 0,
+        "duration_seconds": 2.194
+      },
+      {
+        "id": "transition-rebuild",
+        "command": "python3 -B dev-tools/aup-transition/rebuild/rebuild.py --selftest",
+        "exit_code": 0,
+        "duration_seconds": 0.783
+      },
+      {
+        "id": "transition-data-gate",
+        "command": "python3 -B dev-tools/aup-transition/data_gate/consume_data_gate.py --selftest",
+        "exit_code": 0,
+        "duration_seconds": 0.083
+      },
+      {
+        "id": "internal-versions",
+        "command": "bash dev-tools/check-internal-versions.sh",
+        "exit_code": 0,
+        "duration_seconds": 0.049
+      },
+      {
+        "id": "workflow-triggers",
+        "command": "bash dev-tools/check-workflow-triggers.sh",
+        "exit_code": 0,
+        "duration_seconds": 0.029
+      },
+      {
+        "id": "environment-declarations",
+        "command": "python3 -B dev-tools/check-env-declared.py",
+        "exit_code": 0,
+        "duration_seconds": 0.154
+      },
+      {
+        "id": "build-release-cli",
+        "command": "cargo build --locked --offline --jobs 2 --release --package arcana-agent --bin arcana --target-dir target",
+        "exit_code": 0,
+        "duration_seconds": 227.413
+      },
+      {
+        "id": "bats-all",
+        "command": "bats --formatter tap dev-tools/tests",
+        "exit_code": 1,
+        "duration_seconds": 33.548
+      },
+      {
+        "id": "build-debug-broker",
+        "command": "cargo build --locked --offline --jobs 2 --package arcana-credential-broker --bin arcana-credential-broker --target-dir target",
+        "exit_code": 0,
+        "duration_seconds": 16.333
+      },
+      {
+        "id": "lifecycle-rehearsal",
+        "command": "bash packaging/tests/lifecycle-rehearsal.sh",
+        "exit_code": 1,
+        "duration_seconds": 0.298
+      },
+      {
+        "id": "lifecycle-bash-syntax",
+        "command": "bash -n packaging/broker-lifecycle.sh packaging/tests/lifecycle-rehearsal.sh",
+        "exit_code": 0,
+        "duration_seconds": 0.003
+      }
+    ],
+    "native_command_summary": {
+      "command_exit_codes": {
+        "bats-all": 1,
+        "build-debug-broker": 0,
+        "build-release-cli": 0,
+        "environment-declarations": 0,
+        "internal-versions": 0,
+        "lifecycle-bash-syntax": 0,
+        "lifecycle-rehearsal": 1,
+        "source-input-contract-unittest": 0,
+        "transition-cutover": 0,
+        "transition-data-gate": 0,
+        "transition-fault-drill": 0,
+        "transition-rebuild": 0,
+        "workflow-triggers": 0
+      },
+      "exit_code": 1,
+      "no_affirmative_admission": true
+    },
+    "python_source_input_contract_tests": {
+      "run": 30,
+      "passed": 30,
+      "failed": 0,
+      "qualification": "From the unittest summary in the preserved root-suite stderr."
+    },
+    "bats": {
+      "planned": 88,
+      "observed": 88,
+      "passed": 85,
+      "failed": 3,
+      "skipped": 0,
+      "failed_rows": [
+        {
+          "number": 50,
+          "name": "captures, validates, signs, and posts an exact governance witness"
+        },
+        {
+          "number": 51,
+          "name": "disables inherited xtrace before reading or expanding credentials"
+        },
+        {
+          "number": 52,
+          "name": "disables operator curl configuration before injecting authorization"
+        }
+      ],
+      "failure_evidence": "Original TAP reports nonzero fixture status at lines135,170,181 of sec0030-governance-witness-capture.bats; this summary does not infer their root cause."
+    },
+    "lifecycle_failure": {
+      "command_exit_code": 1,
+      "observation": "credential-broker bind IPC socket: Operation not permitted (os error1); activation verification failed and terminal state is disabled",
+      "qualification": "Preserved command output; no platform success is inferred."
+    },
+    "output_classification": "disclosure-filtered derived view, not raw stream",
+    "original_output_reference": "verify-work/verifier-out/v-global-fallback-test-root.txt"
+  },
+  "failure_attribution": {
+    "failed_entity_count": 93,
+    "root_full_suite_entities": 92,
+    "broker_full_suite_entities": 1,
+    "union_equals_final_failed_entity_set": true,
+    "additional_failed_verifiers_with_overlapping_entities": [
+      {
+        "id": "v-fitness",
+        "kind": "fitness_rules",
+        "exit_code": 1,
+        "summary": "0 finding(s): 0 new / 0 frozen; 2 entity(ies) failed",
+        "failed_entities": [
+          "code_unit:.github/workflows/graph-admission.yml",
+          "code_unit:.github/workflows/release.yml"
+        ],
+        "output_ref": "verify-work/verifier-out/v-fitness.json"
+      },
+      {
+        "id": "v-shell-syntax-f507ef6f32d4d229",
+        "kind": "shell_syntax",
+        "exit_code": 0,
+        "summary": "shell syntax/closure: failed",
+        "failed_entities": [
+          "code_unit:dev-tools/smoke/arcana-smoke.sh"
+        ],
+        "output_ref": "verify-work/verifier-out/v-shell-syntax-f507ef6f32d4d229.txt"
+      },
+      {
+        "id": "v-shell-syntax-09da96d97a06231d",
+        "kind": "shell_syntax",
+        "exit_code": 0,
+        "summary": "shell syntax/closure: failed",
+        "failed_entities": [
+          "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats"
+        ],
+        "output_ref": "verify-work/verifier-out/v-shell-syntax-09da96d97a06231d.txt"
+      },
+      {
+        "id": "v-shell-syntax-3804b89abb4d3d1a",
+        "kind": "shell_syntax",
+        "exit_code": 0,
+        "summary": "shell syntax/closure: failed",
+        "failed_entities": [
+          "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats"
+        ],
+        "output_ref": "verify-work/verifier-out/v-shell-syntax-3804b89abb4d3d1a.txt"
+      },
+      {
+        "id": "v-global-fallback-test-root",
+        "kind": "targeted_test",
+        "exit_code": 1,
+        "summary": "complete fallback suite: failed",
+        "failed_entities": [
+          "code_unit:.github/graph-admission/tools/ci/stage_userpath.py",
+          "code_unit:.github/graph-admission/tools/graph/admit_change.py",
+          "code_unit:.github/graph-admission/tools/graph/build_graph.py",
+          "code_unit:.github/graph-admission/tools/graph/canary_evidence.py",
+          "code_unit:.github/graph-admission/tools/graph/ci_gate.py",
+          "code_unit:.github/graph-admission/tools/graph/ci_selection.py",
+          "code_unit:.github/graph-admission/tools/graph/contract_diff.py",
+          "code_unit:.github/graph-admission/tools/graph/fixture_contracts.py",
+          "code_unit:.github/graph-admission/tools/graph/full_suite_ci.py",
+          "code_unit:.github/graph-admission/tools/graph/impact.py",
+          "code_unit:.github/graph-admission/tools/graph/impact_pair.py",
+          "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+          "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+          "code_unit:.github/graph-admission/tools/graph/metadata_contract_proof.py",
+          "code_unit:.github/graph-admission/tools/graph/native_projection.py",
+          "code_unit:.github/graph-admission/tools/graph/nest_bootstrap.py",
+          "code_unit:.github/graph-admission/tools/graph/nest_fixture_scope.py",
+          "code_unit:.github/graph-admission/tools/graph/origin_association.py",
+          "code_unit:.github/graph-admission/tools/graph/process_observation.py",
+          "code_unit:.github/graph-admission/tools/graph/python_contracts.py",
+          "code_unit:.github/graph-admission/tools/graph/python_search_path.py",
+          "code_unit:.github/graph-admission/tools/graph/readiness_check.py",
+          "code_unit:.github/graph-admission/tools/graph/schema_check.py",
+          "code_unit:.github/graph-admission/tools/graph/selected_dependency.py",
+          "code_unit:.github/graph-admission/tools/graph/selected_dependency_fitness.py",
+          "code_unit:.github/graph-admission/tools/graph/selected_dependency_replay.py",
+          "code_unit:.github/graph-admission/tools/graph/selected_dependency_runner.py",
+          "code_unit:.github/graph-admission/tools/graph/shell_source.py",
+          "code_unit:.github/graph-admission/tools/graph/shell_workflow.py",
+          "code_unit:.github/graph-admission/tools/graph/source_input_contract.py",
+          "code_unit:.github/graph-admission/tools/graph/sshsig.py",
+          "code_unit:.github/graph-admission/tools/graph/test_source_input_contract.py",
+          "code_unit:.github/graph-admission/tools/graph/verify.py",
+          "code_unit:.github/graph-admission/tools/graph/workflow_config.py",
+          "code_unit:.github/workflows/ci.yml",
+          "code_unit:.github/workflows/graph-admission-call.yml",
+          "code_unit:.github/workflows/graph-admission.yml",
+          "code_unit:.github/workflows/release.yml",
+          "code_unit:dev-tools/aup-transition/cutover/__init__.py",
+          "code_unit:dev-tools/aup-transition/cutover/backends.py",
+          "code_unit:dev-tools/aup-transition/cutover/coordinator.py",
+          "code_unit:dev-tools/aup-transition/cutover/drill.py",
+          "code_unit:dev-tools/aup-transition/cutover/gate_oracle.py",
+          "code_unit:dev-tools/aup-transition/cutover/gates.py",
+          "code_unit:dev-tools/aup-transition/data_gate/consume_data_gate.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/__init__.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/coordinator.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/fault_drill.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/oracle.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/scenarios.py",
+          "code_unit:dev-tools/aup-transition/fault_drill/world.py",
+          "code_unit:dev-tools/aup-transition/rebuild/__init__.py",
+          "code_unit:dev-tools/aup-transition/rebuild/backend.py",
+          "code_unit:dev-tools/aup-transition/rebuild/core.py",
+          "code_unit:dev-tools/aup-transition/rebuild/fixtures.py",
+          "code_unit:dev-tools/aup-transition/rebuild/oracle.py",
+          "code_unit:dev-tools/aup-transition/rebuild/package.py",
+          "code_unit:dev-tools/aup-transition/rebuild/rebuild.py",
+          "code_unit:dev-tools/check-binary-name.sh",
+          "code_unit:dev-tools/check-env-declared.py",
+          "code_unit:dev-tools/check-internal-versions.sh",
+          "code_unit:dev-tools/check-workflow-triggers.sh",
+          "code_unit:dev-tools/prose-review/review.py",
+          "code_unit:dev-tools/release-bump-anchor.sh",
+          "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+          "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+          "code_unit:dev-tools/sec0030-ssh-sign-from-fd.py",
+          "code_unit:dev-tools/smoke/arcana-smoke.sh",
+          "code_unit:dev-tools/smoke/fixtures/mc-error.json",
+          "code_unit:dev-tools/smoke/fixtures/mc-success.json",
+          "code_unit:dev-tools/smoke/mc_replay_server.py",
+          "code_unit:dev-tools/tests/arcana-smoke.bats",
+          "code_unit:dev-tools/tests/check-binary-name.bats",
+          "code_unit:dev-tools/tests/check-env-declared.bats",
+          "code_unit:dev-tools/tests/check-internal-versions.bats",
+          "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+          "code_unit:dev-tools/tests/release-bump-anchor.bats",
+          "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+          "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+          "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+          "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+          "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+          "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+          "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+          "code_unit:packaging/broker-lifecycle.sh",
+          "code_unit:packaging/macos/one.arcanada.credential-broker.plist",
+          "code_unit:packaging/tests/fixtures/linux-hostile-descendant.py",
+          "code_unit:packaging/tests/fixtures/linux-seqpacket-attestation.py",
+          "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+          "code_unit:packaging/tests/linux-live-attestation.sh",
+          "code_unit:packaging/tests/linux-live-containment.sh",
+          "code_unit:packaging/tests/macos-live-xpc-sandbox.sh"
+        ],
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-root.public-derived.txt",
+        "output_classification": "disclosure-filtered derived view, not raw stream",
+        "original_output_reference": "verify-work/verifier-out/v-global-fallback-test-root.txt"
+      },
+      {
+        "id": "v-global-fallback-test-crates-credential-broker",
+        "kind": "targeted_test",
+        "exit_code": 101,
+        "summary": "complete fallback suite: failed",
+        "failed_entities": [
+          "deployable_unit:crates/credential-broker"
+        ],
+        "output_ref": "verify-work/verifier-out/v-global-fallback-test-crates-credential-broker.txt"
+      }
+    ],
+    "qualification": "93 is the number of failed graph entities, not93 independent test defects. The failed root full-suite verdict propagates to92entities. Additional native actionlint/ShellCheck failures overlap that same root entity group and remain separately retained."
+  },
+  "canary": {
+    "supplied": [],
+    "not_measured_entities": [
+      "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs"
+    ],
+    "qualification": "This original content-only profile run supplied no canary; later canary results do not rewrite it."
+  },
+  "retention": {
+    "artifact_index": "artifact-index.json",
+    "original_file_count": 84,
+    "original_bytes": 2919341,
+    "raw_files_retained": 83,
+    "raw_bytes_retained": 2842695,
+    "originals_withheld_from_public_copy": 1,
+    "public_derived_views": [
+      {
+        "path": "verify-work/verifier-out/v-global-fallback-test-root.public-derived.txt",
+        "bytes": 76658,
+        "sha256": "323480b00d1d785a68f250fbcce0cfd9c39ef4c4d34fac8bb6a4046e1f7abfc5",
+        "original_path": "/workspace/scratch/2aaba4fd9922/profile-observation/verify-work/verifier-out/v-global-fallback-test-root.txt",
+        "original_sha256": "fb43b7684168a113a98acd72c4d07eafa20cbc5d9ad8a95db275051cc47b9c14",
+        "redaction_occurrences": 1,
+        "classification": "disclosure-filtered derived view; not a raw stream or receipt",
+        "transformation": "replace only the byte-exact fingerprinted transient host value with <transient-host-omitted>"
+      }
+    ],
+    "host_value_sha256": "d5b88467eea684fb51f6fe0f1a6bea5423408160ef1c6730bffb3a19e1cee142",
+    "redaction_occurrences": 1,
+    "omissions_of_checkout_exports": [],
+    "original_observation_unchanged": true,
+    "qualification": "One occurrence of an exact transient hostname appears only in the nested selftest output inside the root-suite log. The original log remains unchanged in scratch. Its public-derived view replaces only that hostname; all pass/fail output is preserved. Original receipts, gate results, stream digests and all other83files are byte-identical. The derived view is not evidence of a different native run."
+  },
+  "limits": [
+    "Complete declared locally available caller regression suites and nine Cargo package groups were attempted; this is not the absent upstream program-wide suite or every platform native suite.",
+    "Source identity and raw exit/outcome evidence do not establish source-code defect root causes for host capability or date-sensitive fixture failures.",
+    "No exemption, affirmative change admission, component-owner acceptance, task-run authority or production result acceptance is claimed.",
+    "Nested native tools retain their original producer metadata. Those model/host labels are not assertions about the orchestrating assistant."
+  ]
+}

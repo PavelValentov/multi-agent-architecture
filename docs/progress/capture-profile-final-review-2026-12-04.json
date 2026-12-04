@@ -1,0 +1,330 @@
+{
+  "schema": "CaptureProfileFinalPeerReview/v1",
+  "reviewed_at_utc": "2026-12-04T21:34:22.400861+00:00",
+  "classification": "Same-session peer review of documentation, retained evidence and immutable Git objects; not independent component-owner acceptance.",
+  "architecture_base_commit": "53fac577125bfa01b4ac53b2eed69aae68372e65",
+  "architecture_head_at_review": "53fac577125bfa01b4ac53b2eed69aae68372e65",
+  "reviewer_scope": "The reviewing agent previously contributed the external root suite declaration and source-review document. This pass checks the final parent-authored tracker/report claims and their evidence; it is not an independent-origin execution attestation.",
+  "result": "no_blocking_findings_in_reviewed_scope",
+  "blocking_findings": [],
+  "reviewed_files": [
+    {
+      "path": "ROADMAP.md",
+      "bytes": 27145,
+      "sha256": "e4b0cd27a194a01425f9736fa2f860012c83d22e128158d5a0a377eb8ec49629"
+    },
+    {
+      "path": "README.md",
+      "bytes": 16292,
+      "sha256": "a1e842816500d00a9dcc4b3f0370eba17f6636a4d78ae246d952c085ee774385"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 9024,
+      "sha256": "c7e6949dffa2f85735ad9ee59945816178551d732089bc6cb79391faeda7e82a"
+    },
+    {
+      "path": "docs/EVIDENCE.md",
+      "bytes": 31277,
+      "sha256": "f8215c928909b9c8d69bd0cc584c26991de3943396bbbdee6af4612aef4c1707"
+    },
+    {
+      "path": "docs/progress/CAPTURE-PROFILE-2026-12-04.md",
+      "bytes": 16384,
+      "sha256": "bb965937ff524fb897ddf6e08cf2c7f1d41bcfecda5cc7ee3c77ff5c7d063405"
+    },
+    {
+      "path": "docs/integration/capture-profile-source-review.md",
+      "bytes": 28175,
+      "sha256": "74645be976aabba712426ea410c0e520fac3fa28a6122f9a5817bbe224911a9e"
+    },
+    {
+      "path": "conformance/capture_profile/README.md",
+      "bytes": 14191,
+      "sha256": "caf472b296aead90a36ba33e478a55996a3037f05aca549e5fe4929c0cec3021"
+    },
+    {
+      "path": "conformance/capture_profile/content/summary.json",
+      "bytes": 64133,
+      "sha256": "516d65e28b4b1d250e292232e436a72c53a6499f5ddd217f7b8f150d4e6f188c"
+    },
+    {
+      "path": "conformance/capture_profile/record/summary.json",
+      "bytes": 40178,
+      "sha256": "29fc475dd45db0a8954f4a376272a63f7470a4b1103b587361527728aac53ad9"
+    },
+    {
+      "path": "conformance/capture_profile/ci-after-2026-12-04.json",
+      "bytes": 24250,
+      "sha256": "e153500949df68ee5aa72b5f9c3dcc5aa521d5eef69b1699a87609f14a575082"
+    },
+    {
+      "path": "conformance/capture_profile/canary/publication.json",
+      "bytes": 2926,
+      "sha256": "7a36e98055d95376272bc19caf097bfddc368879019c4258dee42a729995fe79"
+    },
+    {
+      "path": "conformance/capture_profile/canary/record-validation.json",
+      "bytes": 5924,
+      "sha256": "20ed1a7c7f6ebe8cb2a5ebadef55ccd195ae76537002a784b5b01ec804c421d9"
+    },
+    {
+      "path": "conformance/capture_profile/record-profile/environment-deviation.json",
+      "bytes": 1935,
+      "sha256": "568ccce5da7c92f3f01f8db4dbfbc168ed633d1e320daff5fe7d41b8d31fad98"
+    },
+    {
+      "path": "conformance/capture_profile/measurement-inputs-validation.json",
+      "bytes": 10609,
+      "sha256": "177ae4eed762c017f11c6ca48c4676ec27cb1c59963047c9a0680e7fcb599e8e"
+    },
+    {
+      "path": "conformance/capture_profile/nonrust/next-actions.json",
+      "bytes": 58698,
+      "sha256": "6b22be62fc70ab7cb3f6f28fcec6020612227b7c477593ba46326d5055fa98e4"
+    },
+    {
+      "path": "conformance/capture_profile/nonrust/.gitattributes",
+      "bytes": 251,
+      "sha256": "53bd4c9fff330cd7cfc21d02c5de8830f017dec13008364da0509a0477f99bcb"
+    },
+    {
+      "path": "docs/progress/capture-profile-compatibility-2026-12-04.json",
+      "bytes": 97197,
+      "sha256": "3dfa360adaa5e2d3c0ca0e16aa739e6173fc2c4fd9e32c159d73d211ad638fd4"
+    }
+  ],
+  "observed_measurements": {
+    "content": {
+      "head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+      "entity_counts": {
+        "verified": 22,
+        "failed": 93,
+        "not_measured": 1,
+        "exempted": 0
+      },
+      "full_suite_groups": 10,
+      "passing_cargo_groups": 8,
+      "root_attributed_entities": 92,
+      "broker_attributed_entities": 1,
+      "failed_entity_set_equals_root_and_broker_failure_union": true,
+      "unique_entities_with_intermediate_not_measured": 32,
+      "all_intermediate_not_measured_entities_are_aggregate_failed": false,
+      "schema_verdict": "conformant",
+      "bound": true,
+      "admission": "refused",
+      "gate_verdict": "refuse",
+      "gate_exit": 5,
+      "gate_reason_codes": [
+        "ADMISSION_NOT_ADMITTED",
+        "NOT_MEASURED_WITHOUT_EXEMPTION",
+        "VERDICT_FAILED"
+      ],
+      "exemptions": [],
+      "gate_disabled_checks": [],
+      "source_before_after_objects_identical": true,
+      "tracked_files_preserved": 541
+    },
+    "record": {
+      "head": "e09c52ba489c9a8628bc75926be536233a9528b0",
+      "tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511",
+      "entity_counts": {
+        "verified": 23,
+        "failed": 93,
+        "not_measured": 0,
+        "exempted": 0
+      },
+      "full_suite_groups": 10,
+      "passing_cargo_groups": 8,
+      "root_attributed_entities": 92,
+      "broker_attributed_entities": 1,
+      "failed_entity_set_equals_root_and_broker_failure_union": true,
+      "unique_entities_with_intermediate_not_measured": 31,
+      "all_intermediate_not_measured_entities_are_aggregate_failed": true,
+      "schema_verdict": "conformant",
+      "bound": true,
+      "admission": "refused",
+      "gate_verdict": "refuse",
+      "gate_exit": 5,
+      "gate_reason_codes": [
+        "ADMISSION_NOT_ADMITTED",
+        "VERDICT_FAILED"
+      ],
+      "exemptions": [],
+      "gate_disabled_checks": [],
+      "source_before_after_objects_identical": true,
+      "tracked_files_preserved": 544
+    }
+  },
+  "agent_system_git_objects": {
+    "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "content": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "record": "e09c52ba489c9a8628bc75926be536233a9528b0",
+    "ordinary_ci_merge": "006b605cbfdc8628302f618c5bcbbe68d1881c1b",
+    "record_tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511",
+    "ordinary_ci_tree_equals_record": true,
+    "existing_source_entries_preserved": 541,
+    "record_entries": 544,
+    "added_paths": [
+      "receipts/architecture/capture-audit-20261204/plan.json",
+      "receipts/architecture/capture-audit-20261204/result.json",
+      "receipts/architecture/capture-audit-20261204/source.json"
+    ],
+    "signed_bundle_and_admission_workflow_delta_from_main": []
+  },
+  "hosted_ci": {
+    "basis": "Retained dated GitHub API snapshot and log excerpts, cross-checked with local immutable Git objects; no new API request in this review.",
+    "conclusion_counts": {
+      "skipped": 1,
+      "success": 7,
+      "failure": 1
+    },
+    "all_checks_terminal_at_record_head": true,
+    "main_ci": "success",
+    "graph_admission": "failure",
+    "blocking_reason": "RECEIPT_MISSING"
+  },
+  "checks": [
+    {
+      "id": "document-outcomes",
+      "result": "passed",
+      "finding": "Tracker, progress report, package README, evidence register and summaries preserve both measured refusals and the exact 22/93/1 then 23/93/0 entity counts. No eligible admission is claimed.",
+      "evidence": [
+        "conformance/capture_profile/content/car.json",
+        "conformance/capture_profile/content/gate.json",
+        "conformance/capture_profile/record/car.json",
+        "conformance/capture_profile/record/gate.json"
+      ]
+    },
+    {
+      "id": "failure-attribution-and-overlapping-unknowns",
+      "result": "passed",
+      "finding": "Recomputed 93 final failed entities as the exact union of 92 root-attributed entities and one broker deployable. Recomputed 31 distinct record entities with intermediate not_measured: two type-check files and 29 shell/workflow entities. Every one is aggregate failed. Failed verdict dominance is disclosed.",
+      "intermediate_not_measured_by_kind": {
+        "type_check": 2,
+        "config_schema": 4,
+        "shell_behavior": 25,
+        "shell_syntax": 22
+      },
+      "counts_overlap": true
+    },
+    {
+      "id": "declared-suite-scope",
+      "result": "passed",
+      "finding": "Ten declared groups are distinguished from complete upstream Program and native-platform coverage. All thirteen root commands and eight missing Program selftest batteries are qualified. The existing two-path bash -n command is explicitly limited to its first parsed script."
+    },
+    {
+      "id": "observed-tests-and-environment",
+      "result": "passed",
+      "finding": "Retained root output supports 85/3 then 88/0 Bats outcomes, 30 source-input tests, four successful synthetic batteries and 11/13 then 12/13 root command successes. Eight Cargo groups pass in both runs; broker seqpacket and lifecycle bind failures remain failed. EPERM host probes are separate diagnosis, not a waiver.",
+      "evidence": [
+        "conformance/capture_profile/content/summary.json",
+        "conformance/capture_profile/record/summary.json",
+        "conformance/capture_profile/host-capabilities.json"
+      ]
+    },
+    {
+      "id": "content-and-record-preservation",
+      "result": "passed",
+      "finding": "Before/after source snapshots compare identically as parsed objects in both runs. Git objects independently confirm 541 existing entries preserved exactly, three new regular 100644 JSON records and 544 total tracked entries."
+    },
+    {
+      "id": "committed-canary-scope",
+      "result": "passed",
+      "finding": "Publication JSON, native record validation and final v-canary output agree on one verified audit entity. The three published Git blobs match the original positive plan/source/result bytes. Subject remains content31; record-only ancestry, fixed expectations, negative controls, digest-only output and lack of authenticated production issuer are disclosed. No full-change receipt or task acceptance is inferred.",
+      "evidence": [
+        "conformance/capture_profile/canary/publication.json",
+        "conformance/capture_profile/canary/record-validation.json",
+        "conformance/capture_profile/record/verify-work/verifier-out/v-canary.json"
+      ]
+    },
+    {
+      "id": "actual-graph-provenance",
+      "result": "passed",
+      "finding": "Compared retained actual graphs: 492 matching node IDs and 1765 identical edges. Only systemd_unit:packaging/linux/arcana-credential-broker.service changes node metadata through source commit/tree and derived reference_id. Its blob/hash/mode and existing parser refusal remain unchanged. No completely identical-node claim is made."
+    },
+    {
+      "id": "hosted-ci-and-real-checkout",
+      "result": "passed",
+      "finding": "Recounted nine terminal checks as seven success, one failure, one skipped, all associated with record e09. Retained checkout excerpts identify merge006b605 for ordinary CI and record e09 for admission. Independently read Git objects prove the ordinary CI merge and record have the same complete tree8835. Main ci succeeds; graph-admission remains RECEIPT_MISSING with zero candidate receipts. Hosted success is not substituted into local failed receipts."
+    },
+    {
+      "id": "published-delta-and-draft-state",
+      "result": "passed",
+      "finding": "Retained expected-head/non-forced branch update and remote readback identify only the three canary records, an open unmerged draft PR299 and unchanged base6df7. No merge or deployment is claimed. Historical branch_updated:false is explicitly qualified as the earlier local validation time."
+    },
+    {
+      "id": "unchanged-native-rules",
+      "result": "passed",
+      "finding": "Independent Git diff from Agent System main6df7 to recorde09 is empty for the signed bundle, admission workflow and caller workflow. Receipts have no exemptions and gate disabled_checks is empty. Proposed four-file source repair remains unapplied; source/checker fixes require owning-component validation and a separate authorized bundle refresh."
+    },
+    {
+      "id": "frozen-python-description",
+      "result": "passed_with_qualification",
+      "finding": "Scope hash matches environment-deviation.json, while actual verifier argv is /usr/bin/python3, resolved by the retained observation to Python3.13.5. Frozen scope prose still says Python3.12. Documents disclose this metadata mismatch, retain original input bytes, and avoid universal Python-version claims."
+    },
+    {
+      "id": "archive-disclosure",
+      "result": "passed_with_qualification",
+      "finding": "Both archive indices disclose 84 originals, 83 byte-exact public copies and one explicitly derived root log with only a fingerprinted transient-host value omitted. No derived log is presented as the receipt original. Detailed archive byte replay and post-profile native canary reconsumption are assigned separately; this review does not claim to have rerun them."
+    },
+    {
+      "id": "private-public-boundary",
+      "result": "passed_with_qualification",
+      "finding": "Inspected delta and evidence concern public Agent System source, public primary documentation, public Actions observations and local fixtures. No private Program source or signing authority is claimed. Bounded scans found no GitHub-token-shaped values, AWS access-key-shaped values or complete private-key blocks in the new package; static public test sentinels and code references are not credentials. This is not proof that arbitrary sensitive content is absent."
+    },
+    {
+      "id": "patches-as-data-whitespace",
+      "result": "passed",
+      "finding": "New local .gitattributes applies whitespace=-blank-at-eol only to proposed-repairs.patch and proposed-lint-repairs.patch. The five trailing-space lines are exactly blank unified-diff context lines: three and two respectively. git check-attr leaves ROADMAP.md and root_suite.py unspecified. This preserves hash-bound diff data and changes no Agent System source, security rule, admission gate or native checker. Parent reports separate git apply --check --whitespace=error checks; those were not rerun in this peer review.",
+      "evidence": [
+        "conformance/capture_profile/nonrust/.gitattributes",
+        "conformance/capture_profile/nonrust/proposed-repairs.patch",
+        "conformance/capture_profile/nonrust/proposed-lint-repairs.patch"
+      ]
+    },
+    {
+      "id": "concrete-next-actions",
+      "result": "passed",
+      "finding": "Six owner handoff actions bind source repairs, documented workflow context semantics, actual JavaScript compiler ownership, all29 shell/workflow closure entities, compatible Python capability and an authorized AF_UNIX host to concrete positive/adverse acceptance evidence. No admissible profile-only path or self-exemption is offered."
+    },
+    {
+      "id": "roadmap-and-historical-preservation",
+      "result": "passed",
+      "finding": "Imported the existing roadmap parser without running tests and recomputed 14/21/35 items and 1/4/5 stages. All declared statuses equal baseline53fac. Independent baseline byte/mode comparison found 465 of469 old files unchanged; only four assigned tracker/docs files differ. Historical compatibility evidence retains four satisfied and two expected refused outcomes, with authority and task acceptance unassessed."
+    }
+  ],
+  "roadmap_counts": {
+    "work_items": {
+      "done": 14,
+      "remaining": 21,
+      "total": 35
+    },
+    "stages": {
+      "done": 1,
+      "remaining": 4,
+      "total": 5
+    },
+    "statuses_unchanged_from_base": true
+  },
+  "architecture_preservation": {
+    "baseline_files": 469,
+    "unchanged_bytes_and_modes": 465,
+    "intentionally_modified": [
+      "AGENTS.md",
+      "README.md",
+      "ROADMAP.md",
+      "docs/EVIDENCE.md"
+    ]
+  },
+  "scope_limits": [
+    "No runtime/native/full-suite tests were rerun and no remote publication or source/index mutation was performed by this review.",
+    "Document checker, complete repository test result and final staged diff validation remain the parent finalization checks; this review does not predeclare their outcomes.",
+    "Detailed artifact validation and post-profile committed canary reconsumption are a separate same-session check.",
+    "R1.4c remains ACTIVE; producer/reader agreement, task authority, authenticated intake, component-owner adoption, delivery and restoration remain open."
+  ],
+  "files_written_by_this_review": [
+    "docs/progress/capture-profile-final-review-2026-12-04.json"
+  ]
+}

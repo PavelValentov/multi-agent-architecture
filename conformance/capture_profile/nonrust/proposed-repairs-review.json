@@ -1,0 +1,45 @@
+{
+  "schema": "ProposedRepairPatchReview/v1",
+  "source_repository": "Arcanada-one/arcana-agent-system",
+  "source_commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "patch": "proposed-repairs.patch",
+  "patch_sha256": "63d8de5de8072885e3fac0d54277038b57763218e7a681f9313d460750db6b40",
+  "applied": false,
+  "git_apply_check": {
+    "argv": [
+      "git",
+      "-C",
+      "/workspace/scratch/2aaba4fd9922/arcana-agent-system",
+      "apply",
+      "--check",
+      "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/nonrust/proposed-repairs.patch"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "files": [
+    {
+      "path": "dev-tools/smoke/arcana-smoke.sh",
+      "original_sha256": "aced87a0b6a086977528a992925b31e9ad21dd3009f9b5898976570159a769c9",
+      "proposed_sha256": "c459aedd8319b9360749b323ab4e0a54ce17951e14f7a04a3cc62df4866e8144"
+    },
+    {
+      "path": "dev-tools/tests/sec0030-governance-witness-capture.bats",
+      "original_sha256": "c2c2983cbc68685598463ed59b0034aad5fa28aa049ccddf5c61c614ef12a862",
+      "proposed_sha256": "47385454ad09dfd6d6491f3cd2d4d4e9363b2a8af2fea2e43bd6cd6b0e211617"
+    },
+    {
+      "path": "dev-tools/tests/sec0030-macos-native-contract.bats",
+      "original_sha256": "b70af6d03e9ca2e03fc39a087a218c4b1068257d62455ae9e6f24099e909d5b8",
+      "proposed_sha256": "0bdd182dd5ec271702d1f972391b8961f659c8d74ab2de25f174999fdab8ccbd"
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "original_sha256": "af851355b443d784e0c59c6ffaff0e2d5c1f20fede942d68156b0aee01b2f5e3",
+      "proposed_sha256": "38c90cd22b3285734af87481496e7fbccb9dcb915f5df10472e78624a5756cb2"
+    }
+  ],
+  "independent_probes": "repair-probes.json",
+  "limits": "Proposed separate owning-component repair; not applied to PR299, not a native suite/CI pass; signed-bundle context-model gap excluded."
+}

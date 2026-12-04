@@ -1,0 +1,107 @@
+
+running 2 tests
+test supervisor::lifecycle_reason_tests::classifies_normal_exit_and_composite_cleanup_phases ... ok
+test supervisor::lifecycle_reason_tests::wait_failure_preserves_primary_only_when_cleanup_did_not_fail ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test supervisor_budgets ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+
+
+running 2 tests
+test supervisor_chaos_sigkill_within_budget ... ok
+test supervisor_chaos_sigstop ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+
+
+running 1 test
+test supervisor_heartbeat_watchdog ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+
+
+running 1 test
+test supervisor_process_group_ownership ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+
+
+running 1 test
+test supervisor_restart_escalation ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+running 1 test
+test supervisor_smoke ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+
+running 2 tests
+test leader_exit_during_grace_still_kills_sigterm_ignoring_grandchild ... ok
+test supervisor_sigterm_then_sigkill ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+
+
+running 1 test
+test supervisor_wall_clock_timeout ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+[stderr]
+warning: unused workspace dependency `arcana-credential-broker`
+  --> Cargo.toml:34:1
+   |
+34 | arcana-credential-broker = { path = "crates/credential-broker", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `arcana-credential-broker`
+warning: unused workspace dependency `arcana-supervisor`
+  --> Cargo.toml:38:1
+   |
+38 | arcana-supervisor = { path = "crates/supervisor", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `arcana-supervisor`
+warning: workspace (manifest) generated 2 warnings
+   Compiling parking_lot_core v0.9.12
+   Compiling tokio v1.53.3
+   Compiling parking_lot v0.12.5
+   Compiling jsonschema-value v0.53.0
+   Compiling referencing v0.53.0
+   Compiling jsonschema v0.53.0
+   Compiling tokio-util v0.7.19
+   Compiling arcana-execution-boundary v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary)
+   Compiling arcana-core v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core)
+   Compiling arcana-supervisor v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/supervisor)
+    Finished `test` profile [unoptimized] target(s) in 10.12s
+     Running unittests src/lib.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/8748daf2c7ff7dcc/out/arcana_supervisor-8748daf2c7ff7dcc)
+     Running unittests src/bin/heartbeat-child.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/ea51ea2da75a8977/out/heartbeat_child-ea51ea2da75a8977)
+     Running tests/supervisor_budgets.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/7b5f748ea8078ced/out/supervisor_budgets-7b5f748ea8078ced)
+     Running tests/supervisor_chaos.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/88562f01c880c1cd/out/supervisor_chaos-88562f01c880c1cd)
+     Running tests/supervisor_heartbeat.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/3e5253e3aa12b23b/out/supervisor_heartbeat-3e5253e3aa12b23b)
+     Running tests/supervisor_process_group.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/454b90af88e6d14b/out/supervisor_process_group-454b90af88e6d14b)
+     Running tests/supervisor_restart.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/1103e5b639e5fe80/out/supervisor_restart-1103e5b639e5fe80)
+     Running tests/supervisor_smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/6dfaed4c89b8c21d/out/supervisor_smoke-6dfaed4c89b8c21d)
+     Running tests/supervisor_terminate.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/4ad2135a193e59a9/out/supervisor_terminate-4ad2135a193e59a9)
+     Running tests/supervisor_wall_clock.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-supervisor/bcb4186daf8666c5/out/supervisor_wall_clock-bcb4186daf8666c5)
+   Doc-tests arcana_supervisor

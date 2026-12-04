@@ -1,0 +1,9 @@
+{
+  "schema": "MeasurementHarnessAttempt/v1",
+  "exit_code": 1,
+  "measurement_started": false,
+  "source_or_gate_failure": false,
+  "reason": "The first source snapshot assumed a symbolic HEAD. The canonical Agent System checkout had been placed at detached candidate HEAD for measurement; git symbolic-ref refused before any verifier ran.",
+  "observed_stderr": "fatal: ref HEAD is not a symbolic ref",
+  "correction": "Snapshot records git rev-parse --abbrev-ref HEAD, preserving the detached state as HEAD. No candidate source was changed."
+}

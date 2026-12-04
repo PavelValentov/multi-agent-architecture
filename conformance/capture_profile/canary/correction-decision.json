@@ -1,0 +1,55 @@
+{
+  "schema": "CaptureCanaryBindingCorrections/v1",
+  "source_commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "sources": [
+    {
+      "path": "crates/cli/Cargo.toml",
+      "git_blob": "651ccae7b0644e6d92da981e6f5d69e9bdea7f15",
+      "sha256": "4e4ed05a2d1a528451aa45b08d66da052db9e43421770b1bd2222690bc0881d7"
+    },
+    {
+      "path": "crates/cli/src/lib.rs",
+      "git_blob": "0ffaa806e2d2cc16e7916f4148d1bce8c5bf00de",
+      "sha256": "aed9dbb1ea1feec8d70393afdd574816f72495fb577bbca51735ece921f1dc9d"
+    },
+    {
+      "path": "crates/cli/src/work_item/tests/capture_audit_tests.rs",
+      "git_blob": "a214b80a8450459c36f17854b830712e17610e79",
+      "sha256": "447ef802bc2bbf33260dde36c023a39dd737b6c4fa2dbc9e96096c76cdb00f8c"
+    },
+    {
+      "path": "crates/cli/src/work_item/capture.rs",
+      "git_blob": "9e5c808734e1ca3a2cfc04cd6ae376d0539f3d38",
+      "sha256": "4b8125d56057fa346482207b930da58b02f7f8d497c62bb87e5dde4a974fcfd4"
+    },
+    {
+      "path": "crates/core/src/contract.rs",
+      "git_blob": "c12c14441ea100c2c7eda76428d18f38d50fc956",
+      "sha256": "01dfd7a43e4276acaacff1e6c84169e08c7263d7ca6c260bdb587d0dd637f1b4"
+    }
+  ],
+  "independent_peer_review": "Root separately inspected source module and digest_of prefix before fresh plan execution",
+  "initial_bin_driver_sha256": "c1c20c8bb82e16291c986ae21639acafae8abad38966f79f6786025f1bbd4340",
+  "initial_format_driver_sha256": "5f1615a002bb7f1085a16f0c3d5b7ffbb47dfd6b5da67eb36fc3ed1578b466fb",
+  "final_driver_sha256": "8d08ccb08be5c02ae6e025f18c6f58ff156ca7857260e554a3ffd4a3ba72d4d4",
+  "unchanged_hex_digest": "dc1696174fd59d6f727b1edf046382da3d214f3456bd2fa6bbd55eca54274c4f",
+  "changes": [
+    {
+      "kind": "artifact_binding",
+      "from": "arcana binary test artifact/src/main.rs",
+      "to": "arcana_cli library test artifact/src/lib.rs",
+      "source_reason": "Cargo manifest and lib.rs declare ownership of work_item; --list contains exact test only in library artifact",
+      "changes_to_process_expectations": false
+    },
+    {
+      "kind": "serialized_digest_binding",
+      "from": "untagged hex digest in protected_after_sha256",
+      "to": "same hex digest with sha256: prefix",
+      "source_reason": "Exact original test calls digest_of; contract.rs defines DIGEST_ALGO_PREFIX and appends it before hex",
+      "other_expectations_changed": false
+    }
+  ],
+  "failed_observations_preserved": true,
+  "source_or_runtime_assertions_changed": false,
+  "final_native_consumer_errors": []
+}

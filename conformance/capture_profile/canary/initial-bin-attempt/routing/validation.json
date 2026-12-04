@@ -1,0 +1,23 @@
+{
+  "consumer": "unchanged public canary_evidence.consume (producer-side layout)",
+  "rows": {
+    "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": {
+      "entity": "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs",
+      "verdict": "failed",
+      "probe_ids": [
+        "capture-audit-routing"
+      ],
+      "reason": "Actual owned process termination and original-plan assertions; escaped descendants are not proven absent"
+    }
+  },
+  "errors": [],
+  "committed_at_head": false,
+  "eligible_admission_claimed": false,
+  "source_state_unchanged": true,
+  "plan_bytes_unchanged": true,
+  "outcome": "failed",
+  "termination": {
+    "kind": "exit",
+    "code": 0
+  }
+}

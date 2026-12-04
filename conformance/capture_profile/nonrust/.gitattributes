@@ -1,0 +1,4 @@
+# Preserve literal blank context lines in the retained unified diffs.
+# Actual patch additions are checked with git apply --check --whitespace=error.
+proposed-lint-repairs.patch whitespace=-blank-at-eol
+proposed-repairs.patch whitespace=-blank-at-eol

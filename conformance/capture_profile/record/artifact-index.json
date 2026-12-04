@@ -1,0 +1,869 @@
+{
+  "schema": "RetainedProfileArtifactIndex/v2",
+  "original_root": "/workspace/scratch/2aaba4fd9922/profile-record-observation",
+  "original_file_count": 84,
+  "original_bytes": 2909123,
+  "raw_files_retained": 83,
+  "raw_bytes_retained": 2842654,
+  "originals_withheld_from_public_copy": 1,
+  "public_derived_views": [
+    {
+      "path": "verify-work/verifier-out/v-global-fallback-test-root.public-derived.txt",
+      "bytes": 66481,
+      "sha256": "57d336429d19b7e40b1ed2a6abab27fe0c6d98d52e9336e28e555bf5c1d56e43",
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-root.txt",
+      "original_sha256": "7f176774754e422c0757c5f8c3677a3123745dd6de33a38ec45cc82393e2fbbc",
+      "redaction_occurrences": 1,
+      "classification": "disclosure-filtered derived view; not a raw stream or receipt",
+      "transformation": "replace only the byte-exact fingerprinted transient host value with <transient-host-omitted>"
+    }
+  ],
+  "host_value_sha256": "d5b88467eea684fb51f6fe0f1a6bea5423408160ef1c6730bffb3a19e1cee142",
+  "redaction_occurrences": 1,
+  "entries": [
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/car.json",
+      "original_relative_path": "car.json",
+      "bytes": 437360,
+      "sha256": "b9a71f35b31e6ad2ca8012a1e7a20237ac8d14704a5b3c0eeef8fa23fabbd37e",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "car.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/gate-command.json",
+      "original_relative_path": "gate-command.json",
+      "bytes": 1273,
+      "sha256": "2a94c7555e6870323900ef18423c469958b18a9cb8a52f9faaacdc4c9f686b00",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "gate-command.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/gate.json",
+      "original_relative_path": "gate.json",
+      "bytes": 7550,
+      "sha256": "da84d222d63f94a005d6e3a53f06c36a9ae4a1c5ae62622373563249765e3597",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "gate.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/gate.stderr",
+      "original_relative_path": "gate.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "gate.stderr",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/gate.stdout",
+      "original_relative_path": "gate.stdout",
+      "bytes": 7550,
+      "sha256": "6ede501e3a106a805da9cbdbd4be962c08b253c3f51b2c34168062371f348c7a",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "gate.stdout",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/measurement.json",
+      "original_relative_path": "measurement.json",
+      "bytes": 3497,
+      "sha256": "9cf0a78e50732165578b83d4f857c0131f3be41f325348185363e7099240ee16",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "measurement.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/preflight.json",
+      "original_relative_path": "preflight.json",
+      "bytes": 6566,
+      "sha256": "e185902d6b61d96066e2ab02c0abda8ff2df9a3acc42423d7a492dd845ae0ace",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "preflight.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/source-after.json",
+      "original_relative_path": "source-after.json",
+      "bytes": 143674,
+      "sha256": "c669a163b11af879a6892642b1f4e966191c9f44d5a2cf99ff89f21d33d938a4",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "source-after.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/source-before.json",
+      "original_relative_path": "source-before.json",
+      "bytes": 143674,
+      "sha256": "c669a163b11af879a6892642b1f4e966191c9f44d5a2cf99ff89f21d33d938a4",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "source-before.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-command.json",
+      "original_relative_path": "verify-command.json",
+      "bytes": 1473,
+      "sha256": "c4bc2df1bb64272039f26bccec482e25eafd799c5c13315bd4c7e82c55869f3b",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-command.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/graph-6df7a605e608.json",
+      "original_relative_path": "verify-work/verifier-out/graph-6df7a605e608.json",
+      "bytes": 577763,
+      "sha256": "cbbc57e4cbb9409570c666c1c647d5482e2b9106428aa46088b0648b82fc22b7",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/graph-6df7a605e608.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/graph-head-e09c52ba489c.json",
+      "original_relative_path": "verify-work/verifier-out/graph-head-e09c52ba489c.json",
+      "bytes": 585551,
+      "sha256": "6eb86c59758da5841f422a116fad244cb2aa5fb149d69572ef9f4e81568c4518",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/graph-head-e09c52ba489c.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-canary.json",
+      "original_relative_path": "verify-work/verifier-out/v-canary.json",
+      "bytes": 1179,
+      "sha256": "491ec995e9f757ad0eaf4e716c186237671302dd386239a8cc5fa2b7bbc88ebd",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-canary.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-config-schema.json",
+      "original_relative_path": "verify-work/verifier-out/v-config-schema.json",
+      "bytes": 772,
+      "sha256": "956edc0fab4d995e4b379652f12a855d3743387c0ce280b98b159315dc74e23c",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-config-schema.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-doc-reference.txt",
+      "original_relative_path": "verify-work/verifier-out/v-doc-reference.txt",
+      "bytes": 234,
+      "sha256": "4878adb9329dc8202285bb56f89dfcced7d16ea749c16ae49e0a15aeb663b56f",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-doc-reference.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-fitness.json",
+      "original_relative_path": "verify-work/verifier-out/v-fitness.json",
+      "bytes": 5764,
+      "sha256": "68f3338d0a92ca7c8624716d88766d96a40b22280d6de406617105caf12836ad",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-fitness.json",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 42566,
+      "sha256": "2df630d5f72a3bdf691be779ef5604e0348ba3a331f3b0cf20fa39ab0142f3d9",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-connectors.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-connectors.txt",
+      "bytes": 16045,
+      "sha256": "06feb2b295e1baa1c5b8903b0b789cc8d0e276e00c953da800c44b5e74680343",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-connectors.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-core.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-core.txt",
+      "bytes": 41770,
+      "sha256": "3142462399694998fb7314e2081fd50935de967bf07e7dde78fb7f4c8455f303",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-core.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-credential-broker.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-credential-broker.txt",
+      "bytes": 2966,
+      "sha256": "5c2fb7bc331ddfe4bb0388fda63bd69827a9bd5ff2c38ada58f8c1f984e1763f",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-credential-broker.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-execution-boundary.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-execution-boundary.txt",
+      "bytes": 7190,
+      "sha256": "b890da3e67b665e29107671094f3830f35c4d5776c45189ef76488e015a5c7b6",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-execution-boundary.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-mcp.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-mcp.txt",
+      "bytes": 2342,
+      "sha256": "1f5633c1e0a1627d707c244c7773b9b2f94eed094f75d6ba9b92d0fb4212e493",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-mcp.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-skills.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-skills.txt",
+      "bytes": 6271,
+      "sha256": "0c2a27a23a7dd357f9a473761955355ad630acbac19368b5c99a9054b0809865",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-skills.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-supervisor.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-supervisor.txt",
+      "bytes": 4573,
+      "sha256": "8e951d823687431b747383d0db99c6f1c463b65a8ef8c9f07f774a7933dd025f",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-supervisor.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-crates-tools.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-crates-tools.txt",
+      "bytes": 9051,
+      "sha256": "d2987ef8378177c723575b1b172d59d5e1d5f0e390fee23837246150c0484cc6",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-tools.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-global-fallback-test-root.txt",
+      "original_relative_path": "verify-work/verifier-out/v-global-fallback-test-root.txt",
+      "bytes": 66469,
+      "sha256": "7f176774754e422c0757c5f8c3677a3123745dd6de33a38ec45cc82393e2fbbc",
+      "mode": "0o644",
+      "retention": "withheld_transient_host",
+      "retained_path": null,
+      "public_derived_ref": "verify-work/verifier-out/v-global-fallback-test-root.public-derived.txt",
+      "redaction_occurrences": 1
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-0877b047ae4e9b4a.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-0877b047ae4e9b4a.txt",
+      "bytes": 356,
+      "sha256": "5f8477b3f970e20c735111db79a535a67874f02b10d978c733672d13e375ccdf",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-0877b047ae4e9b4a.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-09da96d97a06231d.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-09da96d97a06231d.txt",
+      "bytes": 1719,
+      "sha256": "a05724abde2645165df00279ace69575ec5754bf85361fb6b74ef7a6885bc7bc",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-09da96d97a06231d.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-2311c46133b52a7c.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-2311c46133b52a7c.txt",
+      "bytes": 1968,
+      "sha256": "ec7abd1e9423d244608a88bb36c425c28d59d59eb08e79104169f6747f094f65",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-2311c46133b52a7c.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-3804b89abb4d3d1a.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-3804b89abb4d3d1a.txt",
+      "bytes": 267,
+      "sha256": "7205ccee9494206373dbe0a0384c01ceb32f1385f7dbe958f0f64abca8cde70e",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-3804b89abb4d3d1a.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-3b6079bcdb25a1ed.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-3b6079bcdb25a1ed.txt",
+      "bytes": 130,
+      "sha256": "371ffbde7644c1a3be8a6973df971b13c2d06c73736754a029d08e05f28e9af0",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-3b6079bcdb25a1ed.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-3df29c8998c12928.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-3df29c8998c12928.txt",
+      "bytes": 813,
+      "sha256": "2377d52fd6a53da6538e0633eec28b002a319d593b70c2a5fb8a7efd6e6ab1e3",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-3df29c8998c12928.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-3e5353cb4d6a5ace.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-3e5353cb4d6a5ace.txt",
+      "bytes": 317,
+      "sha256": "0c54324bd7873612489380e12a4bf04aa6e6201e9756d285d1133f164459de89",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-3e5353cb4d6a5ace.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-40f4b5b195125a28.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-40f4b5b195125a28.txt",
+      "bytes": 2745,
+      "sha256": "803198f7ceca94905ff17c1d318bffcf9e52915c897dc5c79e51dfe7823ebd2b",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-40f4b5b195125a28.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-4185bff290f5d6cf.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-4185bff290f5d6cf.txt",
+      "bytes": 1851,
+      "sha256": "97c51a70f63dbd89ef6ee968610f0c7b0aa3deafc2c7fe2fde0b7853d19e9f62",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-4185bff290f5d6cf.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-4dc2d7e6367d9e2f.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-4dc2d7e6367d9e2f.txt",
+      "bytes": 236,
+      "sha256": "7f6cbd0dd36ef3b681981351349213164500a808287111a52794c9bdf81585f5",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-4dc2d7e6367d9e2f.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-5091beecc0751d0f.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-5091beecc0751d0f.txt",
+      "bytes": 566,
+      "sha256": "64f07e3704b32212d99269df0989cd223aa3e5e23c298a1d8b4f31f7fd51fd18",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-5091beecc0751d0f.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-5e81ba90d5fd6b05.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-5e81ba90d5fd6b05.txt",
+      "bytes": 889,
+      "sha256": "b305bf6178014b9e47b707816eaf59e5df3e1931f130887419021ee6580abc36",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-5e81ba90d5fd6b05.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-6922b301d3f949a6.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-6922b301d3f949a6.txt",
+      "bytes": 4951,
+      "sha256": "492b62fcaf09bcaf9f2f71a23018b0aa28cf7fc088117f1cb64e340a73a52619",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-6922b301d3f949a6.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-74e1af58525b8970.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-74e1af58525b8970.txt",
+      "bytes": 545,
+      "sha256": "cd6352a4f0aaaf00743ec5489e3e0038cf77ccee1180bed8974f761a401991be",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-74e1af58525b8970.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-81c6db630c67d554.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-81c6db630c67d554.txt",
+      "bytes": 1560,
+      "sha256": "1a631ab0cc78109dcd6eed2bc1797ca8fe22bc938bb6a847517ad29ec2b86f10",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-81c6db630c67d554.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-8683459c2c8d4ced.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-8683459c2c8d4ced.txt",
+      "bytes": 149,
+      "sha256": "539630bb2e4c4b97bbb616277c900a9571dd56dca898ce5160c3097eaad048b6",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-8683459c2c8d4ced.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-95a1861186b1ab5c.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-95a1861186b1ab5c.txt",
+      "bytes": 425,
+      "sha256": "445c2b0f53abfccb75117a71cd7111d3b2d5287cf6abc4d019151f30304bba2a",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-95a1861186b1ab5c.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-95e8f1ee6701987e.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-95e8f1ee6701987e.txt",
+      "bytes": 1441,
+      "sha256": "8653f72ec49a18cb437995740566319d26c72630a7b7e9edd3a33d13aae57dc8",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-95e8f1ee6701987e.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-98c7f73229ac189d.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-98c7f73229ac189d.txt",
+      "bytes": 671,
+      "sha256": "390643ef9732881785dfa5b5c0e6b97d758db508edd281d9e9c2e5870d89fe91",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-98c7f73229ac189d.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-a133600be8525631.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-a133600be8525631.txt",
+      "bytes": 214,
+      "sha256": "7094d8ecf91872c5bdc71b45df41d045cdfbdc0849638996c1749bfe272b0b05",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-a133600be8525631.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-c42754c2e7cdbcd9.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-c42754c2e7cdbcd9.txt",
+      "bytes": 1386,
+      "sha256": "f15d313661b1086062810f71411004b2fe16c891caa382e3fbd92dec4e065954",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-c42754c2e7cdbcd9.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-c6fff7c5bce210fb.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-c6fff7c5bce210fb.txt",
+      "bytes": 163,
+      "sha256": "72d196a0babe7849c0e80120053e3719ab5d71f59607831b6575be81b7fac81b",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-c6fff7c5bce210fb.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-cac739b33750b564.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-cac739b33750b564.txt",
+      "bytes": 733,
+      "sha256": "530308695ae33cb8d133c1d6d373b69cf0fe17dff23aebb4a6db2b7920c68bbc",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-cac739b33750b564.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-f507ef6f32d4d229.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-f507ef6f32d4d229.txt",
+      "bytes": 1273,
+      "sha256": "117b3372dbc6ca96b60f81c621c856d5708d3491a966db262a59092c95d70c55",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-f507ef6f32d4d229.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-behavior-fbc15b1b3fc67d33.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-behavior-fbc15b1b3fc67d33.txt",
+      "bytes": 7226,
+      "sha256": "24f4ecb9dec4eb9d7b6e6a044a5d4e222eb64f4c77fb4df35b1ccf7e79286cc9",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-fbc15b1b3fc67d33.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-0877b047ae4e9b4a.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-0877b047ae4e9b4a.txt",
+      "bytes": 5547,
+      "sha256": "5baca899e18f0eb579de5e9b022d5f012e63ca7fb16814bf846c810a75cbe102",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-0877b047ae4e9b4a.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-09da96d97a06231d.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-09da96d97a06231d.txt",
+      "bytes": 15956,
+      "sha256": "88cfbf16b1a76478138a791f50b72cdf25bcb430f2645abdf844b7a2dc150f93",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-09da96d97a06231d.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-2311c46133b52a7c.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-2311c46133b52a7c.txt",
+      "bytes": 16709,
+      "sha256": "c7c06b1bd1f88b0e8be7934da396beaec0d37d339189eff41039df731e01da4b",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-2311c46133b52a7c.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-3804b89abb4d3d1a.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-3804b89abb4d3d1a.txt",
+      "bytes": 4411,
+      "sha256": "f09d8613391cf4e23819a0871cf79506040b43b3429253cdc434b0e3af0df188",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-3804b89abb4d3d1a.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-3b6079bcdb25a1ed.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-3b6079bcdb25a1ed.txt",
+      "bytes": 2615,
+      "sha256": "9b75cd93845216b0f99fd606dd3788955cf37dd3baddde81959a439b90766486",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-3b6079bcdb25a1ed.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-3df29c8998c12928.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-3df29c8998c12928.txt",
+      "bytes": 7159,
+      "sha256": "e5ae3ce9ebc489fc00ad2d1d25464281c9eefa63f4aebad549a61842c578f019",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-3df29c8998c12928.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-3e5353cb4d6a5ace.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-3e5353cb4d6a5ace.txt",
+      "bytes": 5238,
+      "sha256": "26f827ba8be6eb6ca576742b4fc83143a8f3b1f5cd310f0c78c5104ec9fe1cb4",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-3e5353cb4d6a5ace.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-40f4b5b195125a28.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-40f4b5b195125a28.txt",
+      "bytes": 20154,
+      "sha256": "d680a5868bf8cf89a0ebd7a873d0f7d53a08132020c1e5f399148e86326d866f",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-40f4b5b195125a28.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-4185bff290f5d6cf.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-4185bff290f5d6cf.txt",
+      "bytes": 11638,
+      "sha256": "e2ded6aa12334d8fa6aff4dc03411b8ce313c0d07e9090b8e452889d47442626",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-4185bff290f5d6cf.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-4dc2d7e6367d9e2f.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-4dc2d7e6367d9e2f.txt",
+      "bytes": 6512,
+      "sha256": "568df356516d76577ee90c14d2e310e914a3663c90a0c68baab693667995a490",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-4dc2d7e6367d9e2f.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-5091beecc0751d0f.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-5091beecc0751d0f.txt",
+      "bytes": 4417,
+      "sha256": "c2e4947a5673787eedf2f5c77f266da8a6fab5ab08dbd426e3626c60950c3b4e",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-5091beecc0751d0f.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-5e81ba90d5fd6b05.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-5e81ba90d5fd6b05.txt",
+      "bytes": 5372,
+      "sha256": "5d15adcf78bd86ba3f2db9009de6c3361e71fe6ea6100de8bbe914d7f955b230",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-5e81ba90d5fd6b05.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-6922b301d3f949a6.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-6922b301d3f949a6.txt",
+      "bytes": 22657,
+      "sha256": "387a168fd48007a78c8f955e4e978db0f45bb3ccacbc65635f44b9ea1a99af19",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-6922b301d3f949a6.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-74e1af58525b8970.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-74e1af58525b8970.txt",
+      "bytes": 3407,
+      "sha256": "fd9accdafa4cd14e5feb36c013d84700c380a0095e68c2b8029f997565f4dfab",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-74e1af58525b8970.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-81c6db630c67d554.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-81c6db630c67d554.txt",
+      "bytes": 18881,
+      "sha256": "c0ed1fac9a88ac9993eef045858415fb9f6f28447ab8327fc3ae787b0f20a77d",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-81c6db630c67d554.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-8683459c2c8d4ced.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-8683459c2c8d4ced.txt",
+      "bytes": 6933,
+      "sha256": "9c24f657ddc665c6f7822c1c996fd0bf40870c20ba52b5c0ac9990a183523072",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-8683459c2c8d4ced.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-95a1861186b1ab5c.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-95a1861186b1ab5c.txt",
+      "bytes": 4928,
+      "sha256": "8d73ebeaab79cde49be9b0a2ab3a7f5f30ea25a53d59b1a4d4352dca38d50af4",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-95a1861186b1ab5c.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-95e8f1ee6701987e.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-95e8f1ee6701987e.txt",
+      "bytes": 13647,
+      "sha256": "fe5db483da0b6805bc66c995001abf6dc045efe6875e6db75859f96a5c59f74f",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-95e8f1ee6701987e.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-98c7f73229ac189d.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-98c7f73229ac189d.txt",
+      "bytes": 7037,
+      "sha256": "e2a381f6d8bbc1a82f3e4e836541f55e253be9eea6ab0f90e78a5fbf6f056af0",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-98c7f73229ac189d.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-a133600be8525631.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-a133600be8525631.txt",
+      "bytes": 4130,
+      "sha256": "28f30f84b9becaca2aa642b5bc905e0f232725033d84ac1b772fa69778a0ef82",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-a133600be8525631.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-c42754c2e7cdbcd9.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-c42754c2e7cdbcd9.txt",
+      "bytes": 12935,
+      "sha256": "91c79d5c4b75718cfe70a64218f9d1b78c984deb78ae1a0f6d0fba857e2f1c6b",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-c42754c2e7cdbcd9.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-c6fff7c5bce210fb.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-c6fff7c5bce210fb.txt",
+      "bytes": 3135,
+      "sha256": "62dce43a3141af4d35d1e3f1e4244dbfb6da6a42b44e09e73c9c7f61f0dc7026",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-c6fff7c5bce210fb.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-cac739b33750b564.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-cac739b33750b564.txt",
+      "bytes": 6052,
+      "sha256": "0ebcad09f11e7892f4d528496b11f334d81d64af9d8fb3eccd9800f233d36572",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-cac739b33750b564.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-f507ef6f32d4d229.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-f507ef6f32d4d229.txt",
+      "bytes": 26263,
+      "sha256": "3c8befbf4668c2d974b5fa151cb56ff3f2434bb2cde96d284b9184e1f805abf0",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-f507ef6f32d4d229.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-shell-syntax-fbc15b1b3fc67d33.txt",
+      "original_relative_path": "verify-work/verifier-out/v-shell-syntax-fbc15b1b3fc67d33.txt",
+      "bytes": 69747,
+      "sha256": "ca458b3c818b4c7206aa51e60cb02d180d7e743ecf560dc627253a818c25b116",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-fbc15b1b3fc67d33.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-type-check-uncovered.txt",
+      "original_relative_path": "verify-work/verifier-out/v-type-check-uncovered.txt",
+      "bytes": 563,
+      "sha256": "5052f476eb7b78c32d6ae80b9f2f0bd706a89a1d98c5ab7dee2989af01c0d30e",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-type-check-uncovered.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-workflow-config-60a4bd100e640545.txt",
+      "original_relative_path": "verify-work/verifier-out/v-workflow-config-60a4bd100e640545.txt",
+      "bytes": 490,
+      "sha256": "6b1de33d66228230763d86abdcf8cabae29d05e4d54338181120eb508d025c56",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-workflow-config-60a4bd100e640545.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-workflow-config-87db21a973eed4fe.txt",
+      "original_relative_path": "verify-work/verifier-out/v-workflow-config-87db21a973eed4fe.txt",
+      "bytes": 1160,
+      "sha256": "cbae6fee84ee273ea8130b04a7b33dca277b5c7cca5470024e83c9b0a1511f07",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-workflow-config-87db21a973eed4fe.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-workflow-config-b803fcb7f17ed923.txt",
+      "original_relative_path": "verify-work/verifier-out/v-workflow-config-b803fcb7f17ed923.txt",
+      "bytes": 1742,
+      "sha256": "8a88aff7ee334deb31b162a582ce67245a6a6820c797ff2c5e6591b7a0fa9496",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-workflow-config-b803fcb7f17ed923.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work/verifier-out/v-workflow-config-dc49cc771602c92b.txt",
+      "original_relative_path": "verify-work/verifier-out/v-workflow-config-dc49cc771602c92b.txt",
+      "bytes": 6611,
+      "sha256": "6bb89241861ff9d513d923fcecfb943ebc11420fedb88cfbaa1120bfa3c18a64",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify-work/verifier-out/v-workflow-config-dc49cc771602c92b.txt",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify.stderr",
+      "original_relative_path": "verify.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify.stderr",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify.stdout",
+      "original_relative_path": "verify.stdout",
+      "bytes": 437360,
+      "sha256": "0a8c77862d8b2d4d5a731f7a1518d0b7f895db4ff157e8f3091fbba1065dd38a",
+      "mode": "0o644",
+      "retention": "raw_exact",
+      "retained_path": "verify.stdout",
+      "original_byte_match": true
+    },
+    {
+      "original_path": "/workspace/scratch/2aaba4fd9922/profile-record-observation/xdg-state/arcana/audit.log",
+      "original_relative_path": "xdg-state/arcana/audit.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "mode": "0o600",
+      "retention": "raw_exact",
+      "retained_path": "xdg-state/arcana/audit.log",
+      "original_byte_match": true
+    }
+  ],
+  "reproducible_checkout_omissions": [],
+  "original_observation_unchanged": true,
+  "disclosure_rule": "Full original evidence remains at original_root. Withheld originals keep their original size/digest; public-derived views are separately identified and do not replace original stream/receipt digests."
+}

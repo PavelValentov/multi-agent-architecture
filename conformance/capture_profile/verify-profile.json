@@ -1,0 +1,132 @@
+{
+  "schema": "VerifyProfile/v1",
+  "deployables": {
+    ".": {
+      "full_test": [
+        "python3",
+        "-B",
+        "../multi-agent-architecture/conformance/capture_profile/root_suite.py",
+        "--repo",
+        "."
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/cli": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-agent"
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/connectors": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-connectors"
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/core": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-core"
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/credential-broker": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-credential-broker"
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/execution-boundary": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-execution-boundary"
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/mcp": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-mcp"
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/skills": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-skills"
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/supervisor": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-supervisor"
+      ],
+      "full_test_timeout_seconds": 7200
+    },
+    "crates/tools": {
+      "full_test": [
+        "cargo",
+        "test",
+        "--locked",
+        "--offline",
+        "--jobs",
+        "2",
+        "-p",
+        "arcana-tools"
+      ],
+      "full_test_timeout_seconds": 7200
+    }
+  }
+}

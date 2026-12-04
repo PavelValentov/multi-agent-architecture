@@ -1,0 +1,307 @@
+
+running 43 tests
+test coworker::tests::build_stats_args_structural ... ok
+test coworker::tests::build_write_args_omits_absent_optionals ... ok
+test coworker::tests::build_write_args_orders_flags_and_includes_context_and_target ... ok
+test coworker::tests::build_ask_args_preserves_heredoc_question_as_single_unchanged_element ... ok
+test coworker::tests::build_write_args_preserves_heredoc_spec_as_single_unchanged_element ... ok
+test coworker::tests::build_ask_args_omits_paths_flag_when_empty ... ok
+test coworker::tests::resolve_bin_path_falls_back_to_absolute_when_home_missing ... ok
+test coworker::tests::resolve_bin_path_blank_override_falls_back_to_home ... ok
+test coworker::tests::resolve_bin_path_falls_back_to_home_default ... ok
+test coworker::tests::resolve_bin_path_prefers_override ... ok
+test coworker::tests::with_bin_path_sets_bin_path_verbatim ... ok
+test model_connector::tests::a_mistyped_connect_budget_is_not_silently_replaced_by_the_default ... ok
+test model_connector::tests::a_connect_budget_outside_the_accepted_range_is_refused_by_name ... ok
+test model_connector::tests::api_key_debug_and_display_are_redacted ... ok
+test model_connector::tests::embedded_carriage_return_is_rejected ... ok
+test model_connector::tests::embedded_newline_is_rejected_by_name_and_offset ... ok
+test model_connector::tests::invalid_credential_error_never_echoes_the_credential ... ok
+test model_connector::tests::surrounding_whitespace_is_trimmed_off_the_credential ... ok
+test model_connector::tests::production_constructor_rejects_loopback_base_override ... ok
+test model_connector::tests::the_connect_budget_is_separately_configurable ... ok
+test model_connector::tests::the_connect_budget_defaults_to_the_measured_ten_seconds ... ok
+test model_connector::tests::try_from_env_errors_when_var_empty ... ok
+test ops_bot::tests::default_base_url_is_not_a_redirecting_alias ... ok
+test ops_bot::tests::event_category_serializes_snake_case ... ok
+test model_connector::tests::try_from_env_errors_when_var_missing ... ok
+test scrutator::tests::fetch_query_by_source_id_matches_f1_shape ... ok
+test scrutator::tests::fetch_query_parent_of_chunk_serialises_native_range_object ... ok
+test scrutator::tests::for_skill_discovery_carries_namespace_and_production_floor ... ok
+test scrutator::tests::search_query_new_leaves_optionals_unset ... ok
+test scrutator::tests::search_query_new_omits_maturity_on_the_wire ... ok
+test scrutator::tests::search_response_default_is_empty_results ... ok
+test scrutator::tests::skill_hit_from_drops_incomplete_metadata ... ok
+test scrutator::tests::skill_hit_from_maps_server_side_metadata ... ok
+test scrutator::tests::try_from_env_falls_back_to_default_mesh_url_when_unset ... ok
+test scrutator::tests::try_from_env_rejects_nonproduction_override ... ok
+test model_connector::tests::execute_url_appends_path_segment ... ok
+test model_connector::tests::connection_refused_names_the_cause_not_just_the_url ... ok
+test scrutator::tests::fetch_url_appends_v1_fetch_on_the_approved_mesh_host ... ok
+test ops_bot::tests::events_url_appends_path_segment ... ok
+test model_connector::tests::a_refused_connection_is_not_transient ... ok
+test scrutator::tests::search_url_appends_v1_search_segments ... ok
+test model_connector::tests::a_stalled_response_reports_the_timeout_and_its_budget ... ok
+test model_connector::tests::a_timeout_is_classified_transient_so_the_turn_is_re_dispatched ... ok
+
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+
+
+running 7 tests
+test production_config_rejects_unapproved_https_token_endpoint ... ok
+test production_config_pins_the_ai_issuer_token_endpoint_and_rejects_one ... ok
+test rejects_insecure_secret_file_before_network ... ok
+test rejects_symlinked_secret_file_before_network ... ok
+test token_mint_does_not_follow_redirects ... ok
+test endpoint_failure_never_echoes_client_secret ... ok
+test mints_exact_client_credentials_profile_and_caches_singleflight ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 6 tests
+test a_file_holding_another_contract_is_a_not_found ... ok
+test a_file_source_is_held_to_the_same_re_hash_as_the_service ... ok
+test the_live_argana_response_shape_round_trips_through_fetch_and_verify ... ok
+test an_unknown_digest_is_not_found_rather_than_unavailable ... ok
+test a_server_error_is_unavailable_and_carries_the_status ... ok
+test argana_returns_a_document_that_re_hashes_to_the_digest_it_was_asked_for ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 7 tests
+test stats_smoke_test_against_real_binary_if_present ... ignored, opt-in: only runs against a real, locally-installed coworker binary
+test ask_args_dod_heredoc_question_survives_as_single_unchanged_argv_element ... ok
+test stats_args_are_structurally_flat_flag_value_pairs ... ok
+test write_args_dod_heredoc_spec_survives_as_single_unchanged_argv_element ... ok
+test spawn_error_is_reported_when_binary_does_not_exist ... ok
+test ask_spawns_via_argv_and_captures_stdout ... ok
+test write_spawns_via_literal_argv_and_echo_roundtrips_heredoc_spec ... ok
+
+test result: ok. 6 passed; 0 failed; 1 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 10 tests
+test above_limit_is_unsafe ... ok
+test broad_mode_is_unsafe ... ok
+test final_symlink_is_unsafe ... ok
+test exact_limit_is_read ... ok
+test non_regular_directory_is_unsafe ... ok
+test invalid_utf8_is_not_read ... ok
+test whitespace_only_is_unsafe ... ok
+test zero_bytes_is_unsafe ... ok
+test missing_is_distinct_from_unsafe ... ok
+test valid_regular_file_is_read_and_trimmed ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 3 tests
+test search_hit_deserializes_f4_new_fields ... ok
+test fetch_by_source_id_round_trips_f1_f2 ... ok
+test fetch_403_surfaces_as_typed_http_error ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 4 tests
+test full_source_escalation_still_issues_whole_doc_range ... ok
+test parent_range_unsupported_falls_back_to_whole_doc ... ok
+test parent_escalation_issues_native_range_not_whole_doc ... ok
+test parent_range_403_fails_closed_no_fallback ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 4 tests
+test the_next_turn_of_the_same_run_gets_a_new_key ... ok
+test every_key_sent_is_one_model_connector_will_accept ... ok
+test a_turn_cut_by_the_edge_after_it_was_charged_is_replayed_not_paid_for_twice ... ok
+test an_in_flight_conflict_is_waited_out_on_the_same_key_and_charged_once ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.28s
+
+
+running 3 tests
+test live_production_skill_discover_and_exact_fetch ... ignored, live: requires configured OAuth credentials + running Scrutator + indexed artifact
+test live_search_then_fetch_by_id_roundtrip ... ignored, live: requires a running Scrutator + ARCANA_SCRUTATOR_TOKEN
+test live_skills_discover_production_arm ... ignored, live: requires a running Scrutator + ARCANA_SCRUTATOR_TOKEN
+
+test result: ok. 0 passed; 0 failed; 3 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 16 tests
+test a_budget_outside_the_upstream_range_is_refused_before_any_request ... ok
+test case_a_http_201_success_returns_ok ... ok
+test a_budget_the_caller_stated_is_never_overwritten ... ok
+test http_201_unknown_envelope_status_fails_closed ... ok
+test http_201_timeout_retains_observation ... ok
+test case_b_http_503_logical_error_retains_observation ... ok
+test case_d_http_200_returns_err_unexpected_status ... ok
+test case_c_http_503_returns_err_http ... ok
+test http_429_logical_error_retains_status_and_observation ... ok
+test opted_in_first_dispatch_context_reaches_the_exact_http_boundary ... ok
+test http_429_unknown_envelope_status_fails_closed_without_body_fallback ... ok
+test the_default_model_budget_is_stated_on_the_wire ... ok
+test partial_json_error_body_is_never_treated_as_a_nest_exception ... ok
+test malformed_error_body_is_reported_as_a_bounded_excerpt ... ok
+test the_configured_budget_reaches_the_wire_and_the_client ... ok
+test a_stalled_response_is_a_retryable_timeout_not_a_fatal_transport_error ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+
+
+running 6 tests
+test the_api_key_is_never_part_of_the_error_message ... ok
+test an_empty_body_adds_no_excerpt ... ok
+test a_zod_validation_400_tells_the_operator_which_field_was_rejected ... ok
+test a_multibyte_body_is_truncated_on_a_character_boundary ... ok
+test the_excerpt_is_bounded_and_marked_as_truncated ... ok
+test control_characters_never_reach_the_operators_terminal ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+
+
+running 8 tests
+test a_transport_failure_never_reads_as_a_bare_url ... ok
+test a_rate_limit_reports_how_long_to_wait ... ok
+test an_unreachable_connector_names_the_refusal ... ok
+test a_logical_error_on_201_renders_the_same_way_as_on_4xx ... ok
+test out_of_credit_tells_the_customer_where_to_top_up ... ok
+test a_gateway_status_with_a_nest_envelope_is_not_an_edge_failure ... ok
+test a_cloudflare_edge_502_is_recognised_as_a_gateway_failure ... ok
+test a_nest_exception_body_surfaces_its_message ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+
+
+running 9 tests
+test no_error_this_client_produces_can_carry_the_key ... ok
+test an_unauthenticated_read_is_reported_as_unauthenticated ... ok
+test a_task_without_a_contract_digest_reads_as_none_rather_than_failing ... ok
+test a_task_is_read_with_its_contract_digest_and_the_orchestrator_user_agent ... ok
+test a_foreign_task_keeps_the_servers_machine_reason ... ok
+test an_unknown_task_names_the_id_it_could_not_find ... ok
+test a_task_row_is_still_accepted_under_any_2xx ... ok
+test a_self_contradicting_verdict_is_not_consistent ... ok
+test readiness_is_a_verdict_only_under_http_200 ... ok
+
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+
+
+running 3 tests
+test fail_soft_without_token_makes_zero_requests_and_returns_ok ... ok
+test error_path_401_surfaces_as_err_never_swallowed ... ok
+test success_path_posts_bearer_auth_and_category_payload ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+
+running 10 tests
+test base_url_policy_rejects_every_other_plain_http_endpoint ... ok
+test search_empty_results_is_ok_not_error ... ok
+test search_does_not_follow_redirects ... ok
+test search_503_becomes_err_http ... ok
+test search_forwards_optional_fields ... ok
+test search_rejects_unauthenticated_fallback_and_refreshes_once_on_401 ... ok
+test search_422_becomes_err_http_with_detail_message ... ok
+test search_200_returns_results ... ok
+test search_sends_only_query_when_optionals_unset ... ok
+test base_url_policy_allows_https_loopback_and_the_exact_mesh_endpoint ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+
+
+running 5 tests
+test adapter_maps_403_to_fetch_unavailable ... ok
+test scrutator_store_rejects_evidence_trust_class ... ok
+test adapter_returns_content_and_trust_metadata ... ok
+test scrutator_store_maps_fetch_failure_to_store_unavailable ... ok
+test scrutator_store_loads_pinned_skill_over_fetch ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+
+running 3 tests
+test bootstrap_selector_yields_file_store_offline ... ok
+test production_default_fails_closed_without_credentials ... ok
+test unknown_selector_is_a_hard_error ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+[stderr]
+warning: unused workspace dependency `arcana-credential-broker`
+  --> Cargo.toml:34:1
+   |
+34 | arcana-credential-broker = { path = "crates/credential-broker", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `arcana-credential-broker`
+warning: unused workspace dependency `arcana-supervisor`
+  --> Cargo.toml:38:1
+   |
+38 | arcana-supervisor = { path = "crates/supervisor", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `arcana-supervisor`
+warning: workspace (manifest) generated 2 warnings
+   Compiling tokio v1.53.3
+   Compiling futures-util v0.3.32
+   Compiling serde_json v1.0.151
+   Compiling indexmap v2.14.0
+   Compiling ahash v0.8.12
+   Compiling tokio-util v0.7.19
+   Compiling h2 v0.4.19
+   Compiling fluent-uri v0.4.1
+   Compiling idna v1.1.0
+   Compiling getrandom v0.4.2
+   Compiling jsonschema-value v0.53.0
+   Compiling referencing v0.53.0
+   Compiling hyper v1.11.1
+   Compiling url v2.5.9
+   Compiling jsonschema v0.53.0
+   Compiling hyper-util v0.1.20
+   Compiling tower v0.5.3
+   Compiling uuid v1.26.0
+   Compiling tokio-rustls v0.26.4
+   Compiling serde_urlencoded v0.7.1
+   Compiling hyper-rustls v0.27.9
+   Compiling tower-http v0.6.10
+   Compiling futures-executor v0.3.32
+   Compiling deadpool v0.12.3
+   Compiling futures v0.3.32
+   Compiling reqwest v0.13.1
+   Compiling arcana-core v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core)
+   Compiling arcana-skills v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills)
+   Compiling arcana-execution-boundary v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/execution-boundary)
+   Compiling assert-json-diff v2.0.2
+   Compiling tempfile v3.27.0
+   Compiling wiremock v0.6.5
+   Compiling arcana-connectors v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors)
+    Finished `test` profile [unoptimized] target(s) in 25.05s
+     Running unittests src/lib.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/91355b20ea3d39d8/out/arcana_connectors-91355b20ea3d39d8)
+     Running tests/auth_arcana_client_credentials.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/0f7c448f396acfd1/out/auth_arcana_client_credentials-0f7c448f396acfd1)
+     Running tests/contract_source_contract.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/92d5295f71bdfa28/out/contract_source_contract-92d5295f71bdfa28)
+     Running tests/coworker_subprocess.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/037809c6c58af03b/out/coworker_subprocess-037809c6c58af03b)
+     Running tests/credential_file.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/5ff4c06a3677ef4e/out/credential_file-5ff4c06a3677ef4e)
+     Running tests/fetch_contract.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/c15a29bef7935266/out/fetch_contract-c15a29bef7935266)
+     Running tests/fetch_parent_range.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/ca7f1ee2ae6fa13c/out/fetch_parent_range-ca7f1ee2ae6fa13c)
+     Running tests/idempotent_turn_retry.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/eb71714b69bb4e33/out/idempotent_turn_retry-eb71714b69bb4e33)
+     Running tests/live_scrutator.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/156e69c624420197/out/live_scrutator-156e69c624420197)
+     Running tests/model_connector_contract.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/7ad0a8c6cc5128bc/out/model_connector_contract-7ad0a8c6cc5128bc)
+     Running tests/model_connector_error_body_excerpt.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/3017f42db7dafed8/out/model_connector_error_body_excerpt-3017f42db7dafed8)
+     Running tests/model_connector_error_reporting.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/16d8e70fbdf8c52c/out/model_connector_error_reporting-16d8e70fbdf8c52c)
+     Running tests/muneral_contract.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/2bb52d44adee8ac9/out/muneral_contract-2bb52d44adee8ac9)
+     Running tests/ops_bot_contract.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/135d4b1507c8dff5/out/ops_bot_contract-135d4b1507c8dff5)
+     Running tests/scrutator_contract.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/f58f1099baabbaf7/out/scrutator_contract-f58f1099baabbaf7)
+     Running tests/scrutator_fetchconn.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/709934deb586612c/out/scrutator_fetchconn-709934deb586612c)
+     Running tests/skill_store_cutover.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-connectors/85b8784d9a9e7d16/out/skill_store_cutover-85b8784d9a9e7d16)
+   Doc-tests arcana_connectors

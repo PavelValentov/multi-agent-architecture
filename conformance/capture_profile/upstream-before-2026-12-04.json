@@ -1,0 +1,129 @@
+{
+  "schema": "CaptureProfileSourceSnapshot/v1",
+  "observed_at_utc": "2026-12-04T20:50:23.778Z",
+  "architecture_head": "53fac577125bfa01b4ac53b2eed69aae68372e65",
+  "prs": [
+    {
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+      "number": 299,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true
+    },
+    {
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/273",
+      "number": 273,
+      "head_sha": "00778eb61f896c4c93b0636eb34f3998e5a599d3",
+      "base_sha": "ed52641bf7979bab48a6468350b147234f55f2f9",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "mergeable": false
+    },
+    {
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/298",
+      "number": 298,
+      "head_sha": "e1240027560ec028439fb974cd7fed5a6ddf7f43",
+      "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "mergeable": true
+    }
+  ],
+  "check_runs": [
+    {
+      "name": "release-pending",
+      "id": 145131794950,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "skipped",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359191585/job/145131794950",
+      "started_at": "2026-12-04T14:55:56Z",
+      "completed_at": "2026-12-04T14:55:55Z"
+    },
+    {
+      "name": "security-audit / security-audit (rust_cargo)",
+      "id": 145131793013,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359191585/job/145131793013",
+      "started_at": "2026-12-04T14:55:57Z",
+      "completed_at": "2026-12-04T15:00:03Z"
+    },
+    {
+      "name": "platform-contract-mock / macos",
+      "id": 145131792961,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359191585/job/145131792961",
+      "started_at": "2026-12-04T14:56:01Z",
+      "completed_at": "2026-12-04T15:00:23Z"
+    },
+    {
+      "name": "network-exposure-lint / network-exposure-lint",
+      "id": 145131792915,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359191585/job/145131792915",
+      "started_at": "2026-12-04T14:55:58Z",
+      "completed_at": "2026-12-04T14:56:05Z"
+    },
+    {
+      "name": "lint-test",
+      "id": 145131792906,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359191585/job/145131792906",
+      "started_at": "2026-12-04T14:55:58Z",
+      "completed_at": "2026-12-04T15:06:12Z"
+    },
+    {
+      "name": "platform-contract-mock / linux",
+      "id": 145131792712,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359191585/job/145131792712",
+      "started_at": "2026-12-04T14:55:58Z",
+      "completed_at": "2026-12-04T14:59:53Z"
+    },
+    {
+      "name": "platform-native-negative-controls / macos-xpc-sandbox",
+      "id": 145131792619,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359191585/job/145131792619",
+      "started_at": "2026-12-04T14:56:02Z",
+      "completed_at": "2026-12-04T14:56:21Z"
+    },
+    {
+      "name": "changelog",
+      "id": 145131792194,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "success",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359191585/job/145131792194",
+      "started_at": "2026-12-04T14:55:58Z",
+      "completed_at": "2026-12-04T14:56:04Z"
+    },
+    {
+      "name": "graph-admission / graph-admission",
+      "id": 145131789723,
+      "head_sha": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "status": "completed",
+      "conclusion": "failure",
+      "html_url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47359190802/job/145131789723",
+      "started_at": "2026-12-04T14:55:58Z",
+      "completed_at": "2026-12-04T14:56:25Z"
+    }
+  ]
+}

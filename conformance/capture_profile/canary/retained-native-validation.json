@@ -1,0 +1,54 @@
+{
+  "schema": "RetainedNativeCanaryValidation/v1",
+  "committed_at_head": false,
+  "results": [
+    {
+      "path": "initial-bin-attempt/routing/result.json",
+      "errors": [],
+      "outcomes": {
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": "failed"
+      },
+      "execution_freshness_not_measured": []
+    },
+    {
+      "path": "initial-bin-attempt/zero-test-control/result.json",
+      "errors": [],
+      "outcomes": {
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": "failed"
+      },
+      "execution_freshness_not_measured": []
+    },
+    {
+      "path": "initial-format-attempt/routing/result.json",
+      "errors": [],
+      "outcomes": {
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": "failed"
+      },
+      "execution_freshness_not_measured": []
+    },
+    {
+      "path": "initial-format-attempt/zero-test-control/result.json",
+      "errors": [],
+      "outcomes": {
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": "failed"
+      },
+      "execution_freshness_not_measured": []
+    },
+    {
+      "path": "measurement/routing/result.json",
+      "errors": [],
+      "outcomes": {
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": "verified"
+      },
+      "execution_freshness_not_measured": []
+    },
+    {
+      "path": "measurement/zero-test-control/result.json",
+      "errors": [],
+      "outcomes": {
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": "failed"
+      },
+      "execution_freshness_not_measured": []
+    }
+  ]
+}

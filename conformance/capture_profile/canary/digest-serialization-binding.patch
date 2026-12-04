@@ -1,0 +1,11 @@
+--- initial-format-attempt/run_capture_canary.py
++++ run_capture_canary.py
+@@ -41,7 +41,7 @@
+         '"global_canary_unchanged_by_selected_run":true',
+         '"legacy_shared_log_grew":true',
+         '"captures_unchanged_after_global_append_and_removal":true',
+-        '"protected_after_sha256":"dc1696174fd59d6f727b1edf046382da3d214f3456bd2fa6bbd55eca54274c4f"',
++        '"protected_after_sha256":"sha256:dc1696174fd59d6f727b1edf046382da3d214f3456bd2fa6bbd55eca54274c4f"',
+         '"task_acceptance":"not_assessed"',
+     ],
+     "stderr_contains": [],

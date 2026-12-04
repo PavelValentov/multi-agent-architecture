@@ -1,0 +1,15 @@
+{
+ "config_schema_verdict": "not_measured",
+ "detail": "workflow shell caller closure not measured: job build step 4: opaque input/interpolated workflow source; job preflight step 1: command/process substitution closure is unresolved; job preflight step 3: command/process substitution closure is unresolved; job sign-attest-release step 4: line 3: source-affecting shell environment binding; job sign-attest-release step 6: command/process substitution closure is unresolved; 5 workflow shell-caller uncertainty item(s) remain separate from YAML schema validation and are retained in graph closure evidence",
+ "shell_closure": {
+  "verdict": "not_measured",
+  "unknown": [
+   "job build step 4: opaque input/interpolated workflow source",
+   "job preflight step 1: command/process substitution closure is unresolved",
+   "job preflight step 3: command/process substitution closure is unresolved",
+   "job sign-attest-release step 4: line 3: source-affecting shell environment binding",
+   "job sign-attest-release step 6: command/process substitution closure is unresolved"
+  ],
+  "disposition": "retained separately; no shell execution or closure claim"
+ }
+}

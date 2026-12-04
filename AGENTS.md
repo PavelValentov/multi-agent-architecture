@@ -43,6 +43,15 @@
    Require sufficient Git history before interpreting an ancestry refusal.
    A paused receipt is not eligible admission; the gate supports a measured
    content commit followed by a strictly checked receipt-record tail.
+   Continue with the [explicit profile and committed canary result](docs/progress/CAPTURE-PROFILE-2026-12-04.md),
+   [reproduction package](conformance/capture_profile/README.md) and
+   [current verifier/source review](docs/integration/capture-profile-source-review.md).
+   Preserve both failed full-profile receipts, canary attempts, build failures
+   and the measured interpreter deviation. Root-group attribution is not
+   per-file coverage; aggregate failure can hide intermediate missing evidence.
+   A verified canary is not whole-change admission. Continue the source-bound
+   owner handoff; do not remove requirements or rewrite a signed bundle to make
+   this capture proposal pass. Follow the owning bundle's separate refresh path.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
    Check relevant open implementation proposals and their review decisions

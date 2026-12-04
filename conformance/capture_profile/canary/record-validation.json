@@ -1,0 +1,126 @@
+{
+  "schema": "CommittedCaptureCanaryValidation/v1",
+  "source_commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "record_commit": "e09c52ba489c9a8628bc75926be536233a9528b0",
+  "record_tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511",
+  "parents": [
+    "31b8cbe5ac1a390f503522f694f2d41180d099e7"
+  ],
+  "diff": ":000000 100644 0000000000000000000000000000000000000000 412c32329c5ef2295fe20907c488c271399a00ed A\treceipts/architecture/capture-audit-20261204/plan.json\n:000000 100644 0000000000000000000000000000000000000000 c07857c3c29f0b45aa19722fc701a655664b3197 A\treceipts/architecture/capture-audit-20261204/result.json\n:000000 100644 0000000000000000000000000000000000000000 ff45aa34706b92336c648b5544cd0c8fb5050be4 A\treceipts/architecture/capture-audit-20261204/source.json\n",
+  "read_mode": "native consume at_head: all sibling evidence read from Git objects",
+  "native_rows": {
+    "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": {
+      "entity": "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs",
+      "verdict": "verified",
+      "probe_ids": [
+        "capture-audit-routing"
+      ],
+      "reason": "Actual owned process termination and original-plan assertions; escaped descendants are not proven absent"
+    }
+  },
+  "native_errors": [],
+  "record_delta_errors": [],
+  "execution_freshness_not_measured": [],
+  "entries": [
+    {
+      "path": "receipts/architecture/capture-audit-20261204/plan.json",
+      "sha256": "67fb828e1d2535c6dfd7d4d91e19107dffe5d255975c578a84d6072eb4665ff3",
+      "bytes": 167016,
+      "exact_observation_bytes": true
+    },
+    {
+      "path": "receipts/architecture/capture-audit-20261204/source.json",
+      "sha256": "75624bc74de87be44db79c33a2a4f182bd41b117d4bf3f1adbf5c98c289327e1",
+      "bytes": 1841,
+      "exact_observation_bytes": true
+    },
+    {
+      "path": "receipts/architecture/capture-audit-20261204/result.json",
+      "sha256": "ef8a30c552c0783f2c29b89728a395b44eefc4f0b10238029b40d01b875f01e7",
+      "bytes": 197547,
+      "exact_observation_bytes": true
+    }
+  ],
+  "graph_comparison": {
+    "node_count_before": 492,
+    "node_count_after": 492,
+    "edge_count_before": 1765,
+    "edge_count_after": 1765,
+    "nodes_equal": false,
+    "edges_equal": true,
+    "changed_nodes": [
+      {
+        "id": "systemd_unit:packaging/linux/arcana-credential-broker.service",
+        "changes": {
+          "attrs": {
+            "before": {
+              "source_origin": {
+                "repo": "Arcanada-one/arcana-agent-system",
+                "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+                "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+                "path": "packaging/linux/arcana-credential-broker.service",
+                "mode": "100644",
+                "type": "blob",
+                "oid": "977bd469abff5b4c80600a869cd14110323cf101",
+                "bytes": 3440,
+                "sha256": "95e92d67ee5a6fef13af218515a3c153f3d9d95c0e23e3ae890a2c32016fdbbf",
+                "bound": true
+              },
+              "parse_status": "refused",
+              "parse_error": "SYSTEMD_KEY_UNKNOWN:39:Service.CapabilityBoundingSet",
+              "unresolved_references": [
+                {
+                  "reference_id": "systemd_ref:463d33ca1b21717864e847541fb390f04c1832e77ece5bf7c9c3c74de1ae5013",
+                  "unit_entity": "systemd_unit:packaging/linux/arcana-credential-broker.service",
+                  "source_unit_path": "packaging/linux/arcana-credential-broker.service",
+                  "source_unit_blob_sha256": "95e92d67ee5a6fef13af218515a3c153f3d9d95c0e23e3ae890a2c32016fdbbf",
+                  "directive": "Source.parse",
+                  "raw_value": "SYSTEMD_KEY_UNKNOWN:39:Service.CapabilityBoundingSet",
+                  "line": 1,
+                  "occurrence": 1,
+                  "normalized_target": "SYSTEMD_KEY_UNKNOWN:39:Service.CapabilityBoundingSet",
+                  "status": "not_measured",
+                  "reason_code": "SYSTEMD_PARSE_REFUSED"
+                }
+              ]
+            },
+            "after": {
+              "source_origin": {
+                "repo": "Arcanada-one/arcana-agent-system",
+                "commit": "e09c52ba489c9a8628bc75926be536233a9528b0",
+                "tree": "8835ebaff91d7832ae23ad1985617ad1c35ce511",
+                "path": "packaging/linux/arcana-credential-broker.service",
+                "mode": "100644",
+                "type": "blob",
+                "oid": "977bd469abff5b4c80600a869cd14110323cf101",
+                "bytes": 3440,
+                "sha256": "95e92d67ee5a6fef13af218515a3c153f3d9d95c0e23e3ae890a2c32016fdbbf",
+                "bound": true
+              },
+              "parse_status": "refused",
+              "parse_error": "SYSTEMD_KEY_UNKNOWN:39:Service.CapabilityBoundingSet",
+              "unresolved_references": [
+                {
+                  "reference_id": "systemd_ref:66934dab4224502d0f702b092516791f1f24e7631062f6b4861230fccd8568e9",
+                  "unit_entity": "systemd_unit:packaging/linux/arcana-credential-broker.service",
+                  "source_unit_path": "packaging/linux/arcana-credential-broker.service",
+                  "source_unit_blob_sha256": "95e92d67ee5a6fef13af218515a3c153f3d9d95c0e23e3ae890a2c32016fdbbf",
+                  "directive": "Source.parse",
+                  "raw_value": "SYSTEMD_KEY_UNKNOWN:39:Service.CapabilityBoundingSet",
+                  "line": 1,
+                  "occurrence": 1,
+                  "normalized_target": "SYSTEMD_KEY_UNKNOWN:39:Service.CapabilityBoundingSet",
+                  "status": "not_measured",
+                  "reason_code": "SYSTEMD_PARSE_REFUSED"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "node_ids_equal": true
+  },
+  "branch_updated": false,
+  "affirmative_change_admission": false
+}

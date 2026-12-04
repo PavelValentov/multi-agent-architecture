@@ -1,0 +1,59 @@
+{
+  "schema": "MemfdSealCapabilityDiagnostic/v1",
+  "preflight_sha256": "b117ded88c126fe8040485bb89cd4210f93d21bc755cd70020c23148e2e63b80",
+  "environment": {
+    "PATH": "/workspace/scratch/2aaba4fd9922/toolchain/rust-1.100.1/bin:/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin:/workspace/scratch/2aaba4fd9922/nonrust-tools/bin:/workspace/scratch/2aaba4fd9922/toolchain/bats-core/bin:/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "CARGO_HOME": "/workspace/scratch/2aaba4fd9922/native-cargo-home",
+    "CARGO_TARGET_DIR": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target",
+    "CARGO_BUILD_JOBS": "2",
+    "CARGO_INCREMENTAL": "0",
+    "CARGO_PROFILE_DEV_DEBUG": "0",
+    "CARGO_PROFILE_TEST_DEBUG": "0",
+    "CARGO_NET_OFFLINE": "true",
+    "RUST_BACKTRACE": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_ASKPASS": "/bin/false",
+    "SSH_ASKPASS": "/bin/false",
+    "XDG_CONFIG_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-config",
+    "XDG_DATA_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-data",
+    "XDG_STATE_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-state",
+    "XDG_CACHE_HOME": "/workspace/scratch/2aaba4fd9922/profile-observation/xdg-cache"
+  },
+  "capability_probe_sha256": "122f3cb1e6ef4e49f873e7bca77d4cb6e0eaab1512e8ea752118a7e78321b1fb",
+  "observations": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "-c",
+        "import fcntl,hashlib,json,os,sys\nnames=(\"F_ADD_SEALS\",\"F_GET_SEALS\",\"F_SEAL_SEAL\",\"F_SEAL_SHRINK\",\"F_SEAL_GROW\",\"F_SEAL_WRITE\")\nx={\"version\":sys.version,\"executable\":sys.executable,\"fcntl_file\":getattr(fcntl,\"__file__\",None),\"constants\":{k:getattr(fcntl,k,None) for k in names},\"memfd_create\":hasattr(os,\"memfd_create\"),\"mfd_allow_sealing\":getattr(os,\"MFD_ALLOW_SEALING\",None)}\nif x[\"fcntl_file\"]: x[\"fcntl_sha256\"]=hashlib.sha256(open(x[\"fcntl_file\"],\"rb\").read()).hexdigest()\nif all(hasattr(fcntl,k) for k in names) and x[\"memfd_create\"]:\n try:\n  fd=os.memfd_create(\"nonsecret-capability-probe\",os.MFD_ALLOW_SEALING); os.write(fd,b\"fixture\"); seals=fcntl.F_SEAL_SEAL|fcntl.F_SEAL_SHRINK|fcntl.F_SEAL_GROW|fcntl.F_SEAL_WRITE; fcntl.fcntl(fd,fcntl.F_ADD_SEALS,seals); observed=fcntl.fcntl(fd,fcntl.F_GET_SEALS); x[\"seal_probe\"]={\"requested\":seals,\"observed\":observed,\"equal\":seals==observed}; os.close(fd)\n except OSError as e: x[\"seal_probe\"]={\"error\":repr(e),\"errno\":e.errno}\nelse: x[\"seal_probe\"]={\"skipped\":\"Missing interpreter API\"}\nprint(json.dumps(x))\n"
+      ],
+      "interpreter_real_path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "interpreter_sha256": "23bc148d2b48964b621c5561ff2b81c1d9c7b717967a7491efbf12f4304882b5",
+      "exit_code": 0,
+      "stdout": "{\"version\": \"3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]\", \"executable\": \"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3\", \"fcntl_file\": null, \"constants\": {\"F_ADD_SEALS\": null, \"F_GET_SEALS\": null, \"F_SEAL_SEAL\": null, \"F_SEAL_SHRINK\": null, \"F_SEAL_GROW\": null, \"F_SEAL_WRITE\": null}, \"memfd_create\": true, \"mfd_allow_sealing\": 2, \"seal_probe\": {\"skipped\": \"Missing interpreter API\"}}\n",
+      "stderr": ""
+    },
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-B",
+        "-c",
+        "import fcntl,hashlib,json,os,sys\nnames=(\"F_ADD_SEALS\",\"F_GET_SEALS\",\"F_SEAL_SEAL\",\"F_SEAL_SHRINK\",\"F_SEAL_GROW\",\"F_SEAL_WRITE\")\nx={\"version\":sys.version,\"executable\":sys.executable,\"fcntl_file\":getattr(fcntl,\"__file__\",None),\"constants\":{k:getattr(fcntl,k,None) for k in names},\"memfd_create\":hasattr(os,\"memfd_create\"),\"mfd_allow_sealing\":getattr(os,\"MFD_ALLOW_SEALING\",None)}\nif x[\"fcntl_file\"]: x[\"fcntl_sha256\"]=hashlib.sha256(open(x[\"fcntl_file\"],\"rb\").read()).hexdigest()\nif all(hasattr(fcntl,k) for k in names) and x[\"memfd_create\"]:\n try:\n  fd=os.memfd_create(\"nonsecret-capability-probe\",os.MFD_ALLOW_SEALING); os.write(fd,b\"fixture\"); seals=fcntl.F_SEAL_SEAL|fcntl.F_SEAL_SHRINK|fcntl.F_SEAL_GROW|fcntl.F_SEAL_WRITE; fcntl.fcntl(fd,fcntl.F_ADD_SEALS,seals); observed=fcntl.fcntl(fd,fcntl.F_GET_SEALS); x[\"seal_probe\"]={\"requested\":seals,\"observed\":observed,\"equal\":seals==observed}; os.close(fd)\n except OSError as e: x[\"seal_probe\"]={\"error\":repr(e),\"errno\":e.errno}\nelse: x[\"seal_probe\"]={\"skipped\":\"Missing interpreter API\"}\nprint(json.dumps(x))\n"
+      ],
+      "interpreter_real_path": "/usr/bin/python3.13",
+      "interpreter_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+      "exit_code": 0,
+      "stdout": "{\"version\": \"3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]\", \"executable\": \"/usr/bin/python3\", \"fcntl_file\": null, \"constants\": {\"F_ADD_SEALS\": 1033, \"F_GET_SEALS\": 1034, \"F_SEAL_SEAL\": 1, \"F_SEAL_SHRINK\": 2, \"F_SEAL_GROW\": 4, \"F_SEAL_WRITE\": 8}, \"memfd_create\": true, \"mfd_allow_sealing\": 2, \"seal_probe\": {\"requested\": 15, \"observed\": 15, \"equal\": true}}\n",
+      "stderr": ""
+    }
+  ],
+  "scope": "No keys, credentials, sockets, network requests, source edits or privilege changes; only disposable nonsecret memfd bytes."
+}

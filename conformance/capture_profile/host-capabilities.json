@@ -1,0 +1,23 @@
+{
+  "schema": "LocalIpcCapabilityObservation/v1",
+  "observed_at_utc": "2026-12-04T21:04:38.152048+00:00",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "uid": 1000,
+  "observations": [
+    {
+      "probe": "unix-stream",
+      "operation": "bind",
+      "success": false,
+      "errno": 1,
+      "error": "Operation not permitted"
+    },
+    {
+      "probe": "unix-seqpacket",
+      "operation": "bind",
+      "success": false,
+      "errno": 1,
+      "error": "Operation not permitted"
+    }
+  ],
+  "scope": "Unprivileged local capability observation; no enforcement setting changed."
+}

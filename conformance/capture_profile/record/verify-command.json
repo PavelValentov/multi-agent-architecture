@@ -1,0 +1,42 @@
+{
+  "phase": "verify",
+  "argv": [
+    "/usr/bin/python3",
+    "-B",
+    "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph/verify.py",
+    "--repo",
+    "/workspace/scratch/2aaba4fd9922/arcana-agent-system",
+    "--diff",
+    "6df7a605e608c68e031e5d11323b29e70058c4bf..e09c52ba489c9a8628bc75926be536233a9528b0",
+    "--graph",
+    "auto",
+    "--profile",
+    "/workspace/scratch/2aaba4fd9922/multi-agent-architecture/conformance/capture_profile/record-profile/verify-profile.json",
+    "--workdir",
+    "/workspace/scratch/2aaba4fd9922/profile-record-observation/verify-work",
+    "--out",
+    "/workspace/scratch/2aaba4fd9922/profile-record-observation/car.json",
+    "--host-label",
+    "public-capture-record-profile",
+    "--json",
+    "--canary",
+    "/workspace/scratch/2aaba4fd9922/arcana-agent-system/receipts/architecture/capture-audit-20261204/result.json"
+  ],
+  "cwd": "/workspace/scratch/2aaba4fd9922/arcana-agent-system",
+  "started_at_utc": "2026-12-04T21:14:09.595931+00:00",
+  "finished_at_utc": "2026-12-04T21:17:29.394173+00:00",
+  "duration_seconds": 199.798,
+  "exit_code": 1,
+  "streams": {
+    "stdout": {
+      "path": "verify.stdout",
+      "bytes": 437360,
+      "sha256": "0a8c77862d8b2d4d5a731f7a1518d0b7f895db4ff157e8f3091fbba1065dd38a"
+    },
+    "stderr": {
+      "path": "verify.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

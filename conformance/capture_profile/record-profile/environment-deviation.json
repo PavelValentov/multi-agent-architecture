@@ -1,0 +1,27 @@
+{
+  "schema": "CaptureProfileEnvironmentDeviation/v1",
+  "classification": "Observed metadata qualification; measured input files remain byte-for-byte unchanged.",
+  "record_head": "e09c52ba489c9a8628bc75926be536233a9528b0",
+  "scope_path": "suite-scope.json",
+  "scope_sha256": "2e6c82935851f03d30e46ab512a388381edd9e6dbd80c67db39d31797550d6b6",
+  "stale_descriptive_field": "execution_environment.dependencies",
+  "retained_descriptive_text": "Rust/Cargo 1.100.1 and locked offline crate cache; real Bats on PATH; Python 3.12 with jsonschema; Bash and ordinary local Unix tools. No install or network-enabled fallback is performed by this harness.",
+  "actual_interpreter_argv": "/usr/bin/python3",
+  "actual_interpreter_metadata_observed_after_run": {
+    "executable": "/usr/bin/python3",
+    "resolved_executable": "/usr/bin/python3.13",
+    "version": "3.13.5 (main, Aug 10 2026, 12:06:59) [GCC 14.2.0]",
+    "binary_sha256": "889c603f0d17cb54060951bcf4c4f9b8c9ebd9e52b392c70209bbb9755d797d9",
+    "F_ADD_SEALS_available": true
+  },
+  "why_different": "The preceding three-test diagnostic established that the primary runtime build lacks fcntl sealing constants, while the system interpreter provides the actual sealing API and passes those same controls. The complete record profile was intentionally invoked with the system interpreter. The copied scope retained obsolete descriptive Python 3.12 text.",
+  "binding_limit": "VerifyProfile and root_suite do not enforce an interpreter-version pin; the actual command and retained outputs define this measurement. No claim that Python 3.12 builds generally fail or Python 3.13 is universally required.",
+  "preservation_record": "../measurement-inputs-validation.json",
+  "diagnostic": "../nonrust/bats-diagnostic/review.json",
+  "actual_commands": "../record/measurement.json",
+  "full_bats_outcome": {
+    "passed": 88,
+    "failed": 0
+  },
+  "source_or_policy_overrides": []
+}

@@ -1,0 +1,86 @@
+{
+  "results": [
+    {
+      "name": "routing",
+      "consumer": "unchanged public canary_evidence.consume (producer-side layout)",
+      "rows": {
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": {
+          "entity": "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs",
+          "verdict": "failed",
+          "probe_ids": [
+            "capture-audit-routing"
+          ],
+          "reason": "Actual owned process termination and original-plan assertions; escaped descendants are not proven absent"
+        }
+      },
+      "errors": [],
+      "committed_at_head": false,
+      "eligible_admission_claimed": false,
+      "source_state_unchanged": true,
+      "plan_bytes_unchanged": true,
+      "outcome": "failed",
+      "termination": {
+        "kind": "exit",
+        "code": 0
+      }
+    },
+    {
+      "name": "zero-test-control",
+      "consumer": "unchanged public canary_evidence.consume (producer-side layout)",
+      "rows": {
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": {
+          "entity": "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs",
+          "verdict": "failed",
+          "probe_ids": [
+            "capture-audit-zero-test-control"
+          ],
+          "reason": "Actual owned process termination and original-plan assertions; escaped descendants are not proven absent"
+        }
+      },
+      "errors": [],
+      "committed_at_head": false,
+      "eligible_admission_claimed": false,
+      "source_state_unchanged": true,
+      "plan_bytes_unchanged": true,
+      "outcome": "failed",
+      "termination": {
+        "kind": "exit",
+        "code": 0
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "plan_was_frozen_before_execution": true,
+  "module_source": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/.github/graph-admission/tools/graph",
+  "build_evidence": {
+    "path": "/workspace/scratch/2aaba4fd9922/native-build-compact/build.stdout.jsonl",
+    "sha256": "e8adc2a6ea691d6b8262db733ea1747e84e39adbbe8bcc2162f16a928794dfd7",
+    "bytes": 448382,
+    "artifact_binding": {
+      "package_id": "path+file:///workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli#arcana-agent@0.2.0",
+      "target": {
+        "kind": [
+          "bin"
+        ],
+        "crate_types": [
+          "bin"
+        ],
+        "name": "arcana",
+        "src_path": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/cli/src/main.rs",
+        "edition": "2021",
+        "doc": true,
+        "doctest": false,
+        "test": true
+      },
+      "profile": {
+        "opt_level": "0",
+        "debuginfo": 0,
+        "debug_assertions": true,
+        "overflow_checks": true,
+        "test": true
+      },
+      "executable": "/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-agent/550bb4fd80c9995f/out/arcana-550bb4fd80c9995f",
+      "fresh": false
+    }
+  }
+}

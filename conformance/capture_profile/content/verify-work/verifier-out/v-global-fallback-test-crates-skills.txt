@@ -1,0 +1,152 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test skill_stage_single_audit_via_executor ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test skill_builder_draft_stub ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 6 tests
+test discover_backend_down_fails_closed ... ok
+test discover_query_pins_production_floor_and_namespace ... ok
+test draft_skill_not_discoverable ... ok
+test discover_returns_only_production ... ok
+test discovered_candidate_cannot_construct_pin ... ok
+test discovery_quality_bar_precision_recall ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test unregistered_capability_is_typed_error_not_panic ... ok
+test skill_load_and_run ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test skill_maturity_and_template_gate ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test skill_per_stage_multi_model ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+
+running 2 tests
+test deserialises_and_validates_skills_kb_discovery_probe ... ok
+test captured_execution_dispatches_exact_arcana_search_input ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test skill_new_version_picked_up_next_run ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+
+running 2 tests
+test skill_plan_rejects_invalid ... ok
+test skill_plan_schema_roundtrip ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 1 test
+test skill_smoke ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 6 tests
+test source_mode_from_str_is_fail_closed ... ok
+test production_mode_store_unavailable_fails_closed_no_file_fallback ... ok
+test bootstrap_mode_selects_file_store ... ok
+test production_mode_selects_scrutator_store ... ok
+test production_store_keeps_full_gate_chain ... ok
+test production_store_loads_and_runs_pinned_skill ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 12 tests
+test store_unavailable_never_falls_back ... ok
+test hash_pin_rejects_before_parse ... ok
+test candidate_cannot_construct_pin ... ok
+test filestore_verbatim ... ok
+test wrong_namespace_rejected ... ok
+test wrong_trust_class_rejected_before_blake3 ... ok
+test wrong_trust_class_runs_zero_stages ... ok
+test tool_ceiling_cannot_widen ... ok
+test hash_pin_accepts_matching_bytes ... ok
+test run_wrapper_still_executes ... ok
+test cache_hit_no_network ... ok
+test model_spec_allowlist ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+
+running 1 test
+test crates/skills/src/store.rs - store::SkillCandidate (line 91) - compile fail ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+
+
+[stderr]
+warning: unused workspace dependency `arcana-credential-broker`
+  --> Cargo.toml:34:1
+   |
+34 | arcana-credential-broker = { path = "crates/credential-broker", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^^^^^^^^
+   |
+   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default
+help: consider removing the workspace dependency `arcana-credential-broker`
+warning: unused workspace dependency `arcana-supervisor`
+  --> Cargo.toml:38:1
+   |
+38 | arcana-supervisor = { path = "crates/supervisor", version = "0.2.0" }
+   | ^^^^^^^^^^^^^^^^^
+   |
+help: consider removing the workspace dependency `arcana-supervisor`
+warning: workspace (manifest) generated 2 warnings
+   Compiling futures-util v0.3.32
+   Compiling hyper v1.11.1
+   Compiling hyper-util v0.1.20
+   Compiling tower v0.5.3
+   Compiling tower-http v0.6.10
+   Compiling hyper-rustls v0.27.9
+   Compiling reqwest v0.13.1
+   Compiling jsonschema v0.53.0
+   Compiling arcana-core v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/core)
+   Compiling arcana-skills v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/skills)
+   Compiling arcana-connectors v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/connectors)
+   Compiling arcana-tools v0.2.0 (/workspace/scratch/2aaba4fd9922/arcana-agent-system/crates/tools)
+    Finished `test` profile [unoptimized] target(s) in 19.21s
+     Running unittests src/lib.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/31c775c0d977778f/out/arcana_skills-31c775c0d977778f)
+     Running tests/audit.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/6b881a1cf55bbafa/out/audit-6b881a1cf55bbafa)
+     Running tests/builder.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/6220dde955592f69/out/builder-6220dde955592f69)
+     Running tests/discover.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/328fc82f2aa0d645/out/discover-328fc82f2aa0d645)
+     Running tests/interpreter.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/67979b5e8c7b771b/out/interpreter-67979b5e8c7b771b)
+     Running tests/maturity_gate.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/3961d57f9a9d06ce/out/maturity_gate-3961d57f9a9d06ce)
+     Running tests/multi_model.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/405279091ea1e295/out/multi_model-405279091ea1e295)
+     Running tests/production_artifact.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/8fe13d95484afe50/out/production_artifact-8fe13d95484afe50)
+     Running tests/reload.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/013eb8a1016eeb72/out/reload-013eb8a1016eeb72)
+     Running tests/schema.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/248974af05c5e3fc/out/schema-248974af05c5e3fc)
+     Running tests/smoke.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/63ecff1a3159df1b/out/smoke-63ecff1a3159df1b)
+     Running tests/source.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/d7997dd628babe60/out/source-d7997dd628babe60)
+     Running tests/store.rs (/workspace/scratch/2aaba4fd9922/arcana-agent-system/target/debug/build/arcana-skills/1d4d23321de657a3/out/store-1d4d23321de657a3)
+   Doc-tests arcana_skills
