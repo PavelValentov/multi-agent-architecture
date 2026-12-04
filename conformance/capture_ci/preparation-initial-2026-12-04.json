@@ -1,0 +1,31 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-04T09:38:11.685497+00:00",
+  "base_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "parent_revision": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+  "parent_tree": "c517534d8fa355474917ec01e5b98e7afc2ec770",
+  "candidate_tree": "a8d2ce2bbee10b9ec293ad52079a83ef7a14ae1f",
+  "manifest_sha256": "d40607c12e5d7e9f05e06a7b176b3805f250228387b6fa49d8e4a96bf6f272f6",
+  "patch_sha256": "897f8e325b34096de7bab8ce5f5d872ebf4f6da80929f3be5bf2c8713f217647",
+  "repair_patch_sha256": "719a689aa12f47cc8d391a4eee242e124e7647c5ed16c1e78743e0eb4fe3e2e7",
+  "changed_from_parent": [
+    "crates/cli/src/work_item/capture.rs",
+    "crates/cli/src/work_item/capture_audit_regression.rs",
+    "crates/cli/src/work_item/capture_audit_tests.rs",
+    "crates/cli/src/work_item/tests/capture_audit_tests.rs"
+  ],
+  "change_summary": "three typed empty-value assertions; cfg(test) module relocated under tests; module identity preserved",
+  "spawn_scanner_unchanged": true,
+  "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+  "main_source_unchanged": true,
+  "index_before_sha256": "0821a06efea59f4e4e369a48826a5ee6ed1c21d7d7028f4e4b1eba9407150250",
+  "index_after_sha256": "0821a06efea59f4e4e369a48826a5ee6ed1c21d7d7028f4e4b1eba9407150250",
+  "candidate_patch_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "candidate_from_git_objects": true,
+  "source_mutations_during_preparation": false,
+  "existing_v1_v2_reader_profiles": "unchanged; new head is not automatically qualified"
+}

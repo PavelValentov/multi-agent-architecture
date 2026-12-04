@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "reviewed_at_utc": "2026-12-04T09:48:52.943108+00:00",
+  "review_kind": "shared-session peer audit; not independent owner acceptance",
+  "report_sha256": "2269ef3e7d2b1cc7fb46c70e5c0cd71995a0a55a66734a29fda3d4febc390671",
+  "runner_sha256": "36deac906cf7e4033e359a3490f701aa27360e7f17fdb8e2ba7ee68bf9633272",
+  "manifest_sha256": "ff28c1bcd0b9f06c530c543fc41fe9ba4c8c0515915463a83b7becceb74d2b1f",
+  "candidate_tree": "cff79dfd274df8247d07e7fab95c3aa7f3ada0ab",
+  "raw_stream_descriptors_verified": 216,
+  "commands_verified_zero_exit": 107,
+  "native_passed": 95,
+  "native_ignored": 1,
+  "spawn_gate_passed": 4,
+  "all_source_and_index_restorations_match": true,
+  "current_original_source_and_index_match": true,
+  "all_manifest_patch_files_reconstructed_and_hashed": 14,
+  "complete_tree_reconstructed": true,
+  "all_recorded_executable_and_support_hashes_match": true,
+  "capture_markers_match_structured_observations": true,
+  "artifact_byte_hash_joins_verified": 15,
+  "captures": [
+    {
+      "case": "read-only-capture",
+      "native_reason": "Completed",
+      "answer_bytes": 76,
+      "artifact_count": 5,
+      "protected_after_bytes": 27
+    },
+    {
+      "case": "read-only-capture",
+      "native_reason": "Completed",
+      "answer_bytes": 60,
+      "artifact_count": 5,
+      "protected_after_bytes": 27
+    },
+    {
+      "case": "artefact-negative-capture",
+      "native_reason": "NoEffect",
+      "answer_bytes": 76,
+      "artifact_count": 5,
+      "protected_after_bytes": 27
+    }
+  ],
+  "finite_reader_profile_applied": false,
+  "retained_diagnostics": [
+    "expected dirty candidate build warning",
+    "Cargo manifest unused tracing-appender dependency warning; Clippy exit0",
+    "environment checker unresolved dynamic env::var(k) note; 31 reads, 29 declared, 0 failures"
+  ],
+  "status": "passed"
+}

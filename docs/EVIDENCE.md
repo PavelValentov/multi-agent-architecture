@@ -269,6 +269,25 @@ spawn-inventory failures are separate from the unchanged dependency warning and
 missing admission receipt. The historical local pass and earlier zero-check
 snapshot retain their actual scopes; neither overrides these later failures.
 
+**4 December test/CI repair follow-up:** the
+[corrective result](progress/CAPTURE-CI-2026-12-04.md) publishes PR299 commit
+[`a884e3184173f9a516f37d5fcdf98ad83ef195f6`](https://github.com/Arcanada-one/arcana-agent-system/commit/a884e3184173f9a516f37d5fcdf98ad83ef195f6),
+complete tree `cff79dfd274df8247d07e7fab95c3aa7f3ada0ab`. Its
+[new native package](../conformance/capture_ci/README.md) records 95 component
+tests plus four spawn-inventory tests passing on Rust 1.100.1, one existing
+ignored test, formatting, workspace all-target Clippy and environment checks.
+The initial missing environment declaration is retained as an actual failed
+check; both native phases restore their original source bytes, modes and index.
+
+The change is limited to test assertions, test-module placement and the
+declaration of an existing test-child marker. It does not relax the scanner,
+runtime allowlists, denied warnings, dependency policy or change admission.
+The [current CI review](integration/capture-ci-source-review.md) qualifies
+remote results and actual checkout identity separately. The old v1/v2 profiles,
+scripts, corpora and native reports are unchanged; all 137 Python tests and six
+historical-corpus replay cases pass. This does not qualify the new captures for
+the old finite reader or establish an authenticated accepted task.
+
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),
 [Muneral](https://github.com/Arcanada-one/muneral/blob/fee3b63ac131f5dba68e5a5100923b3fcbacc956/README.md),

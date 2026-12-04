@@ -1,0 +1,27 @@
+{
+  "checked_at": "2026-12-04T09:38:31.227082+00:00",
+  "command": [
+    "/workspace/scratch/e95314c68969/native-rust-1.100.1/bin/cargo",
+    "fetch",
+    "--locked",
+    "--offline"
+  ],
+  "environment_keys": [
+    "CARGO_HOME",
+    "CARGO_TERM_COLOR",
+    "GIT_CONFIG_GLOBAL",
+    "GIT_CONFIG_NOSYSTEM",
+    "GIT_TERMINAL_PROMPT",
+    "LANG",
+    "PATH",
+    "RUSTC",
+    "RUSTFMT"
+  ],
+  "exit_code": 0,
+  "stdout": "",
+  "stderr": "warning: unused workspace dependency `arcana-credential-broker`\n  --> Cargo.toml:34:1\n   |\n34 | arcana-credential-broker = { path = \"crates/credential-broker\", version = \"0.2.0\" }\n   | ^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default\nhelp: consider removing the workspace dependency `arcana-credential-broker`\nwarning: unused workspace dependency `arcana-supervisor`\n  --> Cargo.toml:38:1\n   |\n38 | arcana-supervisor = { path = \"crates/supervisor\", version = \"0.2.0\" }\n   | ^^^^^^^^^^^^^^^^^\n   |\nhelp: consider removing the workspace dependency `arcana-supervisor`\nwarning: workspace (manifest) generated 2 warnings\n",
+  "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+  "cached_crate_archives": 365,
+  "source_head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "source_status": ""
+}

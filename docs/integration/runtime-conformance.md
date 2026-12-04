@@ -518,3 +518,32 @@ rerun Rust or establish upstream adoption. The
 new PR299 lint/platform failures and remaining dependency/admission failures.
 Correct those owning-component issues and retain evidence for the resulting
 exact producer tree before extending the reader's pins.
+
+## 15. Test integration on the repaired producer tree
+
+The [corrective result](../progress/CAPTURE-CI-2026-12-04.md) addresses PR299's
+three new empty-assertion diagnostics and its audit test's physical placement
+under the spawn scanner. The existing environment checker then exposed an
+undeclared test-child marker; its measured failure and corrected declaration
+are retained. The scanner, allowlists and check policies are unchanged.
+
+The [new exact-tree measurement](../../conformance/capture_ci/README.md) uses
+official Rust 1.100.1 and the original locked dependency set. The earlier 95
+native capture controls and all four spawn-gate tests pass, with one existing
+ignored readiness test. Formatting, workspace all-target Clippy and environment
+declarations pass. Both phases restore exact main source bytes, modes and the
+index. Cargo manifest warnings and an existing unresolved dynamic environment
+read remain recorded; successful commands do not establish universal coverage.
+
+The [source/CI review](capture-ci-source-review.md) records the published draft
+and remote workflow outcomes separately, including actual checkout identity.
+The finite v1/v2 readers remain pinned to their previously measured corpora.
+A test-only repair does not justify rewriting those source pins. The fresh
+native report is separate evidence, without a new finite intake profile.
+
+Dependency remediation, legitimate exact-range change admission, producer
+agreement, current task authority, effective policy and owner adoption remain
+open. The caller's non-required graph-admission rollout must not be described
+as verified branch-protection enforcement. Passing a component check also does
+not prove authenticated provenance, task-attempt association, successful CLI
+delivery or fresh-session recovery.

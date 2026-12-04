@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "observed_at_utc": "2026-12-04 09:46:24 UTC",
+  "repository": "Arcanada-one/arcana-agent-system",
+  "branch": "architecture/read-only-output-20261204",
+  "previous_head": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+  "published_commit": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+  "published_tree": "cff79dfd274df8247d07e7fab95c3aa7f3ada0ab",
+  "expected_candidate_tree": "cff79dfd274df8247d07e7fab95c3aa7f3ada0ab",
+  "tree_matches_native": true,
+  "forced_update": false,
+  "expected_head_lease": true,
+  "readback_verified": true,
+  "upstream_main": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "pr": {
+    "number": 299,
+    "state": "open",
+    "draft": true,
+    "merged": false,
+    "mergeable_state": "blocked"
+  },
+  "source_urls": [
+    "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/ref/heads/architecture/read-only-output-20261204",
+    "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/commits/a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+    "https://api.github.com/repos/Arcanada-one/arcana-agent-system/pulls/299",
+    "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/ref/heads/main"
+  ]
+}

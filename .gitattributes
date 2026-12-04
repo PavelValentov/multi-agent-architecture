@@ -12,3 +12,7 @@ examples/capture-owned-audit/retained/artefact-negative/final-output.txt whitesp
 # Preserve unified context lines in the isolated-audit proposal and red control.
 conformance/capture_audit/upstream-proposal.patch whitespace=-blank-at-eol,-blank-at-eof
 conformance/capture_audit/baseline-regression.patch whitespace=-blank-at-eol,-blank-at-eof
+
+# Preserve unified context lines in retained CI repair patches.
+# Native source whitespace is checked by git apply --whitespace=error-all.
+conformance/capture_ci/*.patch whitespace=-blank-at-eol,-blank-at-eof

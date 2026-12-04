@@ -1,0 +1,14 @@
+{
+  "command": [
+    "/workspace/scratch/e95314c68969/native-rust-1.100.1/bin/cargo",
+    "fetch",
+    "--locked"
+  ],
+  "outcome": "interrupted after repeated DNS resolution failures with no managed network proxy variables",
+  "session_exit_code": 130,
+  "log": "/workspace/scratch/e95314c68969/native-dependency-fetch-minimal-env.log",
+  "log_sha256": "436c1d179d60728cb00998bfc158b1902ef847d5fabbecb9e95cbf48605a1d3f",
+  "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+  "tracked_lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+  "source_head": "6df7a605e608c68e031e5d11323b29e70058c4bf"
+}

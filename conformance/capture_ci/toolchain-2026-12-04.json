@@ -1,0 +1,40 @@
+{
+  "prefix": "/workspace/scratch/e95314c68969/native-rust-1.100.1",
+  "manifest_sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273",
+  "packages": [
+    {
+      "component": "rustc",
+      "version": "1.100.1 (20ddd0171 2026-11-25)",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e"
+    },
+    {
+      "component": "cargo",
+      "version": "0.101.0 (3acc79c0c 2026-11-05)",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638"
+    },
+    {
+      "component": "rust-std",
+      "version": "1.100.1 (20ddd0171 2026-11-25)",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1"
+    },
+    {
+      "component": "rustfmt-preview",
+      "version": "1.11.0",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rustfmt-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "26c96dbf9253c9be9c340233d91ca9e385095335fd8a97a2698373e188620461"
+    },
+    {
+      "component": "clippy-preview",
+      "version": "0.1.100",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/clippy-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "b52b5e99cefde12a46f861c39f335a4fc441e5c56bddf1f4884536ebf29a6fd7"
+    }
+  ],
+  "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)\n",
+  "rustfmt": "rustfmt 1.11.0-stable (20ddd01716 2026-11-25)\n",
+  "clippy-driver": "clippy 0.1.100 (20ddd01716 2026-11-25)\n"
+}

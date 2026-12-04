@@ -57,6 +57,17 @@ profile. V1 and v2 each replay as two satisfied results and one native refusal;
 three successful and one skipped PR299 check; new test lint/module-placement
 failures, dependency remediation and change admission remain distinct work.
 
+**Test and CI repair, 4 December 2026:** the
+[new component result](progress/CAPTURE-CI-2026-12-04.md) publishes the corrective
+PR299 head `a884e3184173f9a516f37d5fcdf98ad83ef195f6`. Three typed empty
+assertions, a test-only module relocation and the declaration of its child
+marker address concrete owning-component checks. The repaired tree passes 99
+native tests, one existing test remains ignored, and formatting, workspace
+all-target Clippy and environment declarations pass on Rust 1.100.1. The
+[current source/CI review](integration/capture-ci-source-review.md) records
+remote checks separately. The finite readers keep their earlier immutable
+profiles; shipped main, task authority and component adoption remain unchanged.
+
 The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
 
 ## 1. Responsibilities and evidence status

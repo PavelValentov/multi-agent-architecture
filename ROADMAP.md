@@ -6,28 +6,28 @@
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
 **Completed here:** the reference design, public-consumer review, hardened local
 diagnostics, and concrete research/acceptance procedures through R4.
-**Latest native result:** the [capture-owned audit follow-up](docs/progress/CAPTURE-AUDIT-2026-12-04.md)
-extends draft PR299 with an initialized private audit for each selected run,
-exact retained audit bytes and trace derivation from that snapshot. The exact
-published tree passes **95 native tests**, with one existing ignored test and
-formatting passing. The new regression fails on the previous published capture
-and passes on the candidate. Failed attempts and the separate scoped Clippy
-result remain retained. This is component evidence with a scripted connector;
+**Latest native result:** the [test/CI repair](docs/progress/CAPTURE-CI-2026-12-04.md)
+updates draft PR299 with corrected test assertions, test-module placement and
+the declaration of its existing isolated-child marker. The exact repaired tree
+passes **99 native tests** on Rust 1.100.1, with one existing ignored test,
+formatting, workspace all-target Clippy and environment declarations passing.
+Both phases restore exact main source bytes, modes and index. The earlier
+[capture-owned audit result](docs/progress/CAPTURE-AUDIT-2026-12-04.md),
+[prompt/output result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md) and their
+negative observations remain unchanged. These are component measurements;
 producer agreement, current authority and actual task acceptance remain open.
-The earlier [prompt/output result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md)
-and [read-only characterization](conformance/read_only/README.md) keep their
-original measured source and report identities.
-**Latest local result:** the [explicit v2 reader](docs/progress/CAPTURE-V2-2026-12-04.md)
-connects all five retained files, including capture-owned audit, to the exact
-native report and independent criteria. All **137 Python tests pass**. V2 replay
-yields two satisfied captures and one required `NoEffect` refusal; the separate
-v1 replay preserves its same outcomes. This cycle does not rerun Rust or admit
-a live task. The earlier [v1 result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md)
-and native records remain unchanged.
-**Current upstream CI:** the [later exact-head review](docs/integration/capture-v2-source-review.md)
-records three successful checks, five failures and one skipped check on PR299.
-New test lint/module-placement failures need correction; dependency and change
-admission failures remain separate. The earlier zero-check snapshot is historical.
+**Latest finite reader result:** the [explicit v2 reader](docs/progress/CAPTURE-V2-2026-12-04.md)
+connects five retained files to its exact original native report and independent
+criteria. The [new compatibility record](docs/progress/capture-ci-compatibility-2026-12-04.json)
+confirms all **137 Python tests** and the same two satisfied captures plus one
+required `NoEffect` refusal for each v1/v2 profile. Reader code, source pins and
+old corpora remain unchanged; the fresh repaired-tree captures are separate
+native evidence without automatic admission through an older profile.
+**Current upstream CI:** the [new source/CI review](docs/integration/capture-ci-source-review.md)
+records six successful, two failed and one skipped check on the repaired head.
+Lint/test and both platform jobs pass on the measured tree; security audit and
+change admission remain adverse. The old five-failure snapshot is historical.
+Dependency remediation and legitimate exact-range admission remain separate work.
 **Next integration:** R1.2b/R1.2c, resolve the existing candidate's producer/reader
 agreement and upstream admission requirements; R1.3 authority integration and
 adoption of the tested task-identity guard and read-only result handling can
@@ -37,8 +37,9 @@ names the changes and observations required.
 effective-policy and production-intake requirements and reconcile component
 adoption. The prompt/output and isolated-audit producer changes remain an
 unmerged draft; both pinned v1 and explicit v2 finite criteria profiles are
-implemented. Correct the identified PR299 test lint and module-placement issues,
-then validate and bind the next exact producer tree. Continue PR273/PR298/PR299 through
+implemented. The identified PR299 test integration defects are corrected and
+the resulting exact tree has new native evidence; existing reader profiles keep
+their original scope. Continue PR273/PR298/PR299 through
 their owning component's existing review and CI requirements. The
 [fresh audit/policy review](docs/integration/capture-audit-plan.md)
 records the unchanged shipped main and remaining policy/admission gates. The
@@ -77,7 +78,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-capture-v2-2026-12-04.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-capture-ci-2026-12-04.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 
@@ -186,7 +187,7 @@ build verification before claiming that CLI compatibility.
 | --- | --- | --- | --- |
 | R1.4a | Characterize native completion, capability enforcement, protected sources and retained output | ACCEPTED as component evidence | [Eleven native controls and seven original tests](conformance/read_only/README.md); actual driver/cascade/tools/audit with a scripted connector; no task grant or admitted work item |
 | R1.4b | Apply deterministic finite criteria to the retained component evidence | ACCEPTED as a local finite diagnostic | [Assessor and retained results](examples/read-only-acceptance/README.md): 24 focused regressions and eleven recorded-native assessments (2 satisfied, 8 refused, 1 unmeasured); task acceptance, authority, preventive enforcement and semantic correctness remain unassessed |
-| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — prompt/output and capture-owned audit proposals; finite v1/v2 readers implemented; actual task execution BLOCKED by R1.2/R1.3 | [Explicit v2 reader result](docs/progress/CAPTURE-V2-2026-12-04.md) and [current upstream failures](docs/integration/capture-v2-source-review.md); effective policy, production intake and owner adoption remain open |
+| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — producer test integration repaired; finite v1/v2 readers preserved; actual task execution BLOCKED by R1.2/R1.3 | [Exact-tree repair result](docs/progress/CAPTURE-CI-2026-12-04.md) and [current component gates](docs/integration/capture-ci-source-review.md); effective policy, production intake and owner adoption remain open |
 
 A `satisfied` local criterion assessment is not an accepted Arcanada task. The
 assessor consumes caller-supplied evidence and does not authenticate its issuer,
@@ -214,19 +215,18 @@ These are authored regression tests with shared-session peer review,
 not independent owner acceptance. Keep this count separate from the native
 upstream suites and actual CLI observations in the latest result.
 
-For R1.4c, continue from the [explicit v2 reader result](docs/progress/CAPTURE-V2-2026-12-04.md)
-and the [current source/CI review](docs/integration/capture-v2-source-review.md).
-The finite reader now binds the retained index-v2 audit to its exact native
-profile while preserving independent output, invocation and protected-source
-checks. Next, correct the three new empty-assertion lint findings and relocate
-the audit test module under an actual tests path component; preserve the spawn
-gate and native test identities. Retain native and CI evidence on the resulting
-exact tree and qualify the corresponding reader profile. Dependency remediation
-and legitimate exact-range change admission remain separate owning-component work.
-Production intake also needs authenticated provenance, trustworthy attempt
-association and delivery/recovery evidence. Accepted policy-source derivation,
-the admitted readable snapshot and owning-component adoption remain open.
-Do not remove either reader profile's pins or infer admission from a local index.
+For R1.4c, continue from the [test/CI repair result](docs/progress/CAPTURE-CI-2026-12-04.md)
+and the [current source/CI review](docs/integration/capture-ci-source-review.md).
+The three empty-assertion diagnostics, audit test placement and missing child
+marker declaration are corrected on an exact newly measured producer tree.
+The original finite reader profiles and their corpus remain immutable; new
+captures need their own explicit qualification, not retargeted historical pins.
+Next, resolve the observed remaining owning-component dependency/admission
+requirements and reconcile the existing proposals with their owners. Production
+intake still needs authenticated provenance, trustworthy attempt association
+and delivery/recovery evidence. Accepted policy-source derivation, the admitted
+readable snapshot and actual task-run authority remain open. Do not infer
+admission from a local index or branch protection from a dark-launch check.
 The finite reader's narrower limits and unsupported audit shapes remain explicit.
 
 The [native consumer harness](conformance/native_reader/README.md) runs a separate

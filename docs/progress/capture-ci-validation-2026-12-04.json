@@ -1,0 +1,278 @@
+{
+  "version": 1,
+  "status": "passed",
+  "started_at_utc": "2026-12-04T10:00:50.157794+00:00",
+  "architecture_base_commit": "78628b068d8bb00c06afc0d42b0bf9441dfcbff4",
+  "scope": "repository documentation, roadmap, whitespace and historical preservation; native and compatibility measurements linked separately",
+  "native": {
+    "path": "conformance/capture_ci/results-2026-12-04.json",
+    "sha256": "2269ef3e7d2b1cc7fb46c70e5c0cd71995a0a55a66734a29fda3d4febc390671",
+    "bytes": 1017266
+  },
+  "producer_publication": {
+    "path": "conformance/capture_ci/publication-2026-12-04.json",
+    "sha256": "e87379ab92a764bb5380629a1c70438b3da6c8168c048fa45a897aba94f615c3",
+    "bytes": 1181
+  },
+  "compatibility": {
+    "path": "docs/progress/capture-ci-compatibility-2026-12-04.json",
+    "sha256": "452793d33461bcc33fd9fcaac11530e56e750dc872cc3d79afab28f127e6fa3f",
+    "bytes": 76181
+  },
+  "remote_ci": {
+    "path": "conformance/capture_ci/ci-after-2026-12-04.json",
+    "sha256": "0cfba663ef9847aeb7c9404abc6937431744abfdd84d602cdd69d8af3f51c014",
+    "bytes": 52262
+  },
+  "roadmap_count": {
+    "path": "docs/progress/roadmap-count-capture-ci-2026-12-04.json",
+    "sha256": "de82c900785d26fcb45e5fef8b36684142052ab49b6ea8190cb5f6f8d70b08ef",
+    "bytes": 9276
+  },
+  "python_tests_passed": 137,
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/check_roadmap.py",
+        "--json"
+      ],
+      "started_at_utc": "2026-12-04T10:00:50.126415+00:00",
+      "finished_at_utc": "2026-12-04T10:00:50.157165+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "{\n  \"aggregate_rows\": [\n    {\n      \"id\": \"R1.2\",\n      \"line\": 149,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED for acceptance; design ready\"\n    },\n    {\n      \"id\": \"R1.3\",\n      \"line\": 150,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED at inspected source; implementation requirements prepared\"\n    }\n  ],\n  \"by_stage\": {\n    \"R0\": {\n      \"by_status\": {\n        \"ACCEPTED\": 4,\n        \"ACTIVE\": 0,\n        \"BLOCKED\": 0,\n        \"PLANNED\": 0,\n        \"READY\": 0\n      },\n      \"done\": 4,\n      \"done_ids\": [\n        \"R0.1\",\n        \"R0.2\",\n        \"R0.3\",\n        \"R0.4\"\n      ],\n      \"remaining\": 0,\n      \"remaining_ids\": [],\n      \"total\": 4\n    },\n    \"R1\": {\n      \"by_status\": {\n        \"ACCEPTED\": 7,\n        \"ACTIVE\": 1,\n        \"BLOCKED\": 4,\n        \"PLANNED\": 0,\n        \"READY\": 0\n      },\n      \"done\": 7,\n      \"done_ids\": [\n        \"R1.1\",\n        \"R1.1a\",\n        \"R1.2a\",\n        \"R1.2c.1\",\n        \"R1.3a\",\n        \"R1.4a\",\n        \"R1.4b\"\n      ],\n      \"remaining\": 5,\n      \"remaining_ids\": [\n        \"R1.4\",\n        \"R1.2b\",\n        \"R1.2c\",\n        \"R1.3b\",\n        \"R1.4c\"\n      ],\n      \"total\": 12\n    },\n    \"R2\": {\n      \"by_status\": {\n        \"ACCEPTED\": 1,\n        \"ACTIVE\": 0,\n        \"BLOCKED\": 0,\n        \"PLANNED\": 6,\n        \"READY\": 0\n      },\n      \"done\": 1,\n      \"done_ids\": [\n        \"R2.0\"\n      ],\n      \"remaining\": 6,\n      \"remaining_ids\": [\n        \"R2.1\",\n        \"R2.2\",\n        \"R2.3\",\n        \"R2.4\",\n        \"R2.5\",\n        \"R2.6\"\n      ],\n      \"total\": 7\n    },\n    \"R3\": {\n      \"by_status\": {\n        \"ACCEPTED\": 1,\n        \"ACTIVE\": 0,\n        \"BLOCKED\": 0,\n        \"PLANNED\": 5,\n        \"READY\": 0\n      },\n      \"done\": 1,\n      \"done_ids\": [\n        \"R3.0\"\n      ],\n      \"remaining\": 5,\n      \"remaining_ids\": [\n        \"R3.1\",\n        \"R3.2\",\n        \"R3.3\",\n        \"R3.4\",\n        \"R3.5\"\n      ],\n      \"total\": 6\n    },\n    \"R4\": {\n      \"by_status\": {\n        \"ACCEPTED\": 1,\n        \"ACTIVE\": 0,\n        \"BLOCKED\": 0,\n        \"PLANNED\": 5,\n        \"READY\": 0\n      },\n      \"done\": 1,\n      \"done_ids\": [\n        \"R4.0\"\n      ],\n      \"remaining\": 5,\n      \"remaining_ids\": [\n        \"R4.1\",\n        \"R4.2\",\n        \"R4.3\",\n        \"R4.4\",\n        \"R4.5\"\n      ],\n      \"total\": 6\n    }\n  },\n  \"counting_rule\": {\n    \"done\": \"declared ACCEPTED status or checked checkbox only\",\n    \"excluded_aggregate_rows\": [\n      \"R1.2\",\n      \"R1.3\"\n    ],\n    \"excluded_stage_rows\": [\n      \"R0\",\n      \"R1\",\n      \"R2\",\n      \"R3\",\n      \"R4\"\n    ],\n    \"independent_obligations\": [\n      \"R1.4\",\n      \"R1.2c\",\n      \"R1.2c.1\"\n    ],\n    \"limits\": \"Counts do not weight effort, infer stage acceptance or turn component evidence into an accepted task.\",\n    \"unit\": \"explicit deliverable ID, counted once\"\n  },\n  \"items\": [\n    {\n      \"id\": \"R0\",\n      \"line\": 89,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED\"\n    },\n    {\n      \"id\": \"R1\",\n      \"line\": 90,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED \\u2014 source review and native component work are preparatory evidence\"\n    },\n    {\n      \"id\": \"R2\",\n      \"line\": 91,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"PLANNED \\u2014 test design complete\"\n    },\n    {\n      \"id\": \"R3\",\n      \"line\": 92,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"PLANNED \\u2014 test design complete\"\n    },\n    {\n      \"id\": \"R4\",\n      \"line\": 93,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"PLANNED \\u2014 decision procedure complete\"\n    },\n    {\n      \"id\": \"R0.1\",\n      \"line\": 97,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R0.2\",\n      \"line\": 98,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R0.3\",\n      \"line\": 99,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R0.4\",\n      \"line\": 100,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R1.1\",\n      \"line\": 147,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED\"\n    },\n    {\n      \"id\": \"R1.1a\",\n      \"line\": 148,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED\"\n    },\n    {\n      \"id\": \"R1.2\",\n      \"line\": 149,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED for acceptance; design ready\"\n    },\n    {\n      \"id\": \"R1.3\",\n      \"line\": 150,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED at inspected source; implementation requirements prepared\"\n    },\n    {\n      \"id\": \"R1.4\",\n      \"line\": 151,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED by R1.2/R1.3\"\n    },\n    {\n      \"id\": \"R1.2a\",\n      \"line\": 157,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as a design draft\"\n    },\n    {\n      \"id\": \"R1.2b\",\n      \"line\": 158,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED on accepted pair evidence; synthetic preflight verified\"\n    },\n    {\n      \"id\": \"R1.2c\",\n      \"line\": 159,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED by R1.2b and upstream admission; implementation candidate exists\"\n    },\n    {\n      \"id\": \"R1.2c.1\",\n      \"line\": 160,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as bounded candidate assessment\"\n    },\n    {\n      \"id\": \"R1.3a\",\n      \"line\": 174,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as bounded repair/adoption evidence; upstream review remains open\"\n    },\n    {\n      \"id\": \"R1.3b\",\n      \"line\": 175,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED on actual provider and owning composition\"\n    },\n    {\n      \"id\": \"R1.4a\",\n      \"line\": 188,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as component evidence\"\n    },\n    {\n      \"id\": \"R1.4b\",\n      \"line\": 189,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as a local finite diagnostic\"\n    },\n    {\n      \"id\": \"R1.4c\",\n      \"line\": 190,\n      \"status\": \"ACTIVE\",\n      \"status_text\": \"ACTIVE \\u2014 producer test integration repaired; finite v1/v2 readers preserved; actual task execution BLOCKED by R1.2/R1.3\"\n    },\n    {\n      \"id\": \"R2.0\",\n      \"line\": 271,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R2.1\",\n      \"line\": 272,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.2\",\n      \"line\": 273,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.3\",\n      \"line\": 274,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.4\",\n      \"line\": 275,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.5\",\n      \"line\": 276,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.6\",\n      \"line\": 277,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.0\",\n      \"line\": 285,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R3.1\",\n      \"line\": 286,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.2\",\n      \"line\": 287,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.3\",\n      \"line\": 288,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.4\",\n      \"line\": 289,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.5\",\n      \"line\": 290,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.0\",\n      \"line\": 308,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R4.1\",\n      \"line\": 309,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.2\",\n      \"line\": 310,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.3\",\n      \"line\": 311,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.4\",\n      \"line\": 312,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.5\",\n      \"line\": 313,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    }\n  ],\n  \"source\": {\n    \"bytes\": 25285,\n    \"file\": \"ROADMAP.md\",\n    \"sha256\": \"7df33d7916cf6afcd7e2949fd4090e3ee44cec724e3dbca2a1bf3fec7b14c77a\"\n  },\n  \"stages\": {\n    \"by_status\": {\n      \"ACCEPTED\": 1,\n      \"ACTIVE\": 0,\n      \"BLOCKED\": 1,\n      \"PLANNED\": 3,\n      \"READY\": 0\n    },\n    \"done\": 1,\n    \"done_ids\": [\n      \"R0\"\n    ],\n    \"remaining\": 4,\n    \"remaining_ids\": [\n      \"R1\",\n      \"R2\",\n      \"R3\",\n      \"R4\"\n    ],\n    \"total\": 5\n  },\n  \"version\": 1,\n  \"work_items\": {\n    \"by_status\": {\n      \"ACCEPTED\": 14,\n      \"ACTIVE\": 1,\n      \"BLOCKED\": 4,\n      \"PLANNED\": 16,\n      \"READY\": 0\n    },\n    \"done\": 14,\n    \"done_ids\": [\n      \"R0.1\",\n      \"R0.2\",\n      \"R0.3\",\n      \"R0.4\",\n      \"R1.1\",\n      \"R1.1a\",\n      \"R1.2a\",\n      \"R1.2c.1\",\n      \"R1.3a\",\n      \"R1.4a\",\n      \"R1.4b\",\n      \"R2.0\",\n      \"R3.0\",\n      \"R4.0\"\n    ],\n    \"remaining\": 21,\n    \"remaining_ids\": [\n      \"R1.4\",\n      \"R1.2b\",\n      \"R1.2c\",\n      \"R1.3b\",\n      \"R1.4c\",\n      \"R2.1\",\n      \"R2.2\",\n      \"R2.3\",\n      \"R2.4\",\n      \"R2.5\",\n      \"R2.6\",\n      \"R3.1\",\n      \"R3.2\",\n      \"R3.3\",\n      \"R3.4\",\n      \"R3.5\",\n      \"R4.1\",\n      \"R4.2\",\n      \"R4.3\",\n      \"R4.4\",\n      \"R4.5\"\n    ],\n    \"total\": 35\n  }\n}\n",
+        "bytes": 9291,
+        "sha256": "2f7b08b0b5909d587de17dd32a596a6552c636aa7f99a8faba4b1149d8c03382"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "add",
+        "--",
+        ".gitattributes",
+        "AGENTS.md",
+        "README.md",
+        "ROADMAP.md",
+        "docs/ARCANADA.md",
+        "docs/EVIDENCE.md",
+        "docs/integration/runtime-conformance.md",
+        "docs/integration/capture-ci-source-review.md",
+        "docs/progress/CAPTURE-CI-2026-12-04.md",
+        "docs/progress/capture-ci-compatibility-2026-12-04.json",
+        "docs/progress/roadmap-count-capture-ci-2026-12-04.json",
+        "docs/progress/capture-ci-validation-2026-12-04.json",
+        "conformance/capture_ci"
+      ],
+      "started_at_utc": "2026-12-04T10:00:50.163070+00:00",
+      "finished_at_utc": "2026-12-04T10:00:50.196890+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "started_at_utc": "2026-12-04T10:00:50.196928+00:00",
+      "finished_at_utc": "2026-12-04T10:00:50.295110+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "PASS: 50 Markdown files, 672 local links, 8 Mermaid blocks\nScope: links, headings, source references, fences and basic diagram hygiene only.\nNot checked: external freshness, Mermaid syntax/rendering, runtime behavior or deployment.\n",
+        "bytes": 232,
+        "sha256": "548572281af5fd6029229c10da79b0281e987031a54c226b0e96de3a42b3b19d"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_roadmap.py"
+      ],
+      "started_at_utc": "2026-12-04T10:00:50.295151+00:00",
+      "finished_at_utc": "2026-12-04T10:00:50.321360+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "PASS: 35 work items; 14 done; 21 remaining.\nStages: 1 done; 4 remaining; 5 total.\nExcluded aggregate rows: R1.2, R1.3.\n",
+        "bytes": 119,
+        "sha256": "845c4ab7221b484c98f00445ccc4bb8954e7e670bff7c651aded4e4734950eaa"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at_utc": "2026-12-04T10:00:50.321401+00:00",
+      "finished_at_utc": "2026-12-04T10:00:50.324868+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "started_at_utc": "2026-12-04T10:00:50.324901+00:00",
+      "finished_at_utc": "2026-12-04T10:00:50.333236+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "started_at_utc": "2026-12-04T10:02:40.543732+00:00",
+      "finished_at_utc": "2026-12-04T10:02:40.623321+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "PASS: 50 Markdown files, 672 local links, 8 Mermaid blocks\nScope: links, headings, source references, fences and basic diagram hygiene only.\nNot checked: external freshness, Mermaid syntax/rendering, runtime behavior or deployment.\n",
+        "sha256": "548572281af5fd6029229c10da79b0281e987031a54c226b0e96de3a42b3b19d",
+        "bytes": 232
+      },
+      "stderr": {
+        "utf8": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_roadmap.py"
+      ],
+      "started_at_utc": "2026-12-04T10:02:40.623365+00:00",
+      "finished_at_utc": "2026-12-04T10:02:40.658659+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "PASS: 35 work items; 14 done; 21 remaining.\nStages: 1 done; 4 remaining; 5 total.\nExcluded aggregate rows: R1.2, R1.3.\n",
+        "sha256": "845c4ab7221b484c98f00445ccc4bb8954e7e670bff7c651aded4e4734950eaa",
+        "bytes": 119
+      },
+      "stderr": {
+        "utf8": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at_utc": "2026-12-04T10:02:40.658720+00:00",
+      "finished_at_utc": "2026-12-04T10:02:40.661727+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "utf8": "",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    }
+  ],
+  "baseline_preservation": {
+    "comparison_commit": "78628b068d8bb00c06afc0d42b0bf9441dfcbff4",
+    "checked_files": 233,
+    "checked_paths_sha256": "15a2a9ef194c6ae343b610b3274e386dbbe1a38846a365a478b82ae6c8106cd0",
+    "all_other_tracked_bytes_and_modes_unchanged": true,
+    "excluded_changed_paths": [
+      ".gitattributes",
+      "AGENTS.md",
+      "README.md",
+      "ROADMAP.md",
+      "docs/ARCANADA.md",
+      "docs/EVIDENCE.md",
+      "docs/integration/runtime-conformance.md"
+    ],
+    "CLAUDE": {
+      "path": "CLAUDE.md",
+      "sha256": "2be3baf2e620136e9bd2c6e84ba5ec7ee28c410b054a67614a0ff26a360ea9fd",
+      "bytes": 6059
+    },
+    "reader": {
+      "path": "scripts/assess_read_only_capture.py",
+      "sha256": "60888991fb5398413d883af8e22ad131711e4e2a8830d7c57f0b8822131cdabf",
+      "bytes": 60491
+    },
+    "v1_native_report": {
+      "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+      "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b",
+      "bytes": 901345
+    },
+    "v2_native_report": {
+      "path": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+      "sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+      "bytes": 1122250
+    }
+  },
+  "work_items": {
+    "done": 14,
+    "remaining": 21,
+    "total": 35
+  },
+  "stages": {
+    "done": 1,
+    "remaining": 4,
+    "total": 5
+  },
+  "finished_at_utc": "2026-12-04T10:03:49.861428+00:00",
+  "ci_snapshot_status": "final peer snapshot frozen before publication; terminal outcomes unchanged",
+  "publication_file_coverage": {
+    "package_file_count": 22,
+    "every_retained_package_file_in_index": true,
+    "checked_paths_sha256": "591712332a5afb0104a25cbb45077927838b715b72d925f1d03cabeab32af0a1",
+    "scope": "Includes exact fetch logs matched by the repository generic log ignore rule; explicitly staged as retained public evidence."
+  }
+}

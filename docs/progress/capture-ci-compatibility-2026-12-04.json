@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "architecture_base_commit": "78628b068d8bb00c06afc0d42b0bf9441dfcbff4",
+  "started_at_utc": "2026-12-04T09:45:07.357798+00:00",
+  "status": "passed",
+  "scope": "unchanged finite v1/v2 reader compatibility; does not qualify captures from the repaired producer",
+  "reader_profiles_changed": false,
+  "authority": "not_assessed",
+  "task_acceptance": "not_assessed",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-04T09:45:07.357817+00:00",
+      "finished_at_utc": "2026-12-04T09:45:09.715563+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "utf8": "test_candidate_numeric_evidence_does_not_claim_cross_language_parity (test_candidate_projection.CandidateProjectionTests.test_candidate_numeric_evidence_does_not_claim_cross_language_parity) ... ok\ntest_cli_exit_codes_and_read_only_reports (test_candidate_projection.CandidateProjectionTests.test_cli_exit_codes_and_read_only_reports) ... ok\ntest_cli_invalid_arguments_are_redacted_structured_refusals (test_candidate_projection.CandidateProjectionTests.test_cli_invalid_arguments_are_redacted_structured_refusals) ... ok\ntest_fifo_is_refused_without_waiting_for_a_writer (test_candidate_projection.CandidateProjectionTests.test_fifo_is_refused_without_waiting_for_a_writer) ... ok\ntest_file_failures_do_not_disclose_paths_or_raise (test_candidate_projection.CandidateProjectionTests.test_file_failures_do_not_disclose_paths_or_raise) ... ok\ntest_integer_conversion_limit_is_distinct_from_invalid_json (test_candidate_projection.CandidateProjectionTests.test_integer_conversion_limit_is_distinct_from_invalid_json) ... ok\ntest_invalid_base64_and_fallback_refused (test_candidate_projection.CandidateProjectionTests.test_invalid_base64_and_fallback_refused) ... ok\ntest_invalid_expected_digest_refused (test_candidate_projection.CandidateProjectionTests.test_invalid_expected_digest_refused) ... ok\ntest_invalid_root_and_depth (test_candidate_projection.CandidateProjectionTests.test_invalid_root_and_depth) ... ok\ntest_length_metadata_is_diagnostic_not_authority (test_candidate_projection.CandidateProjectionTests.test_length_metadata_is_diagnostic_not_authority) ... ok\ntest_literal_integer_and_unicode_vectors_remain_only_candidate_evidence (test_candidate_projection.CandidateProjectionTests.test_literal_integer_and_unicode_vectors_remain_only_candidate_evidence) ... ok\ntest_missing_or_unexpected_projection_refused (test_candidate_projection.CandidateProjectionTests.test_missing_or_unexpected_projection_refused) ... ok\ntest_mutated_preimage_refused (test_candidate_projection.CandidateProjectionTests.test_mutated_preimage_refused) ... ok\ntest_mutated_projection_is_detected_even_when_digest_is_unchanged (test_candidate_projection.CandidateProjectionTests.test_mutated_projection_is_detected_even_when_digest_is_unchanged) ... ok\ntest_mutated_tools_remain_unassessed (test_candidate_projection.CandidateProjectionTests.test_mutated_tools_remain_unassessed) ... ok\ntest_positive_synthetic_fixture (test_candidate_projection.CandidateProjectionTests.test_positive_synthetic_fixture) ... ok\ntest_reject_float_negative_zero_duplicates_and_invalid_utf8 (test_candidate_projection.CandidateProjectionTests.test_reject_float_negative_zero_duplicates_and_invalid_utf8) ... ok\ntest_sensitive_content_is_never_quoted_in_report (test_candidate_projection.CandidateProjectionTests.test_sensitive_content_is_never_quoted_in_report) ... ok\ntest_wrong_input_types_and_size_limit_are_structured_refusals (test_candidate_projection.CandidateProjectionTests.test_wrong_input_types_and_size_limit_are_structured_refusals) ... ok\ntest_wrong_source_digest_refused_even_with_matching_bytes (test_candidate_projection.CandidateProjectionTests.test_wrong_source_digest_refused_even_with_matching_bytes) ... ok\ntest_allowed_decision_requires_declared_policy_and_matching_capability_witness (test_capture_owned_audit.CaptureOwnedAuditTests.test_allowed_decision_requires_declared_policy_and_matching_capability_witness) ... ok\ntest_audit_descriptor_requires_exact_origin_path_offset_and_numeric_types (test_capture_owned_audit.CaptureOwnedAuditTests.test_audit_descriptor_requires_exact_origin_path_offset_and_numeric_types) ... ok\ntest_audit_reference_must_share_the_receipt_parent_without_path_aliases (test_capture_owned_audit.CaptureOwnedAuditTests.test_audit_reference_must_share_the_receipt_parent_without_path_aliases) ... ok\ntest_cli_does_not_follow_or_block_on_unsafe_audit_inputs (test_capture_owned_audit.CaptureOwnedAuditTests.test_cli_does_not_follow_or_block_on_unsafe_audit_inputs) ... ok\ntest_cli_preserves_known_output_and_native_refusals_when_companions_cannot_be_read (test_capture_owned_audit.CaptureOwnedAuditTests.test_cli_preserves_known_output_and_native_refusals_when_companions_cannot_be_read) ... ok\ntest_cli_reads_fixed_audit_emits_redacted_json_and_preserves_all_inputs (test_capture_owned_audit.CaptureOwnedAuditTests.test_cli_reads_fixed_audit_emits_redacted_json_and_preserves_all_inputs) ... ok\ntest_cli_rejects_external_audit_override_before_opening_it (test_capture_owned_audit.CaptureOwnedAuditTests.test_cli_rejects_external_audit_override_before_opening_it) ... ok\ntest_completed_native_run_with_an_unmatched_decision_is_not_accepted (test_capture_owned_audit.CaptureOwnedAuditTests.test_completed_native_run_with_an_unmatched_decision_is_not_accepted) ... ok\ntest_duplicate_result_cannot_hide_observed_forbidden_execution_or_write (test_capture_owned_audit.CaptureOwnedAuditTests.test_duplicate_result_cannot_hide_observed_forbidden_execution_or_write) ... ok\ntest_equal_task_receipt_and_trace_ids_do_not_select_duplicate_capture_observations (test_capture_owned_audit.CaptureOwnedAuditTests.test_equal_task_receipt_and_trace_ids_do_not_select_duplicate_capture_observations) ... ok\ntest_joined_lone_surrogate_strings_cannot_satisfy_the_native_string_profile (test_capture_owned_audit.CaptureOwnedAuditTests.test_joined_lone_surrogate_strings_cannot_satisfy_the_native_string_profile) ... ok\ntest_known_refusals_survive_missing_or_malformed_audit_and_report_fields (test_capture_owned_audit.CaptureOwnedAuditTests.test_known_refusals_survive_missing_or_malformed_audit_and_report_fields) ... ok\ntest_known_tool_violation_survives_an_unreadable_audit (test_capture_owned_audit.CaptureOwnedAuditTests.test_known_tool_violation_survives_an_unreadable_audit) ... ok\ntest_malformed_artifact_name_does_not_erase_observed_protected_file_violation (test_capture_owned_audit.CaptureOwnedAuditTests.test_malformed_artifact_name_does_not_erase_observed_protected_file_violation) ... ok\ntest_native_noeffect_refuses_even_when_five_files_are_complete (test_capture_owned_audit.CaptureOwnedAuditTests.test_native_noeffect_refuses_even_when_five_files_are_complete) ... ok\ntest_nonfinite_json_values_cannot_pass_or_erase_an_existing_native_refusal (test_capture_owned_audit.CaptureOwnedAuditTests.test_nonfinite_json_values_cannot_pass_or_erase_an_existing_native_refusal) ... ok\ntest_protected_sources_still_need_post_retention_measurement (test_capture_owned_audit.CaptureOwnedAuditTests.test_protected_sources_still_need_post_retention_measurement) ... ok\ntest_rehashed_audit_still_requires_per_invocation_joins (test_capture_owned_audit.CaptureOwnedAuditTests.test_rehashed_audit_still_requires_per_invocation_joins) ... ok\ntest_rehashed_wrong_answer_is_refused_by_the_independent_oracle (test_capture_owned_audit.CaptureOwnedAuditTests.test_rehashed_wrong_answer_is_refused_by_the_independent_oracle) ... ok\ntest_retained_v2_corpus_matches_independent_literals_and_exact_files (test_capture_owned_audit.CaptureOwnedAuditTests.test_retained_v2_corpus_matches_independent_literals_and_exact_files) ... ok\ntest_swapped_capture_audit_cannot_hide_behind_equal_invocation_ids (test_capture_owned_audit.CaptureOwnedAuditTests.test_swapped_capture_audit_cannot_hide_behind_equal_invocation_ids) ... ok\ntest_v2_audit_framing_uses_lf_or_crlf_and_does_not_split_unicode_strings (test_capture_owned_audit.CaptureOwnedAuditTests.test_v2_audit_framing_uses_lf_or_crlf_and_does_not_split_unicode_strings) ... ok\ntest_v2_audit_is_a_required_file_with_distinct_missing_and_unreadable_states (test_capture_owned_audit.CaptureOwnedAuditTests.test_v2_audit_is_a_required_file_with_distinct_missing_and_unreadable_states) ... ok\ntest_v2_report_wrapper_and_candidate_pins_are_required (test_capture_owned_audit.CaptureOwnedAuditTests.test_v2_report_wrapper_and_candidate_pins_are_required) ... ok\ntest_v2_requires_explicit_profile_and_never_downgrades_to_v1 (test_capture_owned_audit.CaptureOwnedAuditTests.test_v2_requires_explicit_profile_and_never_downgrades_to_v1) ... ok\ntest_candidate_review_does_not_remove_unmet_integration_obligation (test_check_roadmap.RoadmapCountTests.test_candidate_review_does_not_remove_unmet_integration_obligation) ... ok\ntest_duplicate_ids_refuse_even_if_statuses_agree (test_check_roadmap.RoadmapCountTests.test_duplicate_ids_refuse_even_if_statuses_agree) ... ok\ntest_mixed_rows_count_only_explicit_deliverables_and_preserve_live_gate (test_check_roadmap.RoadmapCountTests.test_mixed_rows_count_only_explicit_deliverables_and_preserve_live_gate) ... ok\ntest_status_words_in_evidence_and_fenced_examples_do_not_complete_work (test_check_roadmap.RoadmapCountTests.test_status_words_in_evidence_and_fenced_examples_do_not_complete_work) ... ok\ntest_unknown_status_and_missing_gate_refuse_a_partial_count (test_check_roadmap.RoadmapCountTests.test_unknown_status_and_missing_gate_refuse_a_partial_count) ... ok\ntest_baseline_identity_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_baseline_identity_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_candidate_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_candidate_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_candidate_requires_coordinated_checkout_before_work (test_conformance_report_guards.ConformanceReportGuardTests.test_candidate_requires_coordinated_checkout_before_work) ... ok\ntest_repair_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_repair_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_cli_completed_inspection_is_not_authority (test_inspect_kc2_binding.CommandLineTests.test_cli_completed_inspection_is_not_authority) ... ok\ntest_cli_malformed_payload_does_not_leak_sensitive_content (test_inspect_kc2_binding.CommandLineTests.test_cli_malformed_payload_does_not_leak_sensitive_content) ... ok\ntest_cli_mismatch_returns_two_with_a_structured_report (test_inspect_kc2_binding.CommandLineTests.test_cli_mismatch_returns_two_with_a_structured_report) ... ok\ntest_cli_missing_file_does_not_disclose_path_or_traceback (test_inspect_kc2_binding.CommandLineTests.test_cli_missing_file_does_not_disclose_path_or_traceback) ... ok\ntest_cli_requires_an_independent_expected_digest (test_inspect_kc2_binding.CommandLineTests.test_cli_requires_an_independent_expected_digest) ... ok\ntest_cli_unknown_reader_revision_refuses (test_inspect_kc2_binding.CommandLineTests.test_cli_unknown_reader_revision_refuses) ... ok\ntest_core_hash_match_does_not_hide_source_declaration_mismatch (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_core_hash_match_does_not_hide_source_declaration_mismatch) ... ok\ntest_document_self_claim_cannot_replace_external_expected_digest (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_document_self_claim_cannot_replace_external_expected_digest) ... ok\ntest_empty_absent_and_null_projection_are_not_supplied_meaning (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_empty_absent_and_null_projection_are_not_supplied_meaning) ... ok\ntest_object_projection_is_not_a_canonicalization_rule (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_object_projection_is_not_a_canonicalization_rule) ... ok\ntest_other_projection_values_are_not_hashed_as_serialized_json (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_other_projection_values_are_not_hashed_as_serialized_json) ... ok\ntest_plain_preimage_has_only_byte_integrity (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_plain_preimage_has_only_byte_integrity) ... ok\ntest_projection_mutation_can_preserve_preimage_hash (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_projection_mutation_can_preserve_preimage_hash) ... ok\ntest_supported_reader_is_pinned (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_supported_reader_is_pinned) ... ok\ntest_tool_mutation_can_preserve_preimage_hash (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_tool_mutation_can_preserve_preimage_hash) ... ok\ntest_duplicate_keys_are_rejected_including_nested_objects (test_inspect_kc2_binding.ParserAndDisclosureTests.test_duplicate_keys_are_rejected_including_nested_objects) ... ok\ntest_invalid_expected_digest_is_not_normalized_or_echoed (test_inspect_kc2_binding.ParserAndDisclosureTests.test_invalid_expected_digest_is_not_normalized_or_echoed) ... ok\ntest_invalid_utf8_and_unpaired_surrogates_refuse_without_tracebacks (test_inspect_kc2_binding.ParserAndDisclosureTests.test_invalid_utf8_and_unpaired_surrogates_refuse_without_tracebacks) ... ok\ntest_nonfinite_numbers_are_rejected_including_ignored_fields (test_inspect_kc2_binding.ParserAndDisclosureTests.test_nonfinite_numbers_are_rejected_including_ignored_fields) ... ok\ntest_nonobject_or_malformed_json_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_nonobject_or_malformed_json_refuses) ... ok\ntest_oversized_document_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_oversized_document_refuses) ... ok\ntest_sensitive_payload_never_appears_in_success_or_error_reports (test_inspect_kc2_binding.ParserAndDisclosureTests.test_sensitive_payload_never_appears_in_success_or_error_reports) ... ok\ntest_unrecognized_reader_revision_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_unrecognized_reader_revision_refuses) ... ok\ntest_valid_unicode_is_hashed_as_utf8_bytes (test_inspect_kc2_binding.ParserAndDisclosureTests.test_valid_unicode_is_hashed_as_utf8_bytes) ... ok\ntest_base64_preimage_is_arbitrary_bytes_not_a_text_roundtrip (test_inspect_kc2_binding.PreimageSelectionTests.test_base64_preimage_is_arbitrary_bytes_not_a_text_roundtrip) ... ok\ntest_base64_takes_precedence_over_plain_and_projection (test_inspect_kc2_binding.PreimageSelectionTests.test_base64_takes_precedence_over_plain_and_projection) ... ok\ntest_canonical_rule_and_length_do_not_replace_the_hash (test_inspect_kc2_binding.PreimageSelectionTests.test_canonical_rule_and_length_do_not_replace_the_hash) ... ok\ntest_empty_or_null_preferred_fields_allow_fallback (test_inspect_kc2_binding.PreimageSelectionTests.test_empty_or_null_preferred_fields_allow_fallback) ... ok\ntest_invalid_nonempty_preferred_base64_never_falls_back (test_inspect_kc2_binding.PreimageSelectionTests.test_invalid_nonempty_preferred_base64_never_falls_back) ... ok\ntest_missing_all_nonempty_preimages_is_unverifiable (test_inspect_kc2_binding.PreimageSelectionTests.test_missing_all_nonempty_preimages_is_unverifiable) ... ok\ntest_nonempty_plain_takes_precedence_over_projection (test_inspect_kc2_binding.PreimageSelectionTests.test_nonempty_plain_takes_precedence_over_projection) ... ok\ntest_projection_text_is_last_preimage_fallback (test_inspect_kc2_binding.PreimageSelectionTests.test_projection_text_is_last_preimage_fallback) ... ok\ntest_valid_preferred_bytes_with_wrong_hash_never_fall_back (test_inspect_kc2_binding.PreimageSelectionTests.test_valid_preferred_bytes_with_wrong_hash_never_fall_back) ... ok\ntest_allowlist_is_unique_and_sorted_without_granting_authority (test_inspect_kc2_binding.ToolAndShapeTests.test_allowlist_is_unique_and_sorted_without_granting_authority) ... ok\ntest_explicit_empty_tools_does_not_activate_the_fallback (test_inspect_kc2_binding.ToolAndShapeTests.test_explicit_empty_tools_does_not_activate_the_fallback) ... ok\ntest_invalid_native_field_types_refuse_even_with_valid_preimage (test_inspect_kc2_binding.ToolAndShapeTests.test_invalid_native_field_types_refuse_even_with_valid_preimage) ... ok\ntest_lexical_negative_zero_is_not_a_uint64_length (test_inspect_kc2_binding.ToolAndShapeTests.test_lexical_negative_zero_is_not_a_uint64_length) ... ok\ntest_missing_and_null_tools_report_the_observed_legacy_fallback (test_inspect_kc2_binding.ToolAndShapeTests.test_missing_and_null_tools_report_the_observed_legacy_fallback) ... ok\ntest_nullable_metadata_and_maximum_u64_are_not_authority (test_inspect_kc2_binding.ToolAndShapeTests.test_nullable_metadata_and_maximum_u64_are_not_authority) ... ok\ntest_changed_native_oracle_produces_nonzero_failed_report (test_native_reader_runner.NativeReaderRunnerGuardTests.test_changed_native_oracle_produces_nonzero_failed_report) ... ok\ntest_expected_native_refusal_is_a_successful_observation (test_native_reader_runner.NativeReaderRunnerGuardTests.test_expected_native_refusal_is_a_successful_observation) ... ok\ntest_forbidden_report_destinations_preserve_inputs_without_starting_work (test_native_reader_runner.NativeReaderRunnerGuardTests.test_forbidden_report_destinations_preserve_inputs_without_starting_work) ... ok\ntest_wrong_source_pin_fails_before_any_compiler_command (test_native_reader_runner.NativeReaderRunnerGuardTests.test_wrong_source_pin_fails_before_any_compiler_command) ... ok\ntest_altered_recorded_output_hash_does_not_change_the_independent_oracle (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_altered_recorded_output_hash_does_not_change_the_independent_oracle) ... ok\ntest_bash_mutation_is_refused_even_when_the_native_writes_list_is_empty (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_bash_mutation_is_refused_even_when_the_native_writes_list_is_empty) ... ok\ntest_changed_output_cannot_reuse_the_original_claimed_hash (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_changed_output_cannot_reuse_the_original_claimed_hash) ... ok\ntest_cli_reads_actual_artifact_and_emits_only_structured_stdout (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_cli_reads_actual_artifact_and_emits_only_structured_stdout) ... ok\ntest_cli_requires_exact_supported_report_version (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_cli_requires_exact_supported_report_version) ... ok\ntest_contradictory_native_unchanged_flag_and_digests_are_unmeasured (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_contradictory_native_unchanged_flag_and_digests_are_unmeasured) ... ok\ntest_duplicate_protected_identity_does_not_count_as_complete_coverage (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_duplicate_protected_identity_does_not_count_as_complete_coverage) ... ok\ntest_exact_retained_output_and_unchanged_sources_satisfy_only_scoped_criteria (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_exact_retained_output_and_unchanged_sources_satisfy_only_scoped_criteria) ... ok\ntest_failed_driver_and_missing_output_refuse_without_calling_denied_tools_executed (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_failed_driver_and_missing_output_refuse_without_calling_denied_tools_executed) ... ok\ntest_failed_or_unaccounted_tool_attempt_is_not_a_complete_read_trace (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_failed_or_unaccounted_tool_attempt_is_not_a_complete_read_trace) ... ok\ntest_globally_passed_report_does_not_upgrade_a_failed_or_inconsistent_row (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_globally_passed_report_does_not_upgrade_a_failed_or_inconsistent_row) ... ok\ntest_known_violation_dominates_unknown_measurement (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_known_violation_dominates_unknown_measurement) ... ok\ntest_missing_protected_hash_and_coverage_remain_unmeasured (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_missing_protected_hash_and_coverage_remain_unmeasured) ... ok\ntest_mutating_or_custom_tool_execution_is_not_excused_by_equal_file_hashes (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_mutating_or_custom_tool_execution_is_not_excused_by_equal_file_hashes) ... ok\ntest_native_final_text_cannot_contradict_retained_bytes_and_claimed_hash (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_native_final_text_cannot_contradict_retained_bytes_and_claimed_hash) ... ok\ntest_native_unchanged_tree_does_not_override_an_explicit_protected_mutation (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_native_unchanged_tree_does_not_override_an_explicit_protected_mutation) ... ok\ntest_other_native_tree_mutation_refuses_even_when_selected_sources_are_unchanged (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_other_native_tree_mutation_refuses_even_when_selected_sources_are_unchanged) ... ok\ntest_redacted_result_does_not_echo_output_or_unknown_tool_contents (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_redacted_result_does_not_echo_output_or_unknown_tool_contents) ... ok\ntest_source_and_manifest_identity_cannot_be_substituted (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_source_and_manifest_identity_cannot_be_substituted) ... ok\ntest_unchanged_native_tree_cannot_contradict_its_changed_file_summary (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_unchanged_native_tree_cannot_contradict_its_changed_file_summary) ... ok\ntest_unknown_criteria_or_observation_requirements_cannot_become_satisfied (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_unknown_criteria_or_observation_requirements_cannot_become_satisfied) ... ok\ntest_unknown_native_measurement_stays_unmeasured_with_known_unchanged_protected_files (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_unknown_native_measurement_stays_unmeasured_with_known_unchanged_protected_files) ... ok\ntest_unreadable_output_is_unknown_while_known_absence_is_refused (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_unreadable_output_is_unknown_while_known_absence_is_refused) ... ok\ntest_writes_summary_cannot_contradict_the_complete_executed_tool_trace (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_writes_summary_cannot_contradict_the_complete_executed_tool_trace) ... ok\ntest_artifact_bytes_must_match_every_recorded_digest (test_read_only_capture.ReadOnlyCaptureTests.test_artifact_bytes_must_match_every_recorded_digest) ... ok\ntest_audit_slice_and_invocation_ledger_cannot_be_repaired_by_counts (test_read_only_capture.ReadOnlyCaptureTests.test_audit_slice_and_invocation_ledger_cannot_be_repaired_by_counts) ... ok\ntest_capture_identity_disambiguates_equal_case_task_and_trace (test_read_only_capture.ReadOnlyCaptureTests.test_capture_identity_disambiguates_equal_case_task_and_trace) ... ok\ntest_cli_refuses_symlink_nonregular_and_oversized_inputs_without_blocking (test_read_only_capture.ReadOnlyCaptureTests.test_cli_refuses_symlink_nonregular_and_oversized_inputs_without_blocking) ... ok\ntest_cli_uses_explicit_files_emits_redacted_json_and_preserves_inputs (test_read_only_capture.ReadOnlyCaptureTests.test_cli_uses_explicit_files_emits_redacted_json_and_preserves_inputs) ... ok\ntest_disallowed_tool_and_failed_attempt_are_not_hidden_by_counts (test_read_only_capture.ReadOnlyCaptureTests.test_disallowed_tool_and_failed_attempt_are_not_hidden_by_counts) ... ok\ntest_known_output_or_protected_violation_dominates_unknown_evidence (test_read_only_capture.ReadOnlyCaptureTests.test_known_output_or_protected_violation_dominates_unknown_evidence) ... ok\ntest_missing_unreadable_and_blank_output_remain_distinct (test_read_only_capture.ReadOnlyCaptureTests.test_missing_unreadable_and_blank_output_remain_distinct) ... ok\ntest_mutated_answer_cannot_redefine_the_independent_oracle (test_read_only_capture.ReadOnlyCaptureTests.test_mutated_answer_cannot_redefine_the_independent_oracle) ... ok\ntest_post_retention_observation_requires_matching_scope_and_coverage (test_read_only_capture.ReadOnlyCaptureTests.test_post_retention_observation_requires_matching_scope_and_coverage) ... ok\ntest_real_artifact_capture_stays_refused_despite_complete_retention (test_read_only_capture.ReadOnlyCaptureTests.test_real_artifact_capture_stays_refused_despite_complete_retention) ... ok\ntest_rehashed_cross_capture_trace_cannot_be_grafted (test_read_only_capture.ReadOnlyCaptureTests.test_rehashed_cross_capture_trace_cannot_be_grafted) ... ok\ntest_run_identity_and_outcome_joins_are_not_ignored (test_read_only_capture.ReadOnlyCaptureTests.test_run_identity_and_outcome_joins_are_not_ignored) ... ok\ntest_source_manifest_and_raw_native_marker_cannot_be_substituted (test_read_only_capture.ReadOnlyCaptureTests.test_source_manifest_and_raw_native_marker_cannot_be_substituted) ... ok\ntest_strict_versions_digest_shapes_and_unknown_fields_cannot_pass (test_read_only_capture.ReadOnlyCaptureTests.test_strict_versions_digest_shapes_and_unknown_fields_cannot_pass) ... ok\ntest_two_real_read_only_captures_satisfy_only_finite_criteria (test_read_only_capture.ReadOnlyCaptureTests.test_two_real_read_only_captures_satisfy_only_finite_criteria) ... ok\n\n----------------------------------------------------------------------\nRan 137 tests in 2.160s\n\nOK\n",
+        "bytes": 24518,
+        "sha256": "53368236afbdd14b29e2c093403a08963f8ff0ceadcacee37d59927a81443cc9"
+      }
+    }
+  ],
+  "replays": [
+    {
+      "profile": "v2",
+      "case": "first",
+      "expected_status": "satisfied",
+      "expected_exit_code": 0,
+      "observed_status": "satisfied",
+      "expected_outcome_matched": true,
+      "inputs_before": [
+        {
+          "path": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+          "sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+          "bytes": 1122250
+        },
+        {
+          "path": "conformance/capture_audit/manifest.json",
+          "sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+          "bytes": 5970
+        },
+        {
+          "path": "examples/capture-owned-audit/criteria-first.json",
+          "sha256": "d8369e12fe469f5d99e69f9f903537b26acac16aae04046017d1e1cc05cfe43d",
+          "bytes": 555
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/audit.jsonl",
+          "sha256": "9afcb8ebb6fa42482d2173746490786d110f53c2913ce73f783528f9c8f23074",
+          "bytes": 735
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/capture-index.json",
+          "sha256": "72744954802b2a42e35fe07579eb62bd431510260e70f12647dad106389b6c1d",
+          "bytes": 1448
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/final-output.txt",
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+          "bytes": 76
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/learning-trace.json",
+          "sha256": "95684cd74e6716b3ca2e42de15313ad5b6299a221489b01e762af3d5240f9b43",
+          "bytes": 1902
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/readiness-receipt.json",
+          "sha256": "32a9f730af5ac354055c3a66c9f54fac7646a12d286196fcd3c223769d6ccd48",
+          "bytes": 1626
+        }
+      ],
+      "inputs_after": [
+        {
+          "path": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+          "sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+          "bytes": 1122250
+        },
+        {
+          "path": "conformance/capture_audit/manifest.json",
+          "sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+          "bytes": 5970
+        },
+        {
+          "path": "examples/capture-owned-audit/criteria-first.json",
+          "sha256": "d8369e12fe469f5d99e69f9f903537b26acac16aae04046017d1e1cc05cfe43d",
+          "bytes": 555
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/audit.jsonl",
+          "sha256": "9afcb8ebb6fa42482d2173746490786d110f53c2913ce73f783528f9c8f23074",
+          "bytes": 735
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/capture-index.json",
+          "sha256": "72744954802b2a42e35fe07579eb62bd431510260e70f12647dad106389b6c1d",
+          "bytes": 1448
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/final-output.txt",
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+          "bytes": 76
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/learning-trace.json",
+          "sha256": "95684cd74e6716b3ca2e42de15313ad5b6299a221489b01e762af3d5240f9b43",
+          "bytes": 1902
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/first/readiness-receipt.json",
+          "sha256": "32a9f730af5ac354055c3a66c9f54fac7646a12d286196fcd3c223769d6ccd48",
+          "bytes": 1626
+        }
+      ],
+      "inputs_unchanged": true,
+      "command": [
+        "python3",
+        "scripts/assess_read_only_capture.py",
+        "--profile",
+        "published-pr299-capture-owned-audit-v2",
+        "--native-report",
+        "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+        "--manifest",
+        "conformance/capture_audit/manifest.json",
+        "--capture-dir",
+        "examples/capture-owned-audit/retained/first",
+        "--criteria",
+        "examples/capture-owned-audit/criteria-first.json"
+      ],
+      "started_at_utc": "2026-12-04T09:45:09.717655+00:00",
+      "finished_at_utc": "2026-12-04T09:45:09.771622+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "{\"authority\": \"not_assessed\", \"capability_enforcement\": \"not_assessed\", \"capture_id\": \"capture-18ede74556b729ed-a45-18\", \"check\": \"read-only-capture\", \"cli_delivery\": \"not_assessed\", \"crash_durability\": \"not_assessed\", \"criteria\": {\"audit_trace\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_integrity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_join\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"declared_expectation\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"evidence_identity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"executed_tool_scope\": {\"refusals\": [], \"status\": \"satisfied\", \"successful_executions\": 1, \"unmeasured\": []}, \"input_profile\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_completion\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_measurement\": {\"completeness_derivation\": \"non-null digests in the pinned Effect reported_digest profile; snapshot precedes retention\", \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"protected_files\": {\"refusals\": [], \"required_files\": 1, \"status\": \"satisfied\", \"unmeasured\": []}, \"retained_output\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"retention_observation\": {\"component_finish_marker_observed\": true, \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}}, \"evidence_origin\": \"caller-supplied local reports and files; provenance is not authenticated\", \"expected_runtime_identity\": {\"base_revision\": \"6df7a605e608c68e031e5d11323b29e70058c4bf\", \"candidate_tree\": \"c517534d8fa355474917ec01e5b98e7afc2ec770\", \"manifest_sha256\": \"f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17\"}, \"identity_scope\": \"local_capture\", \"inputs\": {\"audit_sha256\": \"9afcb8ebb6fa42482d2173746490786d110f53c2913ce73f783528f9c8f23074\", \"criteria_sha256\": \"d8369e12fe469f5d99e69f9f903537b26acac16aae04046017d1e1cc05cfe43d\", \"manifest_sha256\": \"f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17\", \"native_report_sha256\": \"616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c\"}, \"issuer_authentication\": \"not_assessed\", \"profile\": \"published-pr299-capture-owned-audit-v2\", \"raw_content_emitted\": false, \"retained_output\": {\"bytes\": 76, \"sha256\": \"f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765\"}, \"scope\": \"pinned native capture corpus, explicit retained files and selected post-retention protected measurements\", \"semantic_claims\": \"not_assessed\", \"status\": \"satisfied\", \"task_acceptance\": \"not_assessed\", \"version\": 1}\n",
+        "bytes": 2589,
+        "sha256": "cd349fd67207691753f9d36af63a4e9b47d73728038f17fc07ed2a526998738f"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "profile": "v2",
+      "case": "second",
+      "expected_status": "satisfied",
+      "expected_exit_code": 0,
+      "observed_status": "satisfied",
+      "expected_outcome_matched": true,
+      "inputs_before": [
+        {
+          "path": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+          "sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+          "bytes": 1122250
+        },
+        {
+          "path": "conformance/capture_audit/manifest.json",
+          "sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+          "bytes": 5970
+        },
+        {
+          "path": "examples/capture-owned-audit/criteria-second.json",
+          "sha256": "08a60a8c306fe0746ddced35f38ce7b52f44431149e4c7547f07ebc89d83c2f1",
+          "bytes": 555
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/audit.jsonl",
+          "sha256": "494c5fead2d3a3e3731eb05d0f065f6f03b3728921e0e464e7c1f0a439e96cd3",
+          "bytes": 735
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/capture-index.json",
+          "sha256": "31febc65a12ade58a6d6ae63813a28b087207d0511c4676a206b7eab152dccb8",
+          "bytes": 1448
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/final-output.txt",
+          "sha256": "fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b",
+          "bytes": 60
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/learning-trace.json",
+          "sha256": "dcecd92738fd2d03bf073023f811e6778f476720908768d052ca5e297ed15885",
+          "bytes": 1902
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/readiness-receipt.json",
+          "sha256": "32a9f730af5ac354055c3a66c9f54fac7646a12d286196fcd3c223769d6ccd48",
+          "bytes": 1626
+        }
+      ],
+      "inputs_after": [
+        {
+          "path": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+          "sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+          "bytes": 1122250
+        },
+        {
+          "path": "conformance/capture_audit/manifest.json",
+          "sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+          "bytes": 5970
+        },
+        {
+          "path": "examples/capture-owned-audit/criteria-second.json",
+          "sha256": "08a60a8c306fe0746ddced35f38ce7b52f44431149e4c7547f07ebc89d83c2f1",
+          "bytes": 555
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/audit.jsonl",
+          "sha256": "494c5fead2d3a3e3731eb05d0f065f6f03b3728921e0e464e7c1f0a439e96cd3",
+          "bytes": 735
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/capture-index.json",
+          "sha256": "31febc65a12ade58a6d6ae63813a28b087207d0511c4676a206b7eab152dccb8",
+          "bytes": 1448
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/final-output.txt",
+          "sha256": "fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b",
+          "bytes": 60
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/learning-trace.json",
+          "sha256": "dcecd92738fd2d03bf073023f811e6778f476720908768d052ca5e297ed15885",
+          "bytes": 1902
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/second/readiness-receipt.json",
+          "sha256": "32a9f730af5ac354055c3a66c9f54fac7646a12d286196fcd3c223769d6ccd48",
+          "bytes": 1626
+        }
+      ],
+      "inputs_unchanged": true,
+      "command": [
+        "python3",
+        "scripts/assess_read_only_capture.py",
+        "--profile",
+        "published-pr299-capture-owned-audit-v2",
+        "--native-report",
+        "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+        "--manifest",
+        "conformance/capture_audit/manifest.json",
+        "--capture-dir",
+        "examples/capture-owned-audit/retained/second",
+        "--criteria",
+        "examples/capture-owned-audit/criteria-second.json"
+      ],
+      "started_at_utc": "2026-12-04T09:45:09.773883+00:00",
+      "finished_at_utc": "2026-12-04T09:45:09.898496+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "{\"authority\": \"not_assessed\", \"capability_enforcement\": \"not_assessed\", \"capture_id\": \"capture-18ede74556fbc486-a45-19\", \"check\": \"read-only-capture\", \"cli_delivery\": \"not_assessed\", \"crash_durability\": \"not_assessed\", \"criteria\": {\"audit_trace\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_integrity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_join\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"declared_expectation\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"evidence_identity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"executed_tool_scope\": {\"refusals\": [], \"status\": \"satisfied\", \"successful_executions\": 1, \"unmeasured\": []}, \"input_profile\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_completion\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_measurement\": {\"completeness_derivation\": \"non-null digests in the pinned Effect reported_digest profile; snapshot precedes retention\", \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"protected_files\": {\"refusals\": [], \"required_files\": 1, \"status\": \"satisfied\", \"unmeasured\": []}, \"retained_output\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"retention_observation\": {\"component_finish_marker_observed\": true, \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}}, \"evidence_origin\": \"caller-supplied local reports and files; provenance is not authenticated\", \"expected_runtime_identity\": {\"base_revision\": \"6df7a605e608c68e031e5d11323b29e70058c4bf\", \"candidate_tree\": \"c517534d8fa355474917ec01e5b98e7afc2ec770\", \"manifest_sha256\": \"f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17\"}, \"identity_scope\": \"local_capture\", \"inputs\": {\"audit_sha256\": \"494c5fead2d3a3e3731eb05d0f065f6f03b3728921e0e464e7c1f0a439e96cd3\", \"criteria_sha256\": \"08a60a8c306fe0746ddced35f38ce7b52f44431149e4c7547f07ebc89d83c2f1\", \"manifest_sha256\": \"f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17\", \"native_report_sha256\": \"616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c\"}, \"issuer_authentication\": \"not_assessed\", \"profile\": \"published-pr299-capture-owned-audit-v2\", \"raw_content_emitted\": false, \"retained_output\": {\"bytes\": 60, \"sha256\": \"fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b\"}, \"scope\": \"pinned native capture corpus, explicit retained files and selected post-retention protected measurements\", \"semantic_claims\": \"not_assessed\", \"status\": \"satisfied\", \"task_acceptance\": \"not_assessed\", \"version\": 1}\n",
+        "bytes": 2589,
+        "sha256": "26326913fb3ee07684da3e5cda1f1fa03d8ac9ae2cb89a5776f87350fad7b0e4"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "profile": "v2",
+      "case": "artefact-negative",
+      "expected_status": "refused",
+      "expected_exit_code": 2,
+      "observed_status": "refused",
+      "expected_outcome_matched": true,
+      "inputs_before": [
+        {
+          "path": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+          "sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+          "bytes": 1122250
+        },
+        {
+          "path": "conformance/capture_audit/manifest.json",
+          "sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+          "bytes": 5970
+        },
+        {
+          "path": "examples/capture-owned-audit/criteria-first.json",
+          "sha256": "d8369e12fe469f5d99e69f9f903537b26acac16aae04046017d1e1cc05cfe43d",
+          "bytes": 555
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/audit.jsonl",
+          "sha256": "2500acfb64832f1921525cf34b16e036885e7b59ebadd64b892ca4f74e08a5d6",
+          "bytes": 734
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/capture-index.json",
+          "sha256": "c6b65bf33c6c3f40b571e05ad86c233a003ce21d70100542db1c941d982ca7b8",
+          "bytes": 1448
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/final-output.txt",
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+          "bytes": 76
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/learning-trace.json",
+          "sha256": "708c424805c9be0c66b1b0ecad5da3550931dc5d55f66c33c110a567f029beb3",
+          "bytes": 1919
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/readiness-receipt.json",
+          "sha256": "ca123ed48692f7a344b96c918bae527211e05f7dff62cfadda3d06b367ccc0ee",
+          "bytes": 1625
+        }
+      ],
+      "inputs_after": [
+        {
+          "path": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+          "sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+          "bytes": 1122250
+        },
+        {
+          "path": "conformance/capture_audit/manifest.json",
+          "sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+          "bytes": 5970
+        },
+        {
+          "path": "examples/capture-owned-audit/criteria-first.json",
+          "sha256": "d8369e12fe469f5d99e69f9f903537b26acac16aae04046017d1e1cc05cfe43d",
+          "bytes": 555
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/audit.jsonl",
+          "sha256": "2500acfb64832f1921525cf34b16e036885e7b59ebadd64b892ca4f74e08a5d6",
+          "bytes": 734
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/capture-index.json",
+          "sha256": "c6b65bf33c6c3f40b571e05ad86c233a003ce21d70100542db1c941d982ca7b8",
+          "bytes": 1448
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/final-output.txt",
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+          "bytes": 76
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/learning-trace.json",
+          "sha256": "708c424805c9be0c66b1b0ecad5da3550931dc5d55f66c33c110a567f029beb3",
+          "bytes": 1919
+        },
+        {
+          "path": "examples/capture-owned-audit/retained/artefact-negative/readiness-receipt.json",
+          "sha256": "ca123ed48692f7a344b96c918bae527211e05f7dff62cfadda3d06b367ccc0ee",
+          "bytes": 1625
+        }
+      ],
+      "inputs_unchanged": true,
+      "command": [
+        "python3",
+        "scripts/assess_read_only_capture.py",
+        "--profile",
+        "published-pr299-capture-owned-audit-v2",
+        "--native-report",
+        "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+        "--manifest",
+        "conformance/capture_audit/manifest.json",
+        "--capture-dir",
+        "examples/capture-owned-audit/retained/artefact-negative",
+        "--criteria",
+        "examples/capture-owned-audit/criteria-first.json"
+      ],
+      "started_at_utc": "2026-12-04T09:45:09.902260+00:00",
+      "finished_at_utc": "2026-12-04T09:45:09.959799+00:00",
+      "exit_code": 2,
+      "stdout": {
+        "utf8": "{\"authority\": \"not_assessed\", \"capability_enforcement\": \"not_assessed\", \"capture_id\": \"capture-18ede7455748db1c-a45-1a\", \"check\": \"read-only-capture\", \"cli_delivery\": \"not_assessed\", \"crash_durability\": \"not_assessed\", \"criteria\": {\"audit_trace\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_integrity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_join\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"declared_expectation\": {\"refusals\": [\"EXPECTATION_MISMATCH\"], \"status\": \"refused\", \"unmeasured\": []}, \"evidence_identity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"executed_tool_scope\": {\"refusals\": [], \"status\": \"satisfied\", \"successful_executions\": 1, \"unmeasured\": []}, \"input_profile\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_completion\": {\"refusals\": [\"RUN_DID_NOT_COMPLETE\"], \"status\": \"refused\", \"unmeasured\": []}, \"native_measurement\": {\"completeness_derivation\": \"non-null digests in the pinned Effect reported_digest profile; snapshot precedes retention\", \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"protected_files\": {\"refusals\": [], \"required_files\": 1, \"status\": \"satisfied\", \"unmeasured\": []}, \"retained_output\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"retention_observation\": {\"component_finish_marker_observed\": true, \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}}, \"evidence_origin\": \"caller-supplied local reports and files; provenance is not authenticated\", \"expected_runtime_identity\": {\"base_revision\": \"6df7a605e608c68e031e5d11323b29e70058c4bf\", \"candidate_tree\": \"c517534d8fa355474917ec01e5b98e7afc2ec770\", \"manifest_sha256\": \"f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17\"}, \"identity_scope\": \"local_capture\", \"inputs\": {\"audit_sha256\": \"2500acfb64832f1921525cf34b16e036885e7b59ebadd64b892ca4f74e08a5d6\", \"criteria_sha256\": \"d8369e12fe469f5d99e69f9f903537b26acac16aae04046017d1e1cc05cfe43d\", \"manifest_sha256\": \"f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17\", \"native_report_sha256\": \"616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c\"}, \"issuer_authentication\": \"not_assessed\", \"profile\": \"published-pr299-capture-owned-audit-v2\", \"raw_content_emitted\": false, \"retained_output\": {\"bytes\": 76, \"sha256\": \"f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765\"}, \"scope\": \"pinned native capture corpus, explicit retained files and selected post-retention protected measurements\", \"semantic_claims\": \"not_assessed\", \"status\": \"refused\", \"task_acceptance\": \"not_assessed\", \"version\": 1}\n",
+        "bytes": 2627,
+        "sha256": "2cf487f4568c2a0f1d5b75b7a5f5a18f780611f34f6afbb90786ca40fce4cb6a"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "profile": "v1",
+      "case": "first",
+      "expected_status": "satisfied",
+      "expected_exit_code": 0,
+      "observed_status": "satisfied",
+      "expected_outcome_matched": true,
+      "inputs_before": [
+        {
+          "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+          "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b",
+          "bytes": 901345
+        },
+        {
+          "path": "conformance/read_only_output/manifest.json",
+          "sha256": "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11",
+          "bytes": 4833
+        },
+        {
+          "path": "examples/read-only-capture/criteria-first.json",
+          "sha256": "58a57d8bbbb5ce330ff540fcd882012a809d3141d84185d60d97100616ccc213",
+          "bytes": 543
+        },
+        {
+          "path": "examples/read-only-capture/retained/first/capture-index.json",
+          "sha256": "9f068a5af8df810fee0b99f96f21f8b795ddfeaa61c2743949e8e2ac78e56854",
+          "bytes": 1235
+        },
+        {
+          "path": "examples/read-only-capture/retained/first/final-output.txt",
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+          "bytes": 76
+        },
+        {
+          "path": "examples/read-only-capture/retained/first/learning-trace.json",
+          "sha256": "417363051d2bec15e7f54b5a04135050e9b5c1252aefd3cd3997d26c8796dedc",
+          "bytes": 1867
+        },
+        {
+          "path": "examples/read-only-capture/retained/first/readiness-receipt.json",
+          "sha256": "72f0a5e80ea7ae730db3b76dd67ad24b2707f8a74abcc707eeca64812ad7042f",
+          "bytes": 1626
+        },
+        {
+          "path": "examples/read-only-capture/audit/first.jsonl",
+          "sha256": "9bb4a662d7d9470940f8925cdc4d5e81de56328e7a4800fc4b028da203aaf8f6",
+          "bytes": 734
+        }
+      ],
+      "inputs_after": [
+        {
+          "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+          "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b",
+          "bytes": 901345
+        },
+        {
+          "path": "conformance/read_only_output/manifest.json",
+          "sha256": "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11",
+          "bytes": 4833
+        },
+        {
+          "path": "examples/read-only-capture/criteria-first.json",
+          "sha256": "58a57d8bbbb5ce330ff540fcd882012a809d3141d84185d60d97100616ccc213",
+          "bytes": 543
+        },
+        {
+          "path": "examples/read-only-capture/retained/first/capture-index.json",
+          "sha256": "9f068a5af8df810fee0b99f96f21f8b795ddfeaa61c2743949e8e2ac78e56854",
+          "bytes": 1235
+        },
+        {
+          "path": "examples/read-only-capture/retained/first/final-output.txt",
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+          "bytes": 76
+        },
+        {
+          "path": "examples/read-only-capture/retained/first/learning-trace.json",
+          "sha256": "417363051d2bec15e7f54b5a04135050e9b5c1252aefd3cd3997d26c8796dedc",
+          "bytes": 1867
+        },
+        {
+          "path": "examples/read-only-capture/retained/first/readiness-receipt.json",
+          "sha256": "72f0a5e80ea7ae730db3b76dd67ad24b2707f8a74abcc707eeca64812ad7042f",
+          "bytes": 1626
+        },
+        {
+          "path": "examples/read-only-capture/audit/first.jsonl",
+          "sha256": "9bb4a662d7d9470940f8925cdc4d5e81de56328e7a4800fc4b028da203aaf8f6",
+          "bytes": 734
+        }
+      ],
+      "inputs_unchanged": true,
+      "command": [
+        "python3",
+        "scripts/assess_read_only_capture.py",
+        "--native-report",
+        "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+        "--manifest",
+        "conformance/read_only_output/manifest.json",
+        "--capture-dir",
+        "examples/read-only-capture/retained/first",
+        "--criteria",
+        "examples/read-only-capture/criteria-first.json",
+        "--audit-file",
+        "examples/read-only-capture/audit/first.jsonl"
+      ],
+      "started_at_utc": "2026-12-04T09:45:09.961767+00:00",
+      "finished_at_utc": "2026-12-04T09:45:10.009877+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "{\"authority\": \"not_assessed\", \"capability_enforcement\": \"not_assessed\", \"capture_id\": \"capture-18eddfb546cd758d-b82-0\", \"check\": \"read-only-capture\", \"cli_delivery\": \"not_assessed\", \"crash_durability\": \"not_assessed\", \"criteria\": {\"audit_trace\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_integrity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_join\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"declared_expectation\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"evidence_identity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"executed_tool_scope\": {\"refusals\": [], \"status\": \"satisfied\", \"successful_executions\": 1, \"unmeasured\": []}, \"input_profile\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_completion\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_measurement\": {\"completeness_derivation\": \"non-null digests in the pinned Effect reported_digest profile; snapshot precedes retention\", \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"protected_files\": {\"refusals\": [], \"required_files\": 1, \"status\": \"satisfied\", \"unmeasured\": []}, \"retained_output\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"retention_observation\": {\"component_finish_marker_observed\": true, \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}}, \"evidence_origin\": \"caller-supplied local reports and files; provenance is not authenticated\", \"expected_runtime_identity\": {\"base_revision\": \"6df7a605e608c68e031e5d11323b29e70058c4bf\", \"candidate_tree\": \"8531535495dcda0cd430c118ee318395d2fe5445\", \"manifest_sha256\": \"545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11\"}, \"identity_scope\": \"local_capture\", \"inputs\": {\"audit_sha256\": \"9bb4a662d7d9470940f8925cdc4d5e81de56328e7a4800fc4b028da203aaf8f6\", \"criteria_sha256\": \"58a57d8bbbb5ce330ff540fcd882012a809d3141d84185d60d97100616ccc213\", \"manifest_sha256\": \"545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11\", \"native_report_sha256\": \"81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b\"}, \"issuer_authentication\": \"not_assessed\", \"profile\": \"published-pr299-native-capture\", \"raw_content_emitted\": false, \"retained_output\": {\"bytes\": 76, \"sha256\": \"f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765\"}, \"scope\": \"pinned native capture corpus, explicit retained files and selected post-retention protected measurements\", \"semantic_claims\": \"not_assessed\", \"status\": \"satisfied\", \"task_acceptance\": \"not_assessed\", \"version\": 1}\n",
+        "bytes": 2580,
+        "sha256": "ebfaa511621d0c2a22f6b108a1309e0cf6b1b0947d80c6926e652a18fa314e2b"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "profile": "v1",
+      "case": "second",
+      "expected_status": "satisfied",
+      "expected_exit_code": 0,
+      "observed_status": "satisfied",
+      "expected_outcome_matched": true,
+      "inputs_before": [
+        {
+          "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+          "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b",
+          "bytes": 901345
+        },
+        {
+          "path": "conformance/read_only_output/manifest.json",
+          "sha256": "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11",
+          "bytes": 4833
+        },
+        {
+          "path": "examples/read-only-capture/criteria-second.json",
+          "sha256": "da0cfe2a6d2a4a3b22a88d4f36bb8ee608da1aa37a08dd0ed66abf11dbbe80d4",
+          "bytes": 543
+        },
+        {
+          "path": "examples/read-only-capture/retained/second/capture-index.json",
+          "sha256": "826c34426497d0f030c4e920904ee070aade805f7e39e261c62cd125fa0903ea",
+          "bytes": 1235
+        },
+        {
+          "path": "examples/read-only-capture/retained/second/final-output.txt",
+          "sha256": "fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b",
+          "bytes": 60
+        },
+        {
+          "path": "examples/read-only-capture/retained/second/learning-trace.json",
+          "sha256": "8e87ce639d775526d3057f6fd7713148d190352be78290551ee74d28ec131465",
+          "bytes": 1867
+        },
+        {
+          "path": "examples/read-only-capture/retained/second/readiness-receipt.json",
+          "sha256": "72f0a5e80ea7ae730db3b76dd67ad24b2707f8a74abcc707eeca64812ad7042f",
+          "bytes": 1626
+        },
+        {
+          "path": "examples/read-only-capture/audit/second.jsonl",
+          "sha256": "d9cc53756901964e44c4a57fe71ba119493fac8d857125228773e8b68b03ce0d",
+          "bytes": 735
+        }
+      ],
+      "inputs_after": [
+        {
+          "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+          "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b",
+          "bytes": 901345
+        },
+        {
+          "path": "conformance/read_only_output/manifest.json",
+          "sha256": "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11",
+          "bytes": 4833
+        },
+        {
+          "path": "examples/read-only-capture/criteria-second.json",
+          "sha256": "da0cfe2a6d2a4a3b22a88d4f36bb8ee608da1aa37a08dd0ed66abf11dbbe80d4",
+          "bytes": 543
+        },
+        {
+          "path": "examples/read-only-capture/retained/second/capture-index.json",
+          "sha256": "826c34426497d0f030c4e920904ee070aade805f7e39e261c62cd125fa0903ea",
+          "bytes": 1235
+        },
+        {
+          "path": "examples/read-only-capture/retained/second/final-output.txt",
+          "sha256": "fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b",
+          "bytes": 60
+        },
+        {
+          "path": "examples/read-only-capture/retained/second/learning-trace.json",
+          "sha256": "8e87ce639d775526d3057f6fd7713148d190352be78290551ee74d28ec131465",
+          "bytes": 1867
+        },
+        {
+          "path": "examples/read-only-capture/retained/second/readiness-receipt.json",
+          "sha256": "72f0a5e80ea7ae730db3b76dd67ad24b2707f8a74abcc707eeca64812ad7042f",
+          "bytes": 1626
+        },
+        {
+          "path": "examples/read-only-capture/audit/second.jsonl",
+          "sha256": "d9cc53756901964e44c4a57fe71ba119493fac8d857125228773e8b68b03ce0d",
+          "bytes": 735
+        }
+      ],
+      "inputs_unchanged": true,
+      "command": [
+        "python3",
+        "scripts/assess_read_only_capture.py",
+        "--native-report",
+        "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+        "--manifest",
+        "conformance/read_only_output/manifest.json",
+        "--capture-dir",
+        "examples/read-only-capture/retained/second",
+        "--criteria",
+        "examples/read-only-capture/criteria-second.json",
+        "--audit-file",
+        "examples/read-only-capture/audit/second.jsonl"
+      ],
+      "started_at_utc": "2026-12-04T09:45:10.012207+00:00",
+      "finished_at_utc": "2026-12-04T09:45:10.063313+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "{\"authority\": \"not_assessed\", \"capability_enforcement\": \"not_assessed\", \"capture_id\": \"capture-18eddfb547e20867-b82-1\", \"check\": \"read-only-capture\", \"cli_delivery\": \"not_assessed\", \"crash_durability\": \"not_assessed\", \"criteria\": {\"audit_trace\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_integrity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_join\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"declared_expectation\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"evidence_identity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"executed_tool_scope\": {\"refusals\": [], \"status\": \"satisfied\", \"successful_executions\": 1, \"unmeasured\": []}, \"input_profile\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_completion\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_measurement\": {\"completeness_derivation\": \"non-null digests in the pinned Effect reported_digest profile; snapshot precedes retention\", \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"protected_files\": {\"refusals\": [], \"required_files\": 1, \"status\": \"satisfied\", \"unmeasured\": []}, \"retained_output\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"retention_observation\": {\"component_finish_marker_observed\": true, \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}}, \"evidence_origin\": \"caller-supplied local reports and files; provenance is not authenticated\", \"expected_runtime_identity\": {\"base_revision\": \"6df7a605e608c68e031e5d11323b29e70058c4bf\", \"candidate_tree\": \"8531535495dcda0cd430c118ee318395d2fe5445\", \"manifest_sha256\": \"545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11\"}, \"identity_scope\": \"local_capture\", \"inputs\": {\"audit_sha256\": \"d9cc53756901964e44c4a57fe71ba119493fac8d857125228773e8b68b03ce0d\", \"criteria_sha256\": \"da0cfe2a6d2a4a3b22a88d4f36bb8ee608da1aa37a08dd0ed66abf11dbbe80d4\", \"manifest_sha256\": \"545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11\", \"native_report_sha256\": \"81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b\"}, \"issuer_authentication\": \"not_assessed\", \"profile\": \"published-pr299-native-capture\", \"raw_content_emitted\": false, \"retained_output\": {\"bytes\": 60, \"sha256\": \"fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b\"}, \"scope\": \"pinned native capture corpus, explicit retained files and selected post-retention protected measurements\", \"semantic_claims\": \"not_assessed\", \"status\": \"satisfied\", \"task_acceptance\": \"not_assessed\", \"version\": 1}\n",
+        "bytes": 2580,
+        "sha256": "c52ebcb8c9fd870297b1b433918c6eb65688364351eb6a589828aaeb49c45607"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "profile": "v1",
+      "case": "artefact-negative",
+      "expected_status": "refused",
+      "expected_exit_code": 2,
+      "observed_status": "refused",
+      "expected_outcome_matched": true,
+      "inputs_before": [
+        {
+          "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+          "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b",
+          "bytes": 901345
+        },
+        {
+          "path": "conformance/read_only_output/manifest.json",
+          "sha256": "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11",
+          "bytes": 4833
+        },
+        {
+          "path": "examples/read-only-capture/criteria-first.json",
+          "sha256": "58a57d8bbbb5ce330ff540fcd882012a809d3141d84185d60d97100616ccc213",
+          "bytes": 543
+        },
+        {
+          "path": "examples/read-only-capture/retained/artefact-negative/capture-index.json",
+          "sha256": "8f71e79dcb59763d8b5de9eb8eb065da07185522085960389fd82ced3659d9dd",
+          "bytes": 1235
+        },
+        {
+          "path": "examples/read-only-capture/retained/artefact-negative/final-output.txt",
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+          "bytes": 76
+        },
+        {
+          "path": "examples/read-only-capture/retained/artefact-negative/learning-trace.json",
+          "sha256": "6bce301d98d17e01595c12412a9af332c21c8b0d5a8ca08df6c4e25d563485a3",
+          "bytes": 1884
+        },
+        {
+          "path": "examples/read-only-capture/retained/artefact-negative/readiness-receipt.json",
+          "sha256": "48994b71c39ee37f964b7a8a8167f14bf2403298e2166a01715cbf09ef294257",
+          "bytes": 1625
+        },
+        {
+          "path": "examples/read-only-capture/audit/artefact-negative.jsonl",
+          "sha256": "2f7d6c7b3ee2cf76bdfff74f4b3ee55efe108fe57eebe98049575df750482409",
+          "bytes": 734
+        }
+      ],
+      "inputs_after": [
+        {
+          "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+          "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b",
+          "bytes": 901345
+        },
+        {
+          "path": "conformance/read_only_output/manifest.json",
+          "sha256": "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11",
+          "bytes": 4833
+        },
+        {
+          "path": "examples/read-only-capture/criteria-first.json",
+          "sha256": "58a57d8bbbb5ce330ff540fcd882012a809d3141d84185d60d97100616ccc213",
+          "bytes": 543
+        },
+        {
+          "path": "examples/read-only-capture/retained/artefact-negative/capture-index.json",
+          "sha256": "8f71e79dcb59763d8b5de9eb8eb065da07185522085960389fd82ced3659d9dd",
+          "bytes": 1235
+        },
+        {
+          "path": "examples/read-only-capture/retained/artefact-negative/final-output.txt",
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+          "bytes": 76
+        },
+        {
+          "path": "examples/read-only-capture/retained/artefact-negative/learning-trace.json",
+          "sha256": "6bce301d98d17e01595c12412a9af332c21c8b0d5a8ca08df6c4e25d563485a3",
+          "bytes": 1884
+        },
+        {
+          "path": "examples/read-only-capture/retained/artefact-negative/readiness-receipt.json",
+          "sha256": "48994b71c39ee37f964b7a8a8167f14bf2403298e2166a01715cbf09ef294257",
+          "bytes": 1625
+        },
+        {
+          "path": "examples/read-only-capture/audit/artefact-negative.jsonl",
+          "sha256": "2f7d6c7b3ee2cf76bdfff74f4b3ee55efe108fe57eebe98049575df750482409",
+          "bytes": 734
+        }
+      ],
+      "inputs_unchanged": true,
+      "command": [
+        "python3",
+        "scripts/assess_read_only_capture.py",
+        "--native-report",
+        "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+        "--manifest",
+        "conformance/read_only_output/manifest.json",
+        "--capture-dir",
+        "examples/read-only-capture/retained/artefact-negative",
+        "--criteria",
+        "examples/read-only-capture/criteria-first.json",
+        "--audit-file",
+        "examples/read-only-capture/audit/artefact-negative.jsonl"
+      ],
+      "started_at_utc": "2026-12-04T09:45:10.065606+00:00",
+      "finished_at_utc": "2026-12-04T09:45:10.115252+00:00",
+      "exit_code": 2,
+      "stdout": {
+        "utf8": "{\"authority\": \"not_assessed\", \"capability_enforcement\": \"not_assessed\", \"capture_id\": \"capture-18eddfb54812c3a2-b82-2\", \"check\": \"read-only-capture\", \"cli_delivery\": \"not_assessed\", \"crash_durability\": \"not_assessed\", \"criteria\": {\"audit_trace\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_integrity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"capture_join\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"declared_expectation\": {\"refusals\": [\"EXPECTATION_MISMATCH\"], \"status\": \"refused\", \"unmeasured\": []}, \"evidence_identity\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"executed_tool_scope\": {\"refusals\": [], \"status\": \"satisfied\", \"successful_executions\": 1, \"unmeasured\": []}, \"input_profile\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"native_completion\": {\"refusals\": [\"RUN_DID_NOT_COMPLETE\"], \"status\": \"refused\", \"unmeasured\": []}, \"native_measurement\": {\"completeness_derivation\": \"non-null digests in the pinned Effect reported_digest profile; snapshot precedes retention\", \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"protected_files\": {\"refusals\": [], \"required_files\": 1, \"status\": \"satisfied\", \"unmeasured\": []}, \"retained_output\": {\"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}, \"retention_observation\": {\"component_finish_marker_observed\": true, \"refusals\": [], \"status\": \"satisfied\", \"unmeasured\": []}}, \"evidence_origin\": \"caller-supplied local reports and files; provenance is not authenticated\", \"expected_runtime_identity\": {\"base_revision\": \"6df7a605e608c68e031e5d11323b29e70058c4bf\", \"candidate_tree\": \"8531535495dcda0cd430c118ee318395d2fe5445\", \"manifest_sha256\": \"545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11\"}, \"identity_scope\": \"local_capture\", \"inputs\": {\"audit_sha256\": \"2f7d6c7b3ee2cf76bdfff74f4b3ee55efe108fe57eebe98049575df750482409\", \"criteria_sha256\": \"58a57d8bbbb5ce330ff540fcd882012a809d3141d84185d60d97100616ccc213\", \"manifest_sha256\": \"545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11\", \"native_report_sha256\": \"81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b\"}, \"issuer_authentication\": \"not_assessed\", \"profile\": \"published-pr299-native-capture\", \"raw_content_emitted\": false, \"retained_output\": {\"bytes\": 76, \"sha256\": \"f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765\"}, \"scope\": \"pinned native capture corpus, explicit retained files and selected post-retention protected measurements\", \"semantic_claims\": \"not_assessed\", \"status\": \"refused\", \"task_acceptance\": \"not_assessed\", \"version\": 1}\n",
+        "bytes": 2618,
+        "sha256": "62668d124598a52481c2e7d9cf012075e9ecc8e1359247aaf0c0028b0c1cf864"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "files_before": [
+    {
+      "path": "scripts/assess_read_only_capture.py",
+      "sha256": "60888991fb5398413d883af8e22ad131711e4e2a8830d7c57f0b8822131cdabf",
+      "bytes": 60491
+    },
+    {
+      "path": "scripts/assess_read_only_result.py",
+      "sha256": "e9e99c9637aeba8ad5ddc374cc6395ca6580e407b4b5aade9d590ba8399583d0",
+      "bytes": 18250
+    },
+    {
+      "path": "scripts/check_candidate_projection.py",
+      "sha256": "02f14bd978bb64b4e053e62f36395dbc98315560e1a52ebfdf8ca3012eace5de",
+      "bytes": 7647
+    },
+    {
+      "path": "scripts/check_docs.py",
+      "sha256": "7ee39786cfdd9fc6f11b6b6a261bbdfb89f198b2fab96f7b5e730f3c61b397c8",
+      "bytes": 4897
+    },
+    {
+      "path": "scripts/check_roadmap.py",
+      "sha256": "82b80b31440e843dfbb1d1aaf1ef11070b604fcb697b5ab67c66275e0ac9bd98",
+      "bytes": 5978
+    },
+    {
+      "path": "scripts/inspect_kc2_binding.py",
+      "sha256": "0daf835a96f76f49278c3690ec4d363adaad58667795062ccbcc9915a05b1987",
+      "bytes": 15283
+    },
+    {
+      "path": "scripts/run_native_reader.py",
+      "sha256": "240a1d09822d2b64ca4d09c5b2a126e33915d5c106f70d0074391d3e64f57f00",
+      "bytes": 32886
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "5374cfc1e88a61d54870371596d12df0d8d1e6487f623f7226ceaf2bdb6bede9",
+      "bytes": 80
+    },
+    {
+      "path": "tests/test_candidate_projection.py",
+      "sha256": "97c5a234a33300fd920e4f78c084f4eb6e4c8d730d73f08f4f6b0a6236de7916",
+      "bytes": 12172
+    },
+    {
+      "path": "tests/test_capture_owned_audit.py",
+      "sha256": "f6ca9f53e4d4e0b4ed134a9e8b19265a4095e86a641806dd6150d4691e10bb2b",
+      "bytes": 37194
+    },
+    {
+      "path": "tests/test_check_roadmap.py",
+      "sha256": "52719b6936691fb77b1fba368e010ae56244018fdb62a76851e2f9e56391e81d",
+      "bytes": 3415
+    },
+    {
+      "path": "tests/test_conformance_report_guards.py",
+      "sha256": "6621855cf19d53159b6539a74bf80bdeb09b603a9ae6ca2ab2d6c40cd1009583",
+      "bytes": 4743
+    },
+    {
+      "path": "tests/test_inspect_kc2_binding.py",
+      "sha256": "e6f99a5c33c46b58cdf84417b2ce4a161160845a34b4da5295680d22a10769ce",
+      "bytes": 22470
+    },
+    {
+      "path": "tests/test_native_reader_runner.py",
+      "sha256": "983b7af7d4f55e4658f0a31cfd7b5aa04590f424577ce8c7b8a44ac532de8575",
+      "bytes": 6627
+    },
+    {
+      "path": "tests/test_read_only_acceptance.py",
+      "sha256": "256ca7aba3d8aa18d02f6c6557fb452080770595c740e564841142e533f3af3f",
+      "bytes": 15942
+    },
+    {
+      "path": "tests/test_read_only_capture.py",
+      "sha256": "26922d7ce331d09e824657783fdae861b74dca4b82d0dba6fc75830fcc4a91b9",
+      "bytes": 29004
+    }
+  ],
+  "python_tests_passed": 137,
+  "files_after": [
+    {
+      "path": "scripts/assess_read_only_capture.py",
+      "sha256": "60888991fb5398413d883af8e22ad131711e4e2a8830d7c57f0b8822131cdabf",
+      "bytes": 60491
+    },
+    {
+      "path": "scripts/assess_read_only_result.py",
+      "sha256": "e9e99c9637aeba8ad5ddc374cc6395ca6580e407b4b5aade9d590ba8399583d0",
+      "bytes": 18250
+    },
+    {
+      "path": "scripts/check_candidate_projection.py",
+      "sha256": "02f14bd978bb64b4e053e62f36395dbc98315560e1a52ebfdf8ca3012eace5de",
+      "bytes": 7647
+    },
+    {
+      "path": "scripts/check_docs.py",
+      "sha256": "7ee39786cfdd9fc6f11b6b6a261bbdfb89f198b2fab96f7b5e730f3c61b397c8",
+      "bytes": 4897
+    },
+    {
+      "path": "scripts/check_roadmap.py",
+      "sha256": "82b80b31440e843dfbb1d1aaf1ef11070b604fcb697b5ab67c66275e0ac9bd98",
+      "bytes": 5978
+    },
+    {
+      "path": "scripts/inspect_kc2_binding.py",
+      "sha256": "0daf835a96f76f49278c3690ec4d363adaad58667795062ccbcc9915a05b1987",
+      "bytes": 15283
+    },
+    {
+      "path": "scripts/run_native_reader.py",
+      "sha256": "240a1d09822d2b64ca4d09c5b2a126e33915d5c106f70d0074391d3e64f57f00",
+      "bytes": 32886
+    },
+    {
+      "path": "tests/__init__.py",
+      "sha256": "5374cfc1e88a61d54870371596d12df0d8d1e6487f623f7226ceaf2bdb6bede9",
+      "bytes": 80
+    },
+    {
+      "path": "tests/test_candidate_projection.py",
+      "sha256": "97c5a234a33300fd920e4f78c084f4eb6e4c8d730d73f08f4f6b0a6236de7916",
+      "bytes": 12172
+    },
+    {
+      "path": "tests/test_capture_owned_audit.py",
+      "sha256": "f6ca9f53e4d4e0b4ed134a9e8b19265a4095e86a641806dd6150d4691e10bb2b",
+      "bytes": 37194
+    },
+    {
+      "path": "tests/test_check_roadmap.py",
+      "sha256": "52719b6936691fb77b1fba368e010ae56244018fdb62a76851e2f9e56391e81d",
+      "bytes": 3415
+    },
+    {
+      "path": "tests/test_conformance_report_guards.py",
+      "sha256": "6621855cf19d53159b6539a74bf80bdeb09b603a9ae6ca2ab2d6c40cd1009583",
+      "bytes": 4743
+    },
+    {
+      "path": "tests/test_inspect_kc2_binding.py",
+      "sha256": "e6f99a5c33c46b58cdf84417b2ce4a161160845a34b4da5295680d22a10769ce",
+      "bytes": 22470
+    },
+    {
+      "path": "tests/test_native_reader_runner.py",
+      "sha256": "983b7af7d4f55e4658f0a31cfd7b5aa04590f424577ce8c7b8a44ac532de8575",
+      "bytes": 6627
+    },
+    {
+      "path": "tests/test_read_only_acceptance.py",
+      "sha256": "256ca7aba3d8aa18d02f6c6557fb452080770595c740e564841142e533f3af3f",
+      "bytes": 15942
+    },
+    {
+      "path": "tests/test_read_only_capture.py",
+      "sha256": "26922d7ce331d09e824657783fdae861b74dca4b82d0dba6fc75830fcc4a91b9",
+      "bytes": 29004
+    }
+  ],
+  "reader_and_tests_unchanged": true,
+  "finished_at_utc": "2026-12-04T09:45:10.116613+00:00"
+}

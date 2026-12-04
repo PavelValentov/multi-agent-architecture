@@ -31,6 +31,12 @@
    The reader supports the retained v2 corpus, not arbitrary production intake.
    New producer revisions need their own profile/validation evidence. Preserve
    known refusals and missing-policy uncertainty independently.
+   Continue with the [test/CI repair result](docs/progress/CAPTURE-CI-2026-12-04.md)
+   and [exact repaired-tree package](conformance/capture_ci/README.md).
+   Its new Rust 1.100.1 measurement is separate from the frozen v1/v2 reader
+   profiles. Do not retarget those pins or relabel historical capture evidence.
+   Distinguish a PR-head check association from the actual Actions checkout
+   tree, and a change-admission verdict from branch-protection enforcement.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
    Check relevant open implementation proposals and their review decisions

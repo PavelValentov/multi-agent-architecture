@@ -1,0 +1,1633 @@
+diff --git a/crates/cli/src/work_item/capture.rs b/crates/cli/src/work_item/capture.rs
+--- a/crates/cli/src/work_item/capture.rs
++++ b/crates/cli/src/work_item/capture.rs
+@@ -666,7 +666,7 @@
+ mod integration_tests;
+ 
+ #[cfg(test)]
+-#[path = "capture_audit_tests.rs"]
++#[path = "tests/capture_audit_tests.rs"]
+ mod audit_tests;
+ 
+ #[cfg(test)]
+diff --git a/crates/cli/src/work_item/capture_audit_regression.rs b/crates/cli/src/work_item/capture_audit_regression.rs
+--- a/crates/cli/src/work_item/capture_audit_regression.rs
++++ b/crates/cli/src/work_item/capture_audit_regression.rs
+@@ -25,6 +25,6 @@
+         0,
+         "CAPTURE_AUDIT_PREEXECUTION_LOG_NOT_EMPTY"
+     );
+-    assert!(fs::read(path).unwrap().is_empty());
++    assert_eq!(fs::read(path).unwrap(), [] as [u8; 0]);
+     assert!(!capture.directory.join("capture-index.json").exists());
+ }
+diff --git a/crates/cli/src/work_item/capture_audit_tests.rs b/crates/cli/src/work_item/capture_audit_tests.rs
+deleted file mode 100644
+--- a/crates/cli/src/work_item/capture_audit_tests.rs
++++ /dev/null
+@@ -1,800 +0,0 @@
+-//! Native controls for capture-owned audit routing and exact retention.
+-//! The connector is scripted; execution, tools, audit, trace and retention use
+-//! the same helpers as the admitted production continuation.
+-
+-#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
+-
+-use super::integration_tests::read_request;
+-use super::*;
+-use std::process::{Command, Stdio};
+-use std::sync::atomic::AtomicUsize;
+-use std::sync::Arc;
+-use std::time::{Duration, Instant};
+-
+-use arcana_connectors::contract_source::FileContractSource;
+-use arcana_core::connector::{
+-    ConnectorError, ConnectorResponse, ExecuteRequest, ModelConnector, Usage,
+-};
+-use arcana_core::contract::{verify, ContractBinding, ContractDocument};
+-use arcana_core::hooks::audit::AuditLog;
+-use async_trait::async_trait;
+-use serde_json::{json, Value};
+-use tempfile::TempDir;
+-use tokio::sync::Barrier;
+-
+-use crate::learning_trace::{self, Sources};
+-use crate::receipt;
+-use crate::run::{execute_with_test_connector, RunRequest};
+-
+-const SEED: &[u8] = b"# Source protected across audit retention\n";
+-const ANSWER_TEXT: &str = "README.md: audit boundary inspected.\n";
+-const EXPECTED_AUDIT_LIMIT: usize = 16 * 1024 * 1024;
+-const ROUTING_TEST: &str = "work_item::capture::audit_tests::selected_capture_is_independent_of_global_log_and_legacy_routing";
+-const CHILD_ENV: &str = "ARCANA_CAPTURE_AUDIT_ROUTING_CHILD";
+-
+-struct Fixture {
+-    _work: TempDir,
+-    _inputs: TempDir,
+-    evidence: TempDir,
+-    root: PathBuf,
+-    contract_path: PathBuf,
+-    binding: ContractBinding,
+-}
+-
+-impl Fixture {
+-    fn new() -> Self {
+-        let work = TempDir::new().unwrap();
+-        let inputs = TempDir::new().unwrap();
+-        let evidence = TempDir::new().unwrap();
+-        let root = work.path().canonicalize().unwrap();
+-        fs::write(root.join("README.md"), SEED).unwrap();
+-        fs::write(
+-            root.join("left.txt"),
+-            b"left source, independently selected\n",
+-        )
+-        .unwrap();
+-        fs::write(
+-            root.join("right.txt"),
+-            b"right source, independently selected\n",
+-        )
+-        .unwrap();
+-        let projection = "Inspect sources using read; retain the audit separately.";
+-        let contract_path = inputs.path().join("contract.json");
+-        let raw = json!({
+-            "digest":digest_of(projection.as_bytes()),
+-            "projection":projection,
+-            "tools":{"allow":["read"]}
+-        });
+-        fs::write(&contract_path, raw.to_string()).unwrap();
+-        let document: ContractDocument = serde_json::from_value(raw).unwrap();
+-        let binding = verify(&document.digest, &document).unwrap();
+-        Self {
+-            _work: work,
+-            _inputs: inputs,
+-            evidence,
+-            root,
+-            contract_path,
+-            binding,
+-        }
+-    }
+-
+-    fn capture(&self) -> Capture {
+-        Capture::prepare(self.evidence.path(), &self.root).unwrap()
+-    }
+-
+-    fn request(&self) -> RunRequest {
+-        read_request(
+-            &self.root,
+-            self.binding.clone(),
+-            EffectExpectation::ReadOnly,
+-        )
+-    }
+-
+-    fn receipt(&self, summary: &RunSummary) -> ReadinessReceipt {
+-        receipt::build(
+-            "synthetic-audit-retention-task",
+-            &self.binding,
+-            &FileContractSource::new(&self.contract_path),
+-            &self.root,
+-            summary,
+-            &crate::models::resolve(Some("synthetic-capture-model")),
+-            "synthetic audit routing control".to_owned(),
+-            "2026-12-04T00:00:00Z".to_owned(),
+-            &[],
+-        )
+-    }
+-
+-    fn sources<'a>(
+-        &'a self,
+-        receipt: &'a ReadinessReceipt,
+-        receipt_path: &'a Path,
+-        audit_path: PathBuf,
+-        audit_offset: Option<u64>,
+-    ) -> Sources<'a> {
+-        Sources {
+-            task_id: &receipt.task_id,
+-            binding: &self.binding,
+-            contract_source: "file",
+-            contract_origin: self.contract_path.display().to_string(),
+-            source_is_argana: false,
+-            worktree_sha: receipt.worktree.sha.clone(),
+-            receipt_path,
+-            audit_path,
+-            audit_offset,
+-            produced_by: receipt.produced_by.clone(),
+-            recorded_at: receipt.measured_at.clone(),
+-        }
+-    }
+-}
+-
+-struct Scripted {
+-    replies: Vec<String>,
+-    turn: AtomicUsize,
+-    barrier: Option<Arc<Barrier>>,
+-}
+-
+-impl Scripted {
+-    fn read(path: &str) -> Self {
+-        Self {
+-            replies: vec![
+-                tool_call("read", &json!({"path":path})),
+-                ANSWER_TEXT.to_owned(),
+-            ],
+-            turn: AtomicUsize::new(0),
+-            barrier: None,
+-        }
+-    }
+-}
+-
+-#[async_trait]
+-impl ModelConnector for Scripted {
+-    async fn execute(&self, _request: ExecuteRequest) -> Result<ConnectorResponse, ConnectorError> {
+-        let turn = self.turn.fetch_add(1, Ordering::SeqCst);
+-        if turn < 2 {
+-            if let Some(barrier) = self.barrier.as_ref() {
+-                barrier.wait().await;
+-            }
+-        }
+-        let result = self
+-            .replies
+-            .get(turn)
+-            .cloned()
+-            .unwrap_or_else(|| "script exhausted".to_owned());
+-        Ok(ConnectorResponse {
+-            id: format!("scripted-audit-{turn}"),
+-            connector: "scripted".to_owned(),
+-            model: "synthetic-capture-model".to_owned(),
+-            result,
+-            usage: Usage {
+-                input_tokens: 1,
+-                output_tokens: 1,
+-                total_tokens: 2,
+-                cost_usd: 0.0,
+-            },
+-            latency_ms: 0,
+-            status: "success".to_owned(),
+-            error: None,
+-            first_dispatch_observation: None,
+-        })
+-    }
+-}
+-
+-fn tool_call(name: &str, input: &Value) -> String {
+-    format!("```tool_call\n{}\n```", json!({"name":name,"input":input}))
+-}
+-
+-async fn drive(fixture: &Fixture, capture: &Capture, connector: Scripted) -> RunSummary {
+-    let (directory, offset) = crate::work_item::audit_selection(Some(capture));
+-    assert_eq!(directory, capture.audit_dir());
+-    assert_eq!(offset, Some(0));
+-    assert_eq!(learning_trace::audit_offset(&capture.audit_path()), Some(0));
+-    execute_with_test_connector(&fixture.request(), directory, Box::new(connector))
+-        .await
+-        .unwrap()
+-}
+-
+-fn finish(
+-    fixture: &Fixture,
+-    capture: &Capture,
+-    summary: &RunSummary,
+-) -> Result<(Retained, Trace), String> {
+-    let receipt = fixture.receipt(summary);
+-    let receipt_path = capture.write_receipt(&receipt)?;
+-    crate::work_item::finish_capture(
+-        capture,
+-        summary,
+-        &receipt,
+-        fixture.sources(
+-            &receipt,
+-            &receipt_path,
+-            capture.audit_path(),
+-            Some(capture.audit_offset()),
+-        ),
+-        &fixture.root,
+-    )
+-}
+-
+-fn audit_records(capture: &Capture) -> Vec<Value> {
+-    let raw = fs::read(capture.directory.join("audit.jsonl")).unwrap();
+-    std::str::from_utf8(&raw)
+-        .unwrap()
+-        .lines()
+-        .map(|line| serde_json::from_str(line).unwrap())
+-        .collect()
+-}
+-
+-fn reference_input_hash(path: &str) -> String {
+-    // The expected input is independently selected by the test. Ask the
+-    // public writer for its wire representation in a separate reference log,
+-    // without importing the core crate's private hash implementation.
+-    let reference = TempDir::new().unwrap();
+-    let audit = AuditLog::new(reference.path()).unwrap();
+-    audit
+-        .record_decision_only(1, "read", &json!({"path":path}), "Allowed", "reference")
+-        .unwrap();
+-    drop(audit);
+-    let text = fs::read_to_string(reference.path().join(learning_trace::AUDIT_FILE)).unwrap();
+-    let records: Vec<Value> = text
+-        .lines()
+-        .map(|line| serde_json::from_str(line).unwrap())
+-        .collect();
+-    assert_eq!(records.len(), 2);
+-    assert_eq!(records[0]["phase"], "decision");
+-    assert_eq!(records[0]["tool"], "read");
+-    records[0]["input_hash"].as_str().unwrap().to_owned()
+-}
+-
+-fn assert_bundle(capture: &Capture, retained: &Retained, trace: &Trace) -> Value {
+-    let index: Value = serde_json::from_slice(&fs::read(&retained.index_path).unwrap()).unwrap();
+-    let sealed_path = capture.directory.join("audit.jsonl");
+-    let sealed = fs::read(&sealed_path).unwrap();
+-    assert_eq!(sealed, fs::read(capture.audit_path()).unwrap());
+-    assert_eq!(index["format_version"], 2);
+-    assert_eq!(index["capture_complete"], true);
+-    assert_eq!(index["task_acceptance"], "not_assessed");
+-    assert_eq!(index["audit"]["path"], "audit.jsonl");
+-    assert_eq!(index["audit"]["origin"], "capture_owned_directory");
+-    assert_eq!(index["audit"]["from_byte"], 0);
+-    assert_eq!(index["audit"]["bytes"], sealed.len());
+-    assert_eq!(index["audit"]["sha256"], digest_of(&sealed));
+-    assert_eq!(trace.schema, "LearningTraceCandidate/v1");
+-    assert_eq!(trace.audit.path, sealed_path.display().to_string());
+-    assert_eq!(trace.audit.from_byte, 0);
+-    assert!(!trace.audit.slice_unbounded);
+-    assert_eq!(
+-        usize::try_from(trace.audit.records_read).unwrap(),
+-        audit_records(capture).len()
+-    );
+-    let receipt: Value =
+-        serde_json::from_slice(&fs::read(capture.directory.join(RECEIPT)).unwrap()).unwrap();
+-    assert_eq!(receipt["schema"], "ReadinessReceipt/v1");
+-    index
+-}
+-
+-#[tokio::test]
+-async fn overlapping_reads_keep_equal_invocation_ids_in_separate_audits() {
+-    let fixture = Fixture::new();
+-    let left = fixture.capture();
+-    let right = fixture.capture();
+-    let barrier = Arc::new(Barrier::new(2));
+-    let mut left_connector = Scripted::read("left.txt");
+-    left_connector.barrier = Some(Arc::clone(&barrier));
+-    let mut right_connector = Scripted::read("right.txt");
+-    right_connector.barrier = Some(barrier);
+-    let (left_summary, right_summary) = tokio::time::timeout(Duration::from_secs(10), async {
+-        tokio::join!(
+-            drive(&fixture, &left, left_connector),
+-            drive(&fixture, &right, right_connector)
+-        )
+-    })
+-    .await
+-    .expect("both scripted runs must cross both barriers");
+-    let (left_retained, left_trace) = finish(&fixture, &left, &left_summary).unwrap();
+-    let (right_retained, right_trace) = finish(&fixture, &right, &right_summary).unwrap();
+-    let left_index = assert_bundle(&left, &left_retained, &left_trace);
+-    let right_index = assert_bundle(&right, &right_retained, &right_trace);
+-    assert_ne!(left_index["capture_id"], right_index["capture_id"]);
+-    assert_eq!(left_trace.trace_id, right_trace.trace_id);
+-    let mut observations = Vec::new();
+-    for (capture, trace, summary, path) in [
+-        (&left, &left_trace, &left_summary, "left.txt"),
+-        (&right, &right_trace, &right_summary, "right.txt"),
+-    ] {
+-        assert_eq!(verdict_of(summary), (true, "Completed".to_owned()));
+-        assert_eq!(summary.out.tool_calls, 1);
+-        assert_eq!(trace.steps.len(), 1);
+-        assert!(trace.capability_witness.agrees);
+-        assert_eq!(trace.capability_set, ["read"]);
+-        let records = audit_records(capture);
+-        let decisions: Vec<_> = records
+-            .iter()
+-            .filter(|row| row["phase"] == "decision")
+-            .collect();
+-        let results: Vec<_> = records
+-            .iter()
+-            .filter(|row| row["phase"] == "result")
+-            .collect();
+-        assert_eq!(decisions.len(), 1);
+-        assert_eq!(results.len(), 1);
+-        let expected_input = reference_input_hash(path);
+-        assert_eq!(decisions[0]["invocation_id"], 1);
+-        assert_eq!(results[0]["invocation_id"], 1);
+-        assert_eq!(decisions[0]["tool"], "read");
+-        assert_eq!(results[0]["tool"], "read");
+-        assert_eq!(decisions[0]["input_hash"], expected_input);
+-        assert_eq!(trace.steps[0].invocation_id, 1);
+-        assert_eq!(
+-            trace.steps[0].input_hash.as_deref(),
+-            Some(expected_input.as_str())
+-        );
+-        assert_eq!(
+-            trace.steps[0].output_hash.as_deref(),
+-            results[0]["output_hash"].as_str()
+-        );
+-        observations.push(json!({
+-            "capture_id":capture.id,
+-            "invocation_id":1,
+-            "input_hash":expected_input,
+-            "output_hash":results[0]["output_hash"],
+-            "audit_sha256":digest_of(&fs::read(capture.directory.join("audit.jsonl")).unwrap())
+-        }));
+-    }
+-    assert_ne!(
+-        left_trace.steps[0].input_hash,
+-        right_trace.steps[0].input_hash
+-    );
+-    assert_ne!(
+-        left_trace.steps[0].output_hash,
+-        right_trace.steps[0].output_hash
+-    );
+-    let protected_after = fs::read(fixture.root.join("README.md")).unwrap();
+-    assert_eq!(protected_after, SEED);
+-    println!(
+-        "AUDIT_ROUTING_OBSERVATION {}",
+-        json!({
+-            "case":"overlapping-same-tool-and-invocation",
+-            "captures":observations,
+-            "protected_after_sha256":digest_of(&protected_after),
+-            "task_acceptance":"not_assessed"
+-        })
+-    );
+-}
+-
+-#[tokio::test]
+-async fn malformed_or_unreadable_audit_never_publishes_a_complete_capture() {
+-    let fixture = Fixture::new();
+-    assert_eq!(
+-        learning_trace::MAX_CAPTURE_AUDIT_BYTES,
+-        EXPECTED_AUDIT_LIMIT
+-    );
+-    let mut observations = Vec::new();
+-    for mutation in [
+-        "json",
+-        "utf8",
+-        "truncated",
+-        "nonobject",
+-        "oversized",
+-        "missing",
+-        "directory",
+-    ] {
+-        let capture = fixture.capture();
+-        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
+-        let path = capture.audit_path();
+-        match mutation {
+-            "json" => fs::write(&path, b"{broken}\n").unwrap(),
+-            "utf8" => fs::write(&path, [0xff, b'\n']).unwrap(),
+-            "truncated" => {
+-                let mut bytes = fs::read(&path).unwrap();
+-                assert_eq!(bytes.pop(), Some(b'\n'));
+-                fs::write(&path, bytes).unwrap();
+-            }
+-            "nonobject" => fs::write(&path, b"[]\n").unwrap(),
+-            "oversized" => {
+-                // Valid, terminated JSONL: removing the size guard must not
+-                // leave this control passing only because its JSON was bad.
+-                let mut bytes = b"{\"version\":2,\"phase\":\"run\",\"kind\":\"oversized\",\"fields\":{\"padding\":\"".to_vec();
+-                bytes.resize(EXPECTED_AUDIT_LIMIT + 1, b'x');
+-                bytes.extend_from_slice(b"\"}}\n");
+-                fs::write(&path, bytes).unwrap();
+-            }
+-            "missing" => fs::remove_file(&path).unwrap(),
+-            "directory" => {
+-                fs::remove_file(&path).unwrap();
+-                fs::create_dir(&path).unwrap();
+-            }
+-            _ => unreachable!(),
+-        }
+-        assert!(finish(&fixture, &capture, &summary).is_err(), "{mutation}");
+-        assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
+-        assert_eq!(verdict_of(&summary), (true, "Completed".to_owned()));
+-        assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
+-        observations.push(
+-            json!({"mutation":mutation,"capture_complete":false,"native_reason":"Completed"}),
+-        );
+-    }
+-    println!(
+-        "AUDIT_ROUTING_OBSERVATION {}",
+-        json!({
+-            "case":"incomplete-audit-refusal","controls":observations,"task_acceptance":"not_assessed"
+-        })
+-    );
+-}
+-
+-#[cfg(unix)]
+-#[tokio::test]
+-async fn an_audit_symlink_cannot_substitute_another_runs_bytes() {
+-    let fixture = Fixture::new();
+-    let capture = fixture.capture();
+-    let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
+-    let bytes = fs::read(capture.audit_path()).unwrap();
+-    let alternate = fixture.evidence.path().join("other-audit.jsonl");
+-    fs::write(&alternate, &bytes).unwrap();
+-    fs::remove_file(capture.audit_path()).unwrap();
+-    std::os::unix::fs::symlink(&alternate, capture.audit_path()).unwrap();
+-    assert!(finish(&fixture, &capture, &summary).is_err());
+-    assert!(!capture.directory.join(INDEX).exists());
+-    assert_eq!(fs::read(alternate).unwrap(), bytes);
+-}
+-
+-fn mutate_invocation_association(records: &mut Vec<Value>, mutation: &str) {
+-    let decision = records
+-        .iter()
+-        .position(|row| row["phase"] == "decision")
+-        .unwrap();
+-    let result = records
+-        .iter()
+-        .position(|row| row["phase"] == "result")
+-        .unwrap();
+-    assert!(decision < result);
+-    assert_eq!(records[decision]["invocation_id"], 1);
+-    assert_eq!(records[result]["invocation_id"], 1);
+-    assert_eq!(records[decision]["tool"], "read");
+-    assert_eq!(records[result]["tool"], "read");
+-    match mutation {
+-        "wrong_tool" => records[result]["tool"] = json!("write"),
+-        "result_before_decision" => {
+-            let row = records.remove(result);
+-            records.insert(decision, row);
+-        }
+-        "duplicate_decision" => records.insert(decision + 1, records[decision].clone()),
+-        "duplicate_result" => records.insert(result + 1, records[result].clone()),
+-        "orphan_result" => records[result]["invocation_id"] = json!(2),
+-        "zero_id" => {
+-            records[decision]["invocation_id"] = json!(0);
+-            records[result]["invocation_id"] = json!(0);
+-        }
+-        "unmatched_decision" => {
+-            records.remove(result);
+-        }
+-        _ => unreachable!(),
+-    }
+-}
+-
+-#[tokio::test]
+-async fn invocation_association_refuses_ambiguous_results_and_retains_unmatched_decisions() {
+-    let fixture = Fixture::new();
+-    let mut observations = Vec::new();
+-    for mutation in [
+-        "wrong_tool",
+-        "result_before_decision",
+-        "duplicate_decision",
+-        "duplicate_result",
+-        "orphan_result",
+-        "zero_id",
+-        "unmatched_decision",
+-    ] {
+-        let capture = fixture.capture();
+-        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
+-        let original = fs::read(capture.audit_path()).unwrap();
+-        let mut records: Vec<Value> = std::str::from_utf8(&original)
+-            .unwrap()
+-            .lines()
+-            .map(|line| serde_json::from_str(line).unwrap())
+-            .collect();
+-        mutate_invocation_association(&mut records, mutation);
+-        let mut altered = Vec::new();
+-        for record in records {
+-            serde_json::to_writer(&mut altered, &record).unwrap();
+-            altered.push(b'\n');
+-        }
+-        assert_ne!(original, altered);
+-        fs::write(capture.audit_path(), &altered).unwrap();
+-        let result = finish(&fixture, &capture, &summary);
+-        let retained_unmatched = mutation == "unmatched_decision";
+-        if retained_unmatched {
+-            // Preserve the actual run's native verdict. The deliberately
+-            // removed result makes the audit witness disagree; it does not
+-            // manufacture an interrupted native run or an accepted task.
+-            let (retained, trace) = result.unwrap();
+-            let index = assert_bundle(&capture, &retained, &trace);
+-            assert_eq!(index["native_outcome"]["completed"], true);
+-            assert!(trace.outcome.negative);
+-            assert_eq!(
+-                trace.outcome.negative_reason.as_deref(),
+-                Some("capability_witness_disagreed")
+-            );
+-            assert!(!trace.capability_witness.agrees);
+-            assert_eq!(trace.capability_witness.driver_set, ["read"]);
+-            assert!(trace.capability_set.is_empty());
+-            assert_eq!(trace.steps.len(), 1);
+-            assert_eq!(trace.steps[0].decision.as_deref(), Some("Allowed"));
+-            assert!(trace.steps[0].outcome.is_none());
+-            assert!(trace.steps[0].output_hash.is_none());
+-        } else {
+-            assert!(result.is_err(), "{mutation}");
+-            assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
+-        }
+-        assert_eq!(verdict_of(&summary), (true, "Completed".to_owned()));
+-        assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
+-        observations.push(json!({
+-            "mutation":mutation,
+-            "capture_complete":retained_unmatched,
+-            "trace_negative":retained_unmatched.then_some(true),
+-            "native_reason":"Completed",
+-            "original_audit_sha256":digest_of(&original),
+-            "mutated_audit_sha256":digest_of(&altered)
+-        }));
+-    }
+-    println!(
+-        "AUDIT_ROUTING_OBSERVATION {}",
+-        json!({
+-            "case":"audit-invocation-association",
+-            "controls":observations,
+-            "task_acceptance":"not_assessed"
+-        })
+-    );
+-}
+-
+-#[tokio::test]
+-async fn changed_audit_trace_or_foreign_snapshot_cannot_publish_an_index() {
+-    let fixture = Fixture::new();
+-    for mutation in ["live", "sealed", "trace", "foreign"] {
+-        let capture = fixture.capture();
+-        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
+-        let receipt = fixture.receipt(&summary);
+-        let receipt_path = capture.write_receipt(&receipt).unwrap();
+-        let audit = capture.retain_audit().unwrap();
+-        let mut trace = learning_trace::build_from_audit_bytes(
+-            &fixture.sources(
+-                &receipt,
+-                &receipt_path,
+-                audit.path().to_path_buf(),
+-                Some(audit.offset()),
+-            ),
+-            &summary,
+-            &fixture.root,
+-            audit.bytes(),
+-        )
+-        .unwrap();
+-        match mutation {
+-            "live" | "sealed" => {
+-                let path = if mutation == "live" {
+-                    capture.audit_path()
+-                } else {
+-                    audit.path().to_path_buf()
+-                };
+-                let mut bytes = fs::read(&path).unwrap();
+-                bytes.extend_from_slice(
+-                    b"{\"version\":2,\"phase\":\"run\",\"kind\":\"extra\",\"fields\":{}}\n",
+-                );
+-                fs::write(path, bytes).unwrap();
+-            }
+-            "trace" => trace.steps[0].output_hash = Some("0000000000000000".to_owned()),
+-            "foreign" => {}
+-            _ => unreachable!(),
+-        }
+-        let result = if mutation == "foreign" {
+-            let other = fixture.capture();
+-            fs::write(other.audit_path(), audit.bytes()).unwrap();
+-            let other_audit = other.retain_audit().unwrap();
+-            assert_eq!(other_audit.bytes(), audit.bytes());
+-            capture.finish(&summary, &receipt, &trace, &other_audit)
+-        } else {
+-            capture.finish(&summary, &receipt, &trace, &audit)
+-        };
+-        assert!(result.is_err(), "{mutation}");
+-        assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
+-    }
+-}
+-
+-#[tokio::test]
+-async fn a_real_denial_retains_audit_without_improving_native_outcome() {
+-    let fixture = Fixture::new();
+-    let capture = fixture.capture();
+-    let connector = Scripted {
+-        replies: vec![tool_call(
+-            "write",
+-            &json!({"path":"forbidden.txt","content":"must not be written"}),
+-        )],
+-        turn: AtomicUsize::new(0),
+-        barrier: None,
+-    };
+-    let summary = drive(&fixture, &capture, connector).await;
+-    assert_eq!(verdict_of(&summary), (false, "PermissionDenied".to_owned()));
+-    assert_eq!(summary.out.tool_calls, 0);
+-    assert_eq!(summary.out.tool_calls_attempted, 1);
+-    assert_eq!(summary.out.tool_calls_denied, 1);
+-    assert!(!fixture.root.join("forbidden.txt").exists());
+-    let (retained, trace) = finish(&fixture, &capture, &summary).unwrap();
+-    let index = assert_bundle(&capture, &retained, &trace);
+-    assert_eq!(index["native_outcome"]["reason"], "PermissionDenied");
+-    assert_eq!(index["native_outcome"]["completed"], false);
+-    assert_eq!(index["final_output"]["state"], "absent");
+-    assert!(retained.delivery_refusal.is_none());
+-    assert!(trace.outcome.negative);
+-    assert_eq!(
+-        trace.outcome.negative_reason.as_deref(),
+-        Some("run_did_not_complete")
+-    );
+-    assert!(trace.capability_set.is_empty());
+-    assert_eq!(trace.steps.len(), 1);
+-    assert_eq!(trace.steps[0].decision.as_deref(), Some("Denied"));
+-    assert_eq!(trace.steps[0].outcome.as_deref(), Some("denied"));
+-    assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
+-    println!(
+-        "AUDIT_ROUTING_OBSERVATION {}",
+-        json!({
+-            "case":"native-denial-retained",
+-            "native_outcome":index["native_outcome"],
+-            "audit":index["audit"],
+-            "capture_complete":true,
+-            "task_acceptance":"not_assessed"
+-        })
+-    );
+-}
+-
+-#[test]
+-fn selected_capture_is_independent_of_global_log_and_legacy_routing() {
+-    if std::env::var(CHILD_ENV).as_deref() == Ok("routing") {
+-        tokio::runtime::Builder::new_current_thread()
+-            .enable_all()
+-            .build()
+-            .unwrap()
+-            .block_on(routing_child());
+-        return;
+-    }
+-    let environment = TempDir::new().unwrap();
+-    let state = environment.path().join("state");
+-    let config = environment.path().join("config");
+-    fs::create_dir(&state).unwrap();
+-    fs::create_dir(&config).unwrap();
+-    let stdout_path = environment.path().join("stdout.txt");
+-    let stderr_path = environment.path().join("stderr.txt");
+-    let mut command = Command::new(std::env::current_exe().unwrap());
+-    command
+-        .args(["--exact", ROUTING_TEST, "--nocapture"])
+-        .env_clear()
+-        .env(CHILD_ENV, "routing")
+-        .env("XDG_STATE_HOME", &state)
+-        .env("XDG_CONFIG_HOME", &config)
+-        .stdin(Stdio::null())
+-        .stdout(File::create(&stdout_path).unwrap())
+-        .stderr(File::create(&stderr_path).unwrap());
+-    // Preserve executable lookup only; no ambient model credentials or other
+-    // connector configuration enters the child.
+-    if let Some(path) = std::env::var_os("PATH") {
+-        command.env("PATH", path);
+-    }
+-    let mut child = command.spawn().unwrap();
+-    let deadline = Instant::now() + Duration::from_secs(30);
+-    let status = loop {
+-        if let Some(status) = child.try_wait().unwrap() {
+-            break status;
+-        }
+-        if Instant::now() >= deadline {
+-            let _ = child.kill();
+-            let _ = child.wait();
+-            panic!("isolated audit-routing child exceeded its deadline");
+-        }
+-        std::thread::sleep(Duration::from_millis(20));
+-    };
+-    let stdout = fs::read_to_string(stdout_path).unwrap();
+-    let stderr = fs::read_to_string(stderr_path).unwrap();
+-    assert!(
+-        status.success(),
+-        "audit-routing child failed:\n{stdout}\n{stderr}"
+-    );
+-    let observations: Vec<_> = stdout
+-        .lines()
+-        .filter_map(|line| {
+-            line.split_once("AUDIT_ROUTING_OBSERVATION ")
+-                .map(|(_, value)| value)
+-        })
+-        .collect();
+-    assert_eq!(observations.len(), 1);
+-    for observation in observations {
+-        let _: Value = serde_json::from_str(observation).unwrap();
+-        println!("AUDIT_ROUTING_OBSERVATION {observation}");
+-    }
+-}
+-
+-async fn routing_child() {
+-    let fixture = Fixture::new();
+-    let global_directory = crate::run::audit_dir();
+-    let global_path = global_directory.join(learning_trace::AUDIT_FILE);
+-    assert!(!global_path.exists());
+-    let (legacy_directory, cold_offset) = crate::work_item::audit_selection(None);
+-    assert_eq!(legacy_directory, global_directory);
+-    assert_eq!(cold_offset, None);
+-    let first = fixture.capture();
+-    let first_summary = drive(&fixture, &first, Scripted::read("README.md")).await;
+-    let (first_retained, first_trace) = finish(&fixture, &first, &first_summary).unwrap();
+-    assert_bundle(&first, &first_retained, &first_trace);
+-    assert!(!global_path.exists());
+-    // Use the real secure sink to establish the global file and its modes.
+-    // The canary is an earlier valid lifecycle record, not a fabricated tool.
+-    let global = arcana_core::hooks::audit::AuditLog::new(&global_directory).unwrap();
+-    global
+-        .record_run_event("earlier_canary", &json!({"turns":17}))
+-        .unwrap();
+-    drop(global);
+-    let canary = fs::read(&global_path).unwrap();
+-    let second = fixture.capture();
+-    let second_summary = drive(&fixture, &second, Scripted::read("README.md")).await;
+-    let (second_retained, second_trace) = finish(&fixture, &second, &second_summary).unwrap();
+-    assert_bundle(&second, &second_retained, &second_trace);
+-    assert_eq!(fs::read(&global_path).unwrap(), canary);
+-    let saved: Vec<_> = [&first, &second]
+-        .into_iter()
+-        .flat_map(|capture| {
+-            ["audit.jsonl", INDEX, RECEIPT, TRACE, ANSWER]
+-                .into_iter()
+-                .map(move |name| {
+-                    (
+-                        capture.directory.join(name),
+-                        fs::read(capture.directory.join(name)).unwrap(),
+-                    )
+-                })
+-        })
+-        .collect();
+-    let (legacy_directory, offset) = crate::work_item::audit_selection(None);
+-    assert_eq!(legacy_directory, global_directory);
+-    assert_eq!(offset, Some(u64::try_from(canary.len()).unwrap()));
+-    let legacy_summary = execute_with_test_connector(
+-        &fixture.request(),
+-        legacy_directory,
+-        Box::new(Scripted::read("README.md")),
+-    )
+-    .await
+-    .unwrap();
+-    let global_after = fs::read(&global_path).unwrap();
+-    assert!(global_after.starts_with(&canary));
+-    assert!(global_after.len() > canary.len());
+-    let receipt = fixture.receipt(&legacy_summary);
+-    let receipt_path = receipt::write(&fixture.root, &receipt).unwrap();
+-    let legacy_trace = learning_trace::build(
+-        &fixture.sources(&receipt, &receipt_path, global_path.clone(), offset),
+-        &legacy_summary,
+-        &fixture.root,
+-    );
+-    assert_eq!(legacy_trace.schema, "LearningTraceCandidate/v1");
+-    assert_eq!(legacy_trace.audit.path, global_path.display().to_string());
+-    assert_eq!(
+-        legacy_trace.audit.from_byte,
+-        u64::try_from(canary.len()).unwrap()
+-    );
+-    assert!(!legacy_trace.audit.slice_unbounded);
+-    assert_eq!(legacy_trace.steps.len(), 1);
+-    assert!(legacy_trace.capability_witness.agrees);
+-    fs::remove_file(&global_path).unwrap();
+-    for (path, bytes) in saved {
+-        assert_eq!(fs::read(path).unwrap(), bytes);
+-    }
+-    let protected_after = fs::read(fixture.root.join("README.md")).unwrap();
+-    assert_eq!(protected_after, SEED);
+-    println!(
+-        "AUDIT_ROUTING_OBSERVATION {}",
+-        json!({
+-            "case":"cold-shared-canary-and-legacy-routing",
+-            "cold_global_offset":cold_offset,
+-            "cold_selected_offset":first_trace.audit.from_byte,
+-            "cold_selected_unbounded":first_trace.audit.slice_unbounded,
+-            "global_canary_unchanged_by_selected_run":true,
+-            "legacy_from_byte":legacy_trace.audit.from_byte,
+-            "legacy_shared_log_grew":true,
+-            "captures_unchanged_after_global_append_and_removal":true,
+-            "protected_after_sha256":digest_of(&protected_after),
+-            "task_acceptance":"not_assessed"
+-        })
+-    );
+-}
+diff --git a/crates/cli/src/work_item/tests/capture_audit_tests.rs b/crates/cli/src/work_item/tests/capture_audit_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/crates/cli/src/work_item/tests/capture_audit_tests.rs
+@@ -0,0 +1,800 @@
++//! Native controls for capture-owned audit routing and exact retention.
++//! The connector is scripted; execution, tools, audit, trace and retention use
++//! the same helpers as the admitted production continuation.
++
++#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
++
++use super::integration_tests::read_request;
++use super::*;
++use std::process::{Command, Stdio};
++use std::sync::atomic::AtomicUsize;
++use std::sync::Arc;
++use std::time::{Duration, Instant};
++
++use arcana_connectors::contract_source::FileContractSource;
++use arcana_core::connector::{
++    ConnectorError, ConnectorResponse, ExecuteRequest, ModelConnector, Usage,
++};
++use arcana_core::contract::{verify, ContractBinding, ContractDocument};
++use arcana_core::hooks::audit::AuditLog;
++use async_trait::async_trait;
++use serde_json::{json, Value};
++use tempfile::TempDir;
++use tokio::sync::Barrier;
++
++use crate::learning_trace::{self, Sources};
++use crate::receipt;
++use crate::run::{execute_with_test_connector, RunRequest};
++
++const SEED: &[u8] = b"# Source protected across audit retention\n";
++const ANSWER_TEXT: &str = "README.md: audit boundary inspected.\n";
++const EXPECTED_AUDIT_LIMIT: usize = 16 * 1024 * 1024;
++const ROUTING_TEST: &str = "work_item::capture::audit_tests::selected_capture_is_independent_of_global_log_and_legacy_routing";
++const CHILD_ENV: &str = "ARCANA_CAPTURE_AUDIT_ROUTING_CHILD";
++
++struct Fixture {
++    _work: TempDir,
++    _inputs: TempDir,
++    evidence: TempDir,
++    root: PathBuf,
++    contract_path: PathBuf,
++    binding: ContractBinding,
++}
++
++impl Fixture {
++    fn new() -> Self {
++        let work = TempDir::new().unwrap();
++        let inputs = TempDir::new().unwrap();
++        let evidence = TempDir::new().unwrap();
++        let root = work.path().canonicalize().unwrap();
++        fs::write(root.join("README.md"), SEED).unwrap();
++        fs::write(
++            root.join("left.txt"),
++            b"left source, independently selected\n",
++        )
++        .unwrap();
++        fs::write(
++            root.join("right.txt"),
++            b"right source, independently selected\n",
++        )
++        .unwrap();
++        let projection = "Inspect sources using read; retain the audit separately.";
++        let contract_path = inputs.path().join("contract.json");
++        let raw = json!({
++            "digest":digest_of(projection.as_bytes()),
++            "projection":projection,
++            "tools":{"allow":["read"]}
++        });
++        fs::write(&contract_path, raw.to_string()).unwrap();
++        let document: ContractDocument = serde_json::from_value(raw).unwrap();
++        let binding = verify(&document.digest, &document).unwrap();
++        Self {
++            _work: work,
++            _inputs: inputs,
++            evidence,
++            root,
++            contract_path,
++            binding,
++        }
++    }
++
++    fn capture(&self) -> Capture {
++        Capture::prepare(self.evidence.path(), &self.root).unwrap()
++    }
++
++    fn request(&self) -> RunRequest {
++        read_request(
++            &self.root,
++            self.binding.clone(),
++            EffectExpectation::ReadOnly,
++        )
++    }
++
++    fn receipt(&self, summary: &RunSummary) -> ReadinessReceipt {
++        receipt::build(
++            "synthetic-audit-retention-task",
++            &self.binding,
++            &FileContractSource::new(&self.contract_path),
++            &self.root,
++            summary,
++            &crate::models::resolve(Some("synthetic-capture-model")),
++            "synthetic audit routing control".to_owned(),
++            "2026-12-04T00:00:00Z".to_owned(),
++            &[],
++        )
++    }
++
++    fn sources<'a>(
++        &'a self,
++        receipt: &'a ReadinessReceipt,
++        receipt_path: &'a Path,
++        audit_path: PathBuf,
++        audit_offset: Option<u64>,
++    ) -> Sources<'a> {
++        Sources {
++            task_id: &receipt.task_id,
++            binding: &self.binding,
++            contract_source: "file",
++            contract_origin: self.contract_path.display().to_string(),
++            source_is_argana: false,
++            worktree_sha: receipt.worktree.sha.clone(),
++            receipt_path,
++            audit_path,
++            audit_offset,
++            produced_by: receipt.produced_by.clone(),
++            recorded_at: receipt.measured_at.clone(),
++        }
++    }
++}
++
++struct Scripted {
++    replies: Vec<String>,
++    turn: AtomicUsize,
++    barrier: Option<Arc<Barrier>>,
++}
++
++impl Scripted {
++    fn read(path: &str) -> Self {
++        Self {
++            replies: vec![
++                tool_call("read", &json!({"path":path})),
++                ANSWER_TEXT.to_owned(),
++            ],
++            turn: AtomicUsize::new(0),
++            barrier: None,
++        }
++    }
++}
++
++#[async_trait]
++impl ModelConnector for Scripted {
++    async fn execute(&self, _request: ExecuteRequest) -> Result<ConnectorResponse, ConnectorError> {
++        let turn = self.turn.fetch_add(1, Ordering::SeqCst);
++        if turn < 2 {
++            if let Some(barrier) = self.barrier.as_ref() {
++                barrier.wait().await;
++            }
++        }
++        let result = self
++            .replies
++            .get(turn)
++            .cloned()
++            .unwrap_or_else(|| "script exhausted".to_owned());
++        Ok(ConnectorResponse {
++            id: format!("scripted-audit-{turn}"),
++            connector: "scripted".to_owned(),
++            model: "synthetic-capture-model".to_owned(),
++            result,
++            usage: Usage {
++                input_tokens: 1,
++                output_tokens: 1,
++                total_tokens: 2,
++                cost_usd: 0.0,
++            },
++            latency_ms: 0,
++            status: "success".to_owned(),
++            error: None,
++            first_dispatch_observation: None,
++        })
++    }
++}
++
++fn tool_call(name: &str, input: &Value) -> String {
++    format!("```tool_call\n{}\n```", json!({"name":name,"input":input}))
++}
++
++async fn drive(fixture: &Fixture, capture: &Capture, connector: Scripted) -> RunSummary {
++    let (directory, offset) = crate::work_item::audit_selection(Some(capture));
++    assert_eq!(directory, capture.audit_dir());
++    assert_eq!(offset, Some(0));
++    assert_eq!(learning_trace::audit_offset(&capture.audit_path()), Some(0));
++    execute_with_test_connector(&fixture.request(), directory, Box::new(connector))
++        .await
++        .unwrap()
++}
++
++fn finish(
++    fixture: &Fixture,
++    capture: &Capture,
++    summary: &RunSummary,
++) -> Result<(Retained, Trace), String> {
++    let receipt = fixture.receipt(summary);
++    let receipt_path = capture.write_receipt(&receipt)?;
++    crate::work_item::finish_capture(
++        capture,
++        summary,
++        &receipt,
++        fixture.sources(
++            &receipt,
++            &receipt_path,
++            capture.audit_path(),
++            Some(capture.audit_offset()),
++        ),
++        &fixture.root,
++    )
++}
++
++fn audit_records(capture: &Capture) -> Vec<Value> {
++    let raw = fs::read(capture.directory.join("audit.jsonl")).unwrap();
++    std::str::from_utf8(&raw)
++        .unwrap()
++        .lines()
++        .map(|line| serde_json::from_str(line).unwrap())
++        .collect()
++}
++
++fn reference_input_hash(path: &str) -> String {
++    // The expected input is independently selected by the test. Ask the
++    // public writer for its wire representation in a separate reference log,
++    // without importing the core crate's private hash implementation.
++    let reference = TempDir::new().unwrap();
++    let audit = AuditLog::new(reference.path()).unwrap();
++    audit
++        .record_decision_only(1, "read", &json!({"path":path}), "Allowed", "reference")
++        .unwrap();
++    drop(audit);
++    let text = fs::read_to_string(reference.path().join(learning_trace::AUDIT_FILE)).unwrap();
++    let records: Vec<Value> = text
++        .lines()
++        .map(|line| serde_json::from_str(line).unwrap())
++        .collect();
++    assert_eq!(records.len(), 2);
++    assert_eq!(records[0]["phase"], "decision");
++    assert_eq!(records[0]["tool"], "read");
++    records[0]["input_hash"].as_str().unwrap().to_owned()
++}
++
++fn assert_bundle(capture: &Capture, retained: &Retained, trace: &Trace) -> Value {
++    let index: Value = serde_json::from_slice(&fs::read(&retained.index_path).unwrap()).unwrap();
++    let sealed_path = capture.directory.join("audit.jsonl");
++    let sealed = fs::read(&sealed_path).unwrap();
++    assert_eq!(sealed, fs::read(capture.audit_path()).unwrap());
++    assert_eq!(index["format_version"], 2);
++    assert_eq!(index["capture_complete"], true);
++    assert_eq!(index["task_acceptance"], "not_assessed");
++    assert_eq!(index["audit"]["path"], "audit.jsonl");
++    assert_eq!(index["audit"]["origin"], "capture_owned_directory");
++    assert_eq!(index["audit"]["from_byte"], 0);
++    assert_eq!(index["audit"]["bytes"], sealed.len());
++    assert_eq!(index["audit"]["sha256"], digest_of(&sealed));
++    assert_eq!(trace.schema, "LearningTraceCandidate/v1");
++    assert_eq!(trace.audit.path, sealed_path.display().to_string());
++    assert_eq!(trace.audit.from_byte, 0);
++    assert!(!trace.audit.slice_unbounded);
++    assert_eq!(
++        usize::try_from(trace.audit.records_read).unwrap(),
++        audit_records(capture).len()
++    );
++    let receipt: Value =
++        serde_json::from_slice(&fs::read(capture.directory.join(RECEIPT)).unwrap()).unwrap();
++    assert_eq!(receipt["schema"], "ReadinessReceipt/v1");
++    index
++}
++
++#[tokio::test]
++async fn overlapping_reads_keep_equal_invocation_ids_in_separate_audits() {
++    let fixture = Fixture::new();
++    let left = fixture.capture();
++    let right = fixture.capture();
++    let barrier = Arc::new(Barrier::new(2));
++    let mut left_connector = Scripted::read("left.txt");
++    left_connector.barrier = Some(Arc::clone(&barrier));
++    let mut right_connector = Scripted::read("right.txt");
++    right_connector.barrier = Some(barrier);
++    let (left_summary, right_summary) = tokio::time::timeout(Duration::from_secs(10), async {
++        tokio::join!(
++            drive(&fixture, &left, left_connector),
++            drive(&fixture, &right, right_connector)
++        )
++    })
++    .await
++    .expect("both scripted runs must cross both barriers");
++    let (left_retained, left_trace) = finish(&fixture, &left, &left_summary).unwrap();
++    let (right_retained, right_trace) = finish(&fixture, &right, &right_summary).unwrap();
++    let left_index = assert_bundle(&left, &left_retained, &left_trace);
++    let right_index = assert_bundle(&right, &right_retained, &right_trace);
++    assert_ne!(left_index["capture_id"], right_index["capture_id"]);
++    assert_eq!(left_trace.trace_id, right_trace.trace_id);
++    let mut observations = Vec::new();
++    for (capture, trace, summary, path) in [
++        (&left, &left_trace, &left_summary, "left.txt"),
++        (&right, &right_trace, &right_summary, "right.txt"),
++    ] {
++        assert_eq!(verdict_of(summary), (true, "Completed".to_owned()));
++        assert_eq!(summary.out.tool_calls, 1);
++        assert_eq!(trace.steps.len(), 1);
++        assert!(trace.capability_witness.agrees);
++        assert_eq!(trace.capability_set, ["read"]);
++        let records = audit_records(capture);
++        let decisions: Vec<_> = records
++            .iter()
++            .filter(|row| row["phase"] == "decision")
++            .collect();
++        let results: Vec<_> = records
++            .iter()
++            .filter(|row| row["phase"] == "result")
++            .collect();
++        assert_eq!(decisions.len(), 1);
++        assert_eq!(results.len(), 1);
++        let expected_input = reference_input_hash(path);
++        assert_eq!(decisions[0]["invocation_id"], 1);
++        assert_eq!(results[0]["invocation_id"], 1);
++        assert_eq!(decisions[0]["tool"], "read");
++        assert_eq!(results[0]["tool"], "read");
++        assert_eq!(decisions[0]["input_hash"], expected_input);
++        assert_eq!(trace.steps[0].invocation_id, 1);
++        assert_eq!(
++            trace.steps[0].input_hash.as_deref(),
++            Some(expected_input.as_str())
++        );
++        assert_eq!(
++            trace.steps[0].output_hash.as_deref(),
++            results[0]["output_hash"].as_str()
++        );
++        observations.push(json!({
++            "capture_id":capture.id,
++            "invocation_id":1,
++            "input_hash":expected_input,
++            "output_hash":results[0]["output_hash"],
++            "audit_sha256":digest_of(&fs::read(capture.directory.join("audit.jsonl")).unwrap())
++        }));
++    }
++    assert_ne!(
++        left_trace.steps[0].input_hash,
++        right_trace.steps[0].input_hash
++    );
++    assert_ne!(
++        left_trace.steps[0].output_hash,
++        right_trace.steps[0].output_hash
++    );
++    let protected_after = fs::read(fixture.root.join("README.md")).unwrap();
++    assert_eq!(protected_after, SEED);
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"overlapping-same-tool-and-invocation",
++            "captures":observations,
++            "protected_after_sha256":digest_of(&protected_after),
++            "task_acceptance":"not_assessed"
++        })
++    );
++}
++
++#[tokio::test]
++async fn malformed_or_unreadable_audit_never_publishes_a_complete_capture() {
++    let fixture = Fixture::new();
++    assert_eq!(
++        learning_trace::MAX_CAPTURE_AUDIT_BYTES,
++        EXPECTED_AUDIT_LIMIT
++    );
++    let mut observations = Vec::new();
++    for mutation in [
++        "json",
++        "utf8",
++        "truncated",
++        "nonobject",
++        "oversized",
++        "missing",
++        "directory",
++    ] {
++        let capture = fixture.capture();
++        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
++        let path = capture.audit_path();
++        match mutation {
++            "json" => fs::write(&path, b"{broken}\n").unwrap(),
++            "utf8" => fs::write(&path, [0xff, b'\n']).unwrap(),
++            "truncated" => {
++                let mut bytes = fs::read(&path).unwrap();
++                assert_eq!(bytes.pop(), Some(b'\n'));
++                fs::write(&path, bytes).unwrap();
++            }
++            "nonobject" => fs::write(&path, b"[]\n").unwrap(),
++            "oversized" => {
++                // Valid, terminated JSONL: removing the size guard must not
++                // leave this control passing only because its JSON was bad.
++                let mut bytes = b"{\"version\":2,\"phase\":\"run\",\"kind\":\"oversized\",\"fields\":{\"padding\":\"".to_vec();
++                bytes.resize(EXPECTED_AUDIT_LIMIT + 1, b'x');
++                bytes.extend_from_slice(b"\"}}\n");
++                fs::write(&path, bytes).unwrap();
++            }
++            "missing" => fs::remove_file(&path).unwrap(),
++            "directory" => {
++                fs::remove_file(&path).unwrap();
++                fs::create_dir(&path).unwrap();
++            }
++            _ => unreachable!(),
++        }
++        assert!(finish(&fixture, &capture, &summary).is_err(), "{mutation}");
++        assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
++        assert_eq!(verdict_of(&summary), (true, "Completed".to_owned()));
++        assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
++        observations.push(
++            json!({"mutation":mutation,"capture_complete":false,"native_reason":"Completed"}),
++        );
++    }
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"incomplete-audit-refusal","controls":observations,"task_acceptance":"not_assessed"
++        })
++    );
++}
++
++#[cfg(unix)]
++#[tokio::test]
++async fn an_audit_symlink_cannot_substitute_another_runs_bytes() {
++    let fixture = Fixture::new();
++    let capture = fixture.capture();
++    let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
++    let bytes = fs::read(capture.audit_path()).unwrap();
++    let alternate = fixture.evidence.path().join("other-audit.jsonl");
++    fs::write(&alternate, &bytes).unwrap();
++    fs::remove_file(capture.audit_path()).unwrap();
++    std::os::unix::fs::symlink(&alternate, capture.audit_path()).unwrap();
++    assert!(finish(&fixture, &capture, &summary).is_err());
++    assert!(!capture.directory.join(INDEX).exists());
++    assert_eq!(fs::read(alternate).unwrap(), bytes);
++}
++
++fn mutate_invocation_association(records: &mut Vec<Value>, mutation: &str) {
++    let decision = records
++        .iter()
++        .position(|row| row["phase"] == "decision")
++        .unwrap();
++    let result = records
++        .iter()
++        .position(|row| row["phase"] == "result")
++        .unwrap();
++    assert!(decision < result);
++    assert_eq!(records[decision]["invocation_id"], 1);
++    assert_eq!(records[result]["invocation_id"], 1);
++    assert_eq!(records[decision]["tool"], "read");
++    assert_eq!(records[result]["tool"], "read");
++    match mutation {
++        "wrong_tool" => records[result]["tool"] = json!("write"),
++        "result_before_decision" => {
++            let row = records.remove(result);
++            records.insert(decision, row);
++        }
++        "duplicate_decision" => records.insert(decision + 1, records[decision].clone()),
++        "duplicate_result" => records.insert(result + 1, records[result].clone()),
++        "orphan_result" => records[result]["invocation_id"] = json!(2),
++        "zero_id" => {
++            records[decision]["invocation_id"] = json!(0);
++            records[result]["invocation_id"] = json!(0);
++        }
++        "unmatched_decision" => {
++            records.remove(result);
++        }
++        _ => unreachable!(),
++    }
++}
++
++#[tokio::test]
++async fn invocation_association_refuses_ambiguous_results_and_retains_unmatched_decisions() {
++    let fixture = Fixture::new();
++    let mut observations = Vec::new();
++    for mutation in [
++        "wrong_tool",
++        "result_before_decision",
++        "duplicate_decision",
++        "duplicate_result",
++        "orphan_result",
++        "zero_id",
++        "unmatched_decision",
++    ] {
++        let capture = fixture.capture();
++        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
++        let original = fs::read(capture.audit_path()).unwrap();
++        let mut records: Vec<Value> = std::str::from_utf8(&original)
++            .unwrap()
++            .lines()
++            .map(|line| serde_json::from_str(line).unwrap())
++            .collect();
++        mutate_invocation_association(&mut records, mutation);
++        let mut altered = Vec::new();
++        for record in records {
++            serde_json::to_writer(&mut altered, &record).unwrap();
++            altered.push(b'\n');
++        }
++        assert_ne!(original, altered);
++        fs::write(capture.audit_path(), &altered).unwrap();
++        let result = finish(&fixture, &capture, &summary);
++        let retained_unmatched = mutation == "unmatched_decision";
++        if retained_unmatched {
++            // Preserve the actual run's native verdict. The deliberately
++            // removed result makes the audit witness disagree; it does not
++            // manufacture an interrupted native run or an accepted task.
++            let (retained, trace) = result.unwrap();
++            let index = assert_bundle(&capture, &retained, &trace);
++            assert_eq!(index["native_outcome"]["completed"], true);
++            assert!(trace.outcome.negative);
++            assert_eq!(
++                trace.outcome.negative_reason.as_deref(),
++                Some("capability_witness_disagreed")
++            );
++            assert!(!trace.capability_witness.agrees);
++            assert_eq!(trace.capability_witness.driver_set, ["read"]);
++            assert_eq!(trace.capability_set, [] as [String; 0]);
++            assert_eq!(trace.steps.len(), 1);
++            assert_eq!(trace.steps[0].decision.as_deref(), Some("Allowed"));
++            assert!(trace.steps[0].outcome.is_none());
++            assert!(trace.steps[0].output_hash.is_none());
++        } else {
++            assert!(result.is_err(), "{mutation}");
++            assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
++        }
++        assert_eq!(verdict_of(&summary), (true, "Completed".to_owned()));
++        assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
++        observations.push(json!({
++            "mutation":mutation,
++            "capture_complete":retained_unmatched,
++            "trace_negative":retained_unmatched.then_some(true),
++            "native_reason":"Completed",
++            "original_audit_sha256":digest_of(&original),
++            "mutated_audit_sha256":digest_of(&altered)
++        }));
++    }
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"audit-invocation-association",
++            "controls":observations,
++            "task_acceptance":"not_assessed"
++        })
++    );
++}
++
++#[tokio::test]
++async fn changed_audit_trace_or_foreign_snapshot_cannot_publish_an_index() {
++    let fixture = Fixture::new();
++    for mutation in ["live", "sealed", "trace", "foreign"] {
++        let capture = fixture.capture();
++        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
++        let receipt = fixture.receipt(&summary);
++        let receipt_path = capture.write_receipt(&receipt).unwrap();
++        let audit = capture.retain_audit().unwrap();
++        let mut trace = learning_trace::build_from_audit_bytes(
++            &fixture.sources(
++                &receipt,
++                &receipt_path,
++                audit.path().to_path_buf(),
++                Some(audit.offset()),
++            ),
++            &summary,
++            &fixture.root,
++            audit.bytes(),
++        )
++        .unwrap();
++        match mutation {
++            "live" | "sealed" => {
++                let path = if mutation == "live" {
++                    capture.audit_path()
++                } else {
++                    audit.path().to_path_buf()
++                };
++                let mut bytes = fs::read(&path).unwrap();
++                bytes.extend_from_slice(
++                    b"{\"version\":2,\"phase\":\"run\",\"kind\":\"extra\",\"fields\":{}}\n",
++                );
++                fs::write(path, bytes).unwrap();
++            }
++            "trace" => trace.steps[0].output_hash = Some("0000000000000000".to_owned()),
++            "foreign" => {}
++            _ => unreachable!(),
++        }
++        let result = if mutation == "foreign" {
++            let other = fixture.capture();
++            fs::write(other.audit_path(), audit.bytes()).unwrap();
++            let other_audit = other.retain_audit().unwrap();
++            assert_eq!(other_audit.bytes(), audit.bytes());
++            capture.finish(&summary, &receipt, &trace, &other_audit)
++        } else {
++            capture.finish(&summary, &receipt, &trace, &audit)
++        };
++        assert!(result.is_err(), "{mutation}");
++        assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
++    }
++}
++
++#[tokio::test]
++async fn a_real_denial_retains_audit_without_improving_native_outcome() {
++    let fixture = Fixture::new();
++    let capture = fixture.capture();
++    let connector = Scripted {
++        replies: vec![tool_call(
++            "write",
++            &json!({"path":"forbidden.txt","content":"must not be written"}),
++        )],
++        turn: AtomicUsize::new(0),
++        barrier: None,
++    };
++    let summary = drive(&fixture, &capture, connector).await;
++    assert_eq!(verdict_of(&summary), (false, "PermissionDenied".to_owned()));
++    assert_eq!(summary.out.tool_calls, 0);
++    assert_eq!(summary.out.tool_calls_attempted, 1);
++    assert_eq!(summary.out.tool_calls_denied, 1);
++    assert!(!fixture.root.join("forbidden.txt").exists());
++    let (retained, trace) = finish(&fixture, &capture, &summary).unwrap();
++    let index = assert_bundle(&capture, &retained, &trace);
++    assert_eq!(index["native_outcome"]["reason"], "PermissionDenied");
++    assert_eq!(index["native_outcome"]["completed"], false);
++    assert_eq!(index["final_output"]["state"], "absent");
++    assert!(retained.delivery_refusal.is_none());
++    assert!(trace.outcome.negative);
++    assert_eq!(
++        trace.outcome.negative_reason.as_deref(),
++        Some("run_did_not_complete")
++    );
++    assert_eq!(trace.capability_set, [] as [String; 0]);
++    assert_eq!(trace.steps.len(), 1);
++    assert_eq!(trace.steps[0].decision.as_deref(), Some("Denied"));
++    assert_eq!(trace.steps[0].outcome.as_deref(), Some("denied"));
++    assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"native-denial-retained",
++            "native_outcome":index["native_outcome"],
++            "audit":index["audit"],
++            "capture_complete":true,
++            "task_acceptance":"not_assessed"
++        })
++    );
++}
++
++#[test]
++fn selected_capture_is_independent_of_global_log_and_legacy_routing() {
++    if std::env::var(CHILD_ENV).as_deref() == Ok("routing") {
++        tokio::runtime::Builder::new_current_thread()
++            .enable_all()
++            .build()
++            .unwrap()
++            .block_on(routing_child());
++        return;
++    }
++    let environment = TempDir::new().unwrap();
++    let state = environment.path().join("state");
++    let config = environment.path().join("config");
++    fs::create_dir(&state).unwrap();
++    fs::create_dir(&config).unwrap();
++    let stdout_path = environment.path().join("stdout.txt");
++    let stderr_path = environment.path().join("stderr.txt");
++    let mut command = Command::new(std::env::current_exe().unwrap());
++    command
++        .args(["--exact", ROUTING_TEST, "--nocapture"])
++        .env_clear()
++        .env(CHILD_ENV, "routing")
++        .env("XDG_STATE_HOME", &state)
++        .env("XDG_CONFIG_HOME", &config)
++        .stdin(Stdio::null())
++        .stdout(File::create(&stdout_path).unwrap())
++        .stderr(File::create(&stderr_path).unwrap());
++    // Preserve executable lookup only; no ambient model credentials or other
++    // connector configuration enters the child.
++    if let Some(path) = std::env::var_os("PATH") {
++        command.env("PATH", path);
++    }
++    let mut child = command.spawn().unwrap();
++    let deadline = Instant::now() + Duration::from_secs(30);
++    let status = loop {
++        if let Some(status) = child.try_wait().unwrap() {
++            break status;
++        }
++        if Instant::now() >= deadline {
++            let _ = child.kill();
++            let _ = child.wait();
++            panic!("isolated audit-routing child exceeded its deadline");
++        }
++        std::thread::sleep(Duration::from_millis(20));
++    };
++    let stdout = fs::read_to_string(stdout_path).unwrap();
++    let stderr = fs::read_to_string(stderr_path).unwrap();
++    assert!(
++        status.success(),
++        "audit-routing child failed:\n{stdout}\n{stderr}"
++    );
++    let observations: Vec<_> = stdout
++        .lines()
++        .filter_map(|line| {
++            line.split_once("AUDIT_ROUTING_OBSERVATION ")
++                .map(|(_, value)| value)
++        })
++        .collect();
++    assert_eq!(observations.len(), 1);
++    for observation in observations {
++        let _: Value = serde_json::from_str(observation).unwrap();
++        println!("AUDIT_ROUTING_OBSERVATION {observation}");
++    }
++}
++
++async fn routing_child() {
++    let fixture = Fixture::new();
++    let global_directory = crate::run::audit_dir();
++    let global_path = global_directory.join(learning_trace::AUDIT_FILE);
++    assert!(!global_path.exists());
++    let (legacy_directory, cold_offset) = crate::work_item::audit_selection(None);
++    assert_eq!(legacy_directory, global_directory);
++    assert_eq!(cold_offset, None);
++    let first = fixture.capture();
++    let first_summary = drive(&fixture, &first, Scripted::read("README.md")).await;
++    let (first_retained, first_trace) = finish(&fixture, &first, &first_summary).unwrap();
++    assert_bundle(&first, &first_retained, &first_trace);
++    assert!(!global_path.exists());
++    // Use the real secure sink to establish the global file and its modes.
++    // The canary is an earlier valid lifecycle record, not a fabricated tool.
++    let global = arcana_core::hooks::audit::AuditLog::new(&global_directory).unwrap();
++    global
++        .record_run_event("earlier_canary", &json!({"turns":17}))
++        .unwrap();
++    drop(global);
++    let canary = fs::read(&global_path).unwrap();
++    let second = fixture.capture();
++    let second_summary = drive(&fixture, &second, Scripted::read("README.md")).await;
++    let (second_retained, second_trace) = finish(&fixture, &second, &second_summary).unwrap();
++    assert_bundle(&second, &second_retained, &second_trace);
++    assert_eq!(fs::read(&global_path).unwrap(), canary);
++    let saved: Vec<_> = [&first, &second]
++        .into_iter()
++        .flat_map(|capture| {
++            ["audit.jsonl", INDEX, RECEIPT, TRACE, ANSWER]
++                .into_iter()
++                .map(move |name| {
++                    (
++                        capture.directory.join(name),
++                        fs::read(capture.directory.join(name)).unwrap(),
++                    )
++                })
++        })
++        .collect();
++    let (legacy_directory, offset) = crate::work_item::audit_selection(None);
++    assert_eq!(legacy_directory, global_directory);
++    assert_eq!(offset, Some(u64::try_from(canary.len()).unwrap()));
++    let legacy_summary = execute_with_test_connector(
++        &fixture.request(),
++        legacy_directory,
++        Box::new(Scripted::read("README.md")),
++    )
++    .await
++    .unwrap();
++    let global_after = fs::read(&global_path).unwrap();
++    assert!(global_after.starts_with(&canary));
++    assert!(global_after.len() > canary.len());
++    let receipt = fixture.receipt(&legacy_summary);
++    let receipt_path = receipt::write(&fixture.root, &receipt).unwrap();
++    let legacy_trace = learning_trace::build(
++        &fixture.sources(&receipt, &receipt_path, global_path.clone(), offset),
++        &legacy_summary,
++        &fixture.root,
++    );
++    assert_eq!(legacy_trace.schema, "LearningTraceCandidate/v1");
++    assert_eq!(legacy_trace.audit.path, global_path.display().to_string());
++    assert_eq!(
++        legacy_trace.audit.from_byte,
++        u64::try_from(canary.len()).unwrap()
++    );
++    assert!(!legacy_trace.audit.slice_unbounded);
++    assert_eq!(legacy_trace.steps.len(), 1);
++    assert!(legacy_trace.capability_witness.agrees);
++    fs::remove_file(&global_path).unwrap();
++    for (path, bytes) in saved {
++        assert_eq!(fs::read(path).unwrap(), bytes);
++    }
++    let protected_after = fs::read(fixture.root.join("README.md")).unwrap();
++    assert_eq!(protected_after, SEED);
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"cold-shared-canary-and-legacy-routing",
++            "cold_global_offset":cold_offset,
++            "cold_selected_offset":first_trace.audit.from_byte,
++            "cold_selected_unbounded":first_trace.audit.slice_unbounded,
++            "global_canary_unchanged_by_selected_run":true,
++            "legacy_from_byte":legacy_trace.audit.from_byte,
++            "legacy_shared_log_grew":true,
++            "captures_unchanged_after_global_append_and_removal":true,
++            "protected_after_sha256":digest_of(&protected_after),
++            "task_acceptance":"not_assessed"
++        })
++    );
++}

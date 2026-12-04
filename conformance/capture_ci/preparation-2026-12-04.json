@@ -1,0 +1,32 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-04T09:41:16.218785+00:00",
+  "base_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "parent_revision": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+  "parent_tree": "c517534d8fa355474917ec01e5b98e7afc2ec770",
+  "candidate_tree": "cff79dfd274df8247d07e7fab95c3aa7f3ada0ab",
+  "manifest_sha256": "ff28c1bcd0b9f06c530c543fc41fe9ba4c8c0515915463a83b7becceb74d2b1f",
+  "patch_sha256": "8b84d6f26a87bf2674f00cf9aed684488ca0155e359fb0073721c125880a9651",
+  "repair_patch_sha256": "2e33f66b013790e56db531dc1148a9455a6bde9e27a335bf886ac809e1d38321",
+  "changed_from_parent": [
+    ".env.example",
+    "crates/cli/src/work_item/capture.rs",
+    "crates/cli/src/work_item/capture_audit_regression.rs",
+    "crates/cli/src/work_item/capture_audit_tests.rs",
+    "crates/cli/src/work_item/tests/capture_audit_tests.rs"
+  ],
+  "change_summary": "three typed empty-value assertions; cfg(test) module relocated under tests; module identity preserved; test-child environment marker declared",
+  "spawn_scanner_unchanged": true,
+  "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+  "main_source_unchanged": true,
+  "index_before_sha256": "56f7b9248c29a922eafffba75d75ad5ecddeb9eda2558506111423bb2586ca77",
+  "index_after_sha256": "56f7b9248c29a922eafffba75d75ad5ecddeb9eda2558506111423bb2586ca77",
+  "candidate_patch_check": {
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  "candidate_from_git_objects": true,
+  "source_mutations_during_preparation": false,
+  "existing_v1_v2_reader_profiles": "unchanged; new head is not automatically qualified"
+}

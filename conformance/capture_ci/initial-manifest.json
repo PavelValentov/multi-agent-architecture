@@ -1,0 +1,134 @@
+{
+  "base_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "base_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+  "baseline_test_file": "crates/cli/tests/read_only_output.rs",
+  "baseline_test_tree": "d78facdc887b48640ee55b6623f752e01b996f0d",
+  "files": {
+    "CHANGELOG.md": {
+      "after_blob": "5433e8217f5faafce17aaa9e58a0d2c4300f834f",
+      "after_sha256": "11ea1c00a4a43115fddf887c9bdc9484d5c329900cf8e1e39bd7261d7a1b12b7",
+      "before_blob": "3fb9cd454c8f1327c7a6bbdeb700bc64bc610789",
+      "before_sha256": "326d8d943aadfe48761ca8025d083a1861de17e757756cae50721e9f569734ca",
+      "bytes": 116986,
+      "mode": "100644"
+    },
+    "crates/cli/src/cli.rs": {
+      "after_blob": "4d6378c2156686a07a1f1987add013832637d076",
+      "after_sha256": "93a6ceb634e1cdf30abefe33a9e9c4f40c55559a308ba2ddfff8825cbc1197fd",
+      "before_blob": "7c547a6ccbfdfa4fe8076df87d6c43e6515aee31",
+      "before_sha256": "85c75be96a1cbbe60376ca5917a3b43c514f9eef0808d75212811b5a6a340e1b",
+      "bytes": 15869,
+      "mode": "100644"
+    },
+    "crates/cli/src/learning_trace.rs": {
+      "after_blob": "601f6e3688bc3a6000d1fade8384d0c47b693570",
+      "after_sha256": "c7bba6cb2c2fe22a7c5e8e62ad3cbf3aa626f5535e1b41ee9893d28b742b4132",
+      "before_blob": "4ad4f966783391a698b78108a6dd2cf4e1ce3536",
+      "before_sha256": "5fa4df7720643d914ea57300dc85e8892e5b490c212a0485bfdb954875b8ba6a",
+      "bytes": 47707,
+      "mode": "100644"
+    },
+    "crates/cli/src/main.rs": {
+      "after_blob": "4ba1a5162d7e75cdb8c487040d3b15a5f251891b",
+      "after_sha256": "b472bdd0d52dae1d4e16455e30af22ba49de55837eaf0ce7adb759c01ff4d4bf",
+      "before_blob": "9b3e0a27c0967ba7ab6acbb6f3babddc0e8a0b31",
+      "before_sha256": "9da561a154173ca37b8489879d7c7a79cd5bdd6659ad879fc0d73eb2656099cb",
+      "bytes": 13726,
+      "mode": "100644"
+    },
+    "crates/cli/src/run.rs": {
+      "after_blob": "e5dcb9ad5e3cfaa4325b53e5d3afe81848668d3e",
+      "after_sha256": "7e2f1a47bdab039c260160c32494244dcb94477c0ddee85dfdb579287ae5fa8e",
+      "before_blob": "13e634ddf01cefb6391e83fe6fe62d7134222480",
+      "before_sha256": "58997c4e61ef54ae499acaa162b0f8d44d716b559423e8fff360311a67f5376e",
+      "bytes": 58606,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item.rs": {
+      "after_blob": "f2a4254c641a9b9308fc7d8d084aacb043b8ba45",
+      "after_sha256": "780b10567b27ec258c27ed209190186694fdeb91f1ebbb4f7b2ce6f7d4387658",
+      "before_blob": "a18a651645cdab13d42bd2bcea31f5e65aa6ddc0",
+      "before_sha256": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853",
+      "bytes": 25787,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item/capture.rs": {
+      "after_blob": "9e5c808734e1ca3a2cfc04cd6ae376d0539f3d38",
+      "after_sha256": "4b8125d56057fa346482207b930da58b02f7f8d497c62bb87e5dde4a974fcfd4",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 26428,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item/capture_audit_regression.rs": {
+      "after_blob": "c5c068dc6bc915bf6ecf298057fe37b6ca798d67",
+      "after_sha256": "12e6743b28c74e5af0ab237634f30de07388ef7a350b14a5491a0ace96fffb67",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 1149,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item/capture_integration_tests.rs": {
+      "after_blob": "53f4ae8b350e5f6787fd9c513fa05ee5d9bcad36",
+      "after_sha256": "3acf515b87e971b8df8a4d45ec11e20d92ca289b73100468e40d3301e20fb238",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 11308,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item/tests/capture_audit_tests.rs": {
+      "after_blob": "a214b80a8450459c36f17854b830712e17610e79",
+      "after_sha256": "447ef802bc2bbf33260dde36c023a39dd737b6c4fa2dbc9e96096c76cdb00f8c",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 30958,
+      "mode": "100644"
+    },
+    "crates/cli/tests/read_only_output.rs": {
+      "after_blob": "3f25ab01d64e09ae92f8341a32b3ee868ad2af61",
+      "after_sha256": "d649bb303f61821a522ae6e1918b451abf54d5f240dd9e7e9eac7c3fff5be0a3",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 9249,
+      "mode": "100644"
+    },
+    "docs/how-to/run-one-task-unattended.md": {
+      "after_blob": "36dcbb1752603031835899a033ff8c89fcd2f6fb",
+      "after_sha256": "bfb0af5adc6c3afa84c3f4a78657cc78036e4a0a0dd640ad24180581344b8b89",
+      "before_blob": "a55dfebab09a3fa006680ad8df2475ae13f4c3b5",
+      "before_sha256": "4bbcea909c6a2e3d521459b3eac3d2c7fb60dbf00b3f7d842bc6b8b7df91ecdf",
+      "bytes": 35141,
+      "mode": "100644"
+    },
+    "docs/how-to/run-work-item-under-kc2-contract.md": {
+      "after_blob": "ce871a6bd80192e8cdd04093d62af256ade98c5d",
+      "after_sha256": "15b1233256703c9194b480cf040d2dc7a3be180e48117d0bf574b38a06d8bacc",
+      "before_blob": "b1e2c5c50d4a0fab8a6ae9e7c467997fa459b342",
+      "before_sha256": "cc4ba9cd92d2fe7d74df77bbca72774770047680e47328c30c8ba1b9191b2345",
+      "bytes": 14673,
+      "mode": "100644"
+    }
+  },
+  "local_capture_index_version": 2,
+  "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+  "patch_sha256": "897f8e325b34096de7bab8ce5f5d872ebf4f6da80929f3be5bf2c8713f217647",
+  "private_test_filter": "work_item::",
+  "proposed_tree": "a8d2ce2bbee10b9ec293ad52079a83ef7a14ae1f",
+  "regressions": [
+    {
+      "failure_marker": "R14C_READ_ONLY_PROMPT_MISSING",
+      "name": "regression_read_only_driver_prompt_requests_the_assessment_itself"
+    },
+    {
+      "failure_marker": "R14C_EVIDENCE_OPTION_MISSING",
+      "name": "regression_evidence_option_is_available_only_with_a_work_item"
+    }
+  ],
+  "scope": "test-only repair of capture-owned audit Clippy and spawn-inventory integration; no new runtime behavior, grant or acceptance",
+  "source_proposal": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+  "unchanged_schemas": [
+    "ReadinessReceipt/v1",
+    "LearningTraceCandidate/v1"
+  ],
+  "version": 1
+}
