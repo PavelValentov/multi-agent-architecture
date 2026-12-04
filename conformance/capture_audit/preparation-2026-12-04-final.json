@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-04T01:01:01.795929+00:00",
+  "scope": "pre-native fourth export; no native pass inferred",
+  "status": "passed",
+  "exit_code": 0,
+  "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+  "candidate_tree": "c517534d8fa355474917ec01e5b98e7afc2ec770",
+  "index_sha256_before": "58519cddcdca4904247b830ebdd1a11033dc699f60ec1c0eb4a9a406ff6fdb81",
+  "index_sha256_after": "58519cddcdca4904247b830ebdd1a11033dc699f60ec1c0eb4a9a406ff6fdb81",
+  "all_tracked_file_bytes_and_modes_restored": true,
+  "all_staged_modes_and_blob_ids_unchanged": true,
+  "tracked_files_checked": 536,
+  "patch_applies_cleanly": true,
+  "broad_reset_or_index_rewrite_performed": false,
+  "export_script_sha256": "d12c9f43b8aa6b7b06f0382348593c166aa44b9a6c56b7c2f67196eb36efd609",
+  "change": "Export now generates patch in memory and compares actual tracked file bytes/modes with Git objects, omitting working-tree git diff commands. Earlier three index guard refusals remain recorded."
+}

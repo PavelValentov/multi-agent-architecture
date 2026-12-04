@@ -1,0 +1,20 @@
+{
+  "version": 1,
+  "observed_at_utc": "2026-12-04T00:41:25.990636+00:00",
+  "scope": "second pre-native export reconciliation; not a native test pass",
+  "status": "source_and_staged_entries_verified_after_index_byte_guard_refusal",
+  "preparation_exit_code": 1,
+  "failed_condition": "index bytes differed after source reversal in export_candidate.py",
+  "index_sha256_before": "91bb3a65abe53d3cd5250c00a77caa6484309d1e63f946c083512d767a6b55ea",
+  "index_sha256_after": "dd97d9de56baf3dbef6b083c5dab6dd4b5fa8f4ad433e375abe9864713afdc3c",
+  "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "all_tracked_file_bytes_and_modes_match_head": true,
+  "checked_tracked_files": 536,
+  "all_staged_modes_and_blob_ids_match_head": true,
+  "untracked_files": [],
+  "broad_reset_or_index_rewrite_performed": false,
+  "index_delta_observation": "Parsed v2 index entries differ only in ctime/mtime seconds/nanoseconds of 8 owned tracked files; entries, extension bytes and length are equal. Trailing index checksum also differs.",
+  "command_path_observation": "Preparation resolved git through /usr/local/bin/git. Native guards use isolated PATH /usr/bin:/bin. Future preparation explicitly uses /usr/bin/git and an isolated Git environment.",
+  "resolution": "Retain the failed preparation guard and establish verified clean current index baseline without rewriting the index. Native exact-byte guard is unchanged.",
+  "patches_apply_cleanly": true
+}

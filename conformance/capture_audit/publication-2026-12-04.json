@@ -1,0 +1,22 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-04T01:02:57.803Z",
+  "repository": "Arcanada-one/arcana-agent-system",
+  "pr_number": 299,
+  "branch": "architecture/read-only-output-20261204",
+  "previous_head": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+  "published_head": "ecd871a3ded3af3d77960680a71aaf4a5fe76106",
+  "verified_remote_tree": "c517534d8fa355474917ec01e5b98e7afc2ec770",
+  "native_report": "results-2026-12-04-lint-fix.json",
+  "native_report_sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+  "manifest_sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+  "draft": true,
+  "merged": false,
+  "state": "open",
+  "base_head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "ref_update": {
+    "force": false,
+    "expected_sha": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b"
+  },
+  "scope": "Published exact tested component proposal; no owner acceptance, merge, task authority or admitted task."
+}

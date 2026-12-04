@@ -1,0 +1,117 @@
+{
+  "base_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "base_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+  "baseline_test_file": "crates/cli/tests/read_only_output.rs",
+  "baseline_test_tree": "d78facdc887b48640ee55b6623f752e01b996f0d",
+  "files": {
+    "CHANGELOG.md": {
+      "after_blob": "b3d4e1fb6096ecedb811618ab569686eebe9be66",
+      "after_sha256": "c750193cb6052be23360edb0dd2d712bbf18da37c8f9254f36ba2e26325f7af9",
+      "before_blob": "3fb9cd454c8f1327c7a6bbdeb700bc64bc610789",
+      "before_sha256": "326d8d943aadfe48761ca8025d083a1861de17e757756cae50721e9f569734ca",
+      "bytes": 116521,
+      "mode": "100644"
+    },
+    "crates/cli/src/cli.rs": {
+      "after_blob": "4d6378c2156686a07a1f1987add013832637d076",
+      "after_sha256": "93a6ceb634e1cdf30abefe33a9e9c4f40c55559a308ba2ddfff8825cbc1197fd",
+      "before_blob": "7c547a6ccbfdfa4fe8076df87d6c43e6515aee31",
+      "before_sha256": "85c75be96a1cbbe60376ca5917a3b43c514f9eef0808d75212811b5a6a340e1b",
+      "bytes": 15869,
+      "mode": "100644"
+    },
+    "crates/cli/src/main.rs": {
+      "after_blob": "4ba1a5162d7e75cdb8c487040d3b15a5f251891b",
+      "after_sha256": "b472bdd0d52dae1d4e16455e30af22ba49de55837eaf0ce7adb759c01ff4d4bf",
+      "before_blob": "9b3e0a27c0967ba7ab6acbb6f3babddc0e8a0b31",
+      "before_sha256": "9da561a154173ca37b8489879d7c7a79cd5bdd6659ad879fc0d73eb2656099cb",
+      "bytes": 13726,
+      "mode": "100644"
+    },
+    "crates/cli/src/run.rs": {
+      "after_blob": "6337c5adde235621558f51f656bc5ac4f27ef57d",
+      "after_sha256": "2bdbe032c5297869d87c7d339661337e198bd3ddc7683baf01902da244faf124",
+      "before_blob": "13e634ddf01cefb6391e83fe6fe62d7134222480",
+      "before_sha256": "58997c4e61ef54ae499acaa162b0f8d44d716b559423e8fff360311a67f5376e",
+      "bytes": 57669,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item.rs": {
+      "after_blob": "7ff08475924a95681242722884aa3c69f1da84f4",
+      "after_sha256": "092f78d491c3f3da40e6451b0626905b8fe9a1aa7300b03bf9148da0c10cc281",
+      "before_blob": "a18a651645cdab13d42bd2bcea31f5e65aa6ddc0",
+      "before_sha256": "7e06d71b1221f5c939aba1217d5e5040d1624ecc857fcbbbefab190917316853",
+      "bytes": 24495,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item/capture.rs": {
+      "after_blob": "8ea05dd03c6f10f83d9f854b6faf70405a71e824",
+      "after_sha256": "be5e016524dc40cb63602b85b158fd71e027817dc2ff3fd218305015af1c2e30",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 20721,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item/capture_audit_regression.rs": {
+      "after_blob": "e8c4210bcabcd14b842269f1e50fda991de523ea",
+      "after_sha256": "46e9efd9085bb78f29b7cce6b013639b441333530ef1a989834d4d6f3efc1f1c",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 1142,
+      "mode": "100644"
+    },
+    "crates/cli/src/work_item/capture_integration_tests.rs": {
+      "after_blob": "359c9b6e5b63d22c1f8347b7e513be9e0b90c90f",
+      "after_sha256": "d782aa567362b653266552375b44441e6684514cd258cec8ce0056d215f76fd6",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 10793,
+      "mode": "100644"
+    },
+    "crates/cli/tests/read_only_output.rs": {
+      "after_blob": "3f25ab01d64e09ae92f8341a32b3ee868ad2af61",
+      "after_sha256": "d649bb303f61821a522ae6e1918b451abf54d5f240dd9e7e9eac7c3fff5be0a3",
+      "before_blob": null,
+      "before_sha256": null,
+      "bytes": 9249,
+      "mode": "100644"
+    },
+    "docs/how-to/run-one-task-unattended.md": {
+      "after_blob": "a104e078ccc43e85538883f609cac102e2269c92",
+      "after_sha256": "465fc26bae0f5a8f44af3ec80c4937d73bf94a050268815342687709e6318150",
+      "before_blob": "a55dfebab09a3fa006680ad8df2475ae13f4c3b5",
+      "before_sha256": "4bbcea909c6a2e3d521459b3eac3d2c7fb60dbf00b3f7d842bc6b8b7df91ecdf",
+      "bytes": 34815,
+      "mode": "100644"
+    },
+    "docs/how-to/run-work-item-under-kc2-contract.md": {
+      "after_blob": "ed6ea646f240bd609956a948399d08976d3eeaf0",
+      "after_sha256": "adfc52420fae933d57583949da9b11706549785fd730fce29f7d805a19dad9bb",
+      "before_blob": "b1e2c5c50d4a0fab8a6ae9e7c467997fa459b342",
+      "before_sha256": "cc4ba9cd92d2fe7d74df77bbca72774770047680e47328c30c8ba1b9191b2345",
+      "bytes": 13594,
+      "mode": "100644"
+    }
+  },
+  "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+  "patch_sha256": "288f82a4fac5557d22c5364e244db0f04c5bdb26fbb514d14990e80fc5f4248b",
+  "private_test_filter": "work_item::",
+  "proposed_tree": "0e0f2e5e05fef9f61db9f44944c33c362b434680",
+  "regressions": [
+    {
+      "failure_marker": "R14C_READ_ONLY_PROMPT_MISSING",
+      "name": "regression_read_only_driver_prompt_requests_the_assessment_itself"
+    },
+    {
+      "failure_marker": "R14C_EVIDENCE_OPTION_MISSING",
+      "name": "regression_evidence_option_is_available_only_with_a_work_item"
+    }
+  ],
+  "scope": "previous published PR299 source plus only the new pre-execution audit regression module",
+  "source_proposal": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+  "unchanged_schemas": [
+    "ReadinessReceipt/v1",
+    "LearningTraceCandidate/v1"
+  ],
+  "version": 1
+}

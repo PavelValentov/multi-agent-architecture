@@ -22,6 +22,10 @@
    and [retained capture criteria](examples/read-only-capture/README.md). Preserve
    the distinction between a local corpus assessment and authenticated production
    intake; do not infer a successful CLI exit from a capture index alone.
+   Continue with the [capture-owned audit result](docs/progress/CAPTURE-AUDIT-2026-12-04.md)
+   and [effective-policy review](docs/integration/capture-audit-plan.md). Keep the
+   index-v1 corpus/reader pinned; the index-v2 producer proposal needs its own
+   reader profile, provenance and task acceptance evidence.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
    Check relevant open implementation proposals and their review decisions

@@ -1,0 +1,21 @@
+{
+  "version": 1,
+  "observed_at_utc": "2026-12-04T00:35:52.649167+00:00",
+  "scope": "pre-native authoring/export reconciliation, not a native test pass",
+  "status": "source_and_staged_entries_verified_after_index_byte_guard_refusal",
+  "preparation_exit_code": 1,
+  "failed_condition": "index bytes differed after source reversal in export_candidate.py",
+  "index_sha256_before": "17445e64e20484a76bc449901a7f0efb4ae6b8412a67dc6b681187bd46f152c1",
+  "index_sha256_after": "91bb3a65abe53d3cd5250c00a77caa6484309d1e63f946c083512d767a6b55ea",
+  "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+  "all_tracked_file_bytes_and_modes_match_head": true,
+  "checked_tracked_files": 536,
+  "all_staged_modes_and_blob_ids_match_head": true,
+  "untracked_files": [],
+  "broad_reset_or_index_rewrite_performed": false,
+  "diagnosis_limit": "The index digest changed; entry equality establishes unchanged staged content, not which metadata/cache field changed.",
+  "resolution": "Retain the refusal. Establish the current fully verified clean source/index baseline for subsequent native measurement; native guards still require exact byte restoration.",
+  "export_script_sha256": "5122876c2cd02f3daa7e54ac3e5e78394c07ca66756564129d86bef1aa4fea30",
+  "patches_apply_cleanly": true
+}

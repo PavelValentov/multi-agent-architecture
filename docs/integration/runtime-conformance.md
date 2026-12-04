@@ -459,3 +459,37 @@ intake. The [source/admission refresh](capture-acceptance-source-review.md)
 retains the open producer, authority, policy and adoption gates. The newer
 Custodium programme informs independent evaluation and full-chain accounting;
 its proposed targets supply no measured production result or authority grant.
+
+
+## 13. Capture-owned audit proposal
+
+The [4 December audit/policy review](capture-audit-plan.md) distinguishes the
+previous production shared-log offset from the private initialized log used by
+the old native fixture. An absent shared log gave no measured starting offset;
+a present offset alone did not separate concurrent writers or reused invocation
+IDs. This was a source-level risk, not evidence that an old capture was actually
+contaminated. The new red control invokes the previous capture preparation and
+observes the missing private audit before execution; it does not admit a task.
+
+The [new component result](../progress/CAPTURE-AUDIT-2026-12-04.md) routes selected
+captures through their own initialized audit directory. After the executor
+closes its writer, the producer retains exact bounded bytes as `audit.jsonl`
+and derives the trace from the same snapshot. Local index v2 binds its origin,
+length and digest; receipt and trace v1 representations are unchanged.
+Decision/result ordering, unique positive IDs and matching tools are checked.
+An unmatched decision may retain interruption evidence, without inventing a
+result or improving its capability witness. This is not a full intake schema.
+
+The exact published tree passes 95 native tests, including 14 legacy trace
+tests, with one existing ignored test and a formatting pass. The retained
+[corpus](../../conformance/capture_audit/README.md) includes the baseline failure,
+compile/prose failures, the successful intermediate tree and both scoped lint
+observations. The final scoped Clippy failure is limited to two diagnostics in
+unchanged `usage.rs`; it does not clear full workspace CI. Remote CI and owner
+admission are recorded separately.
+
+The [old finite reader](../../examples/read-only-capture/README.md) remains
+pinned to index v1. The v2 producer requires its own reader/profile evidence.
+Accepted policy provenance, the admitted readable snapshot, trusted attempt
+association, authenticated task-run authority, owner adoption and actual task
+acceptance remain open as declared in the [roadmap](../../ROADMAP.md).

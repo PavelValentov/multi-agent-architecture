@@ -232,6 +232,27 @@ production intake, effective-policy acceptance, actual CLI delivery and task
 acceptance remain outside this bounded result. See the
 [dated integration result](progress/CAPTURE-ACCEPTANCE-2026-12-04.md).
 
+**4 December capture-owned audit follow-up:** the
+[component result](progress/CAPTURE-AUDIT-2026-12-04.md) publishes PR299 commit
+[`ecd871a3ded3af3d77960680a71aaf4a5fe76106`](https://github.com/Arcanada-one/arcana-agent-system/commit/ecd871a3ded3af3d77960680a71aaf4a5fe76106),
+complete tree `c517534d8fa355474917ec01e5b98e7afc2ec770`. The
+[native package](../conformance/capture_audit/README.md) records the named
+preparation regression failing on the earlier capture, then **95 passing tests**,
+one existing ignored test and formatting passing on the exact published tree.
+It isolates the selected run's audit, retains exact bytes and derives the
+unchanged trace v1 representation from them; the local index advances to v2.
+The ordinary shared-log path and the old pinned index-v1 reader remain separate.
+
+This is a component producer extension using a scripted test connector. It
+rejects duplicate, orphan, reordered and cross-tool result associations while
+preserving unmatched decisions as incomplete observations. Negative native or
+trace evidence is not upgraded. These checks do not authenticate provenance,
+validate an arbitrary production audit schema, establish an admitted CLI task
+or extend the old finite reader's supported profile. Failed native/lint attempts
+and three preparation index-byte guard refusals remain recorded; the final
+preparation and every native restoration are checked against their own exact
+source/index baseline. No owner acceptance or merge is inferred.
+
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),
 [Muneral](https://github.com/Arcanada-one/muneral/blob/fee3b63ac131f5dba68e5a5100923b3fcbacc956/README.md),

@@ -6,3 +6,7 @@ conformance/read_only_output/upstream-proposal.patch whitespace=-blank-at-eol
 # The capture reader checks these artifacts against independent output hashes.
 examples/read-only-capture/retained/first/final-output.txt whitespace=-blank-at-eol
 examples/read-only-capture/retained/artefact-negative/final-output.txt whitespace=-blank-at-eol
+
+# Preserve unified context lines in the isolated-audit proposal and red control.
+conformance/capture_audit/upstream-proposal.patch whitespace=-blank-at-eol,-blank-at-eof
+conformance/capture_audit/baseline-regression.patch whitespace=-blank-at-eol,-blank-at-eof

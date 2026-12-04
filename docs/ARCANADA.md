@@ -41,6 +41,13 @@ changes do not alter the measured runtime profile or establish adoption. The
 existing retained runtime artifacts to independently selected finite criteria;
 its local assessment does not authenticate an issuer or supply task authority.
 
+**Capture-owned audit follow-up, 4 December 2026:** the
+[new native result](progress/CAPTURE-AUDIT-2026-12-04.md) updates the draft proposal
+with a private initialized audit and retained exact trace input. It records
+95 passing native tests, one existing ignored test and the remaining separate
+lint/admission gates. The earlier source-refresh paragraph describes its dated
+observation before this follow-up; shipped main remains unchanged.
+
 The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
 
 ## 1. Responsibilities and evidence status
@@ -133,8 +140,18 @@ The [prompt/output proposal](../conformance/read_only_output/README.md),
 [draft PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299),
 addresses a separate component boundary. It retains exact answers and their
 receipts without replacing prior captures, while preserving native outcomes
-and leaving task acceptance unassessed. Owning-component adoption, effective
-task policy and the finite acceptance adapter remain required.
+and leaving task acceptance unassessed. The bounded v1 criteria adapter is
+implemented. Supported production intake, accepted effective task policy and
+owning-component adoption remain open.
+
+The [capture-owned audit follow-up](../conformance/capture_audit/README.md)
+adds a private audit directory for each selected capture, an exact retained
+`audit.jsonl` and trace derivation from those bytes. Ordinary unselected runs
+keep their existing shared-log behavior. Local index v2 is explicit; receipt
+and trace v1 representations are unchanged. The
+[policy review](integration/capture-audit-plan.md#2-reuse-the-tool-boundary-resolve-provenance-and-data-scope)
+reuses the existing allowlist mechanism while keeping admitted policy provenance
+and the readable data scope as separate obligations.
 
 | Proposed change | Evidence needed before describing the path as working |
 | --- | --- |

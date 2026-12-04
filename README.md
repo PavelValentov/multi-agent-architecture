@@ -22,7 +22,9 @@ five stages accepted**. `python3 scripts/check_roadmap.py` derives these counts
 from the declarations; an active component proposal leaves its integration gate
 open.
 
-Start with the [retained-capture criteria result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md),
+Start with the [capture-owned audit result](docs/progress/CAPTURE-AUDIT-2026-12-04.md),
+the [audit and effective-policy review](docs/integration/capture-audit-plan.md),
+the [retained-capture criteria result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md),
 the [fresh source/admission review](docs/integration/capture-acceptance-source-review.md),
 the [prompt/output implementation and native result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md),
 the [prompt/output scope and proposal review](docs/integration/read-only-output-plan.md),
@@ -93,6 +95,7 @@ replace that state. The April study is preserved through
 | [Read-only integration requirements](docs/integration/read-only-acceptance.md) | Prompt, effective capabilities, measurement scope and evidence-sink boundaries |
 | [Prompt/output component scope](docs/integration/read-only-output-plan.md) | Fresh proposal overlap, exact per-capture retention, unchanged receipt schemas and remaining admission gates |
 | [Native prompt/output proposal](conformance/read_only_output/README.md) | Published PR299, exact tested tree, 73 passing native tests, retained failures and open admission gates |
+| [Capture-owned audit proposal](conformance/capture_audit/README.md) | Selected-run audit isolation, exact retained bytes, explicit local index v2 and native regression evidence |
 | [Retained-capture criteria](examples/read-only-capture/README.md) | Direct assessment of exact capture files, audit events and post-retention protected sources against independent fixture criteria |
 | [Capture source/admission refresh](docs/integration/capture-acceptance-source-review.md) | Unchanged runtime proposals, current admission gaps and the newer proposed Custodium research programme |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
@@ -180,9 +183,13 @@ with a scripted model connector, and the
 [result assessor](examples/read-only-acceptance/README.md) evaluates its retained
 evidence against separately declared finite criteria. The
 [capture assessor](examples/read-only-capture/README.md) applies those criteria
-to the actual fixed PR299 capture files and their retained native observations.
+to the published index-v1 corpus pinned to PR299 head
+`ed52ef7b12c610007b3e7d55d4dabce15ebc154b` and its retained native observations.
 It distinguishes captures sharing a task and trace ID, reconciles individual
-audit invocations and keeps missing evidence unmeasured. None runs an accepted
+audit invocations and keeps missing evidence unmeasured. The
+[capture-owned audit extension](conformance/capture_audit/README.md) produces local
+index v2; the existing finite reader does not establish compatibility with that
+successor. None runs an accepted
 live Arcanada task. No CI
 runner or production service is provisioned by these changes.
 

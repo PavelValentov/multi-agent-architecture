@@ -314,6 +314,14 @@ result oracle independently of the observed answer. The
 rules to the retained native experiment while leaving provenance and task
 acceptance unassessed.
 
+Associate audit evidence with one execution before dispatch. A shared pathname
+and a starting byte offset do not isolate concurrent writers or repeated
+invocation identifiers. Retain the exact completed byte slice and derive the
+trace from that same slice; name its origin, bounds and parser profile. The
+[capture-owned audit proposal](conformance/capture_audit/README.md) implements
+one local producer boundary. Those joins establish internal consistency; trusted
+provenance, current authority and independent acceptance remain separate checks.
+
 Record lessons as candidates with source runs, applicability, negative cases and
 proposed changes. Adopt them through the existing knowledge or software change
 process. A useful strategy need not become a universal rule, and one successful
