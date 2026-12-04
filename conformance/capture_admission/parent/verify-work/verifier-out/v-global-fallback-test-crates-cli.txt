@@ -1,0 +1,1 @@
+FULL_FALLBACK_TEST_NOT_MEASURED: explicit full_test declaration/runner absent or disabled

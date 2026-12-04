@@ -1,0 +1,780 @@
+{
+  "schema": "capture-dependency-source-review/v1",
+  "review_date": "2026-12-04",
+  "scope": "Primary public source review for the smallest pin-project-lite lockfile update. This file records source observations and expected resolution scope, not a Cargo execution, audit verdict, owner approval or task acceptance.",
+  "retrieval": {
+    "started_at": "2026-12-04T14:48:51Z",
+    "completed_at": "2026-12-04T14:48:53Z",
+    "timezone": "UTC",
+    "query_count": 23,
+    "method": "Public GitHub repository file and API reads. Pinned sources were fetched again in this window; all 23 reads succeeded. The live PR response is a bounded observation at retrieval time.",
+    "hash_scope": "SHA-256 covers the exact UTF-8 content returned by the connector. Git blob SHA-1 was independently recomputed for the six retained file-source identities and matched their reported blobs. Raw index-line hashes exclude the terminating newline. These hashes identify observed bytes; they do not supply a runtime authority or independent execution receipt."
+  },
+  "architecture_source": {
+    "commit": "002bdb1dcf0feb31e3afc72117e3c25f8a635ac3",
+    "url": "https://github.com/PavelValentov/multi-agent-architecture/commit/002bdb1dcf0feb31e3afc72117e3c25f8a635ac3"
+  },
+  "aras_source": {
+    "pr": 299,
+    "head_commit": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+    "url": "https://github.com/Arcanada-one/arcana-agent-system/commit/a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+    "lockfile": {
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/a884e3184173f9a516f37d5fcdf98ad83ef195f6/Cargo.lock",
+      "git_blob_sha1": "131268e806008dde75f0968663640d37f454f7d5",
+      "utf8_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+      "utf8_bytes": 91694,
+      "recomputed_git_blob_matches": true
+    },
+    "workspace_manifest": {
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/a884e3184173f9a516f37d5fcdf98ad83ef195f6/Cargo.toml",
+      "git_blob_sha1": "d57b39c44e74fd27bd489c472299889aea3f79c1",
+      "utf8_sha256": "dc0f2a2f03426a0e7fc8ba7d9bcafb43efcb248a4f921e52105e5450fc25db9f",
+      "utf8_bytes": 1772,
+      "recomputed_git_blob_matches": true,
+      "declared_rust_version": "1.88"
+    },
+    "pin_project_lite_entries_in_lock": 1,
+    "locked_version": "0.2.17",
+    "locked_registry_source": "registry+https://github.com/rust-lang/crates.io-index"
+  },
+  "registry": {
+    "repository": "rust-lang/crates.io-index",
+    "commit": "11de4cd8cc198aa24043d259a251b6077737f55f",
+    "pin_project_lite_file": {
+      "url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/pi/n-/pin-project-lite",
+      "git_blob_sha1": "26b9a32f93f174db13751b7aa42a855dc686b986",
+      "utf8_sha256": "a87f0126542c05a5080d89bdd06712de55b487a1c2ce486f980b76bd34c29382",
+      "utf8_bytes": 19162,
+      "recomputed_git_blob_matches": true
+    },
+    "rows": [
+      {
+        "version": "0.2.17",
+        "yanked": true,
+        "crate_checksum_sha256": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
+        "rust_version": "1.37",
+        "published_at": "2026-02-27T15:19:08Z",
+        "normal_or_build_dependencies": [],
+        "features": {},
+        "raw_index_line_utf8": "{\"name\":\"pin-project-lite\",\"vers\":\"0.2.17\",\"deps\":[{\"name\":\"rustversion\",\"req\":\"^1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"static_assertions\",\"req\":\"^1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd\",\"features\":{},\"yanked\":true,\"rust_version\":\"1.37\",\"pubtime\":\"2026-02-27T15:19:08Z\"}",
+        "raw_index_line_sha256": "d9ec5aff77756f3e72108ef2f08130dbd8d74512667ac6e8c171157861e91983"
+      },
+      {
+        "version": "0.2.18",
+        "yanked": true,
+        "crate_checksum_sha256": "c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752",
+        "rust_version": "1.37",
+        "published_at": "2026-11-19T16:48:32Z",
+        "normal_or_build_dependencies": [],
+        "features": {},
+        "raw_index_line_utf8": "{\"name\":\"pin-project-lite\",\"vers\":\"0.2.18\",\"deps\":[{\"name\":\"rustversion\",\"req\":\"^1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"static_assertions\",\"req\":\"^1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"c938015719552d665fd0553b90d96cd7ff58e83e4c061ca99e6bb78865a72752\",\"features\":{},\"yanked\":true,\"rust_version\":\"1.37\",\"pubtime\":\"2026-11-19T16:48:32Z\"}",
+        "raw_index_line_sha256": "8783f04c9d20f9f496ba411bb6f520884918b504cea95057333937ce86aa3cf9"
+      },
+      {
+        "version": "0.2.19",
+        "yanked": false,
+        "crate_checksum_sha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+        "rust_version": "1.37",
+        "published_at": "2026-12-02T16:29:14Z",
+        "normal_or_build_dependencies": [],
+        "features": {},
+        "raw_index_line_utf8": "{\"name\":\"pin-project-lite\",\"vers\":\"0.2.19\",\"deps\":[{\"name\":\"build-context\",\"req\":\"^0.1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"},{\"name\":\"static_assertions\",\"req\":\"^1\",\"features\":[],\"optional\":false,\"default_features\":true,\"target\":null,\"kind\":\"dev\"}],\"cksum\":\"f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe\",\"features\":{},\"yanked\":false,\"rust_version\":\"1.37\",\"pubtime\":\"2026-12-02T16:29:14Z\"}",
+        "raw_index_line_sha256": "387c3f58679bdd49a38d5da81ce0b81369d9c637041fe85f5c23334c8c1f09aa"
+      }
+    ],
+    "selected_version": "0.2.19",
+    "selection_reason": "Both 0.2.17 and 0.2.18 are yanked at this source revision. 0.2.19 is not yanked, carries the upstream fix, retains Rust 1.37, and adds no normal/build dependency."
+  },
+  "upstream_release": {
+    "repository": "taiki-e/pin-project-lite",
+    "tag": "v0.2.19",
+    "tag_target_commit": "84b4841c36fc562b54b8c4be8f31d741cf20dc83",
+    "tag_target_type": "commit",
+    "tag_api_url": "https://api.github.com/repos/taiki-e/pin-project-lite/git/ref/tags/v0.2.19",
+    "tag_api_response_sha256": "bad35c9d254ef18739b3f3eba6ea9afee1ef64d88920a738d29966bfa16a0ba9",
+    "release_id": 466592242,
+    "url": "https://github.com/taiki-e/pin-project-lite/releases/tag/v0.2.19",
+    "release_api_url": "https://api.github.com/repos/taiki-e/pin-project-lite/releases/tags/v0.2.19",
+    "release_api_response_sha256": "56018fc5f5235fb0df9ebcc7fd99e3dbd145264070af3394e45db2795de264f2",
+    "immutable": true,
+    "draft": false,
+    "prerelease": false,
+    "published_at": "2026-12-02T16:29:16Z",
+    "crate_checksum_sha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+    "manifest": {
+      "url": "https://github.com/taiki-e/pin-project-lite/blob/84b4841c36fc562b54b8c4be8f31d741cf20dc83/Cargo.toml",
+      "git_blob_sha1": "92d208a79d8748dd34648ca48cd953d346b3443d",
+      "utf8_sha256": "8c33c187ebbf3ba523c7ce0cdb29f004106e1404f468242971290bc7c30e605a",
+      "utf8_bytes": 4388,
+      "recomputed_git_blob_matches": true,
+      "version": "0.2.19",
+      "rust_version": "1.37",
+      "edition": "2018",
+      "license": "Apache-2.0 OR MIT",
+      "normal_or_build_dependencies": []
+    },
+    "changelog": {
+      "url": "https://github.com/taiki-e/pin-project-lite/blob/84b4841c36fc562b54b8c4be8f31d741cf20dc83/CHANGELOG.md",
+      "git_blob_sha1": "26e5b4c26e817a52c55f1e81b7746dd7ef25400e",
+      "utf8_sha256": "6ea3ac9bfc0650321d14cd70a1d9a7b2bb5796debe84f7ce06689a221031c5c1",
+      "utf8_bytes": 13106,
+      "recomputed_git_blob_matches": true,
+      "sections_reviewed": [
+        "0.2.19",
+        "0.2.18",
+        "0.2.17"
+      ],
+      "rationale": "The changelog explicitly attributes withdrawal of 0.2.17 and 0.2.18 to a bug fixed in 0.2.19. Release 0.2.19 fixes macro parsing and validation; the combined project_replace/PinnedDrop case can violate the pinning drop guarantee.",
+      "fixes": [
+        "Reject combining project_replace with PinnedDrop.",
+        "Reject a handwritten Drop implementation when cfg disables a PinnedDrop implementation.",
+        "Reject PinnedDrop implementations for a different type.",
+        "Reject unsupported trait names in #[project(!Unpin)]."
+      ],
+      "referenced_upstream_issue": "https://github.com/taiki-e/pin-project-lite/issues/100",
+      "prior_0_2_18_fix": "The intermediate 0.2.18 release corrected Drop implementation checks for always-unsized types, but is itself yanked."
+    },
+    "claim_boundary": "The previous cargo-audit finding was a denied yanked warning. This source review adds the upstream soundness rationale. It does not assert a RustSec advisory, CVE, exploitability or measured exposure in ARAS."
+  },
+  "reverse_dependencies": {
+    "scope": "All 14 locked package stanzas that list pin-project-lite were extracted from the pinned ARAS Cargo.lock. Each exact package version was found in its official index file at the common registry commit above. Matching normal/dev dependency objects are retained below; unrelated dependencies are omitted.",
+    "count": 14,
+    "index_commit": "11de4cd8cc198aa24043d259a251b6077737f55f",
+    "items": [
+      {
+        "name": "futures-util",
+        "version": "0.3.32",
+        "index_path": "fu/tu/futures-util",
+        "index_blob_sha1": "e533c8bc8500e9b83ef6e9380f350c0449d2f05e",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/fu/tu/futures-util",
+        "exact_version_line_sha256": "2578935f3bd848b15ade98248d38b84e63f79eb390f11a301e71cbf5bea982e8",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.6",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "http-body-util",
+        "version": "0.1.3",
+        "index_path": "ht/tp/http-body-util",
+        "index_blob_sha1": "f29f99576d18165f2a01a8d4aa656df4f5631596",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/ht/tp/http-body-util",
+        "exact_version_line_sha256": "d44f579e03904fd9f1c0c2d4825d52e37ef223ddafabd3da57cd5673b11c75d8",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "hyper",
+        "version": "1.11.1",
+        "index_path": "hy/pe/hyper",
+        "index_blob_sha1": "bfe3146a1a7add5990bac8178e7362356ba792b1",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/hy/pe/hyper",
+        "exact_version_line_sha256": "c04ee62110f2c338de6143e333b568ce545d24e45b401e41f906899264a27bec",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.4",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          },
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "dev"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "hyper-util",
+        "version": "0.1.20",
+        "index_path": "hy/pe/hyper-util",
+        "index_blob_sha1": "56bc828a4f19a3b3e1c94e67313b41d5bd29bb95",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/hy/pe/hyper-util",
+        "exact_version_line_sha256": "d452c6e3e4365cbd56135499ee0a36cf2725b0fb282785def5e7597ca443b0ec",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.4",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "quinn",
+        "version": "0.11.9",
+        "index_path": "qu/in/quinn",
+        "index_blob_sha1": "a4998823412a2e35a5a92e61b40efdd9c7a9a410",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/qu/in/quinn",
+        "exact_version_line_sha256": "b0c5cec205377a6b9cc4f832bc8e7b5d9b85bde1bb868dd6d82b3dea6390d0a3",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "reqwest",
+        "version": "0.13.1",
+        "index_path": "re/qw/reqwest",
+        "index_blob_sha1": "ea038fb98609d2b43546c3fcae6060f637a270dc",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/re/qw/reqwest",
+        "exact_version_line_sha256": "fdd89658dc23b8f55c48d02abfaabc9e1585d7ee58349994509443c7f889e32a",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": "cfg(not(target_arch = \"wasm32\"))",
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "rmcp",
+        "version": "3.9.0",
+        "index_path": "rm/cp/rmcp",
+        "index_blob_sha1": "0f48f5c936cfc278fee6f6068cbf085f746c4d77",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/rm/cp/rmcp",
+        "exact_version_line_sha256": "112bd7f8b782566587012ae551e87c3dc756ace469ebdaa9a3db9b9179040e22",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "sse-stream",
+        "version": "0.2.5",
+        "index_path": "ss/e-/sse-stream",
+        "index_blob_sha1": "c17f69e375cab9a0cd83cdf9d9b86f470ef03dfd",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/ss/e-/sse-stream",
+        "exact_version_line_sha256": "890c087338be6439f108ff07f8291a65c21d14d4e5d46ce7e5068ea1cab85f6f",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "tokio",
+        "version": "1.53.3",
+        "index_path": "to/ki/tokio",
+        "index_blob_sha1": "037257da23bdc21f407957e1631661f669216710",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/to/ki/tokio",
+        "exact_version_line_sha256": "cb669a74b615f70b16e33e13e944b64a9d5d1728a7fe8cef2cbfca54f0da74dc",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "tokio-stream",
+        "version": "0.1.19",
+        "index_path": "to/ki/tokio-stream",
+        "index_blob_sha1": "5c09984e301f870a4c3e4917e53fc9a7eb9b3aa6",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/to/ki/tokio-stream",
+        "exact_version_line_sha256": "6339b1f138d2b5c894c5048844c8fbbb3bbb17a7aa61ba15df09b3472882b6c1",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "tokio-util",
+        "version": "0.7.19",
+        "index_path": "to/ki/tokio-util",
+        "index_blob_sha1": "4378ae416985cd409e29c2a058a3e6b886a74b60",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/to/ki/tokio-util",
+        "exact_version_line_sha256": "81aa925eeeb454d6a44915104a57ba74d0d9b30b70e647c1e7268e46ee9c7cd2",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.11",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "tower",
+        "version": "0.5.3",
+        "index_path": "to/we/tower",
+        "index_blob_sha1": "9dc4b9a792b7b820d250cb485f3e963708d79914",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/to/we/tower",
+        "exact_version_line_sha256": "47310dc2d2eebc01e92f00e2a14fc970def70732043a6a66ea8c7876476d3422",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.7",
+            "features": [],
+            "optional": true,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "tower-http",
+        "version": "0.6.10",
+        "index_path": "to/we/tower-http",
+        "index_blob_sha1": "46d9513d55af7e542f9fe82675173664199f2df9",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/to/we/tower-http",
+        "exact_version_line_sha256": "ce1ed71d1d3bbb41ecf1ebfd279b07fab7e89e92c8500f6f418a41a369337558",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.7",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      },
+      {
+        "name": "tracing",
+        "version": "0.1.44",
+        "index_path": "tr/ac/tracing",
+        "index_blob_sha1": "48ff8a6cbce2955f7f3f95e292925b893c3937ae",
+        "index_url": "https://github.com/rust-lang/crates.io-index/blob/11de4cd8cc198aa24043d259a251b6077737f55f/tr/ac/tracing",
+        "exact_version_line_sha256": "c9060aca616963a9edf238d806e6813e7e0320f0c14f2bb5583a2ab07f1d2720",
+        "pin_project_lite_dependencies": [
+          {
+            "name": "pin-project-lite",
+            "req": "^0.2.9",
+            "features": [],
+            "optional": false,
+            "default_features": true,
+            "target": null,
+            "kind": "normal"
+          }
+        ],
+        "allows_0_2_19_under_declared_requirement": true
+      }
+    ],
+    "conclusion": "Every declared requirement admits 0.2.19; none is an exact 0.2.17 pin. This is a source constraint check. Actual Cargo resolution is recorded separately."
+  },
+  "open_proposals": {
+    "query_url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/pulls?state=open&per_page=100",
+    "response_utf8_sha256": "2da7b81a9a520b059225e610427cf81211ed4d047df0dc9383d889b0cb528686",
+    "returned_count": 23,
+    "requested_page_size": 100,
+    "additional_page_needed": false,
+    "observed_heads": [
+      {
+        "number": 299,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+        "title": "feat(cli): retain exact work-item output and honor read-only prompts",
+        "head_sha": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+        "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "draft": true
+      },
+      {
+        "number": 298,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/298",
+        "title": "fix(cli): reject a task response for a different work item",
+        "head_sha": "e1240027560ec028439fb974cd7fed5a6ddf7f43",
+        "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "draft": true
+      },
+      {
+        "number": 297,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/297",
+        "title": "chore(deps): bump softprops/action-gh-release from 3.0.3 to 3.0.4",
+        "head_sha": "42b3841691123a529af42bf8a6b77fa36d846449",
+        "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "draft": false
+      },
+      {
+        "number": 296,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/296",
+        "title": "chore(deps): bump actions/setup-python from 5.6.0 to 7.1.0",
+        "head_sha": "6de3d14123a988d3b198a773461bdaa1bc3b6ccb",
+        "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "draft": false
+      },
+      {
+        "number": 295,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/295",
+        "title": "chore(deps): bump sigstore/cosign-installer from 4.1.3 to 4.1.4",
+        "head_sha": "7e66c3a9118198a20294e6952197233b39d2dbf0",
+        "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "draft": false
+      },
+      {
+        "number": 294,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/294",
+        "title": "chore(deps): bump pnpm/action-setup from 6.1.0 to 6.1.1",
+        "head_sha": "e8e54fd2010b2915017d87a21520ebbe27b980eb",
+        "base_sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "draft": false
+      },
+      {
+        "number": 281,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/281",
+        "title": "R1c: wire trusted step-intent routing into the driver (dev-only, stacked on #277)",
+        "head_sha": "7ccc156dd558e9fcfd0d63514e35530fa9512065",
+        "base_sha": "62fc939f1ecb0906a23bdf2b7d20a0df64bc1629",
+        "draft": true
+      },
+      {
+        "number": 280,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/280",
+        "title": "fix(core): R1 route from trusted step intent (DRA025–032)",
+        "head_sha": "21ca9369e582f6d1d8b64673b461d88e0f26ae57",
+        "base_sha": "7ea2d55919fc97ff2defaa913022a5ca2a7acee4",
+        "draft": true
+      },
+      {
+        "number": 277,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/277",
+        "title": "G05: final effective-dispatch guard in ARAS core (KCLIVE-12)",
+        "head_sha": "62fc939f1ecb0906a23bdf2b7d20a0df64bc1629",
+        "base_sha": "32bafb669e03b659c289b1d0671006892982bbb0",
+        "draft": true
+      },
+      {
+        "number": 276,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/276",
+        "title": "feat(core): G07 stage 2 — durable operation identity across restart (stacked on #275)",
+        "head_sha": "32bafb669e03b659c289b1d0671006892982bbb0",
+        "base_sha": "a216d64a83cc7cf3c90b4d8129d025d20692deb2",
+        "draft": true
+      },
+      {
+        "number": 275,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/275",
+        "title": "fix(core): refuse a changed-payload redispatch after an unknown outcome (G07, KCLIVE-11)",
+        "head_sha": "a216d64a83cc7cf3c90b4d8129d025d20692deb2",
+        "base_sha": "f71ef2dc6be9f6b33892939ea06820971f8cac98",
+        "draft": true
+      },
+      {
+        "number": 274,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/274",
+        "title": "FI10-T5.1: mock-only guarded_dispatch adapter (D/E routes disabled)",
+        "head_sha": "9c0198cb3a18c68aa0650ba98fd1c0704e6bf580",
+        "base_sha": "7ea2d55919fc97ff2defaa913022a5ca2a7acee4",
+        "draft": false
+      },
+      {
+        "number": 273,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/273",
+        "title": "fix(core): bind projection and tools to verified canonical bytes (KCLIVE-11)",
+        "head_sha": "00778eb61f896c4c93b0636eb34f3998e5a599d3",
+        "base_sha": "ed52641bf7979bab48a6468350b147234f55f2f9",
+        "draft": false
+      },
+      {
+        "number": 266,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/266",
+        "title": "chore: P3 cleanup from the 2026-10-25 nightly audit (#7745)",
+        "head_sha": "eb5d7102e15e6daf2186c22630b7ffcf4d0e2f8d",
+        "base_sha": "c63687520cdf6485cf1c910fb726112d81e73670",
+        "draft": false
+      },
+      {
+        "number": 248,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/248",
+        "title": "chore(deps): bump tiktoken-rs from 0.12.0 to 0.12.1",
+        "head_sha": "59200f79f81fdf77aee400f4786fea1cce953c61",
+        "base_sha": "89b93fea85842aa202048aec5404fec291e092cc",
+        "draft": false
+      },
+      {
+        "number": 247,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/247",
+        "title": "chore(deps): bump jsonschema from 0.53.0 to 0.60.0",
+        "head_sha": "a8a8f9e20503f3246ed0fcdfea5d24d5adc3b985",
+        "base_sha": "89b93fea85842aa202048aec5404fec291e092cc",
+        "draft": false
+      },
+      {
+        "number": 234,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/234",
+        "title": "chore(deps): bump thiserror from 2.0.20 to 2.0.21",
+        "head_sha": "c027a196266c64f4e4deb3062924c887b20fff8e",
+        "base_sha": "89b93fea85842aa202048aec5404fec291e092cc",
+        "draft": false
+      },
+      {
+        "number": 233,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/233",
+        "title": "chore(deps): bump base64 from 0.22.1 to 0.23.1",
+        "head_sha": "e674ce7c439777ee57247b160412c46c77924c28",
+        "base_sha": "89b93fea85842aa202048aec5404fec291e092cc",
+        "draft": false
+      },
+      {
+        "number": 180,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/180",
+        "title": "chore(deps): bump rustix from 1.1.4 to 1.1.5",
+        "head_sha": "63e7bb9380f91dd7f6d7dda8e5a88ee243848650",
+        "base_sha": "4d46dbe6f4a9535362b275c49d499a2747dc6bfb",
+        "draft": false
+      },
+      {
+        "number": 179,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/179",
+        "title": "chore(deps): bump syn from 3.0.4 to 3.0.6",
+        "head_sha": "af6191cfe2e01baff51c6c82508e26eeaf0fbbc3",
+        "base_sha": "89b93fea85842aa202048aec5404fec291e092cc",
+        "draft": false
+      },
+      {
+        "number": 178,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/178",
+        "title": "chore(deps): bump clap from 4.6.6 to 4.6.7",
+        "head_sha": "df93c967eb2ef346545c901f1f41a76d369c7dd7",
+        "base_sha": "89b93fea85842aa202048aec5404fec291e092cc",
+        "draft": false
+      },
+      {
+        "number": 177,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/177",
+        "title": "chore(deps): bump toml from 1.1.5+spec-1.1.0 to 1.1.6+spec-1.1.0",
+        "head_sha": "ac10aa07182cdfa4bb5db5f511ea708d7867b9dd",
+        "base_sha": "89b93fea85842aa202048aec5404fec291e092cc",
+        "draft": false
+      },
+      {
+        "number": 175,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/175",
+        "title": "chore(deps): bump uuid from 1.26.0 to 1.26.1",
+        "head_sha": "07b0f12eacbc7bc16fde2a92cba02ce0defb5a4c",
+        "base_sha": "89b93fea85842aa202048aec5404fec291e092cc",
+        "draft": false
+      }
+    ],
+    "dependency_proposal_count": 13,
+    "prior_patch_review": {
+      "path": "conformance/capture_ci/upstream-before-2026-12-04.json",
+      "url": "https://github.com/PavelValentov/multi-agent-architecture/blob/002bdb1dcf0feb31e3afc72117e3c25f8a635ac3/conformance/capture_ci/upstream-before-2026-12-04.json",
+      "git_blob_sha1": "a15a7e457c97e5e747702043ab5a51300e1d1715",
+      "utf8_sha256": "3cf2af24c99e0a99d95ce907915771c243a2cbc14caeb8aec2dbe9a49bc8ffce",
+      "utf8_bytes": 29401,
+      "recomputed_git_blob_matches": true,
+      "reviewed_at": "2026-12-04T09:34:25Z",
+      "scope": "All 13 dependency PR changed-file patches plus PR266 maintenance lockfile/workflow changes were inspected in the retained prior review. This pass compares fresh heads against those reviewed heads instead of claiming to repeat every patch fetch."
+    },
+    "dependency_head_comparison": [
+      {
+        "number": 297,
+        "prior_reviewed_head_sha": "42b3841691123a529af42bf8a6b77fa36d846449",
+        "current_head_sha": "42b3841691123a529af42bf8a6b77fa36d846449",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 296,
+        "prior_reviewed_head_sha": "6de3d14123a988d3b198a773461bdaa1bc3b6ccb",
+        "current_head_sha": "6de3d14123a988d3b198a773461bdaa1bc3b6ccb",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 295,
+        "prior_reviewed_head_sha": "7e66c3a9118198a20294e6952197233b39d2dbf0",
+        "current_head_sha": "7e66c3a9118198a20294e6952197233b39d2dbf0",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 294,
+        "prior_reviewed_head_sha": "e8e54fd2010b2915017d87a21520ebbe27b980eb",
+        "current_head_sha": "e8e54fd2010b2915017d87a21520ebbe27b980eb",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 248,
+        "prior_reviewed_head_sha": "59200f79f81fdf77aee400f4786fea1cce953c61",
+        "current_head_sha": "59200f79f81fdf77aee400f4786fea1cce953c61",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 247,
+        "prior_reviewed_head_sha": "a8a8f9e20503f3246ed0fcdfea5d24d5adc3b985",
+        "current_head_sha": "a8a8f9e20503f3246ed0fcdfea5d24d5adc3b985",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 234,
+        "prior_reviewed_head_sha": "c027a196266c64f4e4deb3062924c887b20fff8e",
+        "current_head_sha": "c027a196266c64f4e4deb3062924c887b20fff8e",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 233,
+        "prior_reviewed_head_sha": "e674ce7c439777ee57247b160412c46c77924c28",
+        "current_head_sha": "e674ce7c439777ee57247b160412c46c77924c28",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 180,
+        "prior_reviewed_head_sha": "63e7bb9380f91dd7f6d7dda8e5a88ee243848650",
+        "current_head_sha": "63e7bb9380f91dd7f6d7dda8e5a88ee243848650",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 179,
+        "prior_reviewed_head_sha": "af6191cfe2e01baff51c6c82508e26eeaf0fbbc3",
+        "current_head_sha": "af6191cfe2e01baff51c6c82508e26eeaf0fbbc3",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 178,
+        "prior_reviewed_head_sha": "df93c967eb2ef346545c901f1f41a76d369c7dd7",
+        "current_head_sha": "df93c967eb2ef346545c901f1f41a76d369c7dd7",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 177,
+        "prior_reviewed_head_sha": "ac10aa07182cdfa4bb5db5f511ea708d7867b9dd",
+        "current_head_sha": "ac10aa07182cdfa4bb5db5f511ea708d7867b9dd",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      },
+      {
+        "number": 175,
+        "prior_reviewed_head_sha": "07b0f12eacbc7bc16fde2a92cba02ce0defb5a4c",
+        "current_head_sha": "07b0f12eacbc7bc16fde2a92cba02ce0defb5a4c",
+        "head_unchanged": true,
+        "prior_pin_project_lite_change_in_diff": false
+      }
+    ],
+    "maintenance_pr266": {
+      "prior_reviewed_head_sha": "eb5d7102e15e6daf2186c22630b7ffcf4d0e2f8d",
+      "current_head_sha": "eb5d7102e15e6daf2186c22630b7ffcf4d0e2f8d",
+      "head_unchanged": true,
+      "prior_pin_project_lite_change_in_diff": false
+    },
+    "conclusion": "All 13 dependency heads and maintenance PR266 are unchanged from the retained patch review. That reviewed set contains no pin-project-lite remedy. This observation is limited to the current open proposal set and does not claim a search of all historical proposals."
+  },
+  "narrow_change": {
+    "command": [
+      "cargo",
+      "update",
+      "-p",
+      "pin-project-lite@0.2.17",
+      "--precise",
+      "0.2.19"
+    ],
+    "expected_changed_path": "Cargo.lock",
+    "expected_package_entries_changed": 1,
+    "expected_line_changes": {
+      "removed": 2,
+      "added": 2
+    },
+    "expected_old_version": "0.2.17",
+    "expected_new_version": "0.2.19",
+    "expected_old_checksum": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd",
+    "expected_new_checksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+    "manifest_change_required_by_review": false,
+    "msrv_conclusion": "The dependency minimum remains Rust 1.37; ARAS declares Rust 1.88. This declaration-level compatibility does not replace compilation against the actual recorded toolchain.",
+    "validation_needed": [
+      "Execute the precise Cargo update and inspect the complete diff; investigate any package or manifest change outside the expected stanza.",
+      "Verify the fetched 0.2.19 archive checksum through normal Cargo registry handling.",
+      "Rerun the unchanged cargo audit --deny warnings gate with its normal advisory and index inputs; retain its actual verdict.",
+      "Run existing required native tests, formatting, workspace all-target Clippy and environment checks against the exact new tree; macro parsing corrections can reject previously accepted source.",
+      "Record hosted CI checkout identity and owner admission separately from local dependency preparation and component tests."
+    ],
+    "preserved_boundaries": [
+      "No warning ignore or yanked-package waiver is proposed.",
+      "Frozen v1/v2 producer/reader profiles and historical evidence remain unchanged.",
+      "This review supplies no ChangeAdmissionReceipt/v1, R1.2 producer/reader agreement, R1.3 current task authority or accepted real run."
+    ]
+  },
+  "reproduction": {
+    "sources": "Fetch each immutable file URL above as raw UTF-8, recompute SHA-256 and its Git blob ID, and select the recorded exact version from each newline-delimited registry file.",
+    "registry_lines": "For the three retained raw_index_line_utf8 strings, hash UTF-8 without a trailing newline. For each reverse dependency, select the exact version line from its index_url, hash it without a trailing newline, and compare the pin-project-lite dependency objects.",
+    "proposals": "Repeat the live open-PR query and compare heads with this dated snapshot. A changed dependency head requires a new patch review; the stored response hash identifies the earlier response, not future live bytes.",
+    "execution_boundary": "The narrow-change command is a proposed reproduction step in this source review. Consult the separate dependency preparation/native/hosted reports for commands that actually executed."
+  }
+}

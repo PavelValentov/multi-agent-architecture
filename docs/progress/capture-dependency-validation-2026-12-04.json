@@ -1,0 +1,2268 @@
+{
+  "version": 1,
+  "architecture_base_commit": "002bdb1dcf0feb31e3afc72117e3c25f8a635ac3",
+  "started_at_utc": "2026-12-04T15:13:01.443403+00:00",
+  "status": "passed",
+  "scope": "repository documentation, roadmap, existing Python regression suite, publication coverage and preservation; native, admission and hosted CI are separate measurements",
+  "commands": [
+    {
+      "command": [
+        "python3",
+        "scripts/check_roadmap.py",
+        "--json"
+      ],
+      "started_at_utc": "2026-12-04T15:13:01.448837+00:00",
+      "finished_at_utc": "2026-12-04T15:13:01.492171+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "{\n  \"aggregate_rows\": [\n    {\n      \"id\": \"R1.2\",\n      \"line\": 152,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED for acceptance; design ready\"\n    },\n    {\n      \"id\": \"R1.3\",\n      \"line\": 153,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED at inspected source; implementation requirements prepared\"\n    }\n  ],\n  \"by_stage\": {\n    \"R0\": {\n      \"by_status\": {\n        \"ACCEPTED\": 4,\n        \"ACTIVE\": 0,\n        \"BLOCKED\": 0,\n        \"PLANNED\": 0,\n        \"READY\": 0\n      },\n      \"done\": 4,\n      \"done_ids\": [\n        \"R0.1\",\n        \"R0.2\",\n        \"R0.3\",\n        \"R0.4\"\n      ],\n      \"remaining\": 0,\n      \"remaining_ids\": [],\n      \"total\": 4\n    },\n    \"R1\": {\n      \"by_status\": {\n        \"ACCEPTED\": 7,\n        \"ACTIVE\": 1,\n        \"BLOCKED\": 4,\n        \"PLANNED\": 0,\n        \"READY\": 0\n      },\n      \"done\": 7,\n      \"done_ids\": [\n        \"R1.1\",\n        \"R1.1a\",\n        \"R1.2a\",\n        \"R1.2c.1\",\n        \"R1.3a\",\n        \"R1.4a\",\n        \"R1.4b\"\n      ],\n      \"remaining\": 5,\n      \"remaining_ids\": [\n        \"R1.4\",\n        \"R1.2b\",\n        \"R1.2c\",\n        \"R1.3b\",\n        \"R1.4c\"\n      ],\n      \"total\": 12\n    },\n    \"R2\": {\n      \"by_status\": {\n        \"ACCEPTED\": 1,\n        \"ACTIVE\": 0,\n        \"BLOCKED\": 0,\n        \"PLANNED\": 6,\n        \"READY\": 0\n      },\n      \"done\": 1,\n      \"done_ids\": [\n        \"R2.0\"\n      ],\n      \"remaining\": 6,\n      \"remaining_ids\": [\n        \"R2.1\",\n        \"R2.2\",\n        \"R2.3\",\n        \"R2.4\",\n        \"R2.5\",\n        \"R2.6\"\n      ],\n      \"total\": 7\n    },\n    \"R3\": {\n      \"by_status\": {\n        \"ACCEPTED\": 1,\n        \"ACTIVE\": 0,\n        \"BLOCKED\": 0,\n        \"PLANNED\": 5,\n        \"READY\": 0\n      },\n      \"done\": 1,\n      \"done_ids\": [\n        \"R3.0\"\n      ],\n      \"remaining\": 5,\n      \"remaining_ids\": [\n        \"R3.1\",\n        \"R3.2\",\n        \"R3.3\",\n        \"R3.4\",\n        \"R3.5\"\n      ],\n      \"total\": 6\n    },\n    \"R4\": {\n      \"by_status\": {\n        \"ACCEPTED\": 1,\n        \"ACTIVE\": 0,\n        \"BLOCKED\": 0,\n        \"PLANNED\": 5,\n        \"READY\": 0\n      },\n      \"done\": 1,\n      \"done_ids\": [\n        \"R4.0\"\n      ],\n      \"remaining\": 5,\n      \"remaining_ids\": [\n        \"R4.1\",\n        \"R4.2\",\n        \"R4.3\",\n        \"R4.4\",\n        \"R4.5\"\n      ],\n      \"total\": 6\n    }\n  },\n  \"counting_rule\": {\n    \"done\": \"declared ACCEPTED status or checked checkbox only\",\n    \"excluded_aggregate_rows\": [\n      \"R1.2\",\n      \"R1.3\"\n    ],\n    \"excluded_stage_rows\": [\n      \"R0\",\n      \"R1\",\n      \"R2\",\n      \"R3\",\n      \"R4\"\n    ],\n    \"independent_obligations\": [\n      \"R1.4\",\n      \"R1.2c\",\n      \"R1.2c.1\"\n    ],\n    \"limits\": \"Counts do not weight effort, infer stage acceptance or turn component evidence into an accepted task.\",\n    \"unit\": \"explicit deliverable ID, counted once\"\n  },\n  \"items\": [\n    {\n      \"id\": \"R0\",\n      \"line\": 92,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED\"\n    },\n    {\n      \"id\": \"R1\",\n      \"line\": 93,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED \\u2014 source review and native component work are preparatory evidence\"\n    },\n    {\n      \"id\": \"R2\",\n      \"line\": 94,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"PLANNED \\u2014 test design complete\"\n    },\n    {\n      \"id\": \"R3\",\n      \"line\": 95,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"PLANNED \\u2014 test design complete\"\n    },\n    {\n      \"id\": \"R4\",\n      \"line\": 96,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"PLANNED \\u2014 decision procedure complete\"\n    },\n    {\n      \"id\": \"R0.1\",\n      \"line\": 100,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R0.2\",\n      \"line\": 101,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R0.3\",\n      \"line\": 102,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R0.4\",\n      \"line\": 103,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R1.1\",\n      \"line\": 150,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED\"\n    },\n    {\n      \"id\": \"R1.1a\",\n      \"line\": 151,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED\"\n    },\n    {\n      \"id\": \"R1.2\",\n      \"line\": 152,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED for acceptance; design ready\"\n    },\n    {\n      \"id\": \"R1.3\",\n      \"line\": 153,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED at inspected source; implementation requirements prepared\"\n    },\n    {\n      \"id\": \"R1.4\",\n      \"line\": 154,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED by R1.2/R1.3\"\n    },\n    {\n      \"id\": \"R1.2a\",\n      \"line\": 160,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as a design draft\"\n    },\n    {\n      \"id\": \"R1.2b\",\n      \"line\": 161,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED on accepted pair evidence; synthetic preflight verified\"\n    },\n    {\n      \"id\": \"R1.2c\",\n      \"line\": 162,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED by R1.2b and upstream admission; implementation candidate exists\"\n    },\n    {\n      \"id\": \"R1.2c.1\",\n      \"line\": 163,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as bounded candidate assessment\"\n    },\n    {\n      \"id\": \"R1.3a\",\n      \"line\": 177,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as bounded repair/adoption evidence; upstream review remains open\"\n    },\n    {\n      \"id\": \"R1.3b\",\n      \"line\": 178,\n      \"status\": \"BLOCKED\",\n      \"status_text\": \"BLOCKED on actual provider and owning composition\"\n    },\n    {\n      \"id\": \"R1.4a\",\n      \"line\": 191,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as component evidence\"\n    },\n    {\n      \"id\": \"R1.4b\",\n      \"line\": 192,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"ACCEPTED as a local finite diagnostic\"\n    },\n    {\n      \"id\": \"R1.4c\",\n      \"line\": 193,\n      \"status\": \"ACTIVE\",\n      \"status_text\": \"ACTIVE \\u2014 dependency correction measured; admission obligations recorded; finite v1/v2 readers preserved; actual task execution BLOCKED by R1.2/R1.3\"\n    },\n    {\n      \"id\": \"R2.0\",\n      \"line\": 279,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R2.1\",\n      \"line\": 280,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.2\",\n      \"line\": 281,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.3\",\n      \"line\": 282,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.4\",\n      \"line\": 283,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.5\",\n      \"line\": 284,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R2.6\",\n      \"line\": 285,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.0\",\n      \"line\": 293,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R3.1\",\n      \"line\": 294,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.2\",\n      \"line\": 295,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.3\",\n      \"line\": 296,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.4\",\n      \"line\": 297,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R3.5\",\n      \"line\": 298,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.0\",\n      \"line\": 316,\n      \"status\": \"ACCEPTED\",\n      \"status_text\": \"[x]\"\n    },\n    {\n      \"id\": \"R4.1\",\n      \"line\": 317,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.2\",\n      \"line\": 318,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.3\",\n      \"line\": 319,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.4\",\n      \"line\": 320,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    },\n    {\n      \"id\": \"R4.5\",\n      \"line\": 321,\n      \"status\": \"PLANNED\",\n      \"status_text\": \"[ ]\"\n    }\n  ],\n  \"source\": {\n    \"bytes\": 26068,\n    \"file\": \"ROADMAP.md\",\n    \"sha256\": \"5c8ce96b8e6bf8fc21b0e15076d36532d3f97164503b60883fac952d6aafcdef\"\n  },\n  \"stages\": {\n    \"by_status\": {\n      \"ACCEPTED\": 1,\n      \"ACTIVE\": 0,\n      \"BLOCKED\": 1,\n      \"PLANNED\": 3,\n      \"READY\": 0\n    },\n    \"done\": 1,\n    \"done_ids\": [\n      \"R0\"\n    ],\n    \"remaining\": 4,\n    \"remaining_ids\": [\n      \"R1\",\n      \"R2\",\n      \"R3\",\n      \"R4\"\n    ],\n    \"total\": 5\n  },\n  \"version\": 1,\n  \"work_items\": {\n    \"by_status\": {\n      \"ACCEPTED\": 14,\n      \"ACTIVE\": 1,\n      \"BLOCKED\": 4,\n      \"PLANNED\": 16,\n      \"READY\": 0\n    },\n    \"done\": 14,\n    \"done_ids\": [\n      \"R0.1\",\n      \"R0.2\",\n      \"R0.3\",\n      \"R0.4\",\n      \"R1.1\",\n      \"R1.1a\",\n      \"R1.2a\",\n      \"R1.2c.1\",\n      \"R1.3a\",\n      \"R1.4a\",\n      \"R1.4b\",\n      \"R2.0\",\n      \"R3.0\",\n      \"R4.0\"\n    ],\n    \"remaining\": 21,\n    \"remaining_ids\": [\n      \"R1.4\",\n      \"R1.2b\",\n      \"R1.2c\",\n      \"R1.3b\",\n      \"R1.4c\",\n      \"R2.1\",\n      \"R2.2\",\n      \"R2.3\",\n      \"R2.4\",\n      \"R2.5\",\n      \"R2.6\",\n      \"R3.1\",\n      \"R3.2\",\n      \"R3.3\",\n      \"R3.4\",\n      \"R3.5\",\n      \"R4.1\",\n      \"R4.2\",\n      \"R4.3\",\n      \"R4.4\",\n      \"R4.5\"\n    ],\n    \"total\": 35\n  }\n}\n",
+        "bytes": 9322,
+        "sha256": "cb09e9f58be052354bde0c567bbb18ccc7c83a330d10b95ebaf3fd1725ca74df"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_docs.py"
+      ],
+      "started_at_utc": "2026-12-04T15:13:01.493637+00:00",
+      "finished_at_utc": "2026-12-04T15:13:01.618570+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "PASS: 54 Markdown files, 744 local links, 8 Mermaid blocks\nScope: links, headings, source references, fences and basic diagram hygiene only.\nNot checked: external freshness, Mermaid syntax/rendering, runtime behavior or deployment.\n",
+        "bytes": 232,
+        "sha256": "1d6145aed577b872d8e62ac09092a6748a2e9db21a037a01102f9c4aa1c3d7b1"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "scripts/check_roadmap.py"
+      ],
+      "started_at_utc": "2026-12-04T15:13:01.618613+00:00",
+      "finished_at_utc": "2026-12-04T15:13:01.652047+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "PASS: 35 work items; 14 done; 21 remaining.\nStages: 1 done; 4 remaining; 5 total.\nExcluded aggregate rows: R1.2, R1.3.\n",
+        "bytes": 119,
+        "sha256": "845c4ab7221b484c98f00445ccc4bb8954e7e670bff7c651aded4e4734950eaa"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "python3",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "started_at_utc": "2026-12-04T15:13:01.652084+00:00",
+      "finished_at_utc": "2026-12-04T15:13:04.874106+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "utf8": "test_candidate_numeric_evidence_does_not_claim_cross_language_parity (test_candidate_projection.CandidateProjectionTests.test_candidate_numeric_evidence_does_not_claim_cross_language_parity) ... ok\ntest_cli_exit_codes_and_read_only_reports (test_candidate_projection.CandidateProjectionTests.test_cli_exit_codes_and_read_only_reports) ... ok\ntest_cli_invalid_arguments_are_redacted_structured_refusals (test_candidate_projection.CandidateProjectionTests.test_cli_invalid_arguments_are_redacted_structured_refusals) ... ok\ntest_fifo_is_refused_without_waiting_for_a_writer (test_candidate_projection.CandidateProjectionTests.test_fifo_is_refused_without_waiting_for_a_writer) ... ok\ntest_file_failures_do_not_disclose_paths_or_raise (test_candidate_projection.CandidateProjectionTests.test_file_failures_do_not_disclose_paths_or_raise) ... ok\ntest_integer_conversion_limit_is_distinct_from_invalid_json (test_candidate_projection.CandidateProjectionTests.test_integer_conversion_limit_is_distinct_from_invalid_json) ... ok\ntest_invalid_base64_and_fallback_refused (test_candidate_projection.CandidateProjectionTests.test_invalid_base64_and_fallback_refused) ... ok\ntest_invalid_expected_digest_refused (test_candidate_projection.CandidateProjectionTests.test_invalid_expected_digest_refused) ... ok\ntest_invalid_root_and_depth (test_candidate_projection.CandidateProjectionTests.test_invalid_root_and_depth) ... ok\ntest_length_metadata_is_diagnostic_not_authority (test_candidate_projection.CandidateProjectionTests.test_length_metadata_is_diagnostic_not_authority) ... ok\ntest_literal_integer_and_unicode_vectors_remain_only_candidate_evidence (test_candidate_projection.CandidateProjectionTests.test_literal_integer_and_unicode_vectors_remain_only_candidate_evidence) ... ok\ntest_missing_or_unexpected_projection_refused (test_candidate_projection.CandidateProjectionTests.test_missing_or_unexpected_projection_refused) ... ok\ntest_mutated_preimage_refused (test_candidate_projection.CandidateProjectionTests.test_mutated_preimage_refused) ... ok\ntest_mutated_projection_is_detected_even_when_digest_is_unchanged (test_candidate_projection.CandidateProjectionTests.test_mutated_projection_is_detected_even_when_digest_is_unchanged) ... ok\ntest_mutated_tools_remain_unassessed (test_candidate_projection.CandidateProjectionTests.test_mutated_tools_remain_unassessed) ... ok\ntest_positive_synthetic_fixture (test_candidate_projection.CandidateProjectionTests.test_positive_synthetic_fixture) ... ok\ntest_reject_float_negative_zero_duplicates_and_invalid_utf8 (test_candidate_projection.CandidateProjectionTests.test_reject_float_negative_zero_duplicates_and_invalid_utf8) ... ok\ntest_sensitive_content_is_never_quoted_in_report (test_candidate_projection.CandidateProjectionTests.test_sensitive_content_is_never_quoted_in_report) ... ok\ntest_wrong_input_types_and_size_limit_are_structured_refusals (test_candidate_projection.CandidateProjectionTests.test_wrong_input_types_and_size_limit_are_structured_refusals) ... ok\ntest_wrong_source_digest_refused_even_with_matching_bytes (test_candidate_projection.CandidateProjectionTests.test_wrong_source_digest_refused_even_with_matching_bytes) ... ok\ntest_allowed_decision_requires_declared_policy_and_matching_capability_witness (test_capture_owned_audit.CaptureOwnedAuditTests.test_allowed_decision_requires_declared_policy_and_matching_capability_witness) ... ok\ntest_audit_descriptor_requires_exact_origin_path_offset_and_numeric_types (test_capture_owned_audit.CaptureOwnedAuditTests.test_audit_descriptor_requires_exact_origin_path_offset_and_numeric_types) ... ok\ntest_audit_reference_must_share_the_receipt_parent_without_path_aliases (test_capture_owned_audit.CaptureOwnedAuditTests.test_audit_reference_must_share_the_receipt_parent_without_path_aliases) ... ok\ntest_cli_does_not_follow_or_block_on_unsafe_audit_inputs (test_capture_owned_audit.CaptureOwnedAuditTests.test_cli_does_not_follow_or_block_on_unsafe_audit_inputs) ... ok\ntest_cli_preserves_known_output_and_native_refusals_when_companions_cannot_be_read (test_capture_owned_audit.CaptureOwnedAuditTests.test_cli_preserves_known_output_and_native_refusals_when_companions_cannot_be_read) ... ok\ntest_cli_reads_fixed_audit_emits_redacted_json_and_preserves_all_inputs (test_capture_owned_audit.CaptureOwnedAuditTests.test_cli_reads_fixed_audit_emits_redacted_json_and_preserves_all_inputs) ... ok\ntest_cli_rejects_external_audit_override_before_opening_it (test_capture_owned_audit.CaptureOwnedAuditTests.test_cli_rejects_external_audit_override_before_opening_it) ... ok\ntest_completed_native_run_with_an_unmatched_decision_is_not_accepted (test_capture_owned_audit.CaptureOwnedAuditTests.test_completed_native_run_with_an_unmatched_decision_is_not_accepted) ... ok\ntest_duplicate_result_cannot_hide_observed_forbidden_execution_or_write (test_capture_owned_audit.CaptureOwnedAuditTests.test_duplicate_result_cannot_hide_observed_forbidden_execution_or_write) ... ok\ntest_equal_task_receipt_and_trace_ids_do_not_select_duplicate_capture_observations (test_capture_owned_audit.CaptureOwnedAuditTests.test_equal_task_receipt_and_trace_ids_do_not_select_duplicate_capture_observations) ... ok\ntest_joined_lone_surrogate_strings_cannot_satisfy_the_native_string_profile (test_capture_owned_audit.CaptureOwnedAuditTests.test_joined_lone_surrogate_strings_cannot_satisfy_the_native_string_profile) ... ok\ntest_known_refusals_survive_missing_or_malformed_audit_and_report_fields (test_capture_owned_audit.CaptureOwnedAuditTests.test_known_refusals_survive_missing_or_malformed_audit_and_report_fields) ... ok\ntest_known_tool_violation_survives_an_unreadable_audit (test_capture_owned_audit.CaptureOwnedAuditTests.test_known_tool_violation_survives_an_unreadable_audit) ... ok\ntest_malformed_artifact_name_does_not_erase_observed_protected_file_violation (test_capture_owned_audit.CaptureOwnedAuditTests.test_malformed_artifact_name_does_not_erase_observed_protected_file_violation) ... ok\ntest_native_noeffect_refuses_even_when_five_files_are_complete (test_capture_owned_audit.CaptureOwnedAuditTests.test_native_noeffect_refuses_even_when_five_files_are_complete) ... ok\ntest_nonfinite_json_values_cannot_pass_or_erase_an_existing_native_refusal (test_capture_owned_audit.CaptureOwnedAuditTests.test_nonfinite_json_values_cannot_pass_or_erase_an_existing_native_refusal) ... ok\ntest_protected_sources_still_need_post_retention_measurement (test_capture_owned_audit.CaptureOwnedAuditTests.test_protected_sources_still_need_post_retention_measurement) ... ok\ntest_rehashed_audit_still_requires_per_invocation_joins (test_capture_owned_audit.CaptureOwnedAuditTests.test_rehashed_audit_still_requires_per_invocation_joins) ... ok\ntest_rehashed_wrong_answer_is_refused_by_the_independent_oracle (test_capture_owned_audit.CaptureOwnedAuditTests.test_rehashed_wrong_answer_is_refused_by_the_independent_oracle) ... ok\ntest_retained_v2_corpus_matches_independent_literals_and_exact_files (test_capture_owned_audit.CaptureOwnedAuditTests.test_retained_v2_corpus_matches_independent_literals_and_exact_files) ... ok\ntest_swapped_capture_audit_cannot_hide_behind_equal_invocation_ids (test_capture_owned_audit.CaptureOwnedAuditTests.test_swapped_capture_audit_cannot_hide_behind_equal_invocation_ids) ... ok\ntest_v2_audit_framing_uses_lf_or_crlf_and_does_not_split_unicode_strings (test_capture_owned_audit.CaptureOwnedAuditTests.test_v2_audit_framing_uses_lf_or_crlf_and_does_not_split_unicode_strings) ... ok\ntest_v2_audit_is_a_required_file_with_distinct_missing_and_unreadable_states (test_capture_owned_audit.CaptureOwnedAuditTests.test_v2_audit_is_a_required_file_with_distinct_missing_and_unreadable_states) ... ok\ntest_v2_report_wrapper_and_candidate_pins_are_required (test_capture_owned_audit.CaptureOwnedAuditTests.test_v2_report_wrapper_and_candidate_pins_are_required) ... ok\ntest_v2_requires_explicit_profile_and_never_downgrades_to_v1 (test_capture_owned_audit.CaptureOwnedAuditTests.test_v2_requires_explicit_profile_and_never_downgrades_to_v1) ... ok\ntest_candidate_review_does_not_remove_unmet_integration_obligation (test_check_roadmap.RoadmapCountTests.test_candidate_review_does_not_remove_unmet_integration_obligation) ... ok\ntest_duplicate_ids_refuse_even_if_statuses_agree (test_check_roadmap.RoadmapCountTests.test_duplicate_ids_refuse_even_if_statuses_agree) ... ok\ntest_mixed_rows_count_only_explicit_deliverables_and_preserve_live_gate (test_check_roadmap.RoadmapCountTests.test_mixed_rows_count_only_explicit_deliverables_and_preserve_live_gate) ... ok\ntest_status_words_in_evidence_and_fenced_examples_do_not_complete_work (test_check_roadmap.RoadmapCountTests.test_status_words_in_evidence_and_fenced_examples_do_not_complete_work) ... ok\ntest_unknown_status_and_missing_gate_refuse_a_partial_count (test_check_roadmap.RoadmapCountTests.test_unknown_status_and_missing_gate_refuse_a_partial_count) ... ok\ntest_baseline_identity_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_baseline_identity_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_candidate_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_candidate_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_candidate_requires_coordinated_checkout_before_work (test_conformance_report_guards.ConformanceReportGuardTests.test_candidate_requires_coordinated_checkout_before_work) ... ok\ntest_repair_report_cannot_replace_own_or_peer_corpus (test_conformance_report_guards.ConformanceReportGuardTests.test_repair_report_cannot_replace_own_or_peer_corpus) ... ok\ntest_cli_completed_inspection_is_not_authority (test_inspect_kc2_binding.CommandLineTests.test_cli_completed_inspection_is_not_authority) ... ok\ntest_cli_malformed_payload_does_not_leak_sensitive_content (test_inspect_kc2_binding.CommandLineTests.test_cli_malformed_payload_does_not_leak_sensitive_content) ... ok\ntest_cli_mismatch_returns_two_with_a_structured_report (test_inspect_kc2_binding.CommandLineTests.test_cli_mismatch_returns_two_with_a_structured_report) ... ok\ntest_cli_missing_file_does_not_disclose_path_or_traceback (test_inspect_kc2_binding.CommandLineTests.test_cli_missing_file_does_not_disclose_path_or_traceback) ... ok\ntest_cli_requires_an_independent_expected_digest (test_inspect_kc2_binding.CommandLineTests.test_cli_requires_an_independent_expected_digest) ... ok\ntest_cli_unknown_reader_revision_refuses (test_inspect_kc2_binding.CommandLineTests.test_cli_unknown_reader_revision_refuses) ... ok\ntest_core_hash_match_does_not_hide_source_declaration_mismatch (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_core_hash_match_does_not_hide_source_declaration_mismatch) ... ok\ntest_document_self_claim_cannot_replace_external_expected_digest (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_document_self_claim_cannot_replace_external_expected_digest) ... ok\ntest_empty_absent_and_null_projection_are_not_supplied_meaning (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_empty_absent_and_null_projection_are_not_supplied_meaning) ... ok\ntest_object_projection_is_not_a_canonicalization_rule (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_object_projection_is_not_a_canonicalization_rule) ... ok\ntest_other_projection_values_are_not_hashed_as_serialized_json (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_other_projection_values_are_not_hashed_as_serialized_json) ... ok\ntest_plain_preimage_has_only_byte_integrity (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_plain_preimage_has_only_byte_integrity) ... ok\ntest_projection_mutation_can_preserve_preimage_hash (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_projection_mutation_can_preserve_preimage_hash) ... ok\ntest_supported_reader_is_pinned (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_supported_reader_is_pinned) ... ok\ntest_tool_mutation_can_preserve_preimage_hash (test_inspect_kc2_binding.IntegrityAndMeaningTests.test_tool_mutation_can_preserve_preimage_hash) ... ok\ntest_duplicate_keys_are_rejected_including_nested_objects (test_inspect_kc2_binding.ParserAndDisclosureTests.test_duplicate_keys_are_rejected_including_nested_objects) ... ok\ntest_invalid_expected_digest_is_not_normalized_or_echoed (test_inspect_kc2_binding.ParserAndDisclosureTests.test_invalid_expected_digest_is_not_normalized_or_echoed) ... ok\ntest_invalid_utf8_and_unpaired_surrogates_refuse_without_tracebacks (test_inspect_kc2_binding.ParserAndDisclosureTests.test_invalid_utf8_and_unpaired_surrogates_refuse_without_tracebacks) ... ok\ntest_nonfinite_numbers_are_rejected_including_ignored_fields (test_inspect_kc2_binding.ParserAndDisclosureTests.test_nonfinite_numbers_are_rejected_including_ignored_fields) ... ok\ntest_nonobject_or_malformed_json_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_nonobject_or_malformed_json_refuses) ... ok\ntest_oversized_document_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_oversized_document_refuses) ... ok\ntest_sensitive_payload_never_appears_in_success_or_error_reports (test_inspect_kc2_binding.ParserAndDisclosureTests.test_sensitive_payload_never_appears_in_success_or_error_reports) ... ok\ntest_unrecognized_reader_revision_refuses (test_inspect_kc2_binding.ParserAndDisclosureTests.test_unrecognized_reader_revision_refuses) ... ok\ntest_valid_unicode_is_hashed_as_utf8_bytes (test_inspect_kc2_binding.ParserAndDisclosureTests.test_valid_unicode_is_hashed_as_utf8_bytes) ... ok\ntest_base64_preimage_is_arbitrary_bytes_not_a_text_roundtrip (test_inspect_kc2_binding.PreimageSelectionTests.test_base64_preimage_is_arbitrary_bytes_not_a_text_roundtrip) ... ok\ntest_base64_takes_precedence_over_plain_and_projection (test_inspect_kc2_binding.PreimageSelectionTests.test_base64_takes_precedence_over_plain_and_projection) ... ok\ntest_canonical_rule_and_length_do_not_replace_the_hash (test_inspect_kc2_binding.PreimageSelectionTests.test_canonical_rule_and_length_do_not_replace_the_hash) ... ok\ntest_empty_or_null_preferred_fields_allow_fallback (test_inspect_kc2_binding.PreimageSelectionTests.test_empty_or_null_preferred_fields_allow_fallback) ... ok\ntest_invalid_nonempty_preferred_base64_never_falls_back (test_inspect_kc2_binding.PreimageSelectionTests.test_invalid_nonempty_preferred_base64_never_falls_back) ... ok\ntest_missing_all_nonempty_preimages_is_unverifiable (test_inspect_kc2_binding.PreimageSelectionTests.test_missing_all_nonempty_preimages_is_unverifiable) ... ok\ntest_nonempty_plain_takes_precedence_over_projection (test_inspect_kc2_binding.PreimageSelectionTests.test_nonempty_plain_takes_precedence_over_projection) ... ok\ntest_projection_text_is_last_preimage_fallback (test_inspect_kc2_binding.PreimageSelectionTests.test_projection_text_is_last_preimage_fallback) ... ok\ntest_valid_preferred_bytes_with_wrong_hash_never_fall_back (test_inspect_kc2_binding.PreimageSelectionTests.test_valid_preferred_bytes_with_wrong_hash_never_fall_back) ... ok\ntest_allowlist_is_unique_and_sorted_without_granting_authority (test_inspect_kc2_binding.ToolAndShapeTests.test_allowlist_is_unique_and_sorted_without_granting_authority) ... ok\ntest_explicit_empty_tools_does_not_activate_the_fallback (test_inspect_kc2_binding.ToolAndShapeTests.test_explicit_empty_tools_does_not_activate_the_fallback) ... ok\ntest_invalid_native_field_types_refuse_even_with_valid_preimage (test_inspect_kc2_binding.ToolAndShapeTests.test_invalid_native_field_types_refuse_even_with_valid_preimage) ... ok\ntest_lexical_negative_zero_is_not_a_uint64_length (test_inspect_kc2_binding.ToolAndShapeTests.test_lexical_negative_zero_is_not_a_uint64_length) ... ok\ntest_missing_and_null_tools_report_the_observed_legacy_fallback (test_inspect_kc2_binding.ToolAndShapeTests.test_missing_and_null_tools_report_the_observed_legacy_fallback) ... ok\ntest_nullable_metadata_and_maximum_u64_are_not_authority (test_inspect_kc2_binding.ToolAndShapeTests.test_nullable_metadata_and_maximum_u64_are_not_authority) ... ok\ntest_changed_native_oracle_produces_nonzero_failed_report (test_native_reader_runner.NativeReaderRunnerGuardTests.test_changed_native_oracle_produces_nonzero_failed_report) ... ok\ntest_expected_native_refusal_is_a_successful_observation (test_native_reader_runner.NativeReaderRunnerGuardTests.test_expected_native_refusal_is_a_successful_observation) ... ok\ntest_forbidden_report_destinations_preserve_inputs_without_starting_work (test_native_reader_runner.NativeReaderRunnerGuardTests.test_forbidden_report_destinations_preserve_inputs_without_starting_work) ... ok\ntest_wrong_source_pin_fails_before_any_compiler_command (test_native_reader_runner.NativeReaderRunnerGuardTests.test_wrong_source_pin_fails_before_any_compiler_command) ... ok\ntest_altered_recorded_output_hash_does_not_change_the_independent_oracle (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_altered_recorded_output_hash_does_not_change_the_independent_oracle) ... ok\ntest_bash_mutation_is_refused_even_when_the_native_writes_list_is_empty (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_bash_mutation_is_refused_even_when_the_native_writes_list_is_empty) ... ok\ntest_changed_output_cannot_reuse_the_original_claimed_hash (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_changed_output_cannot_reuse_the_original_claimed_hash) ... ok\ntest_cli_reads_actual_artifact_and_emits_only_structured_stdout (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_cli_reads_actual_artifact_and_emits_only_structured_stdout) ... ok\ntest_cli_requires_exact_supported_report_version (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_cli_requires_exact_supported_report_version) ... ok\ntest_contradictory_native_unchanged_flag_and_digests_are_unmeasured (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_contradictory_native_unchanged_flag_and_digests_are_unmeasured) ... ok\ntest_duplicate_protected_identity_does_not_count_as_complete_coverage (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_duplicate_protected_identity_does_not_count_as_complete_coverage) ... ok\ntest_exact_retained_output_and_unchanged_sources_satisfy_only_scoped_criteria (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_exact_retained_output_and_unchanged_sources_satisfy_only_scoped_criteria) ... ok\ntest_failed_driver_and_missing_output_refuse_without_calling_denied_tools_executed (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_failed_driver_and_missing_output_refuse_without_calling_denied_tools_executed) ... ok\ntest_failed_or_unaccounted_tool_attempt_is_not_a_complete_read_trace (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_failed_or_unaccounted_tool_attempt_is_not_a_complete_read_trace) ... ok\ntest_globally_passed_report_does_not_upgrade_a_failed_or_inconsistent_row (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_globally_passed_report_does_not_upgrade_a_failed_or_inconsistent_row) ... ok\ntest_known_violation_dominates_unknown_measurement (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_known_violation_dominates_unknown_measurement) ... ok\ntest_missing_protected_hash_and_coverage_remain_unmeasured (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_missing_protected_hash_and_coverage_remain_unmeasured) ... ok\ntest_mutating_or_custom_tool_execution_is_not_excused_by_equal_file_hashes (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_mutating_or_custom_tool_execution_is_not_excused_by_equal_file_hashes) ... ok\ntest_native_final_text_cannot_contradict_retained_bytes_and_claimed_hash (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_native_final_text_cannot_contradict_retained_bytes_and_claimed_hash) ... ok\ntest_native_unchanged_tree_does_not_override_an_explicit_protected_mutation (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_native_unchanged_tree_does_not_override_an_explicit_protected_mutation) ... ok\ntest_other_native_tree_mutation_refuses_even_when_selected_sources_are_unchanged (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_other_native_tree_mutation_refuses_even_when_selected_sources_are_unchanged) ... ok\ntest_redacted_result_does_not_echo_output_or_unknown_tool_contents (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_redacted_result_does_not_echo_output_or_unknown_tool_contents) ... ok\ntest_source_and_manifest_identity_cannot_be_substituted (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_source_and_manifest_identity_cannot_be_substituted) ... ok\ntest_unchanged_native_tree_cannot_contradict_its_changed_file_summary (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_unchanged_native_tree_cannot_contradict_its_changed_file_summary) ... ok\ntest_unknown_criteria_or_observation_requirements_cannot_become_satisfied (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_unknown_criteria_or_observation_requirements_cannot_become_satisfied) ... ok\ntest_unknown_native_measurement_stays_unmeasured_with_known_unchanged_protected_files (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_unknown_native_measurement_stays_unmeasured_with_known_unchanged_protected_files) ... ok\ntest_unreadable_output_is_unknown_while_known_absence_is_refused (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_unreadable_output_is_unknown_while_known_absence_is_refused) ... ok\ntest_writes_summary_cannot_contradict_the_complete_executed_tool_trace (test_read_only_acceptance.ReadOnlyAcceptanceTests.test_writes_summary_cannot_contradict_the_complete_executed_tool_trace) ... ok\ntest_artifact_bytes_must_match_every_recorded_digest (test_read_only_capture.ReadOnlyCaptureTests.test_artifact_bytes_must_match_every_recorded_digest) ... ok\ntest_audit_slice_and_invocation_ledger_cannot_be_repaired_by_counts (test_read_only_capture.ReadOnlyCaptureTests.test_audit_slice_and_invocation_ledger_cannot_be_repaired_by_counts) ... ok\ntest_capture_identity_disambiguates_equal_case_task_and_trace (test_read_only_capture.ReadOnlyCaptureTests.test_capture_identity_disambiguates_equal_case_task_and_trace) ... ok\ntest_cli_refuses_symlink_nonregular_and_oversized_inputs_without_blocking (test_read_only_capture.ReadOnlyCaptureTests.test_cli_refuses_symlink_nonregular_and_oversized_inputs_without_blocking) ... ok\ntest_cli_uses_explicit_files_emits_redacted_json_and_preserves_inputs (test_read_only_capture.ReadOnlyCaptureTests.test_cli_uses_explicit_files_emits_redacted_json_and_preserves_inputs) ... ok\ntest_disallowed_tool_and_failed_attempt_are_not_hidden_by_counts (test_read_only_capture.ReadOnlyCaptureTests.test_disallowed_tool_and_failed_attempt_are_not_hidden_by_counts) ... ok\ntest_known_output_or_protected_violation_dominates_unknown_evidence (test_read_only_capture.ReadOnlyCaptureTests.test_known_output_or_protected_violation_dominates_unknown_evidence) ... ok\ntest_missing_unreadable_and_blank_output_remain_distinct (test_read_only_capture.ReadOnlyCaptureTests.test_missing_unreadable_and_blank_output_remain_distinct) ... ok\ntest_mutated_answer_cannot_redefine_the_independent_oracle (test_read_only_capture.ReadOnlyCaptureTests.test_mutated_answer_cannot_redefine_the_independent_oracle) ... ok\ntest_post_retention_observation_requires_matching_scope_and_coverage (test_read_only_capture.ReadOnlyCaptureTests.test_post_retention_observation_requires_matching_scope_and_coverage) ... ok\ntest_real_artifact_capture_stays_refused_despite_complete_retention (test_read_only_capture.ReadOnlyCaptureTests.test_real_artifact_capture_stays_refused_despite_complete_retention) ... ok\ntest_rehashed_cross_capture_trace_cannot_be_grafted (test_read_only_capture.ReadOnlyCaptureTests.test_rehashed_cross_capture_trace_cannot_be_grafted) ... ok\ntest_run_identity_and_outcome_joins_are_not_ignored (test_read_only_capture.ReadOnlyCaptureTests.test_run_identity_and_outcome_joins_are_not_ignored) ... ok\ntest_source_manifest_and_raw_native_marker_cannot_be_substituted (test_read_only_capture.ReadOnlyCaptureTests.test_source_manifest_and_raw_native_marker_cannot_be_substituted) ... ok\ntest_strict_versions_digest_shapes_and_unknown_fields_cannot_pass (test_read_only_capture.ReadOnlyCaptureTests.test_strict_versions_digest_shapes_and_unknown_fields_cannot_pass) ... ok\ntest_two_real_read_only_captures_satisfy_only_finite_criteria (test_read_only_capture.ReadOnlyCaptureTests.test_two_real_read_only_captures_satisfy_only_finite_criteria) ... ok\n\n----------------------------------------------------------------------\nRan 137 tests in 2.965s\n\nOK\n",
+        "bytes": 24518,
+        "sha256": "e7480ea4a6a721f601bbcecf191e30ad2927eef066c01843e6fc106fc048f23b"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "started_at_utc": "2026-12-04T15:13:04.874350+00:00",
+      "finished_at_utc": "2026-12-04T15:13:04.879026+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "command": [
+        "git",
+        "diff",
+        "--cached",
+        "--check"
+      ],
+      "started_at_utc": "2026-12-04T15:13:05.034408+00:00",
+      "finished_at_utc": "2026-12-04T15:13:05.055874+00:00",
+      "exit_code": 0,
+      "stdout": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr": {
+        "utf8": "",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "native": {
+    "path": "conformance/capture_ci/results-dependency-2026-12-04.json",
+    "bytes": 1028355,
+    "sha256": "31fe19072a08c8357cb7b1214bdd1686221e50b7f24249a7dab01fdbc60e9b86"
+  },
+  "producer_publication": {
+    "path": "conformance/capture_ci/dependency-publication-2026-12-04.json",
+    "bytes": 1234,
+    "sha256": "d448ada2ab686424f534dab48f6178788dcb894e471f41de324e7f7dfbe51525"
+  },
+  "compatibility": {
+    "path": "docs/progress/capture-dependency-compatibility-2026-12-04.json",
+    "bytes": 55020,
+    "sha256": "13a73a9daa8be27e5443028c35b013fa991466f9f3e8b60a46684e9b348f0274"
+  },
+  "remote_ci": {
+    "path": "conformance/capture_ci/dependency-ci-after-2026-12-04.json",
+    "bytes": 46767,
+    "sha256": "ff888a08c8693add2e8af47f4bd703d5ba9f783807ff3175136146dae4cff9a5"
+  },
+  "admission_comparison": {
+    "path": "conformance/capture_admission/comparison-2026-12-04.json",
+    "bytes": 3085,
+    "sha256": "4600fa5bcd21f89e1f740583f08684e334e90bfc3fdd110af77a648abfafd4e2"
+  },
+  "admission_archive_validation": {
+    "path": "conformance/capture_admission/archive-validation-2026-12-04.json",
+    "bytes": 1425,
+    "sha256": "7a651992b9be3c4506246fcd6ca5d13c39284319604db2cbbba9df2b474605cb"
+  },
+  "final_review": {
+    "path": "docs/progress/capture-dependency-final-review-2026-12-04.json",
+    "bytes": 18440,
+    "sha256": "a93bc4b4991f61924ed57620d5c4de392ad879d0a5d6f39599b9a2989a0492a2"
+  },
+  "roadmap_count": {
+    "path": "docs/progress/roadmap-count-capture-dependency-2026-12-04.json",
+    "bytes": 9322,
+    "sha256": "cb09e9f58be052354bde0c567bbb18ccc7c83a330d10b95ebaf3fd1725ca74df"
+  },
+  "python_tests_passed": 137,
+  "baseline_preservation": {
+    "unchanged_file_count": 264,
+    "unchanged_files": [
+      {
+        "path": ".gitattributes",
+        "git_blob": "ff4e217340a6619c9ed860b80f9aa47a7a5ba943",
+        "sha256": "8bfc3c206a892aa0844a4c33e746846b3e9259cc9948a3090a371d97d7bb430e",
+        "bytes": 1302,
+        "mode": "100644"
+      },
+      {
+        "path": ".gitignore",
+        "git_blob": "b2ad376e418a075f10cf30793e32b51431d4a77a",
+        "sha256": "39b632cbce340af977d8d08dc9485882e65cd38a0a70b11732f23067b4c38b03",
+        "bytes": 162,
+        "mode": "100644"
+      },
+      {
+        "path": "ARCHITECTURE.md",
+        "git_blob": "76cd9e1727a40c6a62b782bb2566b001e7e4f7a2",
+        "sha256": "bc3e5241679b93997b9fc69fb0a610dc11a195054bb9f3ada64ce347b017808c",
+        "bytes": 20726,
+        "mode": "100644"
+      },
+      {
+        "path": "CLAUDE.md",
+        "git_blob": "fcc7d2a26a38db6897fd2a8f32946187d4561a5c",
+        "sha256": "2be3baf2e620136e9bd2c6e84ba5ec7ee28c410b054a67614a0ff26a360ea9fd",
+        "bytes": 6059,
+        "mode": "100644"
+      },
+      {
+        "path": "DIAGRAMS.md",
+        "git_blob": "b611d2b77142c7faa80aeebe6541f540ecc31afe",
+        "sha256": "5908157aab8d6b39fff4ad92804a98409a7809ae50721d83b7bb4ca96fc5188c",
+        "bytes": 4842,
+        "mode": "100644"
+      },
+      {
+        "path": "EVOLUTION-DIAGRAM.md",
+        "git_blob": "4e82fa35c1f23acc79efb01fceb0e9dcdd64a405",
+        "sha256": "2197067a65964e9884542a5bfba389fcab91421fcfa34c0aba968f4bafd49c2e",
+        "bytes": 4782,
+        "mode": "100644"
+      },
+      {
+        "path": "EVOLUTION.md",
+        "git_blob": "848cb97a7ec968a1f756b84afa3248a920db4e1f",
+        "sha256": "ae7f13c690d513b6ec534dee987578eb01a3e2737c201f5a7cba5eb3cd93d633",
+        "bytes": 15946,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/README.md",
+        "git_blob": "1cee1923544207fbbbc12709cebf9c1359786a36",
+        "sha256": "b7b7f11326c36deee0c25c8ee4faf927cb50efc340b7023405a3fe6a59da4eed",
+        "bytes": 9855,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/baseline-manifest.json",
+        "git_blob": "c4b98607267653332aa62de6fb63f5c06fc31af2",
+        "sha256": "9167780771fc9b32d115522b2567645a38b6e6e196c9d56037532b7d44925162",
+        "bytes": 5201,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/baseline-regression.patch",
+        "git_blob": "762fd5862c185efa923462633c44141cfc285c12",
+        "sha256": "288f82a4fac5557d22c5364e244db0f04c5bdb26fbb514d14990e80fc5f4248b",
+        "bytes": 71057,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/ci-2026-12-04.json",
+        "git_blob": "0dfc3d2a86b5316452fde370773d17e2b6b21f17",
+        "sha256": "e233b1d8dd41eb4c64060d1ef8c4c484d279502d854455c6002a91e0a0044523",
+        "bytes": 6570,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/manifest.json",
+        "git_blob": "42cc5c68b8afb805dcb178e52960120f891b11f0",
+        "sha256": "f2e7cc22e7b22d8b4fcf99f177ae8e7596072dbe60206f6d4fa03ee8fcb05b17",
+        "bytes": 5970,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/preparation-2026-12-04-final.json",
+        "git_blob": "757b3c557ce5553ef0b3455566668bffe181eec8",
+        "sha256": "14373e6f664987d13b97a5b7f2d7d793e8211a63dc15edf4e29d6398212189b0",
+        "bytes": 1059,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/preparation-2026-12-04-second.json",
+        "git_blob": "8887dea030c4d1206cc36e7422efd1a4dd17b9e6",
+        "sha256": "ebbf4b795cca16831a90044c68c75e24e76bba54e48c85a5cd2753cf35bdb8bc",
+        "bytes": 1445,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/preparation-2026-12-04-third.json",
+        "git_blob": "8d9650630082bbeafc163d65ceaa6b9f514ee00f",
+        "sha256": "64b3dc3714c1e0220cfe634b18558d5d450f4c75d1067a482923cf015bb608e5",
+        "bytes": 1560,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/preparation-2026-12-04.json",
+        "git_blob": "87c6ba08aebc630ed1022c958fa172488bc0d6d0",
+        "sha256": "021e8880bac0a907032d5de67ebbe329da5cf06257790692b616574d5e831044",
+        "bytes": 1328,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/publication-2026-12-04.json",
+        "git_blob": "e34011e27231fd6c6be56d8c048e00c06a992b65",
+        "sha256": "3df3bbfdd1e6dd31c4d1287463028851ee5094c7640af37b70d4dadcbcd5dcce",
+        "bytes": 967,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/results-2026-12-04-clippy-final.json",
+        "git_blob": "d58b4c73e6bf273fcc9df8a6989d1888b3f3c793",
+        "sha256": "1bece173e4894241b2658e3dfd43afae63196ac09081e193d5e79a5d1bfc8a77",
+        "bytes": 239888,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/results-2026-12-04-clippy.json",
+        "git_blob": "c048f6779400cf3403a3ef23297d3f29621f7c06",
+        "sha256": "33d9aa9ee8c54c53b43f9650065734ff3fd92ea3a38bc9f6a06ca3c8f5b6b74b",
+        "bytes": 243936,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/results-2026-12-04-first-attempt.json",
+        "git_blob": "c85691ed400c7823f468fb72ac398c54c501af27",
+        "sha256": "d8e0c15f2dd68379b66a0abd24ffef1c8623bd98e387ae3363f07612ee45e67e",
+        "bytes": 966436,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/results-2026-12-04-lint-fix.json",
+        "git_blob": "f93f089ada4a99f594376d11f27e2f60b59e9b81",
+        "sha256": "616427dcf24ff7eab9bef30691e1c0ef6d7942729aebc597def3a7b4171f262c",
+        "bytes": 1122250,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/results-2026-12-04-second-attempt.json",
+        "git_blob": "339e003bf378a3f983d6f74468190908814c4a70",
+        "sha256": "a2746c2b89a03ae0e357d58b44822e1fdff8d252452c4e3f84ed57ce50079933",
+        "bytes": 1112564,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/results-2026-12-04-third-attempt.json",
+        "git_blob": "fd7b0e31e0c8b9a93d8178d162c59a7a63ad9a93",
+        "sha256": "27305f73c67ac8e796a44b7adcfa344fbbe3695adee0d59a96ac88a4e140eda1",
+        "bytes": 1124125,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/run.py",
+        "git_blob": "086bbcde43f7ee1dbb938e42493f75a0739cd479",
+        "sha256": "f92194febc1aa32cf8035841c27c8870c536383a86fdd2f2060048adfa3b87f8",
+        "bytes": 20230,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_audit/upstream-proposal.patch",
+        "git_blob": "c8b0d759a2819b0e90c08f9d9f2f28225c866b6c",
+        "sha256": "ede8f1ff692fc476a7e2f594c651f8e8d7ddc96cff145434e996dff44e7f62b6",
+        "bytes": 129554,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/README.md",
+        "git_blob": "8f63adbdadea87a395c3dfeb0ae25d011db1c6c9",
+        "sha256": "8d60ff75c41aeb74e81e28bd44f0392213a4697c892594833bfaac17b3c37b9e",
+        "bytes": 8500,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/ci-after-2026-12-04.json",
+        "git_blob": "98d66c888b00011dd505c03565aa4a9907403fdc",
+        "sha256": "0cfba663ef9847aeb7c9404abc6937431744abfdd84d602cdd69d8af3f51c014",
+        "bytes": 52262,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/dependency-fetch-2026-12-04.log",
+        "git_blob": "45b72d73cf202da06aaebb30a6e17bee4a52249b",
+        "sha256": "95837eac62daae5c0c8c0f191f9079563c871eb41855a876c5506673468d4321",
+        "bytes": 12683,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/dependency-first-attempt-2026-12-04.json",
+        "git_blob": "6532663c0eceafe1aec09c729711ba2f7260e653",
+        "sha256": "2b8de9253a9d411b2b6a2571023547294e83c03bd73abe5bfd223bfb1cf0d7a6",
+        "bytes": 670,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/dependency-first-attempt-2026-12-04.log",
+        "git_blob": "117efb26ba629f127c2badf32a2a11a2b6489619",
+        "sha256": "436c1d179d60728cb00998bfc158b1902ef847d5fabbecb9e95cbf48605a1d3f",
+        "bytes": 2961,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/dependency-offline-2026-12-04.json",
+        "git_blob": "f84892790e56a9d5ff5b6f16920dcab7212de3de",
+        "sha256": "6daa3fbc4b12cb06a60fab70f7c5f8ac2a985852b7b3dda476631df57714fc0e",
+        "bytes": 1345,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/dependency-preparation-2026-12-04.json",
+        "git_blob": "cacf645edf59e318ce27180fd002c84557886515",
+        "sha256": "085570175fab9208225f41e7e5f838fb36ba56ed03d3b0fb8440a68b312bad63",
+        "bytes": 1668,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/environment-first-attempt-2026-12-04.json",
+        "git_blob": "695cdcd5b7ae8f711b67c421c0ee1a50db5dd736",
+        "sha256": "41795522cd7dec357b88f185affccbb2cff2bf6b7ed9f18a9e8dafc815a1ba90",
+        "bytes": 223633,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/initial-manifest.json",
+        "git_blob": "06b49e5788c3ccf4fefb0af98429bc9840aeecbe",
+        "sha256": "d40607c12e5d7e9f05e06a7b176b3805f250228387b6fa49d8e4a96bf6f272f6",
+        "bytes": 6003,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/initial-proposal.patch",
+        "git_blob": "1e43270545d2d5b34c93dc7642485c320afb6018",
+        "sha256": "897f8e325b34096de7bab8ce5f5d872ebf4f6da80929f3be5bf2c8713f217647",
+        "bytes": 128394,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/initial-repair.patch",
+        "git_blob": "dfd2b049b8c6cc8873e2e65526b45964f0e97a25",
+        "sha256": "719a689aa12f47cc8d391a4eee242e124e7647c5ed16c1e78743e0eb4fe3e2e7",
+        "bytes": 64804,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/manifest.json",
+        "git_blob": "12f880f4b7004ea7bb90a8b5f943eeabfdd9fe08",
+        "sha256": "ff28c1bcd0b9f06c530c543fc41fe9ba4c8c0515915463a83b7becceb74d2b1f",
+        "bytes": 6386,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/peer-review-2026-12-04.json",
+        "git_blob": "7a17126def3eae2d7a02e068a3cf940d629fbf03",
+        "sha256": "fc05d94e7036252ac6717a19656cf7ba17af1a89395310c9ee625a9a79582fae",
+        "bytes": 1854,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/preparation-2026-12-04.json",
+        "git_blob": "e2a6f5cc88f10260d6e8b4ffd15475aca9839e57",
+        "sha256": "a2f4827984e41977d9f18262ccb67bca37248917b2c116ca3ac696a9bd584d06",
+        "bytes": 1639,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/preparation-initial-2026-12-04.json",
+        "git_blob": "bc31379fca7137e0043c0ad8895bab381bce28bc",
+        "sha256": "c6f72997a17580fdaf44c520922272aace3b1c19cf77ec2f3f9a8544aecc6e3d",
+        "bytes": 1579,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/publication-2026-12-04.json",
+        "git_blob": "5c0c873444859889bf1e4b4b367e78f877aca480",
+        "sha256": "e87379ab92a764bb5380629a1c70438b3da6c8168c048fa45a897aba94f615c3",
+        "bytes": 1181,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/repair.patch",
+        "git_blob": "140e4c99e049a6d486658d93422c381930d7be4a",
+        "sha256": "2e33f66b013790e56db531dc1148a9455a6bde9e27a335bf886ac809e1d38321",
+        "bytes": 65385,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/results-2026-12-04.json",
+        "git_blob": "c8917697f1b6d90e83c8e4c8e02b6ca4e5e4c4ab",
+        "sha256": "2269ef3e7d2b1cc7fb46c70e5c0cd71995a0a55a66734a29fda3d4febc390671",
+        "bytes": 1017266,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/run.py",
+        "git_blob": "4c5db5fd0782596623ec0393912e44d2350f4116",
+        "sha256": "36deac906cf7e4033e359a3490f701aa27360e7f17fdb8e2ba7ee68bf9633272",
+        "bytes": 17621,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/toolchain-2026-12-04.json",
+        "git_blob": "82497c385c8e7a726f6df2b9456ab3f6bcdfb917",
+        "sha256": "d60512b1d987fa0e7cb3f910c39976744a3fa24204444d734e575851ec8ee62d",
+        "bytes": 1970,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/upstream-before-2026-12-04.json",
+        "git_blob": "a15a7e457c97e5e747702043ab5a51300e1d1715",
+        "sha256": "3cf2af24c99e0a99d95ce907915771c243a2cbc14caeb8aec2dbe9a49bc8ffce",
+        "bytes": 29401,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/capture_ci/upstream-proposal.patch",
+        "git_blob": "9a75c5c65b8e15a6ebd6930d0bd891f74c1fc9a0",
+        "sha256": "8b84d6f26a87bf2674f00cf9aed684488ca0155e359fb0073721c125880a9651",
+        "bytes": 128975,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/README.md",
+        "git_blob": "e1bf7ab0a97b81b17e02c3e60ec69b53222cef51",
+        "sha256": "3d29ce0962987e4c6d91f6f5a2db24229521747461d1efc8c6fbfa853eb8e5d2",
+        "bytes": 6641,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/cases.json",
+        "git_blob": "35ede45ab2e38a90596080074d502f6eec3ded30",
+        "sha256": "432dbc9dffe12c8cbd1f02b7c5e69e25d9bdc80c0052bfa982218a0b14217627",
+        "bytes": 31454,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/base64-empty-fallback.json",
+        "git_blob": "45c829eb56c580568f88b79fd853ef4542639efb",
+        "sha256": "050b7c75d2c378f22fee1352b5e22283d2fa3e5e4b1ef3a83476810e53260f76",
+        "bytes": 180,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/base64-invalid-no-fallback.json",
+        "git_blob": "5061b6b068df9064a2b46cf8d4573a8c4c39badd",
+        "sha256": "acb5bed9c58afc6bec5755b637e10c4ee2aff68e1397b3cf915dc607556e7eda",
+        "bytes": 183,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/base64-priority.json",
+        "git_blob": "45c37bcb1c80f41d604b5396e793824495c8dc7d",
+        "sha256": "547086de466defa13f241284d78ff379d5d58d8cebb8a7613f9e6b7e18fdbab2",
+        "bytes": 218,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/canonical-positional-sequence.json",
+        "git_blob": "7e85d2e7d84c1854ddc94998f3589ccaa58855c3",
+        "sha256": "b0c50f45e28cdcdd3c369c5f6f02a96b39f64e4e74c37fca179e892fbbeb53ef",
+        "bytes": 179,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/contradictory-canonical-metadata.json",
+        "git_blob": "dc60db4d82068ca8a7f15322d3bf250de87dc88e",
+        "sha256": "3547d5bc6e10b0e1470669fc26b922a0f0b28dd552c45a8861dab6b64ca86b2d",
+        "bytes": 232,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/document-positional-sequence.json",
+        "git_blob": "225228fad6e2e0106d0a06328765ff1458d2d35b",
+        "sha256": "96541351def45ca4541fdc3db7735e8a5b87537a50515b2a6de9b4d25fedf3d8",
+        "bytes": 123,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/duplicate-decoded-projection-key.json",
+        "git_blob": "b16963985ed7f994bae9446d7e363b956e352ca6",
+        "sha256": "ae2546f90ba42f0403e56d754ef3f9c5d4a9e31433d4b443c72a5209ed16b81e",
+        "bytes": 166,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/duplicate-known-field.json",
+        "git_blob": "fff5735ceb3d302da7c8e2e6d9607d35190e08cb",
+        "sha256": "d1f22e940aee14cb912b7d4b0e2cbdce9ad9bedf3afe7983803b945a445a651a",
+        "bytes": 234,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/duplicate-projection-member.json",
+        "git_blob": "afe3aa7a03d14e4f979254e160c4c9975077c4ba",
+        "sha256": "1e5a595993a7f4a738629a14adb56ce610ec8f2c1f47304712b730f0398697cd",
+        "bytes": 174,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/external-digest-mismatch.json",
+        "git_blob": "31bc7baa621d4fd0c2f967a2a9f7bf1c8fce50d9",
+        "sha256": "0729318eb179be19e0aad64e58c02ccd017e3ddd10ad1ba7d1fe6a878da581d7",
+        "bytes": 151,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/ignored-number-out-of-range.json",
+        "git_blob": "5ebdc5472f066e18c888b1fbd0d8b1ef33c27c03",
+        "sha256": "1e10db8b1cccd8d0edba0d384d62a569260878c2d891be18da9f41ea8dfb44b0",
+        "bytes": 184,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/isolated-surrogate.json",
+        "git_blob": "f11ed25e3da8ff27457cc79115a9bd30e6722484",
+        "sha256": "750eb51cb9f4af9250bd74ace116838f74780b401e7c78ec74a55110d1b6dd45",
+        "bytes": 156,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/length-negative-zero.json",
+        "git_blob": "cd2b28130aace6912ce0a7e3ddc27ac30dd56302",
+        "sha256": "87335b2d5461d1858181f3995216a3e4b8b3492583e5e3d10721a342311f0a2b",
+        "bytes": 174,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/length-u64-max.json",
+        "git_blob": "fcfcab9bbda1d94a3e82cb21c5a4418d0028d2ae",
+        "sha256": "da0ea39ea74e46a66e57b35987e3479d4d07f92c89d0afec73b1a22da2d17c12",
+        "bytes": 192,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/length-u64-overflow.json",
+        "git_blob": "d0cb4582abd067bf12ee82c20391ffadb1566d4b",
+        "sha256": "49bb797a677953049db64f89f218ad749f608c04728c0d028fe30440b559af51",
+        "bytes": 192,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/object-projection-no-preimage.json",
+        "git_blob": "8b19a731499c85456152c194ad4b65b03e0939ab",
+        "sha256": "990ab5a9522c0fb14814d6009abfebfaff05ea98688dad76c6e1bb8d948f0a7d",
+        "bytes": 159,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/plain-positive.json",
+        "git_blob": "31bc7baa621d4fd0c2f967a2a9f7bf1c8fce50d9",
+        "sha256": "0729318eb179be19e0aad64e58c02ccd017e3ddd10ad1ba7d1fe6a878da581d7",
+        "bytes": 151,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/policy-only-mutation.json",
+        "git_blob": "bc05278fe9b9e57ebb86f36d4f2728476c2552c7",
+        "sha256": "200b87a4a263739e81730085c548d134cc03238adf52d25d02d11bb89e185e79",
+        "bytes": 152,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/projection-i64-min.json",
+        "git_blob": "4689bb673a9f1f2e3a0f8ed6745789499dc89283",
+        "sha256": "3cf01c51d930b76153862037e9ecc0d58e2c2a433760b7bce7b39cececc1e67a",
+        "bytes": 168,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/projection-i64-underflow.json",
+        "git_blob": "adc6ce894a3976292bcf474ac95e153db61f94d3",
+        "sha256": "a54364f68fd138b009d04209c904257f28448b0b9a65de39cec8dc237b066f61",
+        "bytes": 168,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/projection-negative-zero.json",
+        "git_blob": "bd05e410fb53d54b7bca88d6c6e451ea74dcf2b6",
+        "sha256": "c9750472d4a1c23ad468c22cbfff705ececaff6e9943788eec0a27ac50aea886",
+        "bytes": 150,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/projection-number-out-of-range.json",
+        "git_blob": "3229aac355d3b9bca7ecccbc029f41e7b1290f13",
+        "sha256": "eeaa086d5ff2b8e3b977ad4f5eaf161868bbaa604ef2b05d04987d15712fe7e1",
+        "bytes": 153,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/projection-only-mutation.json",
+        "git_blob": "644c6fdeb33cc184be5100b817e8b6e7ffa1a1e6",
+        "sha256": "552368e126059a88b8eb998804bbd576b3798e597f17ef50a34d662134b7aa8d",
+        "bytes": 178,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/projection-u64-max.json",
+        "git_blob": "fb5b3a14fc8c21b023c5e28b616c0aa223c33e10",
+        "sha256": "6e00c788f7c7c292704c02e7315b6a23e7b0d6e2b7eb0332e3c46ca153bee1cf",
+        "bytes": 168,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/projection-u64-overflow-a.json",
+        "git_blob": "b7a64fcc74da893548d99d76609abcc63a9e34f4",
+        "sha256": "32dd0fd6d927a5de90d7f3d177b0ec1571f1b42da71ff85406dab6ead4216eab",
+        "bytes": 168,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/projection-u64-overflow-b.json",
+        "git_blob": "87db62af086cfbff4ebeaba266b58ca11604ce70",
+        "sha256": "b4277927b25373736e8349cfc1dba266cfc2d4142b4c75e9aed4f00f118450ab",
+        "bytes": 168,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/response-digest-mismatch.json",
+        "git_blob": "950273319b8518fd3cd7016e4c583b583048937a",
+        "sha256": "1c546be0b1b212f3d02a2ba64c63d6106ad3a2ff759dbaf74926b8732910f565",
+        "bytes": 151,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/text-empty-projection-fallback.json",
+        "git_blob": "4273c7aa0753270dca95f1e995e404539a054a50",
+        "sha256": "6fd057cd8b79316ac7912c4d46199efde44ec1ac6cdcb3b7da34df14e5242fb3",
+        "bytes": 179,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-absent.json",
+        "git_blob": "54b41f1f0aa673aa20d69671459023380b5cfef4",
+        "sha256": "5c6d38dcc325596df677f4591774cb66ced0024c820e0836a953cb610b9a88e2",
+        "bytes": 124,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-allow-empty.json",
+        "git_blob": "e36b070d950bbc4caa870925245196c90470a52b",
+        "sha256": "92f7e81806ef8912a77eec42c29c416bad7a93ae6f4851507a5eb4612d1c1068",
+        "bytes": 145,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-allow-malformed.json",
+        "git_blob": "9eb1f0bdebb7d870f0179879f041f9aa00131780",
+        "sha256": "2c3247d9888a706d79e8ffd9da836ac34744f779e01215a2c43fbe117056288e",
+        "bytes": 146,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-empty-sequence.json",
+        "git_blob": "c2b72912bc97e5d53ca90ed6e63f52dc149149ba",
+        "sha256": "ec117bc3ef845d256383632f35cd612ababa75915d65211ce963ff094f5142c1",
+        "bytes": 135,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-null.json",
+        "git_blob": "adcceff0cb414b6b0f7ade886819fe5784b0f252",
+        "sha256": "502c95c2517a7b7116311eb1448250240ace4baf351a555c01d5542214f8d113",
+        "bytes": 137,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-object-empty.json",
+        "git_blob": "ade017f18302384794f207d86bdf7ccb49973d40",
+        "sha256": "a64865c3deecdd3a75c3e8ca49fd6c9ae59ffe8a8d9a705c411901f5b5348b7c",
+        "bytes": 135,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-positional-sequence.json",
+        "git_blob": "dcc382972c92443991fcf9b5a0730e933bbc559e",
+        "sha256": "930b165551cac2db9f80a3c5db71b47437c933f4fcba30f22b4f27cdead12d2e",
+        "bytes": 143,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-sequence-excess-elements.json",
+        "git_blob": "b7d26c00042baacb16db81e35bb93a3c7e69ba4b",
+        "sha256": "cba7115aa2aed8b75c8470dc5446cfa87ef1af4f2749c0f8ad38ee5f7dc218fb",
+        "bytes": 146,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/tools-sort-deduplicate.json",
+        "git_blob": "692c9f183c3443bc8305d3437bfeca1273ec66e5",
+        "sha256": "f2f1e5b0afe540524519a4234840a6713b7fef46707f68b0fb9c5d836c199e3d",
+        "bytes": 196,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/trailing-json-value.json",
+        "git_blob": "c5dc1c9eed855f6470d89f4636d9ad7f6058c9b6",
+        "sha256": "39e5aa8bab7fdddd21045a2bd3678f556a213e453d5b8eab3186df8c689273eb",
+        "bytes": 153,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/unicode-escaped-projection.json",
+        "git_blob": "d3f04d23874e1501796cae76af968d0d400daffc",
+        "sha256": "8713d57c0dbe1ac4840a6ff03c1598fed6f16df4113e369a5dee4cf5cf8a39d0",
+        "bytes": 198,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/fixtures/unknown-mandatory-marker.json",
+        "git_blob": "468baab27853989a83a6c51e365a72cbc8d66d6d",
+        "sha256": "0a3c09942c0c321501f5b842dfc7e5514d73754b6610257820525bca4d9d953c",
+        "bytes": 219,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/native_reader/probe.rs",
+        "git_blob": "17cd56d3a265a21f7b3dd763921fb2e0d7a9af23",
+        "sha256": "f1d37010194254f27fbd3339d3094eea788dccc2a6d71ef53782579b9f262be5",
+        "bytes": 8718,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/pr273_candidate/README.md",
+        "git_blob": "67b62fc3fddf88afd732ffa25bb6aff93a9db874",
+        "sha256": "71f4a705611f938b0e47494fd23689b278c5a7e8c1f58687558356caa55b85ae",
+        "bytes": 12472,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/pr273_candidate/results-2026-12-03.json",
+        "git_blob": "75676f15d532acbad7e5b84dcc9620b2e3312139",
+        "sha256": "2640d43acc38668a46fb78b40cb113b0de0a9278dee5ee534a084ff86f7ec047",
+        "bytes": 353988,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/pr273_candidate/run.py",
+        "git_blob": "79f1ee1620e26e9148fc96f9ce00a2a62d819379",
+        "sha256": "d50d87c3032d51506396a18839d60ccf9360db46a4ccbc22dae90fd81c007f04",
+        "bytes": 26274,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/README.md",
+        "git_blob": "8b43d53808fa3a150a04e25fb3c92c461fb20c69",
+        "sha256": "88471ce0b514061a97f226606bf5b61bd52a268bfd649304ccc7a45a1c466248",
+        "bytes": 10299,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/cases.json",
+        "git_blob": "8206fbfd69c974e3908a62d5d057e63b06fbc189",
+        "sha256": "d7c11391cdecffb93eeb611ed025110c5fbb15d8b17401f4cb29c27322d7b43a",
+        "bytes": 14019,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/fixtures/README.txt",
+        "git_blob": "9261e31ad8815fa60df36a572bad013a7b3fca08",
+        "sha256": "42ec099996eaa9bb26f197aa0ca126516657f901a8ea4a54a64dc08d1627d8f1",
+        "bytes": 32,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/fixtures/read-contract.json",
+        "git_blob": "7996e2c2b5639d7b869f83fa85535b44b4a602b2",
+        "sha256": "41966fb209090faff2610df22d669b476349f82000bdab0dd6dafa85ff1bf0fd",
+        "bytes": 158,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/outputs/allowlist-read.txt",
+        "git_blob": "a0cfdc28768699b163ee140287427f56ec0aebee",
+        "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+        "bytes": 52,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/outputs/artefact-read.txt",
+        "git_blob": "a0cfdc28768699b163ee140287427f56ec0aebee",
+        "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+        "bytes": 52,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/outputs/artefact-unmeasured.txt",
+        "git_blob": "a0cfdc28768699b163ee140287427f56ec0aebee",
+        "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+        "bytes": 52,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/outputs/artefact-write.txt",
+        "git_blob": "a0cfdc28768699b163ee140287427f56ec0aebee",
+        "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+        "bytes": 52,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/outputs/read-only-bash-write.txt",
+        "git_blob": "a0cfdc28768699b163ee140287427f56ec0aebee",
+        "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+        "bytes": 52,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/outputs/read-only-read.txt",
+        "git_blob": "a0cfdc28768699b163ee140287427f56ec0aebee",
+        "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+        "bytes": 52,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/outputs/read-only-unmeasured.txt",
+        "git_blob": "a0cfdc28768699b163ee140287427f56ec0aebee",
+        "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+        "bytes": 52,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/outputs/read-only-write.txt",
+        "git_blob": "a0cfdc28768699b163ee140287427f56ec0aebee",
+        "sha256": "1579c8c57f42db95a00a52373d39817a9fcf9055d8e0561cc63c9c0ccc4addc1",
+        "bytes": 52,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/probe.rs",
+        "git_blob": "4f567fa96151521e96d18d7932c01b80c72d54cf",
+        "sha256": "5bd5f522d1ad309f18a0d46b61302635c88c3be4feb999009ee2505cf2c80866",
+        "bytes": 12966,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/results-2026-12-03.json",
+        "git_blob": "ea21a72ed449822d5425af2f18c8c80a17131473",
+        "sha256": "39c70d4dff472ca00e021e21dd95246bb97cf63fee0a776c1bf228d28a44a5a8",
+        "bytes": 589384,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only/run.py",
+        "git_blob": "2928854fbb2c2c1176c62de8426271915633295f",
+        "sha256": "e6ff6e3bcade3da8928a73a4005fb27b7976ba594be5d75f1f1ef035c98e16b8",
+        "bytes": 14831,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/README.md",
+        "git_blob": "ecb261e97becd04144f437b849cb57637198824e",
+        "sha256": "79e86ff6b458acbf596cead93ebb1748f30ff5dcb6415b9e858eceeb125c5b19",
+        "bytes": 11850,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/ci-2026-12-04-followup.json",
+        "git_blob": "572bc9d8013903398dd0563baeafcec6767b16b3",
+        "sha256": "97359c659afb2bb1ac9126fdbd1767cd26977c89b8db7cbe78ea443f9dfbd6a8",
+        "bytes": 7790,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/ci-2026-12-04-initial.json",
+        "git_blob": "c15542369c05850fb729a4f08499ced04124ff1a",
+        "sha256": "c96a31a5ee17c281470a72f75512994a566c3ff36517ed07ab880e2d3e4c3b10",
+        "bytes": 5759,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/ci-2026-12-04-terminal.json",
+        "git_blob": "fcc3f27f17f8cc90fa96b6661cd052b45339d242",
+        "sha256": "471f64babd6e75c48d5c68b87359bf8ee16f6403fea9d3af54875522dba273a1",
+        "bytes": 7899,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/lint-2026-12-04-final.json",
+        "git_blob": "1516780a28b6b1283853f5d2d32ce303e178c66a",
+        "sha256": "7d15bc01120dab609b67a763b942bf88f6397acda2f8e34bd2fe7db1ccb57df0",
+        "bytes": 164109,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/lint-2026-12-04-first-attempt.json",
+        "git_blob": "7c6613d8f61d0b1ece09c5429fecede53fd6d1a7",
+        "sha256": "5931b2510dbb30d510ce113027e7bb04f2409a4a6fbdfaf78c61f602c6207846",
+        "bytes": 165018,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/lint-2026-12-04.json",
+        "git_blob": "e27713f10b776aa67a7fc8f75dd30d036fee854b",
+        "sha256": "e81a987cc59d972ad77f3cdd3d6d99c2b5a84e0befcd2651e445870e63069932",
+        "bytes": 164493,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/manifest.json",
+        "git_blob": "7bd4bd14efa279beed8e1773a6f7eb8052d7fd89",
+        "sha256": "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11",
+        "bytes": 4833,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/publication-2026-12-04-followup.json",
+        "git_blob": "d4a21b62ca731a504d587a53c882f44adcaa4c8f",
+        "sha256": "2b8b129a48931e992940765e57f227fbb8e60e11c51708d5492d04cb31605808",
+        "bytes": 1316,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/publication-2026-12-04.json",
+        "git_blob": "e9c9d9fbf1773f675b08f12b41b2a1156005681e",
+        "sha256": "bd10efd423cff1389c7e9955dfe59d44ee7eb6ac83034f0564ad6ef58d9e6fff",
+        "bytes": 3413,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+        "git_blob": "0773258ebf4773fe29249f2c3477eac491b9fc04",
+        "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b",
+        "bytes": 901345,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/results-2026-12-04-final.json",
+        "git_blob": "8a601c94a6eebd49d507857075c615040e98ce7d",
+        "sha256": "d0d3200f7d329c373ac95a9f242cd9497394eb9788f27ad13078eea8470c1051",
+        "bytes": 899767,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/results-2026-12-04-first-attempt.json",
+        "git_blob": "fd732d649e09e481c5554f8d61b4f433e6d4034d",
+        "sha256": "2a9786726d5fde09db9d61a19e6fcbb918a9d65c29c78bc991f467e9d214d9ea",
+        "bytes": 893577,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/results-2026-12-04-reviewed.json",
+        "git_blob": "10ebd06d7f3ced6b40dab7ba30a6c9c769932361",
+        "sha256": "5417ebb94bb03d9104720bb9a3c1ce44c561eea26335bc780a671f75aa7d2a78",
+        "bytes": 899966,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/results-2026-12-04.json",
+        "git_blob": "0d588b8a0887ec447ba4cfe4bec800c34aa71111",
+        "sha256": "968270a819bcb530ba58ddb3ecae5ae662987123927408d628e37f9764d15bf0",
+        "bytes": 899054,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/run.py",
+        "git_blob": "a2b69482efbfef873d41a10d8867d76847798f93",
+        "sha256": "982a9004cbaaa59262a6121f3815812139e185159d8ebb5c09de65bb6d6f595c",
+        "bytes": 29536,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/read_only_output/upstream-proposal.patch",
+        "git_blob": "1edf79c5ca4ed107c4b0af843ce16e6b60a9eb82",
+        "sha256": "7e756416f77a604971cfa5c9222f0d8e5939250cd36cd8273ea7230d5b656855",
+        "bytes": 70767,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/README.md",
+        "git_blob": "68881564caf70c45cdc4c3f757a69a54a8468d2b",
+        "sha256": "2da9b169dd49ea1790f14a39b148cd92a15ed7448e2e0d46a0b53fe100990cb9",
+        "bytes": 12231,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/README.md",
+        "git_blob": "0a24a2f1d3f9ae0413afb66c231139f52f1e6936",
+        "sha256": "a179d9bc0fd964e83d6d8b0ae7c4d2b66b15533e2f7e796af497e7a6db877bef",
+        "bytes": 9157,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/manifest.json",
+        "git_blob": "555d8f4f4f223bab86a1b9214084e22c14b8db5c",
+        "sha256": "982016035d511b60ef6f89894d21a5da515b9bc049a1cc32ca96f962a3c5b8ec",
+        "bytes": 1459,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/publication-2026-12-03.json",
+        "git_blob": "8b8bab3eaa14920c74cdcdc883d497bc09e67b18",
+        "sha256": "4dbc3f85df7227e9f7d6f59e03d445a714bbb7b28ae541d3b4ef86429bed5a8a",
+        "bytes": 1299,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/results-2026-12-03.json",
+        "git_blob": "422dd31e5ee21faf85d14df9c5c9422da9d5ede9",
+        "sha256": "ece92f05db419bc9543a0273d458b210a9a2e78d4060dd5695681e16d403aa66",
+        "bytes": 42128,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/results-first-attempt-2026-12-03.json",
+        "git_blob": "7dfdf270fd477c7b1df3b6ccebc16ac34e3dcef9",
+        "sha256": "a23bfe705a9e17bb5c2a0d3f9636d4fc7d2455b9e1f1b6ed158857110d0c2f34",
+        "bytes": 12009,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/results-first-attempt-restoration-2026-12-03.json",
+        "git_blob": "02682b8096e74b521f33c4d35b6e96e5e9e236fc",
+        "sha256": "bddb1cbde703d06622b45fbb1df9d6c2e7819b5dd4e1b8ca48a4a2f505687648",
+        "bytes": 1614,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/run.py",
+        "git_blob": "c277cd9dc6f5abdb10ec66dc8535e85ef1efb1a6",
+        "sha256": "fa242720163accbea6bcbe8bcc54916a5c211b231c4769942ef9c9effafbd802",
+        "bytes": 21920,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/upstream-adoption.patch",
+        "git_blob": "401b66904f388bbabddea576fa96532791c10a01",
+        "sha256": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+        "bytes": 4614,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/adoption/verification-2026-12-03.json",
+        "git_blob": "453c8e3c10cb79775f20ce558fdaec5ab07a3205",
+        "sha256": "3a8a962003a148ffae74e8815169293b1730bde0ec27d14fa27d5e530069cbd6",
+        "bytes": 2916,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/build-failure-rust-1.88-2026-12-03.json",
+        "git_blob": "0088dcedfffecc933479dd36f2f54cd241df610a",
+        "sha256": "99250efd0f5709f6ca810930850f54967620a643e4bbac0cc73c8bdbb1ad6941",
+        "bytes": 8551,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/cases.json",
+        "git_blob": "c1a315b9d2e8d2fb29bbba9e7de25786cb0f7a67",
+        "sha256": "ed0258032a688c3dc359c8be0f5b406f3f586ddf851c2e351373170225ede28e",
+        "bytes": 1110,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/fixtures/contract.json",
+        "git_blob": "31bc7baa621d4fd0c2f967a2a9f7bf1c8fce50d9",
+        "sha256": "0729318eb179be19e0aad64e58c02ccd017e3ddd10ad1ba7d1fe6a878da581d7",
+        "bytes": 151,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/fixtures/readiness.json",
+        "git_blob": "0af47b60c45118513fe0fa51748fe2e0d47fca11",
+        "sha256": "3ce4863baf9e3d61622ca96bd3ee510cd9e448867db6475ab3ebfa38fa4ab0e2",
+        "bytes": 78,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/fixtures/task-forbidden.json",
+        "git_blob": "d173dbb3ab8c8c66def5d2ea3e78801e5d8e8cf5",
+        "sha256": "b1ad00b91eccac5ada32d1eb097359309861f7dd3cc6e01300497a386a7090ae",
+        "bytes": 38,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/fixtures/task-foreign.json",
+        "git_blob": "96bf3d1d7c0a35334abee82f5b83b16463d189b5",
+        "sha256": "156d9140b11414a4daf90a173f1e42e45fe91049d31b9f0f6d954b60b69882fb",
+        "bytes": 186,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/fixtures/task-matching.json",
+        "git_blob": "fabde7375d630ce9c445bf4b297333d216cf9977",
+        "sha256": "d042144cdb115f8d8fba9c958b8e8b6e37445d6e0596ee8b50a7688fa51ca55f",
+        "bytes": 186,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/requested-task-identity.patch",
+        "git_blob": "6b43df950ed5624c7038faaebc7a28bccba18880",
+        "sha256": "d794da82e9a5a2cf584a8b10d6cc6191ddfc09115c11571ea9226a9a0db693c3",
+        "bytes": 427,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/results-2026-12-03.json",
+        "git_blob": "4f1535f4f6c3f77778b3e699d14e34ddd85ca0cd",
+        "sha256": "80d323c3eeb0521a2c804aedf9c05a5acbc3e98a3e61ed3d22c275c03c8e1e53",
+        "bytes": 17029,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/results-guard-2026-12-03.json",
+        "git_blob": "9c7f77568a9288f6956186771d128592323fed98",
+        "sha256": "0b55734a802d9eb4d8146b66f3ad6f0667a5c57c03905dbc0c902e32c18c23a3",
+        "bytes": 21555,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/run.py",
+        "git_blob": "cbedfeb0fd1774d3380a4f3514369915f74def8b",
+        "sha256": "816d53cfe00cd03575a48d63e97e6b48075b35a04632cfb676e771d57e7c7542",
+        "bytes": 18833,
+        "mode": "100644"
+      },
+      {
+        "path": "conformance/task_identity/run_guard.py",
+        "git_blob": "06b0fb2846af527e9268c6b93b5a583c73147964",
+        "sha256": "f4dfac3709193318936eb1cb1909c8c8250b35a1bbf57558c108cae3445fbc08",
+        "bytes": 18126,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/ARCANADA.md",
+        "git_blob": "53549329f0727676a39efb06c3725d95048443f4",
+        "sha256": "0367424fc3831db0b2a32e0f5ef018f1eff2223ee066ded956b4e7b06367e833",
+        "bytes": 21080,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/AUTONOMY.md",
+        "git_blob": "390b3350cd676de1bce414949e5498615f563ebb",
+        "sha256": "51eb2293f921d216c3e2ee958dbcbb9a9e07387649f833a8959b0fcf4409b7c9",
+        "bytes": 14537,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/EVALUATION.md",
+        "git_blob": "1067cdbd0a5a4e0cc36f58e2f7971fea861984f6",
+        "sha256": "df32bd689d0b6bc1b3aec7b279d0f8732f0de21e336b7353daf483367f3fcd75",
+        "bytes": 14141,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/EVIDENCE.md",
+        "git_blob": "61d159fc48bb3664530190810b7c66b849d731e5",
+        "sha256": "eb962420d369e2531b2d85f22a1b60e88f208ceba248c705f1a9bb511cd52671",
+        "bytes": 29087,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/KNOWLEDGE-CONTRACT.md",
+        "git_blob": "477f527f16865a7dfd37578317007f323d7b1c3d",
+        "sha256": "d9c58f9da7d6f9f8f7ce353b050d4b4b0c0e7f85e4ac7fb11285f8a43e94155a",
+        "bytes": 15701,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/REVIEW-2026-12-01.md",
+        "git_blob": "e631272bb1e7a2cf40bc4a985c0a1f019912f2de",
+        "sha256": "949e5a04ac75435ffc9ebbac7ac771f6ed5ab9aea95739e2c16b38973e151141",
+        "bytes": 7334,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/archive/2026-04/README.md",
+        "git_blob": "7c3111b66941ba1da4a5a804a5d8d9d409be0de3",
+        "sha256": "e32d3e6a4b93c285231228cf37357aba76379bda6e7da66f0af5a4b6d70143a6",
+        "bytes": 2089,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/capture-acceptance-source-review.md",
+        "git_blob": "8011a422a378cc727c22cb5b15bc0064ca484304",
+        "sha256": "d0780c596aada0667075afa0e5fd8a5a09f6b1102e7f117b76609fe5ed5434f7",
+        "bytes": 10820,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/capture-audit-plan.md",
+        "git_blob": "82303ff498a7ef3d186dc5399894c5a544f9259a",
+        "sha256": "aad77ef3cf63e101584526f2415cb525f2f484a91c13a055d4a7bbd0310f46ed",
+        "bytes": 15939,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/capture-ci-source-review.md",
+        "git_blob": "92942c2120540a86d345e7a778955246b2fba548",
+        "sha256": "e06ab6654a957429a2a69802fb94b7c0570a5e72e7be8580c323ac9d5c53fb4c",
+        "bytes": 9012,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/capture-v2-source-review.md",
+        "git_blob": "b370635d7908ae60a81c9aa53040b51b5b40f525",
+        "sha256": "469e5555c4a91473c291ebaea14f49f6e67edc5875c4a8005f53ee9a2e951a9e",
+        "bytes": 11503,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/contract-binding.md",
+        "git_blob": "0863207f1f372ff8984424322813b5b4b9100368",
+        "sha256": "62b510b3c6b4e3dc43d267b7e03adebb0867da3e5850484a56c6ddb7c7db69f5",
+        "bytes": 16014,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/pr273-review.md",
+        "git_blob": "238db8c534dba3b8194adbff3ffc723878b4106f",
+        "sha256": "e84ceb790b9782c61bc57f42f0a55d50360220ac3cffa397160572ac37b621d2",
+        "bytes": 21776,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/producer-reader-agreement.md",
+        "git_blob": "7ba9416a08c7081f1387c6390bf345dbaf78c293",
+        "sha256": "57f2c48f6394c4e5eae56806fd06c632d120d01a7301ab389862e9b17178d617",
+        "bytes": 16577,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/read-only-acceptance.md",
+        "git_blob": "8091f7b29f904e408813dac5c2e3f83d4abc1aca",
+        "sha256": "a79b54c86d7aa2ed4fbdb21d3aac7efc1f0d79d70107a0b94d867452fa1535cc",
+        "bytes": 16046,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/read-only-output-plan.md",
+        "git_blob": "1377b2f9f6324b7c6620efbea8810896b25e5da6",
+        "sha256": "46b285c0be9e338ebf503919460f901729bbe2b7e6514d64d32ada6c787f5d60",
+        "bytes": 24448,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/integration/runtime-conformance.md",
+        "git_blob": "1152da6f8edb4509b57848d040aca091fc61565b",
+        "sha256": "18c009aeac2446cc04e739bfcfa634e5167568d8f712b1585965b0aea95beae1",
+        "bytes": 38283,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md",
+        "git_blob": "56b17028393b1c74d838231d65505ef56392fa80",
+        "sha256": "a1829524672b939b3141896c7318b083fb82a35af04d343254e2198d548c0151",
+        "bytes": 12327,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md",
+        "git_blob": "dc52e7a26017c2d1ac06ed0897b492b8159fde68",
+        "sha256": "4d168f9d338e69af8be77eec61a1935087167eeefb5d0c2250fbcbe850759470",
+        "bytes": 9046,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/CAPTURE-AUDIT-2026-12-04.md",
+        "git_blob": "009747c58fff06b2bb3e8d33914df0db565647ae",
+        "sha256": "bcff1526c3c1eb201274cc8a47eee25d0a7b4d05894c092f34a8d6eadcc4b30f",
+        "bytes": 8592,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/CAPTURE-CI-2026-12-04.md",
+        "git_blob": "eda6c4e6a0f73a11dab1ff71f214e6bf058a9329",
+        "sha256": "7cf179cfc5e21b9982b18d319e3c40dcab982a8d45cf5f1255359fe860361e4e",
+        "bytes": 10551,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/CAPTURE-V2-2026-12-04.md",
+        "git_blob": "76e6416164f9b9b166319f4cb2587e3462146db4",
+        "sha256": "05a78c92716c4e8fece02bea51804871f9b50be79f4137deb79b54889f5aa461",
+        "bytes": 9128,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/NATIVE-READER-2026-12-03.md",
+        "git_blob": "fe8f81356d74030ce266eec77c0d5a6a450e821b",
+        "sha256": "64a563b95bde0eede15afd6e66e9440dc62c9869b35648835d9c60d70e3efc7f",
+        "bytes": 11727,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/R1.1-2026-12-01.md",
+        "git_blob": "be8c28e47f95a3abf1d98bacd3f5fbbbd9340b0e",
+        "sha256": "00566c9d0e8e68eb2ab150840adb8ce8377c63598a902ecd80fd01de8eb354c8",
+        "bytes": 5277,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/R1.2b-2026-12-02.md",
+        "git_blob": "966fe232ea4e5a8606eb3efcbed5fdab9fab5976",
+        "sha256": "3292a74e425b387dfc4e23d9568530d18a1da974fa0baa9240fc6bc1d69f1d15",
+        "bytes": 2749,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md",
+        "git_blob": "a7759ba11ace2be201c9e66101b55d2d94f1ac86",
+        "sha256": "62b952b1918f985ae4b0e6a89daf9072576b3b62aa7265bfbee81848a78effa7",
+        "bytes": 11908,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/READ-ONLY-OUTPUT-2026-12-04.md",
+        "git_blob": "8826734c6e781557e248e44d5d86caeee36587d9",
+        "sha256": "47d430fd7756f9e2dc7509cddd91957da8f3bf282a40cfcdeb90a158c21d762f",
+        "bytes": 11429,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/RESEARCH-2026-12-02.md",
+        "git_blob": "a1dfe9ad5d378f30f35a7947aeda4d93baaa8cc6",
+        "sha256": "4b330a204c071a1d84d6a0fc094fe40cad9aecda038f16ede1805a77259618a3",
+        "bytes": 8785,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/candidate-validation-2026-12-03.json",
+        "git_blob": "9e6b1287a877e2078fcf9afb4f7b77ff65e5c9a5",
+        "sha256": "76da0ad00ea66fa07e0b6e645d1cd102f8ebea8294802c49963c3830bea492d0",
+        "bytes": 21131,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/capture-acceptance-validation-2026-12-04.json",
+        "git_blob": "58cbda4bbc70bb2eb160e4b54d717230a4c51aa0",
+        "sha256": "9fd33e9f36ce4189235128295026951a558c2b9a09337fd23620d62ca648b28b",
+        "bytes": 31099,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/capture-audit-validation-2026-12-04.json",
+        "git_blob": "0ae78975deb666cccc247d6cfb2420aea5725d3c",
+        "sha256": "f9f10cc668146223adc8edf47acf05dd0763bf8af15ccc308884ce1ed59d8756",
+        "bytes": 35332,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/capture-ci-compatibility-2026-12-04.json",
+        "git_blob": "ba19a4ba8049f8668aa2493637efc5a182df3a53",
+        "sha256": "452793d33461bcc33fd9fcaac11530e56e750dc872cc3d79afab28f127e6fa3f",
+        "bytes": 76181,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/capture-ci-validation-2026-12-04.json",
+        "git_blob": "8832ac20ac98ebdc3bfcea98169af679e712e2b3",
+        "sha256": "c12f6da3b4dbb141da5490a1ff72db9a1adb2106f74c998136f17a238959d32a",
+        "bytes": 20161,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/capture-v2-upstream-2026-12-04.json",
+        "git_blob": "cc5c14b4fa4da3369cc271fb9707039bf5c6712a",
+        "sha256": "907a80f8f699080e70ca7eb098e78451829183bc04068d86e7d5a75707ced498",
+        "bytes": 17046,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/capture-v2-validation-2026-12-04.json",
+        "git_blob": "c04369ee427fd1867fe665ba0a7e6dfc955a18b4",
+        "sha256": "a62b76b8239d9c0d696a58353fd695b4d40ac61f20aa49e5d9ef4ae09e2174fc",
+        "bytes": 48587,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/native-reader-results-2026-12-03.json",
+        "git_blob": "15fd8645e0b046db51b1939b7b85de1f2f239b2b",
+        "sha256": "1ad82c7edf34faf533e7980cb3adeaa64a55d0176bd8387a5797119692aa7626",
+        "bytes": 401405,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/native-validation-2026-12-03.json",
+        "git_blob": "2b40a93246d16c780542f1407a8600ab7cc691bd",
+        "sha256": "396aef07f3c17bed037443bad1797f415056ec53ecda91e64487b6ac3c8d06a1",
+        "bytes": 16694,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/r1.1-inspection-results.json",
+        "git_blob": "add6195f91ec446f4393597d686527e20fce1ba6",
+        "sha256": "256c49388d2270b581bfd4f8db2286eddcac8e00cd63bf207b5c72ab669b3a63",
+        "bytes": 7060,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/read-only-output-validation-2026-12-04.json",
+        "git_blob": "adde5c77b61df55559048280a83e24c53c03ae02",
+        "sha256": "f3ddce9929b4fc1d66a1ed7bd47e9254f5ecf16648959b19fc71c4979f45d8a4",
+        "bytes": 56013,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/read-only-validation-2026-12-03.json",
+        "git_blob": "56671f411ca3ff0322b40b05925440ce74adaebc",
+        "sha256": "ed1330f9fa5981ce37078ef6bc6e582a45020afe8d21bba207b7bcb1ec8d61da",
+        "bytes": 48405,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/research-validation-2026-12-02.json",
+        "git_blob": "97cdee3bd8be131ba5d164622a40a80d258ce312",
+        "sha256": "a7f457e90f71b563d3e87c2dc9d44f7ba909955896b5cdbf2281bdbfd96661b2",
+        "bytes": 22000,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/roadmap-count-2026-12-04.json",
+        "git_blob": "f28b202bf1df1459861c6a05ba4f133c91577c33",
+        "sha256": "0ab7b3af9f8f17d41b94d7dd0a7fe76293477a00d765791d1a8391eba7936d9d",
+        "bytes": 9263,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/roadmap-count-audit-2026-12-04.json",
+        "git_blob": "db5ba8391cc6b09b6e02598ded5b5b96817a70ca",
+        "sha256": "a439b4d029ad1d997a9220d503aa8e157f1ca2c0792db8a97ba30d67948bba4b",
+        "bytes": 9312,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/roadmap-count-capture-2026-12-04.json",
+        "git_blob": "9f8c0a0c853a0c7e172166b06e2427a62886b8b6",
+        "sha256": "c26c9007e5365e5578a70dbb6348cd4f050304e7b52b30d115893985d2b5d585",
+        "bytes": 9287,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/roadmap-count-capture-ci-2026-12-04.json",
+        "git_blob": "c9ac76075eec76668b38da23719bd8f4786c37f3",
+        "sha256": "de82c900785d26fcb45e5fef8b36684142052ab49b6ea8190cb5f6f8d70b08ef",
+        "bytes": 9276,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/progress/roadmap-count-capture-v2-2026-12-04.json",
+        "git_blob": "3b8ff00bec0fdbeac909a96eaa01a0e3e94cf725",
+        "sha256": "27f6f562f9644d5b0141f5ceb8424133a1c294d44717caf18dd7be4cec4064fb",
+        "bytes": 9290,
+        "mode": "100644"
+      },
+      {
+        "path": "docs/research/ROADMAP-CLOSURE.md",
+        "git_blob": "0f0ed924b81b18094423063bfbc1706ca4c0b68a",
+        "sha256": "43aaf6ba6975c8950b9534733fd93c5418be51819e125b6ca89706e32992bea4",
+        "bytes": 21686,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/candidate-projection/README.md",
+        "git_blob": "a17864a285834e503de07fe10d49622933a8cb3c",
+        "sha256": "6169c6147882f287ffc36d388a02702666a0713171931ff69f2093bca75959c0",
+        "bytes": 1146,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/candidate-projection/changed-policy.json",
+        "git_blob": "397f74aa0b65701dda49cd265402ae2ef9d72deb",
+        "sha256": "bf90fb461dc0019bc6247073dad998c53d929c61435c10ca3e0a21c4d0ffc407",
+        "bytes": 667,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/candidate-projection/changed-projection.json",
+        "git_blob": "47bc68f216e1dfac76adfbd33e88fea46f92a3c8",
+        "sha256": "14e82572685e19b0e284147375f85174c12f70959d080aa2bd1e9712c0440e55",
+        "bytes": 653,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/candidate-projection/expected-digest.txt",
+        "git_blob": "7c41f82224fdcc970e6b5f5496fa410ac4980e03",
+        "sha256": "d110d1dfb49455873c86cb1e3fa0cac7e172112ddd08f2344883dea7a0d76cb0",
+        "bytes": 72,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/candidate-projection/original.json",
+        "git_blob": "63cb21b40a5c1809d8bff32580d802c0514c1d89",
+        "sha256": "5db7aa1751e07ae1b65315396f340160e1b61bff74319b1c8b0d4c4cb07f0e51",
+        "bytes": 653,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/README.md",
+        "git_blob": "33629ffcdad969a8e69141b9a4ab606119a6a179",
+        "sha256": "018481681b97ac0ba3b65d358008443e286c7cef1236d1eb6b8706ebf42caf5d",
+        "bytes": 9178,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/cases.json",
+        "git_blob": "841f19c6f6ce52ba066ad28bf1cd0923d9ee0bd9",
+        "sha256": "aef951c8b9cb2ba443f61f789700037555322fc9fccec98b31343e617230f23b",
+        "bytes": 4294,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/criteria-first.json",
+        "git_blob": "431a088d278e23e52c80f51ed6105c0b069781df",
+        "sha256": "d8369e12fe469f5d99e69f9f903537b26acac16aae04046017d1e1cc05cfe43d",
+        "bytes": 555,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/criteria-second.json",
+        "git_blob": "6293235dd5dc686f2f90f57fc209fb7720d70f1f",
+        "sha256": "08a60a8c306fe0746ddced35f38ce7b52f44431149e4c7547f07ebc89d83c2f1",
+        "bytes": 555,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/results-2026-12-04.json",
+        "git_blob": "04dcafec914678f394ea90250d42f4b3b1649465",
+        "sha256": "6955338ddbdbe50cace5deedd6af49904c6dfd4acb00f371d283bf45cfd7939d",
+        "bytes": 46424,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/artefact-negative/audit.jsonl",
+        "git_blob": "9d46703bd31f9bd781b815c8cd7bf181cb0ac87e",
+        "sha256": "2500acfb64832f1921525cf34b16e036885e7b59ebadd64b892ca4f74e08a5d6",
+        "bytes": 734,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/artefact-negative/capture-index.json",
+        "git_blob": "12dd68ebf98d55b683e7bcff41220847de89c698",
+        "sha256": "c6b65bf33c6c3f40b571e05ad86c233a003ce21d70100542db1c941d982ca7b8",
+        "bytes": 1448,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/artefact-negative/final-output.txt",
+        "git_blob": "94c6d52791897e6e9fd4ad9c80f035a5438881ac",
+        "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+        "bytes": 76,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/artefact-negative/learning-trace.json",
+        "git_blob": "9614cf67a867a5c03ea4705a0225a355ded137b2",
+        "sha256": "708c424805c9be0c66b1b0ecad5da3550931dc5d55f66c33c110a567f029beb3",
+        "bytes": 1919,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/artefact-negative/readiness-receipt.json",
+        "git_blob": "1e59e902f140b8d5ed2a2d59f5cab6f0a4dce503",
+        "sha256": "ca123ed48692f7a344b96c918bae527211e05f7dff62cfadda3d06b367ccc0ee",
+        "bytes": 1625,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/first/audit.jsonl",
+        "git_blob": "6193e211b1a56a7d2dd8824eea6fe58e876a53a2",
+        "sha256": "9afcb8ebb6fa42482d2173746490786d110f53c2913ce73f783528f9c8f23074",
+        "bytes": 735,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/first/capture-index.json",
+        "git_blob": "4e711963e77d2af6c80b41051f6636d6b5dc5a70",
+        "sha256": "72744954802b2a42e35fe07579eb62bd431510260e70f12647dad106389b6c1d",
+        "bytes": 1448,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/first/final-output.txt",
+        "git_blob": "94c6d52791897e6e9fd4ad9c80f035a5438881ac",
+        "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+        "bytes": 76,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/first/learning-trace.json",
+        "git_blob": "463123b191e22c7038206dfe3085d3aa58a42b5d",
+        "sha256": "95684cd74e6716b3ca2e42de15313ad5b6299a221489b01e762af3d5240f9b43",
+        "bytes": 1902,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/first/readiness-receipt.json",
+        "git_blob": "89de044e84c73112d7843bc4215b6bfbe9dee7b3",
+        "sha256": "32a9f730af5ac354055c3a66c9f54fac7646a12d286196fcd3c223769d6ccd48",
+        "bytes": 1626,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/second/audit.jsonl",
+        "git_blob": "ff7131f9828db4870abe1d7b16b69bc746d25881",
+        "sha256": "494c5fead2d3a3e3731eb05d0f065f6f03b3728921e0e464e7c1f0a439e96cd3",
+        "bytes": 735,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/second/capture-index.json",
+        "git_blob": "1f0f0c1e9e138ee8d0a0066e247272321514195b",
+        "sha256": "31febc65a12ade58a6d6ae63813a28b087207d0511c4676a206b7eab152dccb8",
+        "bytes": 1448,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/second/final-output.txt",
+        "git_blob": "5170b95bd3d924ce3c5441250d4c0fbec8fff22e",
+        "sha256": "fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b",
+        "bytes": 60,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/second/learning-trace.json",
+        "git_blob": "9a251b076ff183ede7632f7db8100778661d0d5f",
+        "sha256": "dcecd92738fd2d03bf073023f811e6778f476720908768d052ca5e297ed15885",
+        "bytes": 1902,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/capture-owned-audit/retained/second/readiness-receipt.json",
+        "git_blob": "89de044e84c73112d7843bc4215b6bfbe9dee7b3",
+        "sha256": "32a9f730af5ac354055c3a66c9f54fac7646a12d286196fcd3c223769d6ccd48",
+        "bytes": 1626,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/contract-inspection/README.md",
+        "git_blob": "855b757be3c1a3ba7bb8407671be1be4b16f7cec",
+        "sha256": "489ed04d52d34391e9dcf590370ab486c12602baafab4272f6113bbed743c9a6",
+        "bytes": 2650,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/contract-inspection/changed-policy.json",
+        "git_blob": "29963a5ca2be8dc03581e5bfe9cea2228e3a53d4",
+        "sha256": "15c293fc405ad3923ad077d16e047ff44913e43da20b5d441826400983172a03",
+        "bytes": 295,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/contract-inspection/changed-projection.json",
+        "git_blob": "0922b1e8ec7111503645d55768548dbba7771b17",
+        "sha256": "63c3256227bb189570812fa9a275d9bc6e7fe074b03da8504854569ec1b42752",
+        "bytes": 288,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/contract-inspection/expected-digest.txt",
+        "git_blob": "40cb68ec653830c3a39cbae017e7abb127e55835",
+        "sha256": "1d50fcf200054a8cd7242098ef4a98f596298d9cac0792dd16b4d149cabab98c",
+        "bytes": 72,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/contract-inspection/original.json",
+        "git_blob": "5b8c94affb6fb11116f8792943b0574a44da123a",
+        "sha256": "97d3765531432ed1b2cd31afbce96a1fa0f4a8e68634ce60c2331d40fbe9be55",
+        "bytes": 281,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-acceptance/README.md",
+        "git_blob": "8bef99ea1f3dafc4332a615de7fe31bc9179c53d",
+        "sha256": "da96fdb3965cb7109ef166762b6e0eef3f527ec1fc55d9b78502a242ca4905eb",
+        "bytes": 10984,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-acceptance/criteria.json",
+        "git_blob": "2b4e2f75e29b63fea29790097ded7d50bb8b4bda",
+        "sha256": "54b6d803e5d3d6161f6cefbd907e4f8a9ebd3f3f8840bbe249f9d08a9cedf366",
+        "bytes": 555,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-acceptance/expected-assessments.json",
+        "git_blob": "e5b7734e030af9218f73e9211363ae516964efe9",
+        "sha256": "77e3720d9fe007c1eecfb7d05aa703ac731668a87c72ff14f76fad876e1d6c8e",
+        "bytes": 390,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-acceptance/results-2026-12-03.json",
+        "git_blob": "7b9b6302fdc95822e4a8943632a8c5cd3c95b5ce",
+        "sha256": "e6817ec934ea2c0aba5c21faa43c7761213c878ba6ad48cfc417e89a1fbb5a83",
+        "bytes": 32918,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/README.md",
+        "git_blob": "c5345d7728fe4cef7eb9b6576b42b544709cb3ed",
+        "sha256": "584f8a9b077f8cdcb42077aeedc643bcce914474826bcb5b7fe1b17b867cbb1a",
+        "bytes": 9019,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/audit/artefact-negative.jsonl",
+        "git_blob": "3822ee04fbd99cdaaaff4ed6a540c886468ca47e",
+        "sha256": "2f7d6c7b3ee2cf76bdfff74f4b3ee55efe108fe57eebe98049575df750482409",
+        "bytes": 734,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/audit/first.jsonl",
+        "git_blob": "4ddf8f35a1537d92d5b01afcd3915f8bd27e1f8a",
+        "sha256": "9bb4a662d7d9470940f8925cdc4d5e81de56328e7a4800fc4b028da203aaf8f6",
+        "bytes": 734,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/audit/second.jsonl",
+        "git_blob": "675eea4f857fc8c6ba73e90750d10e18222f5c68",
+        "sha256": "d9cc53756901964e44c4a57fe71ba119493fac8d857125228773e8b68b03ce0d",
+        "bytes": 735,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/cases.json",
+        "git_blob": "1ae455cac4e5740382f5f6af4d88cf15e175bbb7",
+        "sha256": "8086b923ba9efcfa09d26fc61ce64d2d88733724ecc71401feb0988f463fc35e",
+        "bytes": 4287,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/criteria-first.json",
+        "git_blob": "ac0a842556b92505f88e2713230dd645045937fb",
+        "sha256": "58a57d8bbbb5ce330ff540fcd882012a809d3141d84185d60d97100616ccc213",
+        "bytes": 543,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/criteria-second.json",
+        "git_blob": "4b3f3fa50861f3b22beca49e0a6cb0ec4c4956ce",
+        "sha256": "da0cfe2a6d2a4a3b22a88d4f36bb8ee608da1aa37a08dd0ed66abf11dbbe80d4",
+        "bytes": 543,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/results-2026-12-04.json",
+        "git_blob": "67c0072ffe4905e2c6851c08a9cfd97aa65e5b0e",
+        "sha256": "da5a86b17d096db62199a4e3f50f658b2ce2535627bbfa8c49700bc9c8166531",
+        "bytes": 20738,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/artefact-negative/capture-index.json",
+        "git_blob": "8e0fde9644d64cad42e2bed820a090c31377c3f8",
+        "sha256": "8f71e79dcb59763d8b5de9eb8eb065da07185522085960389fd82ced3659d9dd",
+        "bytes": 1235,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/artefact-negative/final-output.txt",
+        "git_blob": "94c6d52791897e6e9fd4ad9c80f035a5438881ac",
+        "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+        "bytes": 76,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/artefact-negative/learning-trace.json",
+        "git_blob": "353bfbc36f03446551499f1b4dea2458fd389e0e",
+        "sha256": "6bce301d98d17e01595c12412a9af332c21c8b0d5a8ca08df6c4e25d563485a3",
+        "bytes": 1884,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/artefact-negative/readiness-receipt.json",
+        "git_blob": "97bf0e9c0f09153a49097ed10c291455603d4f6b",
+        "sha256": "48994b71c39ee37f964b7a8a8167f14bf2403298e2166a01715cbf09ef294257",
+        "bytes": 1625,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/first/capture-index.json",
+        "git_blob": "12d424d72a30f1def87ffd3beb05bf7844fb5c77",
+        "sha256": "9f068a5af8df810fee0b99f96f21f8b795ddfeaa61c2743949e8e2ac78e56854",
+        "bytes": 1235,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/first/final-output.txt",
+        "git_blob": "94c6d52791897e6e9fd4ad9c80f035a5438881ac",
+        "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765",
+        "bytes": 76,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/first/learning-trace.json",
+        "git_blob": "fb44577ecbadec7eb540c066395381ada375bddb",
+        "sha256": "417363051d2bec15e7f54b5a04135050e9b5c1252aefd3cd3997d26c8796dedc",
+        "bytes": 1867,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/first/readiness-receipt.json",
+        "git_blob": "e1a3a16a75d9ee8572712b3b9b032930dd836fa0",
+        "sha256": "72f0a5e80ea7ae730db3b76dd67ad24b2707f8a74abcc707eeca64812ad7042f",
+        "bytes": 1626,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/second/capture-index.json",
+        "git_blob": "d5c413b93673ff434e2fb742f058fc194f8ae793",
+        "sha256": "826c34426497d0f030c4e920904ee070aade805f7e39e261c62cd125fa0903ea",
+        "bytes": 1235,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/second/final-output.txt",
+        "git_blob": "5170b95bd3d924ce3c5441250d4c0fbec8fff22e",
+        "sha256": "fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b",
+        "bytes": 60,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/second/learning-trace.json",
+        "git_blob": "2000d303c58c5aad09ef4cc1018072b8bb558bcc",
+        "sha256": "8e87ce639d775526d3057f6fd7713148d190352be78290551ee74d28ec131465",
+        "bytes": 1867,
+        "mode": "100644"
+      },
+      {
+        "path": "examples/read-only-capture/retained/second/readiness-receipt.json",
+        "git_blob": "e1a3a16a75d9ee8572712b3b9b032930dd836fa0",
+        "sha256": "72f0a5e80ea7ae730db3b76dd67ad24b2707f8a74abcc707eeca64812ad7042f",
+        "bytes": 1626,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/assess_read_only_capture.py",
+        "git_blob": "cec00eece3c35dad340a26c62134abdd7d0aef7e",
+        "sha256": "60888991fb5398413d883af8e22ad131711e4e2a8830d7c57f0b8822131cdabf",
+        "bytes": 60491,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/assess_read_only_result.py",
+        "git_blob": "3dd4094c40f9b1af953153cf030a45c1d0be64e3",
+        "sha256": "e9e99c9637aeba8ad5ddc374cc6395ca6580e407b4b5aade9d590ba8399583d0",
+        "bytes": 18250,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/check_candidate_projection.py",
+        "git_blob": "4fcc206bfb5125f2a942e1bdad12b96f08bae6b9",
+        "sha256": "02f14bd978bb64b4e053e62f36395dbc98315560e1a52ebfdf8ca3012eace5de",
+        "bytes": 7647,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/check_docs.py",
+        "git_blob": "9d1d6d3515b902600841cd28bae8b069a1cb9bd0",
+        "sha256": "7ee39786cfdd9fc6f11b6b6a261bbdfb89f198b2fab96f7b5e730f3c61b397c8",
+        "bytes": 4897,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/check_roadmap.py",
+        "git_blob": "cbd4cc7931537c9017e0cb92f09b16281f409e35",
+        "sha256": "82b80b31440e843dfbb1d1aaf1ef11070b604fcb697b5ab67c66275e0ac9bd98",
+        "bytes": 5978,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/inspect_kc2_binding.py",
+        "git_blob": "253dc889fb663a7810311d314790d9e74fef726b",
+        "sha256": "0daf835a96f76f49278c3690ec4d363adaad58667795062ccbcc9915a05b1987",
+        "bytes": 15283,
+        "mode": "100644"
+      },
+      {
+        "path": "scripts/run_native_reader.py",
+        "git_blob": "ed3e948675375ce4e133a6d803f10bff16ab34f5",
+        "sha256": "240a1d09822d2b64ca4d09c5b2a126e33915d5c106f70d0074391d3e64f57f00",
+        "bytes": 32886,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/__init__.py",
+        "git_blob": "379698aaad65515cde184fcf500f97f1d6561362",
+        "sha256": "5374cfc1e88a61d54870371596d12df0d8d1e6487f623f7226ceaf2bdb6bede9",
+        "bytes": 80,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_candidate_projection.py",
+        "git_blob": "7c793810b387334fc3bb9773d0716e3c076522c4",
+        "sha256": "97c5a234a33300fd920e4f78c084f4eb6e4c8d730d73f08f4f6b0a6236de7916",
+        "bytes": 12172,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_capture_owned_audit.py",
+        "git_blob": "2d6884fe2caa1e6b98dffbd7d0b25d0c9b4bc6ff",
+        "sha256": "f6ca9f53e4d4e0b4ed134a9e8b19265a4095e86a641806dd6150d4691e10bb2b",
+        "bytes": 37194,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_check_roadmap.py",
+        "git_blob": "2a98b973b0e44e2e7505197608cb73d0789ab527",
+        "sha256": "52719b6936691fb77b1fba368e010ae56244018fdb62a76851e2f9e56391e81d",
+        "bytes": 3415,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_conformance_report_guards.py",
+        "git_blob": "687ff9e5ad862ba481c13ee4ac317537c126e2c0",
+        "sha256": "6621855cf19d53159b6539a74bf80bdeb09b603a9ae6ca2ab2d6c40cd1009583",
+        "bytes": 4743,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_inspect_kc2_binding.py",
+        "git_blob": "dccb716c7d438c80beeb104d96b5c70ab5bec535",
+        "sha256": "e6f99a5c33c46b58cdf84417b2ce4a161160845a34b4da5295680d22a10769ce",
+        "bytes": 22470,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_native_reader_runner.py",
+        "git_blob": "60121b74d587056b6040e9703edb221cd2927e0a",
+        "sha256": "983b7af7d4f55e4658f0a31cfd7b5aa04590f424577ce8c7b8a44ac532de8575",
+        "bytes": 6627,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_read_only_acceptance.py",
+        "git_blob": "d80e5c207586bf333687f79a98491b7a4104a0ca",
+        "sha256": "256ca7aba3d8aa18d02f6c6557fb452080770595c740e564841142e533f3af3f",
+        "bytes": 15942,
+        "mode": "100644"
+      },
+      {
+        "path": "tests/test_read_only_capture.py",
+        "git_blob": "2c06387ac696421174279aaf909675181188e4bc",
+        "sha256": "26922d7ce331d09e824657783fdae861b74dca4b82d0dba6fc75830fcc4a91b9",
+        "bytes": 29004,
+        "mode": "100644"
+      }
+    ],
+    "allowed_updated_navigation_files": [
+      "AGENTS.md",
+      "README.md",
+      "ROADMAP.md"
+    ],
+    "all_other_baseline_bytes_and_modes_unchanged": true,
+    "reader_profiles_and_prior_evidence_unchanged": true
+  },
+  "work_items": {
+    "done": 14,
+    "remaining": 21,
+    "total": 35
+  },
+  "stages": {
+    "done": 1,
+    "remaining": 4,
+    "total": 5
+  },
+  "publication_file_coverage": {
+    "package_files": 218,
+    "all_package_files_tracked": true,
+    "paths": [
+      "conformance/capture_admission/README.md",
+      "conformance/capture_admission/admission-doc-review-2026-12-04.json",
+      "conformance/capture_admission/archive-validation-2026-12-04.json",
+      "conformance/capture_admission/comparison-2026-12-04.json",
+      "conformance/capture_admission/dependency/artifact-index.json",
+      "conformance/capture_admission/dependency/car.json",
+      "conformance/capture_admission/dependency/diagnostic-result.json",
+      "conformance/capture_admission/dependency/gate-command.json",
+      "conformance/capture_admission/dependency/gate.json",
+      "conformance/capture_admission/dependency/gate.stderr.txt",
+      "conformance/capture_admission/dependency/gate.stdout.txt",
+      "conformance/capture_admission/dependency/measurement-entrypoint.py",
+      "conformance/capture_admission/dependency/obligations.json",
+      "conformance/capture_admission/dependency/preflight.json",
+      "conformance/capture_admission/dependency/range-ancestry.json",
+      "conformance/capture_admission/dependency/source-after.json",
+      "conformance/capture_admission/dependency/source-before.json",
+      "conformance/capture_admission/dependency/source-fetch-command.json",
+      "conformance/capture_admission/dependency/verify-command.json",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/graph-6df7a605e608.json",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/graph-head-31b8cbe5ac1a.json",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-canary.json",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-config-schema.json",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-doc-reference.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-fitness.json",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-0877b047ae4e9b4a.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-09da96d97a06231d.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-2311c46133b52a7c.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-3804b89abb4d3d1a.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-3b6079bcdb25a1ed.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-3df29c8998c12928.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-3e5353cb4d6a5ace.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-40f4b5b195125a28.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-4185bff290f5d6cf.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-4dc2d7e6367d9e2f.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-5091beecc0751d0f.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-5e81ba90d5fd6b05.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-6922b301d3f949a6.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-74e1af58525b8970.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-81c6db630c67d554.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-8683459c2c8d4ced.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-95a1861186b1ab5c.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-95e8f1ee6701987e.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-98c7f73229ac189d.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-a133600be8525631.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-c42754c2e7cdbcd9.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-c6fff7c5bce210fb.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-cac739b33750b564.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-f507ef6f32d4d229.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-behavior-fbc15b1b3fc67d33.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-0877b047ae4e9b4a.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-09da96d97a06231d.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-2311c46133b52a7c.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-3804b89abb4d3d1a.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-3b6079bcdb25a1ed.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-3df29c8998c12928.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-3e5353cb4d6a5ace.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-40f4b5b195125a28.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-4185bff290f5d6cf.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-4dc2d7e6367d9e2f.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-5091beecc0751d0f.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-5e81ba90d5fd6b05.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-6922b301d3f949a6.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-74e1af58525b8970.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-81c6db630c67d554.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-8683459c2c8d4ced.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-95a1861186b1ab5c.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-95e8f1ee6701987e.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-98c7f73229ac189d.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-a133600be8525631.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-c42754c2e7cdbcd9.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-c6fff7c5bce210fb.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-cac739b33750b564.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-f507ef6f32d4d229.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-shell-syntax-fbc15b1b3fc67d33.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-type-check-uncovered.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-workflow-config-60a4bd100e640545.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-workflow-config-87db21a973eed4fe.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-workflow-config-b803fcb7f17ed923.txt",
+      "conformance/capture_admission/dependency/verify-work/verifier-out/v-workflow-config-dc49cc771602c92b.txt",
+      "conformance/capture_admission/dependency/verify.stdout.txt",
+      "conformance/capture_admission/parent/artifact-index.json",
+      "conformance/capture_admission/parent/car.json",
+      "conformance/capture_admission/parent/diagnostic-result.json",
+      "conformance/capture_admission/parent/gate-command.json",
+      "conformance/capture_admission/parent/gate.json",
+      "conformance/capture_admission/parent/gate.stderr.txt",
+      "conformance/capture_admission/parent/gate.stdout.txt",
+      "conformance/capture_admission/parent/initial-default-run/ancestry-after.json",
+      "conformance/capture_admission/parent/initial-default-run/ancestry-before.json",
+      "conformance/capture_admission/parent/initial-default-run/artifact-index.json",
+      "conformance/capture_admission/parent/initial-default-run/diagnose_parent.py",
+      "conformance/capture_admission/parent/initial-default-run/diagnostic-result.json",
+      "conformance/capture_admission/parent/initial-default-run/gate-after-history-command.json",
+      "conformance/capture_admission/parent/initial-default-run/gate-after-history.json",
+      "conformance/capture_admission/parent/initial-default-run/gate-after-history.stdout.txt",
+      "conformance/capture_admission/parent/initial-default-run/gate-command.json",
+      "conformance/capture_admission/parent/initial-default-run/gate.json",
+      "conformance/capture_admission/parent/initial-default-run/gate.stdout.txt",
+      "conformance/capture_admission/parent/initial-default-run/history-fetch-command.json",
+      "conformance/capture_admission/parent/initial-default-run/parent-obligations.json",
+      "conformance/capture_admission/parent/initial-default-run/preflight.json",
+      "conformance/capture_admission/parent/initial-default-run/source-after.json",
+      "conformance/capture_admission/parent/initial-default-run/source-before.json",
+      "conformance/capture_admission/parent/initial-default-run/summary.json",
+      "conformance/capture_admission/parent/initial-default-run/verify-command.json",
+      "conformance/capture_admission/parent/measurement-entrypoint.py",
+      "conformance/capture_admission/parent/obligations.json",
+      "conformance/capture_admission/parent/preflight.json",
+      "conformance/capture_admission/parent/range-ancestry.json",
+      "conformance/capture_admission/parent/source-after.json",
+      "conformance/capture_admission/parent/source-before.json",
+      "conformance/capture_admission/parent/verify-command.json",
+      "conformance/capture_admission/parent/verify-work/verifier-out/graph-6df7a605e608.json",
+      "conformance/capture_admission/parent/verify-work/verifier-out/graph-head-a884e3184173.json",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-canary.json",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-config-schema.json",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-doc-reference.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-fitness.json",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-0877b047ae4e9b4a.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-09da96d97a06231d.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-2311c46133b52a7c.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-3804b89abb4d3d1a.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-3b6079bcdb25a1ed.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-3df29c8998c12928.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-3e5353cb4d6a5ace.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-40f4b5b195125a28.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-4185bff290f5d6cf.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-4dc2d7e6367d9e2f.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-5091beecc0751d0f.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-5e81ba90d5fd6b05.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-6922b301d3f949a6.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-74e1af58525b8970.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-81c6db630c67d554.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-8683459c2c8d4ced.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-95a1861186b1ab5c.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-95e8f1ee6701987e.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-98c7f73229ac189d.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-a133600be8525631.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-c42754c2e7cdbcd9.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-c6fff7c5bce210fb.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-cac739b33750b564.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-f507ef6f32d4d229.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-behavior-fbc15b1b3fc67d33.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-0877b047ae4e9b4a.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-09da96d97a06231d.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-2311c46133b52a7c.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-3804b89abb4d3d1a.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-3b6079bcdb25a1ed.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-3df29c8998c12928.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-3e5353cb4d6a5ace.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-40f4b5b195125a28.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-4185bff290f5d6cf.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-4dc2d7e6367d9e2f.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-5091beecc0751d0f.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-5e81ba90d5fd6b05.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-6922b301d3f949a6.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-74e1af58525b8970.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-81c6db630c67d554.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-8683459c2c8d4ced.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-95a1861186b1ab5c.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-95e8f1ee6701987e.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-98c7f73229ac189d.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-a133600be8525631.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-c42754c2e7cdbcd9.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-c6fff7c5bce210fb.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-cac739b33750b564.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-f507ef6f32d4d229.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-shell-syntax-fbc15b1b3fc67d33.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-type-check-uncovered.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-workflow-config-60a4bd100e640545.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-workflow-config-87db21a973eed4fe.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-workflow-config-b803fcb7f17ed923.txt",
+      "conformance/capture_admission/parent/verify-work/verifier-out/v-workflow-config-dc49cc771602c92b.txt",
+      "conformance/capture_admission/parent/verify.stdout.txt",
+      "conformance/capture_admission/profile-requirements-2026-12-04.json",
+      "conformance/capture_ci/DEPENDENCY-2026-12-04.md",
+      "conformance/capture_ci/README.md",
+      "conformance/capture_ci/ci-after-2026-12-04.json",
+      "conformance/capture_ci/dependency-ci-after-2026-12-04.json",
+      "conformance/capture_ci/dependency-cycle-cache-fetch.txt",
+      "conformance/capture_ci/dependency-cycle-cache-preparation.json",
+      "conformance/capture_ci/dependency-cycle-environment-artifacts.json",
+      "conformance/capture_ci/dependency-cycle-environment-copy-attempt-1.json",
+      "conformance/capture_ci/dependency-cycle-pin-project-lite-prefetch.json",
+      "conformance/capture_ci/dependency-cycle-toolchain-preparation.json",
+      "conformance/capture_ci/dependency-fetch-2026-12-04.log",
+      "conformance/capture_ci/dependency-first-attempt-2026-12-04.json",
+      "conformance/capture_ci/dependency-first-attempt-2026-12-04.log",
+      "conformance/capture_ci/dependency-manifest.json",
+      "conformance/capture_ci/dependency-native-invocation-2026-12-04.json",
+      "conformance/capture_ci/dependency-offline-2026-12-04.json",
+      "conformance/capture_ci/dependency-peer-review-2026-12-04.json",
+      "conformance/capture_ci/dependency-preparation-2026-12-04.json",
+      "conformance/capture_ci/dependency-proposal.patch",
+      "conformance/capture_ci/dependency-publication-2026-12-04.json",
+      "conformance/capture_ci/dependency-repair.patch",
+      "conformance/capture_ci/dependency-source-review-2026-12-04.json",
+      "conformance/capture_ci/dependency-update-preparation-2026-12-04.json",
+      "conformance/capture_ci/dependency-upstream-before-2026-12-04.json",
+      "conformance/capture_ci/environment-first-attempt-2026-12-04.json",
+      "conformance/capture_ci/initial-manifest.json",
+      "conformance/capture_ci/initial-proposal.patch",
+      "conformance/capture_ci/initial-repair.patch",
+      "conformance/capture_ci/manifest.json",
+      "conformance/capture_ci/peer-review-2026-12-04.json",
+      "conformance/capture_ci/preparation-2026-12-04.json",
+      "conformance/capture_ci/preparation-initial-2026-12-04.json",
+      "conformance/capture_ci/publication-2026-12-04.json",
+      "conformance/capture_ci/repair.patch",
+      "conformance/capture_ci/results-2026-12-04.json",
+      "conformance/capture_ci/results-dependency-2026-12-04.json",
+      "conformance/capture_ci/run.py",
+      "conformance/capture_ci/toolchain-2026-12-04.json",
+      "conformance/capture_ci/upstream-before-2026-12-04.json",
+      "conformance/capture_ci/upstream-proposal.patch"
+    ]
+  },
+  "finished_at_utc": "2026-12-04T15:13:05.067236+00:00"
+}

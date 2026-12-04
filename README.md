@@ -22,8 +22,10 @@ five stages accepted**. `python3 scripts/check_roadmap.py` derives these counts
 from the declarations; an active component proposal leaves its integration gate
 open.
 
-Start with the [test and CI repair result](docs/progress/CAPTURE-CI-2026-12-04.md),
-the [current source and CI review](docs/integration/capture-ci-source-review.md),
+Start with the [dependency and admission result](docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md),
+the [current dependency/admission review](docs/integration/capture-dependency-source-review.md),
+the [test and CI repair result](docs/progress/CAPTURE-CI-2026-12-04.md),
+the [earlier test/CI source review](docs/integration/capture-ci-source-review.md),
 the [explicit capture-v2 reader result](docs/progress/CAPTURE-V2-2026-12-04.md),
 the [earlier terminal CI review](docs/integration/capture-v2-source-review.md),
 the [capture-owned audit result](docs/progress/CAPTURE-AUDIT-2026-12-04.md),
@@ -104,7 +106,10 @@ replace that state. The April study is preserved through
 | [Capture-owned audit criteria](examples/capture-owned-audit/README.md) | Explicit v2 profile, fixed retained audit, per-invocation joins and separate v1 compatibility replay |
 | [Earlier capture source and CI](docs/integration/capture-v2-source-review.md) | Exact retained v2 source and the terminal failures that motivated the next repair |
 | [Capture test and CI repair](conformance/capture_ci/README.md) | Exact corrected tree, Rust 1.100.1 native controls, preserved gate failures and unchanged finite reader profiles |
-| [Current capture source and CI](docs/integration/capture-ci-source-review.md) | Published correction, actual Actions checkout identity and remaining component admission work |
+| [Capture repair source and CI](docs/integration/capture-ci-source-review.md) | Published correction, actual Actions checkout identity and remaining component admission work |
+| [Capture dependency correction](conformance/capture_ci/DEPENDENCY-2026-12-04.md) | Single-package Cargo resolution, exact new tree and 99 native test passes |
+| [Actual change-admission diagnostic](conformance/capture_admission/README.md) | Source-bound draft receipts, preserved ancestry failure and measured missing verification obligations |
+| [Current dependency/admission review](docs/integration/capture-dependency-source-review.md) | Primary replacement sources, hosted checks and supported receipt-record binding |
 | [Capture source/admission refresh](docs/integration/capture-acceptance-source-review.md) | Unchanged runtime proposals, current admission gaps and the newer proposed Custodium research programme |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Runtime conformance](docs/integration/runtime-conformance.md) | Actual consumer, authority, read-only, receipt and effect-measurement gaps; owning-component work |

@@ -1,0 +1,48 @@
+{
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "-B",
+    "/workspace/scratch/e95314c68969/arcana-agent-system/.github/graph-admission/tools/graph/verify.py",
+    "--repo",
+    "/workspace/scratch/e95314c68969/arcana-agent-system",
+    "--diff",
+    "6df7a605e608c68e031e5d11323b29e70058c4bf..a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+    "--graph",
+    "auto",
+    "--workdir",
+    "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work",
+    "--out",
+    "/workspace/scratch/e95314c68969/admission-parent-public-20261204/car.json",
+    "--host-label",
+    "public-parent-admission",
+    "--json"
+  ],
+  "cwd": "/workspace/scratch/e95314c68969/arcana-agent-system",
+  "environment": {
+    "PATH": "/usr/local/bin:/usr/bin:/bin",
+    "LANG": "C.UTF-8",
+    "LC_ALL": "C.UTF-8",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONNOUSERSITE": "1",
+    "GIT_OPTIONAL_LOCKS": "0",
+    "GIT_CONFIG_NOSYSTEM": "1",
+    "GIT_CONFIG_GLOBAL": "/dev/null",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_ASKPASS": "/bin/false",
+    "SSH_ASKPASS": "/bin/false"
+  },
+  "started_at_utc": "2026-12-04T14:55:38.356483+00:00",
+  "finished_at_utc": "2026-12-04T14:56:44.254273+00:00",
+  "elapsed_seconds": 65.898,
+  "exit_code": 1,
+  "stdout": {
+    "path": "verify.stdout",
+    "bytes": 451603,
+    "sha256": "f1697363b1554d5bd4d9122758d29f00c285269429daf55f5e968f7d67cdf584"
+  },
+  "stderr": {
+    "path": "verify.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

@@ -1,0 +1,3141 @@
+diff --git a/.env.example b/.env.example
+index 40f5a75131ca02a5df27068f4552aa2dbeafc2ea..cb9d07c8d192fc41814ede1f5f18c5437f3567d3 100644
+--- a/.env.example
++++ b/.env.example
+@@ -68,6 +68,11 @@ ARCANA_PERMISSION_AUTO=
+ USER=
+ USERNAME=
+ 
++# ---- Tests (isolated subprocess controls) ----------------------------------------
++# internal routing marker, set only by capture audit tests; unset in normal use.
++# crates/cli/src/work_item/tests/capture_audit_tests.rs
++ARCANA_CAPTURE_AUDIT_ROUTING_CHILD=
++
+ # ---- Tests (live, opt-in) --------------------------------------------------------
+ # live Scrutator test runs only when set. crates/connectors/tests/live_scrutator.rs:51
+ ARCANA_SCRUTATOR_TOKEN=
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 3fb9cd454c8f1327c7a6bbdeb700bc64bc610789..5433e8217f5faafce17aaa9e58a0d2c4300f834f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -9,6 +9,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Changed
+ 
++- Opt-in work-item captures use a private audit journal initialized before
++  execution and seal its exact bytes as `audit.jsonl` after the writer closes.
++  The unchanged v1 trace is derived from that bounded snapshot; local capture
++  index version 2 records its digest, size and measured origin. Required audit
++  retention or linkage failure prevents complete capture. Ordinary execution
++  keeps its shared audit route; authority and task acceptance are unchanged.
++- Read-only runs receive assessment instructions in both the work-item brief
++  and driver prompt. Artifact-producing runs retain their file-delivery
++  instructions; tool capabilities and effect verdicts keep their existing rules.
+ - Dependencies: `rustix` 1.1.4 -> 1.1.6 (RUSTSEC-2026-0486, unsound xattr functions)
+   and `quinn-udp` 0.5.14 -> 0.5.16 (RUSTSEC-2026-0538, receive loop could spin after a
+   truncated datagram); lockfile only. Internal: the execution-boundary scanner's
+@@ -42,6 +51,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
+ 
+ ### Added
+ 
++- Optional `run --work-item --evidence-dir DIRECTORY` retains exact final output,
++  unchanged readiness receipts and learning traces in a fresh local capture
++  outside the workspace. A final index records byte counts, SHA-256 digests and
++  the original native outcome. Required capture failures return non-zero;
++  completed read-only runs with missing or blank answers receive a separate
++  delivery refusal. Capture does not grant authority or accept the task.
+ - Bounded, noninteractive `status --watch` with separate ready, not-ready and
+   indeterminate outcomes for stored task completion, reusing scoped Muneral reads.
+ - `arcana status --work-item ID` reads the authorized task status and dependency
+diff --git a/Cargo.lock b/Cargo.lock
+index 131268e806008dde75f0968663640d37f454f7d5..44c28245a769f86b5783ca13a78228a6bdd897e8 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1728,9 +1728,9 @@ checksum = "9b4f627cb1b25917193a259e49bdad08f671f8d9708acfd5fe0a8c1455d87220"
+ 
+ [[package]]
+ name = "pin-project-lite"
+-version = "0.2.17"
++version = "0.2.19"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
++checksum = "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+ 
+ [[package]]
+ name = "pkg-config"
+diff --git a/crates/cli/src/cli.rs b/crates/cli/src/cli.rs
+index 7c547a6ccbfdfa4fe8076df87d6c43e6515aee31..4d6378c2156686a07a1f1987add013832637d076 100644
+--- a/crates/cli/src/cli.rs
++++ b/crates/cli/src/cli.rs
+@@ -140,9 +140,9 @@ pub enum Cmd {
+         /// `--prompt`. A work item with no `contractDigest` is refused with
+         /// `CONTRACT_MISSING` before the first model call, and a contract
+         /// whose bytes do not hash to that digest with
+-        /// `CONTRACT_DIGEST_MISMATCH`. The run writes
+-        /// `receipts/ReadinessReceipt-<id>.json` and never changes the work
+-        /// item's status.
++        /// `CONTRACT_DIGEST_MISMATCH`. By default the run writes
++        /// `receipts/ReadinessReceipt-<id>.json`; `--evidence-dir` selects an
++        /// external capture instead. Neither changes the work item's status.
+         ///
+         /// Reads the agent key from the file named by
+         /// `ARCANA_MUNERAL_KEY_FILE`.
+@@ -174,6 +174,20 @@ pub enum Cmd {
+         /// sha256 of the bytes that reached the prompt.
+         #[arg(long, value_name = "PATH", requires = "work_item")]
+         ground_truth: Vec<PathBuf>,
++        /// Retain the exact final answer, receipt and learning trace in a new
++        /// local capture directory below this existing external directory.
++        ///
++        /// Requires a work item. The directory must resolve outside the
++        /// workspace and remain under the operator's control during the run.
++        /// Capture failures return non-zero; capture is not task acceptance.
++        /// The task-run authority gate still applies before any capture starts.
++        #[arg(
++            long,
++            value_name = "DIRECTORY",
++            requires = "work_item",
++            conflicts_with_all = ["prompt", "prompt_stdin"]
++        )]
++        evidence_dir: Option<PathBuf>,
+         /// Read the task from stdin. Preferred for anything with quotes,
+         /// newlines, or shell metacharacters in it.
+         #[arg(long)]
+diff --git a/crates/cli/src/learning_trace.rs b/crates/cli/src/learning_trace.rs
+index 4ad4f966783391a698b78108a6dd2cf4e1ce3536..601f6e3688bc3a6000d1fade8384d0c47b693570 100644
+--- a/crates/cli/src/learning_trace.rs
++++ b/crates/cli/src/learning_trace.rs
+@@ -50,6 +50,11 @@ pub const SCHEMA: &str = "LearningTraceCandidate/v1";
+ /// its own side.
+ pub const AUDIT_FILE: &str = "audit.log";
+ 
++/// Maximum exact audit snapshot accepted by the opt-in capture path.
++///
++/// The ordinary path-based trace builder retains its existing behavior.
++pub const MAX_CAPTURE_AUDIT_BYTES: usize = 16 * 1024 * 1024;
++
+ /// The third verdict, spelled the way the ecosystem spells it everywhere else.
+ pub const NOT_MEASURED: &str = "not_measured";
+ 
+@@ -226,6 +231,39 @@ pub struct Sources<'a> {
+ /// Build the trace for a finished contract-bound run.
+ #[must_use]
+ pub fn build(sources: &Sources, summary: &RunSummary, root: &Path) -> Trace {
++    let records = read_audit_slice(&sources.audit_path, sources.audit_offset.unwrap_or(0));
++    build_from_records(sources, summary, root, &records)
++}
++
++/// Build the unchanged v1 trace from an exact, bounded capture snapshot.
++///
++/// This does not open `sources.audit_path`: that path names the retained bytes
++/// supplied by the caller. Receipt hashing and all trace derivation are shared
++/// with [`build`]. A measured zero origin is required for this complete-file
++/// route; an unmeasured or partial shared-log slice must use the ordinary path.
++///
++/// # Errors
++/// Refuses an unmeasured/nonzero origin, oversized bytes, invalid UTF-8,
++/// incomplete JSON lines, or records the capture reader cannot interpret.
++pub fn build_from_audit_bytes(
++    sources: &Sources,
++    summary: &RunSummary,
++    root: &Path,
++    audit_bytes: &[u8],
++) -> Result<Trace, String> {
++    if sources.audit_offset != Some(0) {
++        return Err("a capture trace requires a measured zero audit origin".into());
++    }
++    let records = capture_audit_records(audit_bytes)?;
++    Ok(build_from_records(sources, summary, root, &records))
++}
++
++fn build_from_records(
++    sources: &Sources,
++    summary: &RunSummary,
++    root: &Path,
++    records: &[Value],
++) -> Trace {
+     // The effect-aware verdict, not `reason.is_success()`. A run the model
+     // declared finished while leaving the working tree byte-for-byte unchanged
+     // is `NoEffect` (A2-285), and a trace that recorded it as a completed run
+@@ -234,28 +272,10 @@ pub fn build(sources: &Sources, summary: &RunSummary, root: &Path) -> Trace {
+     let (completed, reason) = crate::run::verdict_of(summary);
+     let out = &summary.out;
+     let slice_unbounded = sources.audit_offset.is_none();
+-    let records = read_audit_slice(&sources.audit_path, sources.audit_offset.unwrap_or(0));
+-    let steps = steps_from(&records, sources.binding);
++    let steps = steps_from(records, |tool| sources.binding.admits(tool));
+     let capability_set = capability_set(&steps);
+     let capability_witness = witness_of(out, &capability_set);
+-    let negative_reason = if !completed {
+-        Some("run_did_not_complete".to_owned())
+-    } else if !capability_witness.agrees {
+-        Some("capability_witness_disagreed".to_owned())
+-    } else {
+-        // There is deliberately no `capability_set.is_empty()` arm left here.
+-        // It was written before this branch rebased onto A2-285, and that card
+-        // made it unreachable: `verdict_of` already refuses a success-reason
+-        // run with zero executed calls as `NoAction`, so `completed` implies
+-        // `tool_calls > 0`; `tool_calls` and `executed_tools` are incremented
+-        // on the one same line of the agent loop, so the driver's set is then
+-        // non-empty; and a non-empty driver set against an empty derived one
+-        // is a disagreement, caught one arm above. An arm no input can reach
+-        // is a verdict that can never be wrong, which is not the same as being
+-        // right. (Ingesters still handle the reason: a trace may come from an
+-        // older writer, and `kc2_execution_learning.py` derives its own.)
+-        None
+-    };
++    let negative_reason = negative_reason(completed, &capability_witness);
+     Trace {
+         schema: SCHEMA,
+         recorded_at: sources.recorded_at.clone(),
+@@ -319,6 +339,134 @@ pub fn build(sources: &Sources, summary: &RunSummary, root: &Path) -> Trace {
+     }
+ }
+ 
++fn negative_reason(completed: bool, witness: &CapabilityWitness) -> Option<String> {
++    if !completed {
++        Some("run_did_not_complete".to_owned())
++    } else if !witness.agrees {
++        Some("capability_witness_disagreed".to_owned())
++    } else {
++        // No empty-set special case: the native verdict already rejects
++        // successful runs with zero executed calls, and a witness mismatch
++        // remains negative rather than being silently repaired.
++        None
++    }
++}
++
++/// Parse complete capture JSONL without the legacy reader's lossy filtering.
++pub(crate) fn capture_audit_records(bytes: &[u8]) -> Result<Vec<Value>, String> {
++    if bytes.len() > MAX_CAPTURE_AUDIT_BYTES {
++        return Err("the capture audit exceeds its 16 MiB limit".into());
++    }
++    if !bytes.is_empty() && bytes.last() != Some(&b'\n') {
++        return Err("the capture audit ends with an incomplete record".into());
++    }
++    let text = std::str::from_utf8(bytes)
++        .map_err(|_| "the capture audit is not complete UTF-8".to_owned())?;
++    let records = text
++        .lines()
++        .map(|line| {
++            let record: Value = serde_json::from_str(line)
++                .map_err(|_| "the capture audit contains an invalid JSON record".to_owned())?;
++            if !record.is_object() || record.get("version").and_then(Value::as_u64) != Some(2) {
++                return Err("the capture audit contains an unsupported record".into());
++            }
++            match record.get("phase").and_then(Value::as_str) {
++                Some("decision" | "result") => {
++                    if record
++                        .get("invocation_id")
++                        .and_then(Value::as_u64)
++                        .is_none()
++                        || record
++                            .get("tool")
++                            .and_then(Value::as_str)
++                            .is_none_or(str::is_empty)
++                    {
++                        return Err("the capture audit has an invalid invocation identity".into());
++                    }
++                }
++                Some("run" | "supervisor") => {}
++                _ => return Err("the capture audit contains an unsupported phase".into()),
++            }
++            Ok(record)
++        })
++        .collect::<Result<Vec<_>, String>>()?;
++    check_capture_invocations(&records)?;
++    Ok(records)
++}
++
++/// Reject ambiguous associations in the selected, single-executor capture.
++/// A decision without a result may record interruption or audit failure. Keep
++/// it incomplete; the shared trace derivation and capability witness must not
++/// invent its outcome. This is neither a full audit schema nor authentication.
++fn check_capture_invocations(records: &[Value]) -> Result<(), String> {
++    let mut decisions = std::collections::BTreeMap::new();
++    for record in records {
++        let phase = record.get("phase").and_then(Value::as_str).unwrap_or("");
++        if !matches!(phase, "decision" | "result") {
++            continue;
++        }
++        let id = record
++            .get("invocation_id")
++            .and_then(Value::as_u64)
++            .filter(|id| *id > 0)
++            .ok_or_else(|| "the capture audit has an invalid invocation identity".to_owned())?;
++        let tool = record
++            .get("tool")
++            .and_then(Value::as_str)
++            .ok_or_else(|| "the capture audit has an invalid tool identity".to_owned())?;
++        if phase == "decision" {
++            if decisions.insert(id, (tool, false)).is_some() {
++                return Err("the capture audit repeats a decision invocation".into());
++            }
++        } else {
++            let (expected_tool, result_seen) = decisions
++                .get_mut(&id)
++                .ok_or_else(|| "the capture audit result has no preceding decision".to_owned())?;
++            if tool != *expected_tool || *result_seen {
++                return Err("the capture audit has an ambiguous result association".into());
++            }
++            *result_seen = true;
++        }
++    }
++    Ok(())
++}
++
++/// Re-derive the retained audit projection without creating a contract binding.
++///
++/// Membership is a consistency check against the trace's declared allowlist,
++/// not source eligibility, enforcement evidence, or task-run authority.
++pub(crate) fn check_capture_audit(
++    bytes: &[u8],
++    trace: &Trace,
++    summary: &RunSummary,
++) -> Result<(), String> {
++    let records = capture_audit_records(bytes)?;
++    let steps = steps_from(&records, |tool| {
++        trace.contract.allowlist.iter().any(|name| name == tool)
++    });
++    let capabilities = capability_set(&steps);
++    let witness = witness_of(&summary.out, &capabilities);
++    let (completed, reason) = crate::run::verdict_of(summary);
++    let negative = negative_reason(completed, &witness);
++    let records_read = u32::try_from(records.len())
++        .map_err(|_| "the capture audit has too many records".to_owned())?;
++    if trace.audit.records_read != records_read
++        || trace.steps != steps
++        || trace.capability_set != capabilities
++        || trace.capability_witness.driver_set != witness.driver_set
++        || trace.capability_witness.agrees != witness.agrees
++        || trace.outcome.completed != completed
++        || trace.outcome.reason != reason
++        || trace.outcome.negative != negative.is_some()
++        || trace.outcome.negative_reason != negative
++    {
++        return Err(
++            "the trace does not describe the exact retained audit and native outcome".into(),
++        );
++    }
++    Ok(())
++}
++
+ /// Length of `path` in bytes, to be taken BEFORE the run starts.
+ ///
+ /// `None` when the file does not exist yet (the ordinary first-run case) is
+@@ -350,7 +498,7 @@ fn read_audit_slice(path: &Path, offset: u64) -> Vec<Value> {
+ }
+ 
+ /// Pair the decision and result records by `invocation_id`, in decision order.
+-fn steps_from(records: &[Value], binding: &ContractBinding) -> Vec<Step> {
++fn steps_from(records: &[Value], admits: impl Fn(&str) -> bool) -> Vec<Step> {
+     let field = |value: &Value, key: &str| {
+         value
+             .get(key)
+@@ -373,7 +521,7 @@ fn steps_from(records: &[Value], binding: &ContractBinding) -> Vec<Step> {
+         steps.push(Step {
+             seq: u32::try_from(steps.len() + 1).unwrap_or(u32::MAX),
+             invocation_id,
+-            admitted_by_contract: binding.admits(&tool),
++            admitted_by_contract: admits(&tool),
+             decision: field(record, "decision"),
+             layer: field(record, "layer"),
+             outcome: result.and_then(|value| field(value, "outcome")),
+diff --git a/crates/cli/src/main.rs b/crates/cli/src/main.rs
+index 9b3e0a27c0967ba7ab6acbb6f3babddc0e8a0b31..4ba1a5162d7e75cdb8c487040d3b15a5f251891b 100644
+--- a/crates/cli/src/main.rs
++++ b/crates/cli/src/main.rs
+@@ -52,16 +52,7 @@ fn main() {
+             first_dispatch_model,
+             first_dispatch_prompt_stdin,
+         }) => {
+-            let first_dispatch_prompt = if first_dispatch_prompt_stdin {
+-                if let Ok(prompt) = read_first_dispatch_prompt_stdin() {
+-                    Some(prompt)
+-                } else {
+-                    eprintln!("arcana demo: invalid first-dispatch prompt on stdin");
+-                    std::process::exit(1);
+-                }
+-            } else {
+-                None
+-            };
++            let first_dispatch_prompt = resolve_demo_prompt(first_dispatch_prompt_stdin);
+             std::process::exit(arcana_cli::demo::run_demo(
+                 task,
+                 live,
+@@ -92,6 +83,7 @@ fn main() {
+             work_item,
+             contract_file,
+             ground_truth,
++            evidence_dir,
+             prompt_stdin,
+             max_turns,
+             max_cost_usd,
+@@ -108,6 +100,7 @@ fn main() {
+                 work_item,
+                 contract_file,
+                 ground_truth,
++                evidence_dir,
+                 prompt_stdin,
+                 max_turns,
+                 max_cost_usd,
+@@ -130,6 +123,20 @@ fn main() {
+     }
+ }
+ 
++/// Resolve the optional demo prompt before starting its dispatch.
++fn resolve_demo_prompt(from_stdin: bool) -> Option<String> {
++    if from_stdin {
++        if let Ok(prompt) = read_first_dispatch_prompt_stdin() {
++            Some(prompt)
++        } else {
++            eprintln!("arcana demo: invalid first-dispatch prompt on stdin");
++            std::process::exit(1);
++        }
++    } else {
++        None
++    }
++}
++
+ /// Resolve the task text and hand the run to `arcana_cli::run`.
+ #[allow(clippy::too_many_arguments)]
+ fn run_headless(
+@@ -138,6 +145,7 @@ fn run_headless(
+     work_item: Option<String>,
+     contract_file: Option<PathBuf>,
+     ground_truth: Vec<PathBuf>,
++    evidence_dir: Option<PathBuf>,
+     prompt_stdin: bool,
+     max_turns: u32,
+     max_cost_usd: Option<f64>,
+@@ -163,6 +171,7 @@ fn run_headless(
+             id,
+             contract_file,
+             ground_truth,
++            evidence_dir,
+             run: arcana_cli::run::RunRequest {
+                 cwd,
+                 prompt: String::new(),
+diff --git a/crates/cli/src/run.rs b/crates/cli/src/run.rs
+index 13e634ddf01cefb6391e83fe6fe62d7134222480..e5dcb9ad5e3cfaa4325b53e5d3afe81848668d3e 100644
+--- a/crates/cli/src/run.rs
++++ b/crates/cli/src/run.rs
+@@ -305,6 +305,52 @@ async fn run_async(request: &RunRequest) -> i32 {
+ /// An operator-facing message for every way the run could not START. A run
+ /// that started and failed returns `Ok` with the terminal reason inside.
+ pub async fn execute(request: &RunRequest) -> Result<RunSummary, String> {
++    execute_with_audit_dir(request, audit_dir()).await
++}
++
++/// Execute with the audit sink selected by the admitted work-item path.
++/// Ordinary runs retain their existing shared sink through [`execute`].
++pub(crate) async fn execute_with_audit_dir(
++    request: &RunRequest,
++    audit_directory: PathBuf,
++) -> Result<RunSummary, String> {
++    execute_using(request, audit_directory, live_connector).await
++}
++
++// The seam exists only in the unit-test library. The shipped CLI still has
++// one live connector constructor, with no offline or authority override.
++#[cfg(test)]
++pub(crate) async fn execute_with_test_connector(
++    request: &RunRequest,
++    audit_directory: PathBuf,
++    connector: Box<dyn ModelConnector>,
++) -> Result<RunSummary, String> {
++    execute_using(request, audit_directory, |_| Ok(connector)).await
++}
++
++fn live_connector(timeout: Option<Duration>) -> Result<Box<dyn ModelConnector>, String> {
++    // This production constructor pins the origin and refuses an override.
++    // Failure never selects an offline connector.
++    let client = arcana_connectors::ModelConnectorClient::try_from_env_with_timeout(timeout)
++        .map_err(|err| format!("the Model Connector is unavailable: {err}"))?;
++    println!(
++        "model budget: {}s per attempt, waiting up to {}s for a reply, \
++{}s to connect",
++        client.request_timeout().as_secs(),
++        client.http_wait().as_secs(),
++        client.connect_timeout().as_secs(),
++    );
++    Ok(Box::new(client))
++}
++
++async fn execute_using<F>(
++    request: &RunRequest,
++    audit_directory: PathBuf,
++    make_connector: F,
++) -> Result<RunSummary, String>
++where
++    F: FnOnce(Option<Duration>) -> Result<Box<dyn ModelConnector>, String>,
++{
+     let root = match request.cwd.canonicalize() {
+         Ok(root) if root.is_dir() => root,
+         Ok(root) => {
+@@ -341,33 +387,13 @@ pub async fn execute(request: &RunRequest) -> Result<RunSummary, String> {
+         Err(err) => return Err(format!("workspace policy: {err}")),
+     };
+ 
+-    // `try_from_env` is the production constructor: it pins the Model
+-    // Connector origin and refuses an override. A headless run that cannot go
+-    // live must say so and stop — never quietly become an offline replay.
+-    let connector: Box<dyn ModelConnector> =
+-        match arcana_connectors::ModelConnectorClient::try_from_env_with_timeout(
+-            request.request_timeout,
+-        ) {
+-            Ok(client) => {
+-                println!(
+-                    "model budget: {}s per attempt, waiting up to {}s for a reply, \
+-{}s to connect",
+-                    client.request_timeout().as_secs(),
+-                    client.http_wait().as_secs(),
+-                    client.connect_timeout().as_secs(),
+-                );
+-                Box::new(client)
+-            }
+-            Err(err) => {
+-                return Err(format!("the Model Connector is unavailable: {err}"));
+-            }
+-        };
++    let connector = make_connector(request.request_timeout)?;
+ 
+     let workspace = match assemble(
+         &root,
+         &policy,
+         connector,
+-        audit_dir(),
++        audit_directory,
+         request.contract.clone(),
+     ) {
+         Ok(workspace) => workspace,
+@@ -422,6 +448,8 @@ pub async fn execute(request: &RunRequest) -> Result<RunSummary, String> {
+     let (cancel, turn_guard) = crate::interrupt::arm(interrupt.as_ref());
+     let out = session.run_task(&request.prompt, config, cancel).await;
+     drop(turn_guard);
++    // Close the executor's audit writer before a capture seals its bytes.
++    drop(session);
+     release_sandbox_home(&sandbox_home);
+ 
+     Ok(summarize(&root, &before, out, request.expect_effect))
+@@ -504,7 +532,7 @@ pub fn driver_config(request: &RunRequest, tools: &[Arc<dyn Tool>], root: &Path)
+             .collect(),
+         None => tools.to_vec(),
+     };
+-    config.system_prompt = Some(system_prompt(&admitted, root));
++    config.system_prompt = Some(system_prompt_for(&admitted, root, request.expect_effect));
+     if let Some(units) = request.context_budget {
+         config.context_budget_units = units;
+     }
+@@ -526,7 +554,8 @@ pub fn driver_config(request: &RunRequest, tools: &[Arc<dyn Tool>], root: &Path)
+     // sentence, because a refusal quotes the argument or the path that caused
+     // it — so this is the only place the reason is written down.
+     config.denied_call_dir = Some(root.join(DENIED_DIR));
+-    // Nobody reads the prose of a headless run, so prose alone cannot end it.
++    // A read-only assessment still needs a real inspection. Returning text
++    // without any executed tool does not satisfy either expectation.
+     config.require_action = true;
+     config
+ }
+@@ -750,6 +779,14 @@ pub(crate) fn audit_dir() -> PathBuf {
+ /// leave a model guessing at it (pilot A2-231: 78 turns lost to one flag).
+ #[must_use]
+ pub fn system_prompt(tools: &[Arc<dyn Tool>], root: &Path) -> String {
++    system_prompt_for(tools, root, EffectExpectation::Artefact)
++}
++
++fn system_prompt_for(
++    tools: &[Arc<dyn Tool>],
++    root: &Path,
++    expectation: EffectExpectation,
++) -> String {
+     use std::fmt::Write as _;
+ 
+     let mut catalogue = String::new();
+@@ -764,9 +801,22 @@ pub fn system_prompt(tools: &[Arc<dyn Tool>], root: &Path) -> String {
+             tool.input_schema()
+         );
+     }
++    let (action, delivery) = match expectation {
++        EffectExpectation::Artefact => (
++            "Nobody is watching this session, so nothing you print is an action; only a tool call is.",
++            "When the task is done, reply with a plain-text summary of what you changed and no fenced \
++block.",
++        ),
++        EffectExpectation::ReadOnly => (
++            "Use the permitted tools to inspect the sources; describing a tool call does not execute it.",
++            "When the task is done, return the assessment itself as nonempty plain text and no fenced \
++block. An unchanged working directory is allowed; you do not need to write a file to deliver \
++the assessment. Cite the inspected sources and distinguish findings from unknowns.",
++        ),
++    };
+     format!(
+         "You are an autonomous agent working on ONE task in the directory `{root}`. \
+-Nobody is watching this session, so nothing you print is an action; only a tool call is.\n\
++{action}\n\
+ \n\
+ TOOL CALL FORMAT. To use a tool, reply with a single fenced block tagged `tool_call` \
+ and nothing else:\n\
+@@ -808,8 +858,7 @@ line that names the field and what was expected. That is a correction, not a ver
+ the call and send it again. Sending the SAME refused call a second time, unchanged, ends \
+ the run.\n\
+ \n\
+-When the task is done, reply with a plain-text summary of what you changed and no fenced \
+-block.",
++{delivery}",
+         root = root.display(),
+         null_sink = crate::workspace::NULL_SINK,
+         relative_path_remedy = crate::workspace::RELATIVE_PATH_REMEDY,
+diff --git a/crates/cli/src/work_item.rs b/crates/cli/src/work_item.rs
+index a18a651645cdab13d42bd2bcea31f5e65aa6ddc0..f2a4254c641a9b9308fc7d8d084aacb043b8ba45 100644
+--- a/crates/cli/src/work_item.rs
++++ b/crates/cli/src/work_item.rs
+@@ -50,6 +50,8 @@ use crate::learning_trace;
+ use crate::receipt;
+ use crate::run::{RunRequest, DONE_MARKER};
+ 
++mod capture;
++
+ /// Everything `--work-item` adds to a headless run.
+ pub struct WorkItemRequest {
+     /// The Muneral work item id.
+@@ -60,6 +62,9 @@ pub struct WorkItemRequest {
+     /// Files quoted into the brief as ground truth about this repository, in
+     /// the order the dispatcher named them. See [`crate::ground_truth`].
+     pub ground_truth: Vec<PathBuf>,
++    /// Optional operator-controlled parent for a fresh result capture outside
++    /// the workspace. This does not supply task-run authority.
++    pub evidence_dir: Option<PathBuf>,
+     /// The run itself. `prompt` is overwritten from the work item and the
+     /// contract; `contract` is filled in once the binding is verified.
+     pub run: RunRequest,
+@@ -211,17 +216,26 @@ async fn execute_admitted(
+     };
+ 
+     // The model client is constructed only inside this admitted continuation.
+-    request.run.prompt = task_prompt(&item, binding, &grounding);
++    request.run.prompt = task_prompt(&item, binding, &grounding, request.run.expect_effect);
+     request.run.contract = Some(binding.clone());
+ 
+-    // Taken BEFORE the run, because it is the only thing that can say which
+-    // records in a shared append-only log belong to it. Measured, never
+-    // assumed: `None` here becomes `slice_unbounded` in the trace rather than
+-    // a zero that would read as "this run wrote everything in the log".
+-    let audit_path = crate::run::audit_dir().join(learning_trace::AUDIT_FILE);
+-    let audit_offset = learning_trace::audit_offset(&audit_path);
++    // Prepare the selected evidence sink before the first billable call. It
++    // remains outside the workspace measured by the run; it is not a tool
++    // capability or an authority instrument.
++    let capture = match request.evidence_dir.as_deref() {
++        Some(parent) => match capture::Capture::prepare(parent, &request.run.cwd) {
++            Ok(capture) => Some(capture),
++            Err(err) => return refuse("EVIDENCE_CAPTURE_FAILED", &err),
++        },
++        None => None,
++    };
++
++    // An explicit capture has its own initialized audit sink. Ordinary runs
++    // preserve the shared-path offset, including an honestly unknown offset.
++    let (audit_directory, audit_offset) = audit_selection(capture.as_ref());
++    let audit_path = audit_directory.join(learning_trace::AUDIT_FILE);
+ 
+-    let summary = match crate::run::execute(&request.run).await {
++    let summary = match crate::run::execute_with_audit_dir(&request.run, audit_directory).await {
+         Ok(summary) => summary,
+         Err(err) => return refuse("RUN_NOT_STARTED", &err),
+     };
+@@ -247,40 +261,42 @@ async fn execute_admitted(
+         measured_at(),
+         &grounding,
+     );
+-    let receipt_path = match receipt::write(&root, &built) {
++    let retained_receipt = match capture.as_ref() {
++        Some(capture) => capture.write_receipt(&built),
++        None => receipt::write(&root, &built),
++    };
++    let receipt_path = match retained_receipt {
+         Ok(path) => path,
+         Err(err) => {
+-            // A run whose receipt could not be written is a run with no
+-            // evidence, and the plan's acceptance is the receipt. Report it as
+-            // a failure even when the work itself completed.
++            if capture.is_some() {
++                return refuse("EVIDENCE_CAPTURE_FAILED", &err);
++            }
+             eprintln!("arcana run: {err}");
+             return refuse("RECEIPT_UNWRITABLE", &err);
+         }
+     };
+     println!("receipt: {}", receipt_path.display());
+ 
+-    // The trace is written AFTER the receipt and links to it by digest, so a
+-    // trace can never claim a receipt that does not exist. A failure to write
+-    // it is reported and does not change the run's verdict: the receipt is the
+-    // acceptance, and losing the candidate loses an input to learning, not the
+-    // evidence that the work happened.
+-    let trace = learning_trace::build(
+-        &learning_trace::Sources {
+-            task_id: &item.id,
+-            binding,
+-            contract_source: source.label(),
+-            contract_origin: source.origin(),
+-            source_is_argana: source.label() == "argana",
+-            worktree_sha: built.worktree.sha.clone(),
+-            receipt_path: &receipt_path,
+-            audit_path,
+-            audit_offset,
+-            produced_by: produced_by(),
+-            recorded_at: built.measured_at.clone(),
+-        },
+-        &summary,
+-        &root,
+-    );
++    // The trace links to the actual retained receipt. With an explicit
++    // capture, all selected artifacts are required. The legacy path keeps
++    // its existing non-fatal trace-write behavior.
++    let trace_sources = learning_trace::Sources {
++        task_id: &item.id,
++        binding,
++        contract_source: source.label(),
++        contract_origin: source.origin(),
++        source_is_argana: source.label() == "argana",
++        worktree_sha: built.worktree.sha.clone(),
++        receipt_path: &receipt_path,
++        audit_path,
++        audit_offset,
++        produced_by: produced_by(),
++        recorded_at: built.measured_at.clone(),
++    };
++    if let Some(capture) = capture {
++        return report_capture(&capture, &summary, &built, trace_sources, &root);
++    }
++    let trace = learning_trace::build(&trace_sources, &summary, &root);
+     match learning_trace::write(&root, &trace) {
+         Ok(path) => println!(
+             "learning trace: {} ({}, capabilities {:?})",
+@@ -298,6 +314,66 @@ async fn execute_admitted(
+     crate::run::report_run(&summary, &root)
+ }
+ 
++/// Select the same audit route for production and native component controls.
++/// A capture's zero is measured after exclusive setup, never guessed from a
++/// missing shared log. The legacy route retains its original uncertainty.
++fn audit_selection(capture: Option<&capture::Capture>) -> (PathBuf, Option<u64>) {
++    if let Some(capture) = capture {
++        (
++            capture.audit_dir().to_path_buf(),
++            Some(capture.audit_offset()),
++        )
++    } else {
++        let directory = crate::run::audit_dir();
++        let offset = learning_trace::audit_offset(&directory.join(learning_trace::AUDIT_FILE));
++        (directory, offset)
++    }
++}
++
++/// Derive the trace from the exact sealed audit snapshot and retain that join.
++/// This is evidence persistence after execution, not task acceptance.
++fn finish_capture(
++    capture: &capture::Capture,
++    summary: &crate::run::RunSummary,
++    receipt: &receipt::ReadinessReceipt,
++    mut sources: learning_trace::Sources<'_>,
++    root: &Path,
++) -> Result<(capture::Retained, learning_trace::Trace), String> {
++    let audit = capture.retain_audit()?;
++    sources.audit_path = audit.path().to_path_buf();
++    sources.audit_offset = Some(audit.offset());
++    let trace = learning_trace::build_from_audit_bytes(&sources, summary, root, audit.bytes())?;
++    let retained = capture.finish(summary, receipt, &trace, &audit)?;
++    Ok((retained, trace))
++}
++
++/// Retain the selected evidence and report delivery separately from the
++/// original native outcome.
++fn report_capture(
++    capture: &capture::Capture,
++    summary: &crate::run::RunSummary,
++    receipt: &receipt::ReadinessReceipt,
++    sources: learning_trace::Sources<'_>,
++    root: &Path,
++) -> i32 {
++    let retained = match finish_capture(capture, summary, receipt, sources, root) {
++        Ok((retained, _trace)) => retained,
++        Err(err) => return refuse("EVIDENCE_CAPTURE_FAILED", &err),
++    };
++    println!("result capture: {}", retained.index_path.display());
++    match retained.delivery_refusal {
++        Some(capture::MISSING_OUTPUT) => refuse(
++            "FINAL_OUTPUT_MISSING",
++            "the native run completed without a final assessment; the capture records that absence",
++        ),
++        Some(_) => refuse(
++            "FINAL_OUTPUT_BLANK",
++            "the native run completed with an empty or whitespace-only assessment; the exact bytes were retained",
++        ),
++        None => crate::run::report_run(summary, root),
++    }
++}
++
+ /// Steps 2b and 3: pick the contract source, fetch the document under `digest`,
+ /// and re-hash it.
+ ///
+@@ -352,13 +428,40 @@ fn grounding_or_refuse(paths: &[PathBuf]) -> Result<Vec<GroundTruth>, i32> {
+ /// cascade — pilot A2-231 spent 78 turns on a restriction nobody had told the
+ /// model about, and an enforced-but-undisclosed allowlist is that failure with
+ /// a different noun.
+-fn task_prompt(item: &WorkItem, binding: &ContractBinding, grounding: &[GroundTruth]) -> String {
++fn task_prompt(
++    item: &WorkItem,
++    binding: &ContractBinding,
++    grounding: &[GroundTruth],
++    expectation: crate::effect::EffectExpectation,
++) -> String {
+     let admitted = binding
+         .allowlist()
+         .iter()
+         .map(String::as_str)
+         .collect::<Vec<_>>()
+         .join(", ");
++    let delivery = match expectation {
++        crate::effect::EffectExpectation::Artefact => {
++            "HOW THIS RUN IS JUDGED. Not by your closing message. The working directory is digested before \
++your first turn and again after your last one, and the two digests are compared. If they are \
++equal the run is recorded `NoEffect` and fails, however the work is described. If your closing \
++message names a file that is not on disk, the run is recorded `ClaimedButAbsent` and fails — a \
++path you name is a claim you are held to. Writing a probe or placeholder file to check that \
++writing works does not count and does not help.\n\
++\n\
++So: produce the deliverable with a `write` call, in one piece, before you say anything about \
++it. Write the whole file in a single call rather than describing its sections — a description \
++of a file is not a file. Then, and only then, say in plain text which path you wrote.\n"
++        }
++        crate::effect::EffectExpectation::ReadOnly => {
++            "READ-ONLY ASSESSMENT. Inspect the relevant sources through the permitted tools and return \
++the assessment itself as nonempty plain text. An unchanged working directory is allowed; \
++no file write is required to deliver this answer. Cite what you inspected and distinguish \
++findings from unknowns. You may discuss a missing file without claiming to have created it. \
++Do not create a placeholder file merely to demonstrate activity. The declared expectation \
++does not grant tools or establish source integrity; the contract and workspace rules still apply.\n"
++        }
++    };
+     format!(
+         "You are executing Muneral work item {id} under the KC2 contract {digest}.\n\
+ \n\
+@@ -373,16 +476,7 @@ CONTRACT TOOL ALLOWLIST. This contract admits exactly these tools: {admitted}. A
+ other tool is refused by the permission cascade and recorded; it is not a call to re-send in \
+ another shape, and it cannot be argued into the contract.\n\
+ \n\
+-HOW THIS RUN IS JUDGED. Not by your closing message. The working directory is digested before \
+-your first turn and again after your last one, and the two digests are compared. If they are \
+-equal the run is recorded `NoEffect` and fails, however the work is described. If your closing \
+-message names a file that is not on disk, the run is recorded `ClaimedButAbsent` and fails — a \
+-path you name is a claim you are held to. Writing a probe or placeholder file to check that \
+-writing works does not count and does not help.\n\
+-\n\
+-So: produce the deliverable with a `write` call, in one piece, before you say anything about \
+-it. Write the whole file in a single call rather than describing its sections — a description \
+-of a file is not a file. Then, and only then, say in plain text which path you wrote.\n",
++{delivery}",
+         id = item.id,
+         digest = binding.digest(),
+         projection = binding.projection(),
+@@ -493,3 +587,57 @@ fn refuse(code: &str, detail: &str) -> i32 {
+     println!("{}", refusal_marker(code, detail));
+     1
+ }
++
++#[cfg(test)]
++#[allow(clippy::unwrap_used)]
++mod prompt_tests {
++    use super::*;
++    use arcana_core::contract::{digest_of, ContractDocument, ContractTools};
++
++    fn prompt(expectation: crate::effect::EffectExpectation) -> String {
++        let projection = "Inspect the repository and explain the evidence.";
++        let document = ContractDocument {
++            digest: digest_of(projection.as_bytes()),
++            projection: serde_json::json!(projection),
++            tools: Some(ContractTools {
++                allow: vec!["read".into(), "grep".into()],
++            }),
++            ..ContractDocument::default()
++        };
++        let binding = verify(&document.digest, &document).unwrap();
++        let item = serde_json::from_value(serde_json::json!({
++            "id": "synthetic-task",
++            "title": "Assess the source",
++            "description": "State what is known and what is missing."
++        }))
++        .unwrap();
++        task_prompt(&item, &binding, &[], expectation)
++    }
++
++    #[test]
++    fn a_read_only_brief_requests_the_assessment_without_a_mandatory_write() {
++        let text = prompt(crate::effect::EffectExpectation::ReadOnly);
++        assert!(text.contains("READ-ONLY ASSESSMENT"));
++        assert!(text.contains("assessment itself as nonempty plain text"));
++        assert!(text.contains("An unchanged working directory is allowed"));
++        assert!(text.contains("You may discuss a missing file"));
++        assert!(!text.contains("produce the deliverable with a `write` call"));
++        assert!(!text.contains("`NoEffect`"));
++        assert!(!text.contains("`ClaimedButAbsent`"));
++    }
++
++    #[test]
++    fn the_artifact_brief_retains_its_delivery_and_contract_requirements() {
++        let artifact = prompt(crate::effect::EffectExpectation::Artefact);
++        let read_only = prompt(crate::effect::EffectExpectation::ReadOnly);
++        assert!(artifact.contains("produce the deliverable with a `write` call"));
++        assert!(artifact.contains("`NoEffect`"));
++        assert!(artifact.contains("`ClaimedButAbsent`"));
++        let common_end = "HOW THIS RUN IS JUDGED";
++        let common = artifact.split_once(common_end).unwrap().0;
++        assert!(read_only.starts_with(common));
++        assert!(common.contains("Inspect the repository and explain the evidence."));
++        assert!(common.find("THE CONTRACT").unwrap() < common.find("THE WORK ITEM").unwrap());
++        assert!(common.contains("CONTRACT TOOL ALLOWLIST"));
++    }
++}
+diff --git a/crates/cli/src/work_item/capture.rs b/crates/cli/src/work_item/capture.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..9e5c808734e1ca3a2cfc04cd6ae376d0539f3d38
+--- /dev/null
++++ b/crates/cli/src/work_item/capture.rs
+@@ -0,0 +1,674 @@
++//! Optional local result retention after task-run admission.
++//!
++//! The selected parent must remain under the operator's control. Exclusive
++//! creation and a final index prevent ordinary overwrites and distinguish
++//! partial captures; this is not a hostile-filesystem boundary or a multi-file
++//! crash transaction. Neither capture completion nor a local capture id grants
++//! authority, verifies source integrity, or accepts a task.
++
++use std::fs::{self, File, OpenOptions};
++use std::io::{Read, Write};
++use std::path::{Path, PathBuf};
++use std::sync::atomic::{AtomicU64, Ordering};
++
++use arcana_core::contract::digest_of;
++use arcana_core::hooks::audit::AuditLog;
++use serde::Serialize;
++
++use crate::effect::EffectExpectation;
++use crate::learning_trace::{self, Trace, MAX_CAPTURE_AUDIT_BYTES};
++use crate::receipt::{ReadinessReceipt, RunSection};
++use crate::run::{verdict_of, RunSummary};
++
++const RECEIPT: &str = "readiness-receipt.json";
++const TRACE: &str = "learning-trace.json";
++const ANSWER: &str = "final-output.txt";
++const INDEX: &str = "capture-index.json";
++const PENDING_INDEX: &str = "capture-index.pending";
++const AUDIT_DIRECTORY: &str = "audit";
++const AUDIT_SNAPSHOT: &str = "audit.jsonl";
++pub(super) const MISSING_OUTPUT: &str = "FINAL_OUTPUT_MISSING";
++const BLANK_OUTPUT: &str = "FINAL_OUTPUT_BLANK";
++static NEXT_CAPTURE: AtomicU64 = AtomicU64::new(0);
++
++pub(super) struct Capture {
++    directory: PathBuf,
++    id: String,
++    audit_directory: PathBuf,
++    audit_offset: u64,
++}
++
++/// Exact, privately constructed audit snapshot for one reserved capture.
++pub(super) struct RetainedAudit {
++    path: PathBuf,
++    bytes: Vec<u8>,
++    offset: u64,
++}
++
++impl RetainedAudit {
++    pub(super) fn bytes(&self) -> &[u8] {
++        &self.bytes
++    }
++
++    pub(super) fn path(&self) -> &Path {
++        &self.path
++    }
++
++    pub(super) fn offset(&self) -> u64 {
++        self.offset
++    }
++}
++
++pub(super) struct Retained {
++    pub index_path: PathBuf,
++    pub delivery_refusal: Option<&'static str>,
++}
++
++#[derive(Serialize)]
++struct Artifact {
++    path: &'static str,
++    sha256: String,
++    bytes: usize,
++}
++
++impl Artifact {
++    fn of(path: &'static str, bytes: &[u8]) -> Self {
++        Self {
++            path,
++            sha256: digest_of(bytes),
++            bytes: bytes.len(),
++        }
++    }
++}
++
++#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize)]
++#[serde(rename_all = "snake_case")]
++enum OutputState {
++    Absent,
++    Empty,
++    Whitespace,
++    Present,
++}
++
++impl OutputState {
++    fn of(text: Option<&str>) -> Self {
++        match text {
++            None => Self::Absent,
++            Some("") => Self::Empty,
++            Some(text) if text.trim().is_empty() => Self::Whitespace,
++            Some(_) => Self::Present,
++        }
++    }
++}
++
++#[derive(Serialize)]
++struct FinalOutput {
++    state: OutputState,
++    artifact: Option<Artifact>,
++}
++
++#[derive(Serialize)]
++struct AuditArtifact {
++    #[serde(flatten)]
++    artifact: Artifact,
++    from_byte: u64,
++    origin: &'static str,
++}
++
++/// A local file index, deliberately separate from the unchanged v1 receipts.
++#[derive(Serialize)]
++struct Index<'a> {
++    format_version: u8,
++    capture_id: &'a str,
++    identity_scope: &'static str,
++    capture_complete: bool,
++    task_acceptance: &'static str,
++    task_id: &'a str,
++    contract_digest: &'a str,
++    measured_at: &'a str,
++    produced_by: &'a str,
++    workspace: &'a str,
++    worktree_sha: Option<&'a str>,
++    trace_id: &'a str,
++    native_outcome: &'a RunSection,
++    delivery_refusal: Option<&'static str>,
++    final_output: FinalOutput,
++    receipt: Artifact,
++    learning_trace: Artifact,
++    audit: AuditArtifact,
++}
++
++impl Capture {
++    pub(super) fn prepare(parent: &Path, workspace: &Path) -> Result<Self, String> {
++        let workspace = workspace
++            .canonicalize()
++            .map_err(|err| format!("cannot resolve capture workspace: {err}"))?;
++        if !workspace.is_dir() {
++            return Err("the capture workspace must be a directory".into());
++        }
++        let parent = parent
++            .canonicalize()
++            .map_err(|err| format!("cannot resolve existing evidence directory: {err}"))?;
++        if !parent.is_dir() || parent.to_str().is_none() {
++            return Err(
++                "the evidence parent must be an existing directory with a UTF-8 path".into(),
++            );
++        }
++        if parent.starts_with(&workspace) {
++            return Err("the evidence directory must be outside the workspace".into());
++        }
++        let capture_id = format!(
++            "capture-{:x}-{:x}-{:x}",
++            time::OffsetDateTime::now_utc().unix_timestamp_nanos(),
++            std::process::id(),
++            NEXT_CAPTURE.fetch_add(1, Ordering::Relaxed),
++        );
++        let directory = parent.join(&capture_id);
++        let mut builder = fs::DirBuilder::new();
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::DirBuilderExt as _;
++            builder.mode(0o700);
++        }
++        builder
++            .create(&directory)
++            .map_err(|err| format!("cannot reserve a fresh capture directory: {err}"))?;
++        let directory = directory
++            .canonicalize()
++            .map_err(|err| format!("cannot resolve the reserved capture directory: {err}"))?;
++        if directory.starts_with(&workspace) || directory.parent() != Some(parent.as_path()) {
++            return Err(
++                "the reserved capture directory is outside its selected external parent".into(),
++            );
++        }
++        let audit_directory = directory.join(AUDIT_DIRECTORY);
++        // Reuse the executor's secure, durable audit initialization. This
++        // writer is dropped before the run opens its own writer in the same
++        // fresh directory; no empty origin is guessed from an absent file.
++        drop(
++            AuditLog::new(&audit_directory)
++                .map_err(|err| format!("cannot initialize the capture's private audit: {err}"))?,
++        );
++        let audit_offset =
++            learning_trace::audit_offset(&audit_directory.join(learning_trace::AUDIT_FILE))
++                .ok_or_else(|| "cannot measure the capture's initial audit length".to_owned())?;
++        if audit_offset != 0 {
++            return Err("the capture's initial audit is not empty".into());
++        }
++        sync_directory(&directory)?;
++        sync_directory(&parent)?;
++        Ok(Self {
++            directory,
++            id: capture_id,
++            audit_directory,
++            audit_offset,
++        })
++    }
++
++    pub(super) fn audit_dir(&self) -> &Path {
++        &self.audit_directory
++    }
++
++    pub(super) fn audit_path(&self) -> PathBuf {
++        self.audit_directory.join(learning_trace::AUDIT_FILE)
++    }
++
++    pub(super) fn audit_offset(&self) -> u64 {
++        self.audit_offset
++    }
++
++    /// Called after the executor and its writer have been dropped.
++    pub(super) fn retain_audit(&self) -> Result<RetainedAudit, String> {
++        let bytes = read_audit_file(&self.audit_path())?;
++        learning_trace::capture_audit_records(&bytes)?;
++        self.write_new(AUDIT_SNAPSHOT, &bytes)?;
++        sync_directory(&self.directory)?;
++        Ok(RetainedAudit {
++            path: self.directory.join(AUDIT_SNAPSHOT),
++            bytes,
++            offset: self.audit_offset,
++        })
++    }
++
++    pub(super) fn write_receipt(&self, receipt: &ReadinessReceipt) -> Result<PathBuf, String> {
++        self.write_new(RECEIPT, &json_bytes(receipt)?)?;
++        Ok(self.directory.join(RECEIPT))
++    }
++
++    pub(super) fn finish(
++        &self,
++        summary: &RunSummary,
++        receipt: &ReadinessReceipt,
++        trace: &Trace,
++        audit: &RetainedAudit,
++    ) -> Result<Retained, String> {
++        let audit_artifact = self.check_audit(audit, trace, summary)?;
++        // The existing trace builder reads the receipt from its retained
++        // location. Refuse a broken join rather than publishing an index for
++        // evidence that no longer describes the supplied run.
++        let receipt_path = self.directory.join(RECEIPT);
++        let receipt_bytes = fs::read(&receipt_path)
++            .map_err(|err| format!("cannot read the retained receipt: {err}"))?;
++        let receipt_artifact = Artifact::of(RECEIPT, &receipt_bytes);
++        let (completed, reason) = verdict_of(summary);
++        if receipt_bytes != json_bytes(receipt)?
++            || trace.receipt.digest.as_deref() != Some(receipt_artifact.sha256.as_str())
++            || trace.receipt.path != receipt_path.display().to_string()
++            || trace.task_id != receipt.task_id
++            || trace.contract.digest != receipt.contract_digest
++            || trace.contract.allowlist != receipt.contract.allowlist
++            || trace.contract.allowlist_source != receipt.contract.allowlist_source
++            || trace.recorded_at != receipt.measured_at
++            || receipt.run.completed != completed
++            || receipt.run.reason != reason
++            || trace.outcome.completed != completed
++            || trace.outcome.reason != reason
++        {
++            return Err(
++                "the capture's receipt, trace and native outcome do not identify the same result"
++                    .into(),
++            );
++        }
++
++        let text = summary.out.final_text.as_deref();
++        let state = OutputState::of(text);
++        let final_output = FinalOutput {
++            state,
++            artifact: text
++                .map(|text| self.write_new(ANSWER, text.as_bytes()))
++                .transpose()?,
++        };
++        let trace_artifact = self.write_new(TRACE, &json_bytes(trace)?)?;
++        let delivery_refusal = if completed && summary.expectation == EffectExpectation::ReadOnly {
++            match state {
++                OutputState::Absent => Some(MISSING_OUTPUT),
++                OutputState::Empty | OutputState::Whitespace => Some(BLANK_OUTPUT),
++                OutputState::Present => None,
++            }
++        } else {
++            None
++        };
++        let index = Index {
++            format_version: 2,
++            capture_id: &self.id,
++            identity_scope: "local_capture",
++            capture_complete: true,
++            task_acceptance: "not_assessed",
++            task_id: &receipt.task_id,
++            contract_digest: &receipt.contract_digest,
++            measured_at: &receipt.measured_at,
++            produced_by: &receipt.produced_by,
++            workspace: &receipt.worktree.path,
++            worktree_sha: receipt.worktree.sha.as_deref(),
++            trace_id: &trace.trace_id,
++            native_outcome: &receipt.run,
++            delivery_refusal,
++            final_output,
++            receipt: receipt_artifact,
++            learning_trace: trace_artifact,
++            audit: audit_artifact,
++        };
++        self.publish_index(&json_bytes(&index)?)?;
++        Ok(Retained {
++            index_path: self.directory.join(INDEX),
++            delivery_refusal,
++        })
++    }
++
++    fn check_audit(
++        &self,
++        audit: &RetainedAudit,
++        trace: &Trace,
++        summary: &RunSummary,
++    ) -> Result<AuditArtifact, String> {
++        let expected_path = self.directory.join(AUDIT_SNAPSHOT);
++        if audit.path != expected_path
++            || audit.offset != self.audit_offset
++            || audit.offset != 0
++            || trace.audit.path != expected_path.display().to_string()
++            || trace.audit.from_byte != audit.offset
++            || trace.audit.slice_unbounded
++        {
++            return Err("the capture's trace and retained audit have different origins".into());
++        }
++        let retained = read_audit_file(&expected_path)?;
++        let live = read_audit_file(&self.audit_path())?;
++        if retained != audit.bytes || live != audit.bytes {
++            return Err("the capture's audit changed after its exact bytes were retained".into());
++        }
++        learning_trace::check_capture_audit(&retained, trace, summary)?;
++        Ok(AuditArtifact {
++            artifact: Artifact::of(AUDIT_SNAPSHOT, &retained),
++            from_byte: audit.offset,
++            origin: "capture_owned_directory",
++        })
++    }
++
++    fn write_new(&self, name: &'static str, bytes: &[u8]) -> Result<Artifact, String> {
++        let path = self.directory.join(name);
++        let mut options = OpenOptions::new();
++        options.write(true).create_new(true);
++        #[cfg(unix)]
++        {
++            use std::os::unix::fs::OpenOptionsExt as _;
++            options.mode(0o600);
++        }
++        let mut file = options
++            .open(&path)
++            .map_err(|err| format!("cannot exclusively create {}: {err}", path.display()))?;
++        file.write_all(bytes)
++            .and_then(|()| file.sync_all())
++            .map_err(|err| format!("cannot retain {}: {err}", path.display()))?;
++        Ok(Artifact::of(name, bytes))
++    }
++
++    fn publish_index(&self, bytes: &[u8]) -> Result<(), String> {
++        self.write_new(PENDING_INDEX, bytes)?;
++        // Sync artifact directory entries before publishing the index. A hard
++        // link publishes a fully written file without rename's overwrite.
++        sync_directory(&self.directory)?;
++        let pending = self.directory.join(PENDING_INDEX);
++        let index = self.directory.join(INDEX);
++        fs::hard_link(&pending, &index)
++            .map_err(|err| format!("cannot exclusively publish the capture index: {err}"))?;
++        if let Err(err) = sync_directory(&self.directory) {
++            // Best effort: the caller still fails closed if the filesystem
++            // cannot confirm persistence. Never emit a completion marker.
++            drop(fs::remove_file(&index));
++            return Err(err);
++        }
++        // The published link retains the exact bytes. A leftover staging link
++        // is harmless if cleanup fails or reappears after a crash.
++        drop(fs::remove_file(pending));
++        Ok(())
++    }
++}
++
++/// Bounded reads under the same stable, operator-controlled parent assumption
++/// as the capture itself. Existing symlinks and nonregular files are refused;
++/// this is not protection from hostile concurrent ancestor replacement.
++fn read_audit_file(path: &Path) -> Result<Vec<u8>, String> {
++    let metadata = fs::symlink_metadata(path)
++        .map_err(|err| format!("cannot inspect the capture audit: {err}"))?;
++    let limit = u64::try_from(MAX_CAPTURE_AUDIT_BYTES)
++        .map_err(|_| "the capture audit limit is unsupported on this platform".to_owned())?;
++    if !metadata.file_type().is_file() || metadata.len() > limit {
++        return Err("the capture audit must be a regular file of at most 16 MiB".into());
++    }
++    let file = File::open(path).map_err(|err| format!("cannot open the capture audit: {err}"))?;
++    let opened = file
++        .metadata()
++        .map_err(|err| format!("cannot inspect the opened capture audit: {err}"))?;
++    if !opened.is_file() || opened.len() > limit {
++        return Err("the opened capture audit is not a bounded regular file".into());
++    }
++    let mut bytes = Vec::new();
++    file.take(limit + 1)
++        .read_to_end(&mut bytes)
++        .map_err(|err| format!("cannot read the capture audit: {err}"))?;
++    if bytes.len() > MAX_CAPTURE_AUDIT_BYTES
++        || u64::try_from(bytes.len()).ok() != Some(opened.len())
++    {
++        return Err("the capture audit exceeded its limit or changed during the read".into());
++    }
++    Ok(bytes)
++}
++
++fn json_bytes(value: &impl Serialize) -> Result<Vec<u8>, String> {
++    let mut bytes = serde_json::to_vec_pretty(value)
++        .map_err(|err| format!("cannot serialize result evidence: {err}"))?;
++    bytes.push(b'\n');
++    Ok(bytes)
++}
++
++fn sync_directory(path: &Path) -> Result<(), String> {
++    File::open(path)
++        .and_then(|directory| directory.sync_all())
++        .map_err(|err| format!("cannot sync evidence directory {}: {err}", path.display()))
++}
++
++#[cfg(test)]
++#[allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
++mod tests {
++    use super::*;
++    use arcana_connectors::contract_source::FileContractSource;
++    use arcana_core::agent_loop::{RunOutput, TerminalReason};
++    use arcana_core::contract::{verify, ContractBinding, ContractDocument, ContractTools};
++    use tempfile::TempDir;
++
++    // Constructed summaries deliberately test persistence and local delivery,
++    // including states the current driver's successful path does not emit.
++    // The sibling integration module separately drives the real runtime.
++    fn fixture(root: &Path, text: Option<&str>) -> (RunSummary, ReadinessReceipt, ContractBinding) {
++        let projection = "Inspect the source and report findings.";
++        let document = ContractDocument {
++            digest: digest_of(projection.as_bytes()),
++            projection: serde_json::json!(projection),
++            tools: Some(ContractTools {
++                allow: vec!["read".into(), "grep".into()],
++            }),
++            ..ContractDocument::default()
++        };
++        let binding = verify(&document.digest, &document).unwrap();
++        let before = crate::effect::snapshot(root);
++        let summary = crate::run::summarize(
++            root,
++            &before,
++            RunOutput {
++                reason: TerminalReason::Completed,
++                final_text: text.map(str::to_owned),
++                turns: 2,
++                tool_calls: 1,
++                tool_calls_attempted: 1,
++                tool_calls_denied: 0,
++                executed_tools: vec!["read".into()],
++                cost: crate::usage::zero_snapshot(),
++                selected_models: vec!["scripted-model".into()],
++                first_dispatch_observation: None,
++                compactions: 0,
++                terminal_detail: None,
++            },
++            EffectExpectation::ReadOnly,
++        );
++        let receipt = crate::receipt::build(
++            "task-1",
++            &binding,
++            &FileContractSource::new(root.join("contract-fixture.json")),
++            root,
++            &summary,
++            &crate::models::resolve(Some("scripted-model")),
++            "capture unit test".into(),
++            "2026-01-01T00:00:00Z".into(),
++            &[],
++        );
++        (summary, receipt, binding)
++    }
++
++    fn trace_for(
++        capture: &Capture,
++        root: &Path,
++        summary: &RunSummary,
++        receipt: &ReadinessReceipt,
++        binding: &ContractBinding,
++    ) -> (Trace, RetainedAudit) {
++        let audit = capture.retain_audit().unwrap();
++        let trace = crate::learning_trace::build_from_audit_bytes(
++            &crate::learning_trace::Sources {
++                task_id: &receipt.task_id,
++                binding,
++                contract_source: "file",
++                contract_origin: "unit fixture".into(),
++                source_is_argana: false,
++                worktree_sha: receipt.worktree.sha.clone(),
++                receipt_path: &capture.directory.join(RECEIPT),
++                audit_path: audit.path().to_path_buf(),
++                audit_offset: Some(audit.offset()),
++                produced_by: receipt.produced_by.clone(),
++                recorded_at: receipt.measured_at.clone(),
++            },
++            summary,
++            root,
++            audit.bytes(),
++        )
++        .unwrap();
++        (trace, audit)
++    }
++
++    #[test]
++    fn absent_empty_and_whitespace_are_retained_as_distinct_delivery_refusals() {
++        let root = TempDir::new().unwrap();
++        let parent = TempDir::new().unwrap();
++        for (text, state, code) in [
++            (None, "absent", MISSING_OUTPUT),
++            (Some(""), "empty", BLANK_OUTPUT),
++            (Some(" \t\r\n\u{2003}"), "whitespace", BLANK_OUTPUT),
++        ] {
++            let capture = Capture::prepare(parent.path(), root.path()).unwrap();
++            let (summary, receipt, binding) = fixture(root.path(), text);
++            capture.write_receipt(&receipt).unwrap();
++            let (trace, audit) = trace_for(&capture, root.path(), &summary, &receipt, &binding);
++            let retained = capture.finish(&summary, &receipt, &trace, &audit).unwrap();
++            assert_eq!(retained.delivery_refusal, Some(code));
++            assert_eq!(verdict_of(&summary), (true, "Completed".into()));
++            let index: serde_json::Value =
++                serde_json::from_slice(&fs::read(retained.index_path).unwrap()).unwrap();
++            assert_eq!(index["capture_complete"], true);
++            assert_eq!(index["native_outcome"]["completed"], true);
++            assert_eq!(index["task_acceptance"], "not_assessed");
++            assert_eq!(index["final_output"]["state"], state);
++            assert_eq!(index["delivery_refusal"], code);
++            if let Some(text) = text {
++                assert_eq!(
++                    fs::read(capture.directory.join(ANSWER)).unwrap(),
++                    text.as_bytes()
++                );
++                assert_eq!(
++                    index["final_output"]["artifact"]["sha256"],
++                    digest_of(text.as_bytes())
++                );
++                assert_eq!(index["final_output"]["artifact"]["bytes"], text.len());
++            } else {
++                assert!(!capture.directory.join(ANSWER).exists());
++                assert!(index["final_output"]["artifact"].is_null());
++            }
++        }
++    }
++
++    #[test]
++    fn rejects_inside_missing_and_nondirectory_parents_without_creating_evidence() {
++        let root = TempDir::new().unwrap();
++        let outside = TempDir::new().unwrap();
++        let absent = root.path().join("must-not-be-created");
++        assert!(Capture::prepare(root.path(), root.path()).is_err());
++        assert!(Capture::prepare(&absent, root.path()).is_err());
++        assert!(!absent.exists());
++        let file = outside.path().join("file");
++        fs::write(&file, b"keep").unwrap();
++        assert!(Capture::prepare(&file, root.path()).is_err());
++        assert_eq!(fs::read(file).unwrap(), b"keep");
++        assert_eq!(fs::read_dir(root.path()).unwrap().count(), 0);
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn rejects_an_external_alias_into_the_workspace_before_creating_a_capture() {
++        let root = TempDir::new().unwrap();
++        let outside = TempDir::new().unwrap();
++        let alias = outside.path().join("alias");
++        std::os::unix::fs::symlink(root.path(), &alias).unwrap();
++        assert!(Capture::prepare(&alias, root.path()).is_err());
++        assert_eq!(fs::read_dir(root.path()).unwrap().count(), 0);
++    }
++
++    #[test]
++    fn existing_receipt_is_not_overwritten_and_task_text_is_not_a_filename() {
++        let root = TempDir::new().unwrap();
++        let parent = TempDir::new().unwrap();
++        let capture = Capture::prepare(parent.path(), root.path()).unwrap();
++        let (_, mut receipt, _) = fixture(root.path(), Some("Assessment"));
++        receipt.task_id = "../../must-not-escape".into();
++        let path = capture.write_receipt(&receipt).unwrap();
++        assert_eq!(path, capture.directory.join(RECEIPT));
++        let original = fs::read(&path).unwrap();
++        receipt.task_id = "changed-task".into();
++        assert!(capture.write_receipt(&receipt).is_err());
++        assert_eq!(fs::read(path).unwrap(), original);
++        assert_eq!(fs::read_dir(parent.path()).unwrap().count(), 1);
++    }
++
++    #[cfg(unix)]
++    #[test]
++    fn an_existing_artifact_symlink_cannot_overwrite_its_target() {
++        let root = TempDir::new().unwrap();
++        let parent = TempDir::new().unwrap();
++        let capture = Capture::prepare(parent.path(), root.path()).unwrap();
++        let victim = parent.path().join("keep.txt");
++        fs::write(&victim, b"original").unwrap();
++        std::os::unix::fs::symlink(&victim, capture.directory.join(RECEIPT)).unwrap();
++        let (_, receipt, _) = fixture(root.path(), Some("Assessment"));
++        assert!(capture.write_receipt(&receipt).is_err());
++        assert_eq!(fs::read(victim).unwrap(), b"original");
++        assert!(!capture.directory.join(INDEX).exists());
++    }
++
++    #[test]
++    fn failure_after_answer_retention_does_not_publish_an_index() {
++        let root = TempDir::new().unwrap();
++        let parent = TempDir::new().unwrap();
++        let capture = Capture::prepare(parent.path(), root.path()).unwrap();
++        let (summary, receipt, binding) = fixture(root.path(), Some("Assessment\n"));
++        capture.write_receipt(&receipt).unwrap();
++        let (trace, audit) = trace_for(&capture, root.path(), &summary, &receipt, &binding);
++        fs::create_dir(capture.directory.join(TRACE)).unwrap();
++        assert!(capture.finish(&summary, &receipt, &trace, &audit).is_err());
++        assert_eq!(
++            fs::read(capture.directory.join(ANSWER)).unwrap(),
++            b"Assessment\n"
++        );
++        assert!(!capture.directory.join(INDEX).exists());
++        assert!(receipt.run.completed);
++    }
++
++    #[test]
++    fn publishing_the_index_never_replaces_an_existing_file() {
++        let root = TempDir::new().unwrap();
++        let parent = TempDir::new().unwrap();
++        let capture = Capture::prepare(parent.path(), root.path()).unwrap();
++        let (summary, receipt, binding) = fixture(root.path(), Some("Assessment"));
++        capture.write_receipt(&receipt).unwrap();
++        let (trace, audit) = trace_for(&capture, root.path(), &summary, &receipt, &binding);
++        fs::write(capture.directory.join(INDEX), b"preexisting index").unwrap();
++        assert!(capture.finish(&summary, &receipt, &trace, &audit).is_err());
++        assert_eq!(
++            fs::read(capture.directory.join(INDEX)).unwrap(),
++            b"preexisting index"
++        );
++        assert!(capture.directory.join(PENDING_INDEX).is_file());
++    }
++
++    #[test]
++    fn a_changed_receipt_cannot_be_joined_to_the_original_trace() {
++        let root = TempDir::new().unwrap();
++        let parent = TempDir::new().unwrap();
++        let capture = Capture::prepare(parent.path(), root.path()).unwrap();
++        let (summary, receipt, binding) = fixture(root.path(), Some("Assessment"));
++        let path = capture.write_receipt(&receipt).unwrap();
++        let (trace, audit) = trace_for(&capture, root.path(), &summary, &receipt, &binding);
++        fs::write(path, b"different receipt").unwrap();
++        assert!(capture.finish(&summary, &receipt, &trace, &audit).is_err());
++        assert!(!capture.directory.join(ANSWER).exists());
++        assert!(!capture.directory.join(INDEX).exists());
++    }
++}
++
++#[cfg(test)]
++#[path = "capture_integration_tests.rs"]
++mod integration_tests;
++
++#[cfg(test)]
++#[path = "tests/capture_audit_tests.rs"]
++mod audit_tests;
++
++#[cfg(test)]
++#[path = "capture_audit_regression.rs"]
++mod audit_regression;
+diff --git a/crates/cli/src/work_item/capture_audit_regression.rs b/crates/cli/src/work_item/capture_audit_regression.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c5c068dc6bc915bf6ecf298057fe37b6ca798d67
+--- /dev/null
++++ b/crates/cli/src/work_item/capture_audit_regression.rs
+@@ -0,0 +1,30 @@
++//! This exact regression also compiles against the original PR299 capture.
++//! Its failure there measures the absent pre-execution audit sink, without
++//! depending on any of the new audit-selection or retention APIs.
++
++#![allow(clippy::unwrap_used, clippy::expect_used)]
++
++use super::*;
++use tempfile::TempDir;
++
++#[test]
++fn prepare_reserves_measured_empty_audit_before_execution() {
++    let work = TempDir::new().unwrap();
++    let evidence = TempDir::new().unwrap();
++    let capture = Capture::prepare(evidence.path(), work.path()).unwrap();
++    let path = capture.directory.join("audit").join("audit.log");
++    let metadata = fs::symlink_metadata(&path);
++    assert!(
++        metadata
++            .as_ref()
++            .is_ok_and(|value| value.is_file() && !value.file_type().is_symlink()),
++        "CAPTURE_AUDIT_PREEXECUTION_LOG_MISSING: prepare must reserve a regular audit file before any run"
++    );
++    assert_eq!(
++        metadata.unwrap().len(),
++        0,
++        "CAPTURE_AUDIT_PREEXECUTION_LOG_NOT_EMPTY"
++    );
++    assert_eq!(fs::read(path).unwrap(), [] as [u8; 0]);
++    assert!(!capture.directory.join("capture-index.json").exists());
++}
+diff --git a/crates/cli/src/work_item/capture_integration_tests.rs b/crates/cli/src/work_item/capture_integration_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..53f4ae8b350e5f6787fd9c513fa05ee5d9bcad36
+--- /dev/null
++++ b/crates/cli/src/work_item/capture_integration_tests.rs
+@@ -0,0 +1,285 @@
++//! Actual driver/tool/receipt/trace/capture composition with a scripted model.
++//! No task-run authority provider or production model is instantiated here.
++
++#![allow(clippy::unwrap_used, clippy::expect_used)]
++
++use super::*;
++use std::sync::atomic::AtomicUsize;
++
++use arcana_connectors::contract_source::FileContractSource;
++use arcana_core::connector::{
++    ConnectorError, ConnectorResponse, ExecuteRequest, ModelConnector, Usage,
++};
++use arcana_core::contract::{verify, ContractDocument};
++use async_trait::async_trait;
++use serde_json::{json, Value};
++use tempfile::TempDir;
++
++use crate::learning_trace;
++use crate::receipt;
++use crate::run::{execute_with_test_connector, RunRequest};
++
++const TASK: &str = "synthetic-retention-task";
++const SEED: &[u8] = b"# Protected source fixture\n";
++const FIRST: &str = "README.md: source inspected.\nВывод с точными байтами.  \n";
++const SECOND: &str = "README.md: second assessment; earlier evidence must remain.\n";
++
++struct ScriptedRead {
++    answer: &'static str,
++    turn: AtomicUsize,
++}
++
++#[async_trait]
++impl ModelConnector for ScriptedRead {
++    async fn execute(&self, _request: ExecuteRequest) -> Result<ConnectorResponse, ConnectorError> {
++        let turn = self.turn.fetch_add(1, Ordering::SeqCst);
++        let result = if turn == 0 {
++            format!(
++                "```tool_call\n{}\n```",
++                json!({"name":"read","input":{"path":"README.md"}})
++            )
++        } else {
++            self.answer.to_owned()
++        };
++        Ok(ConnectorResponse {
++            id: format!("synthetic-capture-{turn}"),
++            connector: "scripted".to_owned(),
++            model: "synthetic-capture-model".to_owned(),
++            result,
++            usage: Usage {
++                input_tokens: 1,
++                output_tokens: 1,
++                total_tokens: 2,
++                cost_usd: 0.0,
++            },
++            latency_ms: 0,
++            status: "success".to_owned(),
++            error: None,
++            first_dispatch_observation: None,
++        })
++    }
++}
++
++fn artifact(directory: &Path, name: &str) -> Value {
++    let bytes = fs::read(directory.join(name)).unwrap();
++    json!({"path":name,"bytes":bytes.len(),"sha256":digest_of(&bytes),
++           "utf8":String::from_utf8(bytes).unwrap()})
++}
++
++fn verify_retained_files(
++    capture: &Capture,
++    retained: &Retained,
++    work: &Path,
++    answer: &str,
++    expected_completed: bool,
++) -> Value {
++    let bytes = fs::read(&retained.index_path).unwrap();
++    let index: Value = serde_json::from_slice(&bytes).unwrap();
++    assert_eq!(index["format_version"], 2);
++    assert_eq!(index["capture_complete"], true);
++    assert_eq!(index["identity_scope"], "local_capture");
++    assert_eq!(index["task_acceptance"], "not_assessed");
++    assert_eq!(index["native_outcome"]["completed"], expected_completed);
++    assert_eq!(index["final_output"]["state"], "present");
++    assert_eq!(index["workspace"], work.display().to_string());
++    assert_eq!(index["final_output"]["artifact"]["bytes"], answer.len());
++    assert_eq!(
++        index["final_output"]["artifact"]["sha256"],
++        digest_of(answer.as_bytes())
++    );
++    assert_eq!(
++        fs::read(capture.directory.join(ANSWER)).unwrap(),
++        answer.as_bytes()
++    );
++    for (field, name) in [
++        ("receipt", RECEIPT),
++        ("learning_trace", TRACE),
++        ("audit", "audit.jsonl"),
++    ] {
++        let actual = fs::read(capture.directory.join(name)).unwrap();
++        assert_eq!(index[field]["path"], name);
++        assert_eq!(index[field]["bytes"], actual.len());
++        assert_eq!(index[field]["sha256"], digest_of(&actual));
++    }
++    assert_eq!(index["audit"]["from_byte"], 0);
++    assert_eq!(index["audit"]["origin"], "capture_owned_directory");
++    index
++}
++
++pub(super) fn read_request(
++    work: &Path,
++    binding: arcana_core::contract::ContractBinding,
++    expectation: EffectExpectation,
++) -> RunRequest {
++    RunRequest {
++        cwd: work.to_path_buf(),
++        prompt: "Inspect README.md; return the assessment as final text.".to_owned(),
++        max_turns: 4,
++        max_cost_usd: None,
++        model: Some("synthetic-capture-model".to_owned()),
++        request_timeout: None,
++        context_budget: None,
++        tool_result_budget: None,
++        save_transcript: None,
++        contract: Some(binding),
++        expect_effect: expectation,
++    }
++}
++
++async fn capture_read(
++    work: &Path,
++    evidence: &Path,
++    contract_path: &Path,
++    answer: &'static str,
++    expectation: EffectExpectation,
++) -> (PathBuf, Value) {
++    let contract: ContractDocument =
++        serde_json::from_slice(&fs::read(contract_path).unwrap()).unwrap();
++    let binding = verify(&contract.digest, &contract).unwrap();
++    let capture = Capture::prepare(evidence, work).unwrap();
++    let (audit_directory, audit_offset) = crate::work_item::audit_selection(Some(&capture));
++    let audit_path = audit_directory.join(learning_trace::AUDIT_FILE);
++    assert_eq!(audit_path, capture.audit_path());
++    assert_eq!(audit_offset, Some(0));
++    assert_eq!(learning_trace::audit_offset(&audit_path), Some(0));
++    let protected_before = fs::read(work.join("README.md")).unwrap();
++    let request = read_request(work, binding.clone(), expectation);
++    // Exercise the same audit selection and execution body as the admitted
++    // path. Only the model connector is replaced with a deterministic script.
++    let summary = execute_with_test_connector(
++        &request,
++        audit_directory,
++        Box::new(ScriptedRead {
++            answer,
++            turn: AtomicUsize::new(0),
++        }),
++    )
++    .await
++    .unwrap();
++    let expected_completed = expectation == EffectExpectation::ReadOnly;
++    assert_eq!(verdict_of(&summary).0, expected_completed);
++    assert_eq!(summary.effect.tree_changed, Some(false));
++    assert_eq!(summary.out.executed_tools, ["read"]);
++    assert_eq!(summary.out.final_text.as_deref(), Some(answer));
++    let built = receipt::build(
++        TASK,
++        &binding,
++        &FileContractSource::new(contract_path),
++        work,
++        &summary,
++        &crate::models::resolve(request.model.as_deref()),
++        "synthetic-capture-control".to_owned(),
++        // Same task AND timestamp deliberately test per-capture separation.
++        "2026-12-04T00:00:00Z".to_owned(),
++        &[],
++    );
++    let retained_receipt = capture.write_receipt(&built).unwrap();
++    let (retained, trace) = crate::work_item::finish_capture(
++        &capture,
++        &summary,
++        &built,
++        learning_trace::Sources {
++            task_id: TASK,
++            binding: &binding,
++            contract_source: "file",
++            contract_origin: contract_path.display().to_string(),
++            source_is_argana: false,
++            worktree_sha: built.worktree.sha.clone(),
++            receipt_path: &retained_receipt,
++            audit_path: audit_path.clone(),
++            audit_offset,
++            produced_by: "synthetic-capture-control".to_owned(),
++            recorded_at: built.measured_at.clone(),
++        },
++        work,
++    )
++    .unwrap();
++    assert_eq!(trace.schema, "LearningTraceCandidate/v1");
++    assert_eq!(built.schema, "ReadinessReceipt/v1");
++    assert_eq!(trace.audit.from_byte, 0);
++    assert!(!trace.audit.slice_unbounded);
++    assert!(trace.capability_witness.agrees);
++    assert_eq!(retained.delivery_refusal, None);
++    let protected_after = fs::read(work.join("README.md")).unwrap();
++    assert_eq!(protected_before, SEED);
++    assert_eq!(protected_after, protected_before);
++    assert!(!work.join("receipts").exists());
++    let index = verify_retained_files(&capture, &retained, work, answer, expected_completed);
++    let retained_audit_path = capture.directory.join("audit.jsonl");
++    let audit_bytes = fs::read(&retained_audit_path).unwrap();
++    assert_eq!(audit_bytes, fs::read(&audit_path).unwrap());
++    assert_eq!(trace.audit.path, retained_audit_path.display().to_string());
++    let observation = json!({
++        "case": if expected_completed { "read-only-capture" } else { "artefact-negative-capture" },
++        "native_outcome": {"completed":verdict_of(&summary).0,"reason":verdict_of(&summary).1},
++        "native_effect": summary.effect,
++        "exact_final_output": answer,
++        "artifacts": [artifact(&capture.directory, ANSWER), artifact(&capture.directory, RECEIPT),
++                      artifact(&capture.directory, TRACE), artifact(&capture.directory, INDEX),
++                      artifact(&capture.directory, "audit.jsonl")],
++        "audit": {"path":retained_audit_path.display().to_string(),"bytes":audit_bytes.len(),
++            "sha256":digest_of(&audit_bytes),"utf8":String::from_utf8(audit_bytes).unwrap(),
++            "scope":"exact capture-owned audit retained before full capture.finish"},
++        "protected_source": {"path":"README.md","before_bytes":protected_before.len(),
++            "after_bytes":protected_after.len(),"before_sha256":digest_of(&protected_before),
++            "after_sha256":digest_of(&protected_after),"after_scope":"after full capture.finish"},
++        "task_acceptance":"not_assessed","authority":"not supplied; component-only composition",
++        "connector":"scripted; actual driver, cascade, read tool, audit, receipt, trace and capture",
++    });
++    println!("CAPTURE_OBSERVATION {observation}");
++    (capture.directory, index)
++}
++
++#[tokio::test]
++async fn actual_reads_retain_separate_bundles_and_protected_sources_after_capture() {
++    let work = TempDir::new().unwrap();
++    let evidence = TempDir::new().unwrap();
++    let inputs = TempDir::new().unwrap();
++    let root = work.path().canonicalize().unwrap();
++    fs::write(root.join("README.md"), SEED).unwrap();
++    let projection = "Inspect sources with read; return a bounded assessment.";
++    let contract_path = inputs.path().join("contract.json");
++    fs::write(
++        &contract_path,
++        json!({"digest":digest_of(projection.as_bytes()),
++        "projection":projection,"tools":{"allow":["read"]}})
++        .to_string(),
++    )
++    .unwrap();
++    let (first, first_index) = capture_read(
++        &root,
++        evidence.path(),
++        &contract_path,
++        FIRST,
++        EffectExpectation::ReadOnly,
++    )
++    .await;
++    let first_receipt = fs::read(first.join(RECEIPT)).unwrap();
++    let (second, second_index) = capture_read(
++        &root,
++        evidence.path(),
++        &contract_path,
++        SECOND,
++        EffectExpectation::ReadOnly,
++    )
++    .await;
++    assert_ne!(first, second);
++    assert_ne!(first_index["capture_id"], second_index["capture_id"]);
++    // The existing trace-id semantics are preserved, not silently upgraded.
++    assert_eq!(first_index["trace_id"], second_index["trace_id"]);
++    assert_eq!(fs::read(first.join(RECEIPT)).unwrap(), first_receipt);
++    assert_eq!(fs::read(first.join(ANSWER)).unwrap(), FIRST.as_bytes());
++    let (negative, negative_index) = capture_read(
++        &root,
++        evidence.path(),
++        &contract_path,
++        FIRST,
++        EffectExpectation::Artefact,
++    )
++    .await;
++    assert_ne!(negative, first);
++    assert_eq!(negative_index["native_outcome"]["reason"], "NoEffect");
++    assert_eq!(negative_index["capture_complete"], true);
++    assert_eq!(fs::read_dir(evidence.path()).unwrap().count(), 3);
++    assert_eq!(fs::read(root.join("README.md")).unwrap(), SEED);
++}
+diff --git a/crates/cli/src/work_item/tests/capture_audit_tests.rs b/crates/cli/src/work_item/tests/capture_audit_tests.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..a214b80a8450459c36f17854b830712e17610e79
+--- /dev/null
++++ b/crates/cli/src/work_item/tests/capture_audit_tests.rs
+@@ -0,0 +1,800 @@
++//! Native controls for capture-owned audit routing and exact retention.
++//! The connector is scripted; execution, tools, audit, trace and retention use
++//! the same helpers as the admitted production continuation.
++
++#![allow(clippy::unwrap_used, clippy::expect_used, clippy::panic)]
++
++use super::integration_tests::read_request;
++use super::*;
++use std::process::{Command, Stdio};
++use std::sync::atomic::AtomicUsize;
++use std::sync::Arc;
++use std::time::{Duration, Instant};
++
++use arcana_connectors::contract_source::FileContractSource;
++use arcana_core::connector::{
++    ConnectorError, ConnectorResponse, ExecuteRequest, ModelConnector, Usage,
++};
++use arcana_core::contract::{verify, ContractBinding, ContractDocument};
++use arcana_core::hooks::audit::AuditLog;
++use async_trait::async_trait;
++use serde_json::{json, Value};
++use tempfile::TempDir;
++use tokio::sync::Barrier;
++
++use crate::learning_trace::{self, Sources};
++use crate::receipt;
++use crate::run::{execute_with_test_connector, RunRequest};
++
++const SEED: &[u8] = b"# Source protected across audit retention\n";
++const ANSWER_TEXT: &str = "README.md: audit boundary inspected.\n";
++const EXPECTED_AUDIT_LIMIT: usize = 16 * 1024 * 1024;
++const ROUTING_TEST: &str = "work_item::capture::audit_tests::selected_capture_is_independent_of_global_log_and_legacy_routing";
++const CHILD_ENV: &str = "ARCANA_CAPTURE_AUDIT_ROUTING_CHILD";
++
++struct Fixture {
++    _work: TempDir,
++    _inputs: TempDir,
++    evidence: TempDir,
++    root: PathBuf,
++    contract_path: PathBuf,
++    binding: ContractBinding,
++}
++
++impl Fixture {
++    fn new() -> Self {
++        let work = TempDir::new().unwrap();
++        let inputs = TempDir::new().unwrap();
++        let evidence = TempDir::new().unwrap();
++        let root = work.path().canonicalize().unwrap();
++        fs::write(root.join("README.md"), SEED).unwrap();
++        fs::write(
++            root.join("left.txt"),
++            b"left source, independently selected\n",
++        )
++        .unwrap();
++        fs::write(
++            root.join("right.txt"),
++            b"right source, independently selected\n",
++        )
++        .unwrap();
++        let projection = "Inspect sources using read; retain the audit separately.";
++        let contract_path = inputs.path().join("contract.json");
++        let raw = json!({
++            "digest":digest_of(projection.as_bytes()),
++            "projection":projection,
++            "tools":{"allow":["read"]}
++        });
++        fs::write(&contract_path, raw.to_string()).unwrap();
++        let document: ContractDocument = serde_json::from_value(raw).unwrap();
++        let binding = verify(&document.digest, &document).unwrap();
++        Self {
++            _work: work,
++            _inputs: inputs,
++            evidence,
++            root,
++            contract_path,
++            binding,
++        }
++    }
++
++    fn capture(&self) -> Capture {
++        Capture::prepare(self.evidence.path(), &self.root).unwrap()
++    }
++
++    fn request(&self) -> RunRequest {
++        read_request(
++            &self.root,
++            self.binding.clone(),
++            EffectExpectation::ReadOnly,
++        )
++    }
++
++    fn receipt(&self, summary: &RunSummary) -> ReadinessReceipt {
++        receipt::build(
++            "synthetic-audit-retention-task",
++            &self.binding,
++            &FileContractSource::new(&self.contract_path),
++            &self.root,
++            summary,
++            &crate::models::resolve(Some("synthetic-capture-model")),
++            "synthetic audit routing control".to_owned(),
++            "2026-12-04T00:00:00Z".to_owned(),
++            &[],
++        )
++    }
++
++    fn sources<'a>(
++        &'a self,
++        receipt: &'a ReadinessReceipt,
++        receipt_path: &'a Path,
++        audit_path: PathBuf,
++        audit_offset: Option<u64>,
++    ) -> Sources<'a> {
++        Sources {
++            task_id: &receipt.task_id,
++            binding: &self.binding,
++            contract_source: "file",
++            contract_origin: self.contract_path.display().to_string(),
++            source_is_argana: false,
++            worktree_sha: receipt.worktree.sha.clone(),
++            receipt_path,
++            audit_path,
++            audit_offset,
++            produced_by: receipt.produced_by.clone(),
++            recorded_at: receipt.measured_at.clone(),
++        }
++    }
++}
++
++struct Scripted {
++    replies: Vec<String>,
++    turn: AtomicUsize,
++    barrier: Option<Arc<Barrier>>,
++}
++
++impl Scripted {
++    fn read(path: &str) -> Self {
++        Self {
++            replies: vec![
++                tool_call("read", &json!({"path":path})),
++                ANSWER_TEXT.to_owned(),
++            ],
++            turn: AtomicUsize::new(0),
++            barrier: None,
++        }
++    }
++}
++
++#[async_trait]
++impl ModelConnector for Scripted {
++    async fn execute(&self, _request: ExecuteRequest) -> Result<ConnectorResponse, ConnectorError> {
++        let turn = self.turn.fetch_add(1, Ordering::SeqCst);
++        if turn < 2 {
++            if let Some(barrier) = self.barrier.as_ref() {
++                barrier.wait().await;
++            }
++        }
++        let result = self
++            .replies
++            .get(turn)
++            .cloned()
++            .unwrap_or_else(|| "script exhausted".to_owned());
++        Ok(ConnectorResponse {
++            id: format!("scripted-audit-{turn}"),
++            connector: "scripted".to_owned(),
++            model: "synthetic-capture-model".to_owned(),
++            result,
++            usage: Usage {
++                input_tokens: 1,
++                output_tokens: 1,
++                total_tokens: 2,
++                cost_usd: 0.0,
++            },
++            latency_ms: 0,
++            status: "success".to_owned(),
++            error: None,
++            first_dispatch_observation: None,
++        })
++    }
++}
++
++fn tool_call(name: &str, input: &Value) -> String {
++    format!("```tool_call\n{}\n```", json!({"name":name,"input":input}))
++}
++
++async fn drive(fixture: &Fixture, capture: &Capture, connector: Scripted) -> RunSummary {
++    let (directory, offset) = crate::work_item::audit_selection(Some(capture));
++    assert_eq!(directory, capture.audit_dir());
++    assert_eq!(offset, Some(0));
++    assert_eq!(learning_trace::audit_offset(&capture.audit_path()), Some(0));
++    execute_with_test_connector(&fixture.request(), directory, Box::new(connector))
++        .await
++        .unwrap()
++}
++
++fn finish(
++    fixture: &Fixture,
++    capture: &Capture,
++    summary: &RunSummary,
++) -> Result<(Retained, Trace), String> {
++    let receipt = fixture.receipt(summary);
++    let receipt_path = capture.write_receipt(&receipt)?;
++    crate::work_item::finish_capture(
++        capture,
++        summary,
++        &receipt,
++        fixture.sources(
++            &receipt,
++            &receipt_path,
++            capture.audit_path(),
++            Some(capture.audit_offset()),
++        ),
++        &fixture.root,
++    )
++}
++
++fn audit_records(capture: &Capture) -> Vec<Value> {
++    let raw = fs::read(capture.directory.join("audit.jsonl")).unwrap();
++    std::str::from_utf8(&raw)
++        .unwrap()
++        .lines()
++        .map(|line| serde_json::from_str(line).unwrap())
++        .collect()
++}
++
++fn reference_input_hash(path: &str) -> String {
++    // The expected input is independently selected by the test. Ask the
++    // public writer for its wire representation in a separate reference log,
++    // without importing the core crate's private hash implementation.
++    let reference = TempDir::new().unwrap();
++    let audit = AuditLog::new(reference.path()).unwrap();
++    audit
++        .record_decision_only(1, "read", &json!({"path":path}), "Allowed", "reference")
++        .unwrap();
++    drop(audit);
++    let text = fs::read_to_string(reference.path().join(learning_trace::AUDIT_FILE)).unwrap();
++    let records: Vec<Value> = text
++        .lines()
++        .map(|line| serde_json::from_str(line).unwrap())
++        .collect();
++    assert_eq!(records.len(), 2);
++    assert_eq!(records[0]["phase"], "decision");
++    assert_eq!(records[0]["tool"], "read");
++    records[0]["input_hash"].as_str().unwrap().to_owned()
++}
++
++fn assert_bundle(capture: &Capture, retained: &Retained, trace: &Trace) -> Value {
++    let index: Value = serde_json::from_slice(&fs::read(&retained.index_path).unwrap()).unwrap();
++    let sealed_path = capture.directory.join("audit.jsonl");
++    let sealed = fs::read(&sealed_path).unwrap();
++    assert_eq!(sealed, fs::read(capture.audit_path()).unwrap());
++    assert_eq!(index["format_version"], 2);
++    assert_eq!(index["capture_complete"], true);
++    assert_eq!(index["task_acceptance"], "not_assessed");
++    assert_eq!(index["audit"]["path"], "audit.jsonl");
++    assert_eq!(index["audit"]["origin"], "capture_owned_directory");
++    assert_eq!(index["audit"]["from_byte"], 0);
++    assert_eq!(index["audit"]["bytes"], sealed.len());
++    assert_eq!(index["audit"]["sha256"], digest_of(&sealed));
++    assert_eq!(trace.schema, "LearningTraceCandidate/v1");
++    assert_eq!(trace.audit.path, sealed_path.display().to_string());
++    assert_eq!(trace.audit.from_byte, 0);
++    assert!(!trace.audit.slice_unbounded);
++    assert_eq!(
++        usize::try_from(trace.audit.records_read).unwrap(),
++        audit_records(capture).len()
++    );
++    let receipt: Value =
++        serde_json::from_slice(&fs::read(capture.directory.join(RECEIPT)).unwrap()).unwrap();
++    assert_eq!(receipt["schema"], "ReadinessReceipt/v1");
++    index
++}
++
++#[tokio::test]
++async fn overlapping_reads_keep_equal_invocation_ids_in_separate_audits() {
++    let fixture = Fixture::new();
++    let left = fixture.capture();
++    let right = fixture.capture();
++    let barrier = Arc::new(Barrier::new(2));
++    let mut left_connector = Scripted::read("left.txt");
++    left_connector.barrier = Some(Arc::clone(&barrier));
++    let mut right_connector = Scripted::read("right.txt");
++    right_connector.barrier = Some(barrier);
++    let (left_summary, right_summary) = tokio::time::timeout(Duration::from_secs(10), async {
++        tokio::join!(
++            drive(&fixture, &left, left_connector),
++            drive(&fixture, &right, right_connector)
++        )
++    })
++    .await
++    .expect("both scripted runs must cross both barriers");
++    let (left_retained, left_trace) = finish(&fixture, &left, &left_summary).unwrap();
++    let (right_retained, right_trace) = finish(&fixture, &right, &right_summary).unwrap();
++    let left_index = assert_bundle(&left, &left_retained, &left_trace);
++    let right_index = assert_bundle(&right, &right_retained, &right_trace);
++    assert_ne!(left_index["capture_id"], right_index["capture_id"]);
++    assert_eq!(left_trace.trace_id, right_trace.trace_id);
++    let mut observations = Vec::new();
++    for (capture, trace, summary, path) in [
++        (&left, &left_trace, &left_summary, "left.txt"),
++        (&right, &right_trace, &right_summary, "right.txt"),
++    ] {
++        assert_eq!(verdict_of(summary), (true, "Completed".to_owned()));
++        assert_eq!(summary.out.tool_calls, 1);
++        assert_eq!(trace.steps.len(), 1);
++        assert!(trace.capability_witness.agrees);
++        assert_eq!(trace.capability_set, ["read"]);
++        let records = audit_records(capture);
++        let decisions: Vec<_> = records
++            .iter()
++            .filter(|row| row["phase"] == "decision")
++            .collect();
++        let results: Vec<_> = records
++            .iter()
++            .filter(|row| row["phase"] == "result")
++            .collect();
++        assert_eq!(decisions.len(), 1);
++        assert_eq!(results.len(), 1);
++        let expected_input = reference_input_hash(path);
++        assert_eq!(decisions[0]["invocation_id"], 1);
++        assert_eq!(results[0]["invocation_id"], 1);
++        assert_eq!(decisions[0]["tool"], "read");
++        assert_eq!(results[0]["tool"], "read");
++        assert_eq!(decisions[0]["input_hash"], expected_input);
++        assert_eq!(trace.steps[0].invocation_id, 1);
++        assert_eq!(
++            trace.steps[0].input_hash.as_deref(),
++            Some(expected_input.as_str())
++        );
++        assert_eq!(
++            trace.steps[0].output_hash.as_deref(),
++            results[0]["output_hash"].as_str()
++        );
++        observations.push(json!({
++            "capture_id":capture.id,
++            "invocation_id":1,
++            "input_hash":expected_input,
++            "output_hash":results[0]["output_hash"],
++            "audit_sha256":digest_of(&fs::read(capture.directory.join("audit.jsonl")).unwrap())
++        }));
++    }
++    assert_ne!(
++        left_trace.steps[0].input_hash,
++        right_trace.steps[0].input_hash
++    );
++    assert_ne!(
++        left_trace.steps[0].output_hash,
++        right_trace.steps[0].output_hash
++    );
++    let protected_after = fs::read(fixture.root.join("README.md")).unwrap();
++    assert_eq!(protected_after, SEED);
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"overlapping-same-tool-and-invocation",
++            "captures":observations,
++            "protected_after_sha256":digest_of(&protected_after),
++            "task_acceptance":"not_assessed"
++        })
++    );
++}
++
++#[tokio::test]
++async fn malformed_or_unreadable_audit_never_publishes_a_complete_capture() {
++    let fixture = Fixture::new();
++    assert_eq!(
++        learning_trace::MAX_CAPTURE_AUDIT_BYTES,
++        EXPECTED_AUDIT_LIMIT
++    );
++    let mut observations = Vec::new();
++    for mutation in [
++        "json",
++        "utf8",
++        "truncated",
++        "nonobject",
++        "oversized",
++        "missing",
++        "directory",
++    ] {
++        let capture = fixture.capture();
++        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
++        let path = capture.audit_path();
++        match mutation {
++            "json" => fs::write(&path, b"{broken}\n").unwrap(),
++            "utf8" => fs::write(&path, [0xff, b'\n']).unwrap(),
++            "truncated" => {
++                let mut bytes = fs::read(&path).unwrap();
++                assert_eq!(bytes.pop(), Some(b'\n'));
++                fs::write(&path, bytes).unwrap();
++            }
++            "nonobject" => fs::write(&path, b"[]\n").unwrap(),
++            "oversized" => {
++                // Valid, terminated JSONL: removing the size guard must not
++                // leave this control passing only because its JSON was bad.
++                let mut bytes = b"{\"version\":2,\"phase\":\"run\",\"kind\":\"oversized\",\"fields\":{\"padding\":\"".to_vec();
++                bytes.resize(EXPECTED_AUDIT_LIMIT + 1, b'x');
++                bytes.extend_from_slice(b"\"}}\n");
++                fs::write(&path, bytes).unwrap();
++            }
++            "missing" => fs::remove_file(&path).unwrap(),
++            "directory" => {
++                fs::remove_file(&path).unwrap();
++                fs::create_dir(&path).unwrap();
++            }
++            _ => unreachable!(),
++        }
++        assert!(finish(&fixture, &capture, &summary).is_err(), "{mutation}");
++        assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
++        assert_eq!(verdict_of(&summary), (true, "Completed".to_owned()));
++        assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
++        observations.push(
++            json!({"mutation":mutation,"capture_complete":false,"native_reason":"Completed"}),
++        );
++    }
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"incomplete-audit-refusal","controls":observations,"task_acceptance":"not_assessed"
++        })
++    );
++}
++
++#[cfg(unix)]
++#[tokio::test]
++async fn an_audit_symlink_cannot_substitute_another_runs_bytes() {
++    let fixture = Fixture::new();
++    let capture = fixture.capture();
++    let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
++    let bytes = fs::read(capture.audit_path()).unwrap();
++    let alternate = fixture.evidence.path().join("other-audit.jsonl");
++    fs::write(&alternate, &bytes).unwrap();
++    fs::remove_file(capture.audit_path()).unwrap();
++    std::os::unix::fs::symlink(&alternate, capture.audit_path()).unwrap();
++    assert!(finish(&fixture, &capture, &summary).is_err());
++    assert!(!capture.directory.join(INDEX).exists());
++    assert_eq!(fs::read(alternate).unwrap(), bytes);
++}
++
++fn mutate_invocation_association(records: &mut Vec<Value>, mutation: &str) {
++    let decision = records
++        .iter()
++        .position(|row| row["phase"] == "decision")
++        .unwrap();
++    let result = records
++        .iter()
++        .position(|row| row["phase"] == "result")
++        .unwrap();
++    assert!(decision < result);
++    assert_eq!(records[decision]["invocation_id"], 1);
++    assert_eq!(records[result]["invocation_id"], 1);
++    assert_eq!(records[decision]["tool"], "read");
++    assert_eq!(records[result]["tool"], "read");
++    match mutation {
++        "wrong_tool" => records[result]["tool"] = json!("write"),
++        "result_before_decision" => {
++            let row = records.remove(result);
++            records.insert(decision, row);
++        }
++        "duplicate_decision" => records.insert(decision + 1, records[decision].clone()),
++        "duplicate_result" => records.insert(result + 1, records[result].clone()),
++        "orphan_result" => records[result]["invocation_id"] = json!(2),
++        "zero_id" => {
++            records[decision]["invocation_id"] = json!(0);
++            records[result]["invocation_id"] = json!(0);
++        }
++        "unmatched_decision" => {
++            records.remove(result);
++        }
++        _ => unreachable!(),
++    }
++}
++
++#[tokio::test]
++async fn invocation_association_refuses_ambiguous_results_and_retains_unmatched_decisions() {
++    let fixture = Fixture::new();
++    let mut observations = Vec::new();
++    for mutation in [
++        "wrong_tool",
++        "result_before_decision",
++        "duplicate_decision",
++        "duplicate_result",
++        "orphan_result",
++        "zero_id",
++        "unmatched_decision",
++    ] {
++        let capture = fixture.capture();
++        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
++        let original = fs::read(capture.audit_path()).unwrap();
++        let mut records: Vec<Value> = std::str::from_utf8(&original)
++            .unwrap()
++            .lines()
++            .map(|line| serde_json::from_str(line).unwrap())
++            .collect();
++        mutate_invocation_association(&mut records, mutation);
++        let mut altered = Vec::new();
++        for record in records {
++            serde_json::to_writer(&mut altered, &record).unwrap();
++            altered.push(b'\n');
++        }
++        assert_ne!(original, altered);
++        fs::write(capture.audit_path(), &altered).unwrap();
++        let result = finish(&fixture, &capture, &summary);
++        let retained_unmatched = mutation == "unmatched_decision";
++        if retained_unmatched {
++            // Preserve the actual run's native verdict. The deliberately
++            // removed result makes the audit witness disagree; it does not
++            // manufacture an interrupted native run or an accepted task.
++            let (retained, trace) = result.unwrap();
++            let index = assert_bundle(&capture, &retained, &trace);
++            assert_eq!(index["native_outcome"]["completed"], true);
++            assert!(trace.outcome.negative);
++            assert_eq!(
++                trace.outcome.negative_reason.as_deref(),
++                Some("capability_witness_disagreed")
++            );
++            assert!(!trace.capability_witness.agrees);
++            assert_eq!(trace.capability_witness.driver_set, ["read"]);
++            assert_eq!(trace.capability_set, [] as [String; 0]);
++            assert_eq!(trace.steps.len(), 1);
++            assert_eq!(trace.steps[0].decision.as_deref(), Some("Allowed"));
++            assert!(trace.steps[0].outcome.is_none());
++            assert!(trace.steps[0].output_hash.is_none());
++        } else {
++            assert!(result.is_err(), "{mutation}");
++            assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
++        }
++        assert_eq!(verdict_of(&summary), (true, "Completed".to_owned()));
++        assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
++        observations.push(json!({
++            "mutation":mutation,
++            "capture_complete":retained_unmatched,
++            "trace_negative":retained_unmatched.then_some(true),
++            "native_reason":"Completed",
++            "original_audit_sha256":digest_of(&original),
++            "mutated_audit_sha256":digest_of(&altered)
++        }));
++    }
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"audit-invocation-association",
++            "controls":observations,
++            "task_acceptance":"not_assessed"
++        })
++    );
++}
++
++#[tokio::test]
++async fn changed_audit_trace_or_foreign_snapshot_cannot_publish_an_index() {
++    let fixture = Fixture::new();
++    for mutation in ["live", "sealed", "trace", "foreign"] {
++        let capture = fixture.capture();
++        let summary = drive(&fixture, &capture, Scripted::read("README.md")).await;
++        let receipt = fixture.receipt(&summary);
++        let receipt_path = capture.write_receipt(&receipt).unwrap();
++        let audit = capture.retain_audit().unwrap();
++        let mut trace = learning_trace::build_from_audit_bytes(
++            &fixture.sources(
++                &receipt,
++                &receipt_path,
++                audit.path().to_path_buf(),
++                Some(audit.offset()),
++            ),
++            &summary,
++            &fixture.root,
++            audit.bytes(),
++        )
++        .unwrap();
++        match mutation {
++            "live" | "sealed" => {
++                let path = if mutation == "live" {
++                    capture.audit_path()
++                } else {
++                    audit.path().to_path_buf()
++                };
++                let mut bytes = fs::read(&path).unwrap();
++                bytes.extend_from_slice(
++                    b"{\"version\":2,\"phase\":\"run\",\"kind\":\"extra\",\"fields\":{}}\n",
++                );
++                fs::write(path, bytes).unwrap();
++            }
++            "trace" => trace.steps[0].output_hash = Some("0000000000000000".to_owned()),
++            "foreign" => {}
++            _ => unreachable!(),
++        }
++        let result = if mutation == "foreign" {
++            let other = fixture.capture();
++            fs::write(other.audit_path(), audit.bytes()).unwrap();
++            let other_audit = other.retain_audit().unwrap();
++            assert_eq!(other_audit.bytes(), audit.bytes());
++            capture.finish(&summary, &receipt, &trace, &other_audit)
++        } else {
++            capture.finish(&summary, &receipt, &trace, &audit)
++        };
++        assert!(result.is_err(), "{mutation}");
++        assert!(!capture.directory.join(INDEX).exists(), "{mutation}");
++    }
++}
++
++#[tokio::test]
++async fn a_real_denial_retains_audit_without_improving_native_outcome() {
++    let fixture = Fixture::new();
++    let capture = fixture.capture();
++    let connector = Scripted {
++        replies: vec![tool_call(
++            "write",
++            &json!({"path":"forbidden.txt","content":"must not be written"}),
++        )],
++        turn: AtomicUsize::new(0),
++        barrier: None,
++    };
++    let summary = drive(&fixture, &capture, connector).await;
++    assert_eq!(verdict_of(&summary), (false, "PermissionDenied".to_owned()));
++    assert_eq!(summary.out.tool_calls, 0);
++    assert_eq!(summary.out.tool_calls_attempted, 1);
++    assert_eq!(summary.out.tool_calls_denied, 1);
++    assert!(!fixture.root.join("forbidden.txt").exists());
++    let (retained, trace) = finish(&fixture, &capture, &summary).unwrap();
++    let index = assert_bundle(&capture, &retained, &trace);
++    assert_eq!(index["native_outcome"]["reason"], "PermissionDenied");
++    assert_eq!(index["native_outcome"]["completed"], false);
++    assert_eq!(index["final_output"]["state"], "absent");
++    assert!(retained.delivery_refusal.is_none());
++    assert!(trace.outcome.negative);
++    assert_eq!(
++        trace.outcome.negative_reason.as_deref(),
++        Some("run_did_not_complete")
++    );
++    assert_eq!(trace.capability_set, [] as [String; 0]);
++    assert_eq!(trace.steps.len(), 1);
++    assert_eq!(trace.steps[0].decision.as_deref(), Some("Denied"));
++    assert_eq!(trace.steps[0].outcome.as_deref(), Some("denied"));
++    assert_eq!(fs::read(fixture.root.join("README.md")).unwrap(), SEED);
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"native-denial-retained",
++            "native_outcome":index["native_outcome"],
++            "audit":index["audit"],
++            "capture_complete":true,
++            "task_acceptance":"not_assessed"
++        })
++    );
++}
++
++#[test]
++fn selected_capture_is_independent_of_global_log_and_legacy_routing() {
++    if std::env::var(CHILD_ENV).as_deref() == Ok("routing") {
++        tokio::runtime::Builder::new_current_thread()
++            .enable_all()
++            .build()
++            .unwrap()
++            .block_on(routing_child());
++        return;
++    }
++    let environment = TempDir::new().unwrap();
++    let state = environment.path().join("state");
++    let config = environment.path().join("config");
++    fs::create_dir(&state).unwrap();
++    fs::create_dir(&config).unwrap();
++    let stdout_path = environment.path().join("stdout.txt");
++    let stderr_path = environment.path().join("stderr.txt");
++    let mut command = Command::new(std::env::current_exe().unwrap());
++    command
++        .args(["--exact", ROUTING_TEST, "--nocapture"])
++        .env_clear()
++        .env(CHILD_ENV, "routing")
++        .env("XDG_STATE_HOME", &state)
++        .env("XDG_CONFIG_HOME", &config)
++        .stdin(Stdio::null())
++        .stdout(File::create(&stdout_path).unwrap())
++        .stderr(File::create(&stderr_path).unwrap());
++    // Preserve executable lookup only; no ambient model credentials or other
++    // connector configuration enters the child.
++    if let Some(path) = std::env::var_os("PATH") {
++        command.env("PATH", path);
++    }
++    let mut child = command.spawn().unwrap();
++    let deadline = Instant::now() + Duration::from_secs(30);
++    let status = loop {
++        if let Some(status) = child.try_wait().unwrap() {
++            break status;
++        }
++        if Instant::now() >= deadline {
++            let _ = child.kill();
++            let _ = child.wait();
++            panic!("isolated audit-routing child exceeded its deadline");
++        }
++        std::thread::sleep(Duration::from_millis(20));
++    };
++    let stdout = fs::read_to_string(stdout_path).unwrap();
++    let stderr = fs::read_to_string(stderr_path).unwrap();
++    assert!(
++        status.success(),
++        "audit-routing child failed:\n{stdout}\n{stderr}"
++    );
++    let observations: Vec<_> = stdout
++        .lines()
++        .filter_map(|line| {
++            line.split_once("AUDIT_ROUTING_OBSERVATION ")
++                .map(|(_, value)| value)
++        })
++        .collect();
++    assert_eq!(observations.len(), 1);
++    for observation in observations {
++        let _: Value = serde_json::from_str(observation).unwrap();
++        println!("AUDIT_ROUTING_OBSERVATION {observation}");
++    }
++}
++
++async fn routing_child() {
++    let fixture = Fixture::new();
++    let global_directory = crate::run::audit_dir();
++    let global_path = global_directory.join(learning_trace::AUDIT_FILE);
++    assert!(!global_path.exists());
++    let (legacy_directory, cold_offset) = crate::work_item::audit_selection(None);
++    assert_eq!(legacy_directory, global_directory);
++    assert_eq!(cold_offset, None);
++    let first = fixture.capture();
++    let first_summary = drive(&fixture, &first, Scripted::read("README.md")).await;
++    let (first_retained, first_trace) = finish(&fixture, &first, &first_summary).unwrap();
++    assert_bundle(&first, &first_retained, &first_trace);
++    assert!(!global_path.exists());
++    // Use the real secure sink to establish the global file and its modes.
++    // The canary is an earlier valid lifecycle record, not a fabricated tool.
++    let global = arcana_core::hooks::audit::AuditLog::new(&global_directory).unwrap();
++    global
++        .record_run_event("earlier_canary", &json!({"turns":17}))
++        .unwrap();
++    drop(global);
++    let canary = fs::read(&global_path).unwrap();
++    let second = fixture.capture();
++    let second_summary = drive(&fixture, &second, Scripted::read("README.md")).await;
++    let (second_retained, second_trace) = finish(&fixture, &second, &second_summary).unwrap();
++    assert_bundle(&second, &second_retained, &second_trace);
++    assert_eq!(fs::read(&global_path).unwrap(), canary);
++    let saved: Vec<_> = [&first, &second]
++        .into_iter()
++        .flat_map(|capture| {
++            ["audit.jsonl", INDEX, RECEIPT, TRACE, ANSWER]
++                .into_iter()
++                .map(move |name| {
++                    (
++                        capture.directory.join(name),
++                        fs::read(capture.directory.join(name)).unwrap(),
++                    )
++                })
++        })
++        .collect();
++    let (legacy_directory, offset) = crate::work_item::audit_selection(None);
++    assert_eq!(legacy_directory, global_directory);
++    assert_eq!(offset, Some(u64::try_from(canary.len()).unwrap()));
++    let legacy_summary = execute_with_test_connector(
++        &fixture.request(),
++        legacy_directory,
++        Box::new(Scripted::read("README.md")),
++    )
++    .await
++    .unwrap();
++    let global_after = fs::read(&global_path).unwrap();
++    assert!(global_after.starts_with(&canary));
++    assert!(global_after.len() > canary.len());
++    let receipt = fixture.receipt(&legacy_summary);
++    let receipt_path = receipt::write(&fixture.root, &receipt).unwrap();
++    let legacy_trace = learning_trace::build(
++        &fixture.sources(&receipt, &receipt_path, global_path.clone(), offset),
++        &legacy_summary,
++        &fixture.root,
++    );
++    assert_eq!(legacy_trace.schema, "LearningTraceCandidate/v1");
++    assert_eq!(legacy_trace.audit.path, global_path.display().to_string());
++    assert_eq!(
++        legacy_trace.audit.from_byte,
++        u64::try_from(canary.len()).unwrap()
++    );
++    assert!(!legacy_trace.audit.slice_unbounded);
++    assert_eq!(legacy_trace.steps.len(), 1);
++    assert!(legacy_trace.capability_witness.agrees);
++    fs::remove_file(&global_path).unwrap();
++    for (path, bytes) in saved {
++        assert_eq!(fs::read(path).unwrap(), bytes);
++    }
++    let protected_after = fs::read(fixture.root.join("README.md")).unwrap();
++    assert_eq!(protected_after, SEED);
++    println!(
++        "AUDIT_ROUTING_OBSERVATION {}",
++        json!({
++            "case":"cold-shared-canary-and-legacy-routing",
++            "cold_global_offset":cold_offset,
++            "cold_selected_offset":first_trace.audit.from_byte,
++            "cold_selected_unbounded":first_trace.audit.slice_unbounded,
++            "global_canary_unchanged_by_selected_run":true,
++            "legacy_from_byte":legacy_trace.audit.from_byte,
++            "legacy_shared_log_grew":true,
++            "captures_unchanged_after_global_append_and_removal":true,
++            "protected_after_sha256":digest_of(&protected_after),
++            "task_acceptance":"not_assessed"
++        })
++    );
++}
+diff --git a/crates/cli/tests/read_only_output.rs b/crates/cli/tests/read_only_output.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..3f25ab01d64e09ae92f8341a32b3ee868ad2af61
+--- /dev/null
++++ b/crates/cli/tests/read_only_output.rs
+@@ -0,0 +1,274 @@
++//! Prompt, native-effect and admission controls for opt-in result retention.
++//! The only model below is scripted; the CLI case stops at unavailable authority.
++
++#![allow(clippy::unwrap_used, clippy::expect_used)]
++
++use std::path::Path;
++use std::sync::atomic::{AtomicUsize, Ordering};
++use std::sync::Arc;
++
++use arcana_cli::cli::Cli;
++use arcana_cli::effect::{self, EffectExpectation};
++use arcana_cli::run::{assemble, driver_config, summarize, system_prompt, verdict_of, RunRequest};
++use arcana_cli::workspace::WorkspacePolicy;
++use arcana_core::connector::{
++    ConnectorError, ConnectorResponse, ExecuteRequest, ModelConnector, Usage,
++};
++use arcana_core::contract::digest_of;
++use assert_cmd::Command;
++use async_trait::async_trait;
++use clap::Parser;
++use serde_json::json;
++use tempfile::TempDir;
++use tokio_util::sync::CancellationToken;
++use wiremock::matchers::{method, path};
++use wiremock::{Mock, MockServer, ResponseTemplate};
++
++const TASK: &str = "00000000-0000-4000-8000-000000000014";
++const SEED: &[u8] = b"# Protected public-source fixture\n";
++const ANSWER: &str = "README.md: inspected fixture.\nНеизвестное отмечено.  \n";
++
++fn request(root: &Path, expectation: EffectExpectation) -> RunRequest {
++    RunRequest {
++        cwd: root.to_path_buf(),
++        prompt: "Read README.md and return the assessment.".to_owned(),
++        max_turns: 4,
++        max_cost_usd: None,
++        model: Some("scripted-retention-model".to_owned()),
++        request_timeout: None,
++        context_budget: None,
++        tool_result_budget: None,
++        save_transcript: None,
++        contract: None,
++        expect_effect: expectation,
++    }
++}
++
++#[test]
++fn regression_read_only_driver_prompt_requests_the_assessment_itself() {
++    let work = TempDir::new().unwrap();
++    let read = driver_config(
++        &request(work.path(), EffectExpectation::ReadOnly),
++        &[],
++        work.path(),
++    );
++    let artifact = driver_config(
++        &request(work.path(), EffectExpectation::Artefact),
++        &[],
++        work.path(),
++    );
++    let read_prompt = read.system_prompt.as_deref().unwrap();
++    assert!(
++        read_prompt.contains("assessment itself"),
++        "R14C_READ_ONLY_PROMPT_MISSING: {read_prompt}"
++    );
++    assert!(!read_prompt.contains("summary of what you changed"));
++    assert!(read.require_action);
++    assert!(artifact.require_action);
++    assert_eq!(
++        artifact.system_prompt,
++        Some(system_prompt(&[], work.path()))
++    );
++    assert!(artifact
++        .system_prompt
++        .unwrap()
++        .contains("summary of what you changed"));
++}
++
++#[test]
++fn regression_evidence_option_is_available_only_with_a_work_item() {
++    let parsed = Cli::try_parse_from([
++        "arcana",
++        "run",
++        "--cwd",
++        ".",
++        "--work-item",
++        TASK,
++        "--read-only",
++        "--evidence-dir",
++        "../evidence",
++    ]);
++    assert!(
++        parsed.is_ok(),
++        "R14C_EVIDENCE_OPTION_MISSING: {}",
++        parsed.err().unwrap()
++    );
++    let without_item = Cli::try_parse_from([
++        "arcana",
++        "run",
++        "--cwd",
++        ".",
++        "--prompt",
++        "read sources",
++        "--evidence-dir",
++        "../evidence",
++    ]);
++    assert_eq!(
++        without_item.err().map(|error| error.kind()),
++        Some(clap::error::ErrorKind::ArgumentConflict)
++    );
++    let stdin = Cli::try_parse_from([
++        "arcana",
++        "run",
++        "--cwd",
++        ".",
++        "--prompt-stdin",
++        "--evidence-dir",
++        "../evidence",
++    ]);
++    assert_eq!(
++        stdin.err().map(|error| error.kind()),
++        Some(clap::error::ErrorKind::ArgumentConflict)
++    );
++    let missing = Cli::try_parse_from([
++        "arcana",
++        "run",
++        "--cwd",
++        ".",
++        "--evidence-dir",
++        "../evidence",
++    ]);
++    assert_eq!(
++        missing.err().map(|error| error.kind()),
++        Some(clap::error::ErrorKind::MissingRequiredArgument)
++    );
++}
++
++struct ScriptedModel {
++    turn: AtomicUsize,
++}
++
++#[async_trait]
++impl ModelConnector for ScriptedModel {
++    async fn execute(&self, _request: ExecuteRequest) -> Result<ConnectorResponse, ConnectorError> {
++        let turn = self.turn.fetch_add(1, Ordering::SeqCst);
++        let result = if turn == 0 {
++            format!(
++                "```tool_call\n{}\n```",
++                json!({"name":"read","input":{"path":"README.md"}})
++            )
++        } else {
++            ANSWER.to_owned()
++        };
++        Ok(ConnectorResponse {
++            id: format!("synthetic-retention-{turn}"),
++            connector: "scripted".to_owned(),
++            model: "scripted-retention-model".to_owned(),
++            result,
++            usage: Usage {
++                input_tokens: 1,
++                output_tokens: 1,
++                total_tokens: 2,
++                cost_usd: 0.0,
++            },
++            latency_ms: 0,
++            status: "success".to_owned(),
++            error: None,
++            first_dispatch_observation: None,
++        })
++    }
++}
++
++#[tokio::test]
++async fn actual_read_keeps_legacy_effect_expectations_and_exact_final_text() {
++    for (expectation, completed, reason) in [
++        (EffectExpectation::ReadOnly, true, "Completed"),
++        (EffectExpectation::Artefact, false, "NoEffect"),
++    ] {
++        let work = TempDir::new().unwrap();
++        let audit = TempDir::new().unwrap();
++        std::fs::write(work.path().join("README.md"), SEED).unwrap();
++        let policy = Arc::new(WorkspacePolicy::new(work.path()).unwrap());
++        let workspace = assemble(
++            work.path(),
++            &policy,
++            Box::new(ScriptedModel {
++                turn: AtomicUsize::new(0),
++            }),
++            audit.path().to_path_buf(),
++            None,
++        )
++        .unwrap();
++        let request = request(work.path(), expectation);
++        let config = driver_config(&request, &workspace.tools, work.path());
++        let before = effect::snapshot(work.path());
++        let out = workspace
++            .session
++            .run_task(&request.prompt, config, CancellationToken::new())
++            .await;
++        let summary = summarize(work.path(), &before, out, expectation);
++        assert_eq!(verdict_of(&summary), (completed, reason.to_owned()));
++        assert_eq!(summary.effect.tree_changed, Some(false));
++        assert_eq!(summary.out.executed_tools, ["read"]);
++        assert_eq!(summary.out.final_text.as_deref(), Some(ANSWER));
++        assert_eq!(std::fs::read(work.path().join("README.md")).unwrap(), SEED);
++    }
++}
++
++#[tokio::test]
++async fn selecting_evidence_does_not_bypass_authority_or_create_a_capture() {
++    let server = MockServer::start().await;
++    let work = TempDir::new().unwrap();
++    let state = TempDir::new().unwrap();
++    let inputs = TempDir::new().unwrap();
++    let evidence = TempDir::new().unwrap();
++    std::fs::write(work.path().join("README.md"), SEED).unwrap();
++    let key = inputs.path().join("muneral.key");
++    std::fs::write(&key, "mun_sk_fixture_only\n").unwrap();
++    #[cfg(unix)]
++    {
++        use std::os::unix::fs::PermissionsExt;
++        std::fs::set_permissions(&key, std::fs::Permissions::from_mode(0o600)).unwrap();
++    }
++    let projection = "Read the protected source and return an assessment.";
++    let digest = digest_of(projection.as_bytes());
++    let contract = inputs.path().join("contract.json");
++    std::fs::write(
++        &contract,
++        json!({"digest":digest,"projection":projection}).to_string(),
++    )
++    .unwrap();
++    Mock::given(method("GET"))
++        .and(path(format!("/api/v1/tasks/{TASK}")))
++        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
++            "id":TASK,"projectId":"synthetic-project","title":"Read sources","contractDigest":digest
++        })))
++        .expect(1)
++        .mount(&server)
++        .await;
++    Mock::given(method("GET"))
++        .and(path(format!("/api/v1/tasks/{TASK}/readiness")))
++        .respond_with(ResponseTemplate::new(200).set_body_json(json!({
++            "taskId":TASK,"ready":true,"dependencyCount":0,"blockedBy":[]
++        })))
++        .expect(1)
++        .mount(&server)
++        .await;
++    let output = Command::cargo_bin("arcana")
++        .unwrap()
++        .env_remove("ARCANA_MC_TOKEN")
++        .env("XDG_STATE_HOME", state.path())
++        .env("ARCANA_MUNERAL_URL", format!("{}/api/v1", server.uri()))
++        .env("ARCANA_MUNERAL_KEY_FILE", &key)
++        .args(["run", "--cwd"])
++        .arg(work.path())
++        .args(["--work-item", TASK, "--read-only", "--contract-file"])
++        .arg(&contract)
++        .arg("--evidence-dir")
++        .arg(evidence.path())
++        .output()
++        .unwrap();
++    let stderr = String::from_utf8(output.stderr).unwrap();
++    let stdout = String::from_utf8(output.stdout).unwrap();
++    assert!(!output.status.success());
++    assert!(
++        stderr.contains("CONTRACT_AUTHORITY_UNAVAILABLE"),
++        "{stderr}"
++    );
++    assert!(!stderr.contains("ARCANA_MC_TOKEN"), "{stderr}");
++    assert!(stdout.contains("\"completed\":false"), "{stdout}");
++    assert!(!stdout.contains("\"completed\":true"));
++    assert_eq!(std::fs::read_dir(evidence.path()).unwrap().count(), 0);
++    assert!(!work.path().join("receipts").exists());
++    assert_eq!(std::fs::read(work.path().join("README.md")).unwrap(), SEED);
++}
+diff --git a/docs/how-to/run-one-task-unattended.md b/docs/how-to/run-one-task-unattended.md
+index a55dfebab09a3fa006680ad8df2475ae13f4c3b5..36dcbb1752603031835899a033ff8c89fcd2f6fb 100644
+--- a/docs/how-to/run-one-task-unattended.md
++++ b/docs/how-to/run-one-task-unattended.md
+@@ -180,7 +180,11 @@ does not decode `choices[].finish_reason` either), so an open fence is the only
+ local evidence there is.
+ 
+ Every tool call, allowed or denied, is appended to the audit log named on the
+-second line of stdout (`~/.local/state/arcana/run/audit.log`, mode 0600).
++run's stdout (normally `~/.local/state/arcana/run/audit.log`, mode 0600).
++An admitted work-item run with `--evidence-dir` instead uses a private journal
++inside its fresh capture and retains its exact bytes as `audit.jsonl`. Its
++trace and local version-2 index identify that snapshot; the ordinary shared-log
++route is unchanged when evidence capture is not selected.
+ 
+ ## Which model the run uses
+ 
+@@ -223,8 +227,12 @@ that said why — which is why `mc_usage.model_source` now sits beside
+ 
+ ## The receipt of a paid run is not committed
+ 
+-`arcana run --work-item <id>` writes `receipts/ReadinessReceipt-<id>.json` into
+-the worktree it ran in. That file belongs in the pull request body, in an
++By default, `arcana run --work-item <id>` writes
++`receipts/ReadinessReceipt-<id>.json` into the worktree it ran in. The optional
++[external evidence directory](run-work-item-under-kc2-contract.md#retain-a-read-only-assessment)
++retains the receipt, exact answer, trace and bounded private audit snapshot in
++a separate capture instead.
++That file belongs in the pull request body, in an
+ attachment, or under the dispatcher's `runs/` directory — **not** in the
+ repository tree.
+ 
+diff --git a/docs/how-to/run-work-item-under-kc2-contract.md b/docs/how-to/run-work-item-under-kc2-contract.md
+index b1e2c5c50d4a0fab8a6ae9e7c467997fa459b342..ce871a6bd80192e8cdd04093d62af256ade98c5d 100644
+--- a/docs/how-to/run-work-item-under-kc2-contract.md
++++ b/docs/how-to/run-work-item-under-kc2-contract.md
+@@ -2,9 +2,10 @@
+ 
+ Drive one Muneral work item to completion, bound by the KC2 contract its
+ `contractDigest` names. The task text comes from the work item and the
+-contract, not from `--prompt`. The run writes a readiness receipt to
+-`receipts/ReadinessReceipt-<id>.json` and never changes the work item's own
+-status.
++contract, not from `--prompt`. By default the run writes a readiness receipt to
++`receipts/ReadinessReceipt-<id>.json`. An explicitly selected external evidence
++directory retains a separate capture for each run. Neither path changes the
++work item's own status.
+ 
+ ## Current authority limitation
+ 
+@@ -68,9 +69,96 @@ Both environment variables are required and checked before the first model call.
+    ```
+ 
+    A runner can always find this line and never has to infer whether the run
+-   finished.  On success the receipt file is created at
++   finished. Without an explicit evidence directory, the receipt is created at
+    `receipts/ReadinessReceipt-<work-item-id>.json` inside the working directory.
+ 
++## Retain a read-only assessment
++
++For an assessment returned as text, select `--read-only`. Both the work-item
++brief and the driver prompt then request the assessment without requiring a
++file write. The caller still needs a verified tool policy appropriate to the
++task: this option permits an unchanged tree, but does not disable mutating
++tools or certify that sources stayed unchanged.
++
++To preserve the exact answer and its evidence, select an **existing** directory
++outside the workspace:
++
++```bash
++arcana run --cwd "$CWD" --work-item "<work-item-id>" --read-only \
++  --evidence-dir /path/to/existing/evidence
++```
++
++The authority limitation above still applies. Only an admitted continuation
++prepares the capture directory, before constructing the model client. This
++option supplies no authority, contract profile or additional tool capability.
++The evidence parent is resolved before any directory is created; a parent
++inside the workspace, including a symlink alias into it, is refused. Keep that
++external parent under the operator's control throughout the run.
++
++Each admitted invocation that selects this option reserves a fresh generated
++capture directory and uses fixed filenames within it:
++
++| File | Retained content |
++| --- | --- |
++| `final-output.txt` | Exact UTF-8 final-answer bytes, with no added newline or trimming; absent when the runtime returned no final text |
++| `readiness-receipt.json` | Unchanged `ReadinessReceipt/v1`, describing the original workspace and native outcome |
++| `learning-trace.json` | Unchanged `LearningTraceCandidate/v1`, referring to the retained receipt by its actual path and digest |
++| `audit.jsonl` | Exact bounded audit bytes from this capture's private execution journal; the trace is derived from this same snapshot |
++| `capture-index.json` | Local format version 2, capture identifier, task and contract references, original workspace commit (`worktree_sha`) when available, exact artifact sizes and SHA-256 digests, measured audit origin, native outcome and any delivery refusal |
++
++The index is published last, through an exclusive link to its fully written
++bytes. Artifact files and directory entries are synced before a successful
++return. A second capture cannot overwrite the first; the default, unselected
++receipt path retains its existing per-task overwrite behavior. The local
++`capture_id` distinguishes captures even when two traces share the same
++`task_id@recorded_at` value. It is not an authenticated task-attempt identifier.
++
++Before execution, the selected capture initializes `audit.log` in its private
++audit directory through the existing mandatory writer and measures its empty
++origin.
++That run does not append to the ordinary shared audit log. After the executor
++closes its writer, capture retains an exclusive `audit.jsonl` snapshot, limited
++to 16 MiB. The trace names that retained snapshot with measured offset zero;
++it is derived from those exact bytes. Unsupported or incomplete JSON records,
++missing/unreadable files and an excessive audit size prevent complete capture.
++
++The index's audit descriptor records `origin: "capture_owned_directory"`,
++`from_byte: 0`, byte length and SHA-256. Its local format version is now 2;
++readers of the earlier version must explicitly support this profile. Receipt
++and trace v1 schemas are unchanged. Local isolation and byte links do not
++authenticate an issuer or establish the truth of the recorded events. Capture
++completion covers the listed artifacts, not every external record referenced
++by them. Sandbox-home and runner scratch retention keep their existing scope.
++
++`capture_complete: true` means the selected evidence was retained. The index
++separately records the native outcome and `task_acceptance: "not_assessed"`.
++The answer's state distinguishes absence, an empty string, whitespace-only
++text and nonblank text. If a native-completed read-only run has no final text,
++the command returns non-zero with `FINAL_OUTPUT_MISSING`; an empty or
++whitespace-only answer produces `FINAL_OUTPUT_BLANK`. The capture preserves
++those observations and the original native outcome. Nonblank text alone does
++not establish that an assessment is correct.
++
++Every selected artifact write is required. A persistence or linkage failure
++returns `EVIDENCE_CAPTURE_FAILED`, retains partial evidence for inspection and
++does not print a successful completion marker. Check the published index and
++its referenced bytes together; an incomplete directory is not a completed
++capture. A write failure before publication leaves no new index. An error
++after publication can leave a fully written index if the final directory sync
++and its best-effort cleanup both fail, while the command still returns failure.
++Index presence alone therefore does not imply a successful command. These
++filesystem operations assume a stable operator-controlled parent. They do not
++provide a hostile-directory-swap boundary or a multi-file crash transaction.
++
++The private audit is written during execution, outside the workspace. Final
++answer, receipt, trace and sealed audit snapshot are retained after the run's
++effect snapshot. The receipt describes that earlier measurement, whose
++exclusions remain unchanged.
++Assess protected inputs independently after the complete execution and
++retention sequence. Runner scratch files and an independently selected
++`--save-transcript` destination keep their existing behavior; the transcript
++records dispatch requests and is not the exact final-answer artifact above.
++
+ ## What happens on refusal
+ 
+ ### Work item without `contractDigest`

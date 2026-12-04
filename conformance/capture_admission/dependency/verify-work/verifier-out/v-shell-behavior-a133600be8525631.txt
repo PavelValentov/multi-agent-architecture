@@ -1,0 +1,1 @@
+SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 3: directory transition has unresolved execution cwd; line 48: heredoc data/generation closure not measured

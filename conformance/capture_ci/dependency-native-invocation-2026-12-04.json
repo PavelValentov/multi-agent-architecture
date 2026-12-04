@@ -1,0 +1,49 @@
+{
+  "version": 1,
+  "status": "passed",
+  "started_at_utc": "2026-12-04T14:51:15.495844+00:00",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "/workspace/scratch/e95314c68969/multi-agent-architecture/conformance/capture_ci/run.py",
+    "--source-checkout",
+    "/workspace/scratch/e95314c68969/arcana-agent-system",
+    "--cargo",
+    "/workspace/scratch/e95314c68969/native-rust-1.100.1/bin/cargo",
+    "--cargo-home",
+    "/workspace/scratch/e95314c68969/native-cargo-home",
+    "--build-dir",
+    "/workspace/scratch/e95314c68969/dependency-native-build",
+    "--output",
+    "/workspace/scratch/e95314c68969/multi-agent-architecture/conformance/capture_ci/results-dependency-2026-12-04.json",
+    "--manifest",
+    "/workspace/scratch/e95314c68969/multi-agent-architecture/conformance/capture_ci/dependency-manifest.json",
+    "--patch",
+    "/workspace/scratch/e95314c68969/multi-agent-architecture/conformance/capture_ci/dependency-proposal.patch",
+    "--manifest-sha256",
+    "eb49f2440d2bf8ed25fc50fcbe34c5fd84074a75ba5c016c4ab8d31ed8af3645"
+  ],
+  "cwd": "/workspace/scratch/e95314c68969",
+  "outer_environment_keys": [
+    "CARGO_HOME",
+    "LANG",
+    "PATH"
+  ],
+  "ambient_credentials_or_proxy_variables_inherited": false,
+  "runner_sha256": "36deac906cf7e4033e359a3490f701aa27360e7f17fdb8e2ba7ee68bf9633272",
+  "output_path": "/workspace/scratch/e95314c68969/multi-agent-architecture/conformance/capture_ci/results-dependency-2026-12-04.json",
+  "native_jobs": 2,
+  "exit_code": 0,
+  "finished_at_utc": "2026-12-04T14:54:46.568772+00:00",
+  "stdout": {
+    "utf8": "{\"status\": \"passed\", \"failure\": null, \"report\": \"/workspace/scratch/e95314c68969/multi-agent-architecture/conformance/capture_ci/results-dependency-2026-12-04.json\"}\n",
+    "sha256": "2a6c77fb9b7082680dd385afacf5a83dbe7bd3cbaef551a57c264a9a7d63a571",
+    "bytes": 166
+  },
+  "stderr": {
+    "utf8": "",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "native_report_sha256": "31fe19072a08c8357cb7b1214bdd1686221e50b7f24249a7dab01fdbc60e9b86",
+  "native_report_bytes": 1028355
+}

@@ -1,0 +1,1 @@
+SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 11: directory transition has unresolved execution cwd; line 27: multiline/opaque shell statement; line 29: dynamic load/substitution; line 42: dynamic command/alias/eval; line 79: multiline/opaque shell statement; line 80: dynamic command/alias/eval

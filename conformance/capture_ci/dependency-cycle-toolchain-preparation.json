@@ -1,0 +1,126 @@
+{
+  "version": 1,
+  "started_at_utc": "2026-12-04T14:39:38.024686+00:00",
+  "status": "passed",
+  "prefix": "/workspace/scratch/e95314c68969/native-rust-1.100.1",
+  "source_record_sha256": "d60512b1d987fa0e7cb3f910c39976744a3fa24204444d734e575851ec8ee62d",
+  "source_record_commit": "002bdb1dcf0feb31e3afc72117e3c25f8a635ac3",
+  "official_manifest_url": "https://static.rust-lang.org/dist/channel-rust-1.100.1.toml",
+  "packages": [
+    {
+      "component": "rustc",
+      "version": "1.100.1 (20ddd0171 2026-11-25)",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e",
+      "archive_path": "/workspace/scratch/e95314c68969/native-toolchain-downloads/rustc-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "archive_bytes": 84930740,
+      "observed_sha256": "e8e8f0a79da23a7526aea34f2da59e96ea8f51e4ef5e5a3831f71f41e63a495e",
+      "install": {
+        "command": [
+          "bash",
+          "/workspace/scratch/e95314c68969/native-toolchain-downloads/rustc-1.100.1-x86_64-unknown-linux-gnu/install.sh",
+          "--prefix=/workspace/scratch/e95314c68969/native-rust-1.100.1",
+          "--disable-ldconfig"
+        ],
+        "exit_code": 0,
+        "stdout": "install: creating uninstall script at /workspace/scratch/e95314c68969/native-rust-1.100.1/lib/rustlib/uninstall.sh\ninstall: installing component 'rustc'\n\n    rustc installed.\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "component": "cargo",
+      "version": "0.101.0 (3acc79c0c 2026-11-05)",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638",
+      "archive_path": "/workspace/scratch/e95314c68969/native-toolchain-downloads/cargo-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "archive_bytes": 10932160,
+      "observed_sha256": "f0a81f7ea2e3238e85fadb3b9f5bc03111ed368697a04dd350567f6ed836d638",
+      "install": {
+        "command": [
+          "bash",
+          "/workspace/scratch/e95314c68969/native-toolchain-downloads/cargo-1.100.1-x86_64-unknown-linux-gnu/install.sh",
+          "--prefix=/workspace/scratch/e95314c68969/native-rust-1.100.1",
+          "--disable-ldconfig"
+        ],
+        "exit_code": 0,
+        "stdout": "install: creating uninstall script at /workspace/scratch/e95314c68969/native-rust-1.100.1/lib/rustlib/uninstall.sh\ninstall: installing component 'cargo'\n\n    cargo installed.\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "component": "rust-std",
+      "version": "1.100.1 (20ddd0171 2026-11-25)",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1",
+      "archive_path": "/workspace/scratch/e95314c68969/native-toolchain-downloads/rust-std-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "archive_bytes": 31378852,
+      "observed_sha256": "27c6ff8ce7d6a968dc98c74e0c214a92a1e7b61d7c2b027189040bc649a4bdc1",
+      "install": {
+        "command": [
+          "bash",
+          "/workspace/scratch/e95314c68969/native-toolchain-downloads/rust-std-1.100.1-x86_64-unknown-linux-gnu/install.sh",
+          "--prefix=/workspace/scratch/e95314c68969/native-rust-1.100.1",
+          "--disable-ldconfig"
+        ],
+        "exit_code": 0,
+        "stdout": "install: creating uninstall script at /workspace/scratch/e95314c68969/native-rust-1.100.1/lib/rustlib/uninstall.sh\ninstall: installing component 'rust-std-x86_64-unknown-linux-gnu'\n\n    rust std installed.\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "component": "rustfmt-preview",
+      "version": "1.11.0",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/rustfmt-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "26c96dbf9253c9be9c340233d91ca9e385095335fd8a97a2698373e188620461",
+      "archive_path": "/workspace/scratch/e95314c68969/native-toolchain-downloads/rustfmt-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "archive_bytes": 2524940,
+      "observed_sha256": "26c96dbf9253c9be9c340233d91ca9e385095335fd8a97a2698373e188620461",
+      "install": {
+        "command": [
+          "bash",
+          "/workspace/scratch/e95314c68969/native-toolchain-downloads/rustfmt-1.100.1-x86_64-unknown-linux-gnu/install.sh",
+          "--prefix=/workspace/scratch/e95314c68969/native-rust-1.100.1",
+          "--disable-ldconfig"
+        ],
+        "exit_code": 0,
+        "stdout": "install: creating uninstall script at /workspace/scratch/e95314c68969/native-rust-1.100.1/lib/rustlib/uninstall.sh\ninstall: installing component 'rustfmt-preview'\n\n    rustfmt installed.\n\n",
+        "stderr": ""
+      }
+    },
+    {
+      "component": "clippy-preview",
+      "version": "0.1.100",
+      "url": "https://static.rust-lang.org/dist/2026-11-27/clippy-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "sha256": "b52b5e99cefde12a46f861c39f335a4fc441e5c56bddf1f4884536ebf29a6fd7",
+      "archive_path": "/workspace/scratch/e95314c68969/native-toolchain-downloads/clippy-1.100.1-x86_64-unknown-linux-gnu.tar.xz",
+      "archive_bytes": 5352208,
+      "observed_sha256": "b52b5e99cefde12a46f861c39f335a4fc441e5c56bddf1f4884536ebf29a6fd7",
+      "install": {
+        "command": [
+          "bash",
+          "/workspace/scratch/e95314c68969/native-toolchain-downloads/clippy-1.100.1-x86_64-unknown-linux-gnu/install.sh",
+          "--prefix=/workspace/scratch/e95314c68969/native-rust-1.100.1",
+          "--disable-ldconfig"
+        ],
+        "exit_code": 0,
+        "stdout": "install: creating uninstall script at /workspace/scratch/e95314c68969/native-rust-1.100.1/lib/rustlib/uninstall.sh\ninstall: installing component 'clippy-preview'\n\n    clippy installed.\n\n",
+        "stderr": ""
+      }
+    }
+  ],
+  "manifest_sha256": "5b7037aed7436905b9c8ebc5af92554df9e045408a294a8f08f216ff7687d273",
+  "versions": {
+    "rustc": "rustc 1.100.1 (20ddd0171 2026-11-25)\nbinary: rustc\ncommit-hash: 20ddd01716a87c0fcf06ae4752d85a4abc15bcdf\ncommit-date: 2026-11-25\nhost: x86_64-unknown-linux-gnu\nrelease: 1.100.1\nLLVM version: 23.1.5\n",
+    "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)\nrelease: 1.100.1\ncommit-hash: 3acc79c0c841844675bc53a605922dbfc441e750\ncommit-date: 2026-11-05\nhost: x86_64-unknown-linux-gnu\nlibgit2: 1.9.6 (sys:0.21.0 vendored)\nlibcurl: 8.21.0-DEV (sys:0.4.90+curl-8.21.0 vendored ssl:OpenSSL/3.6.3)\nssl: OpenSSL 3.6.3 9 Jun 2026\nos: Debian 13.0.0 (trixie) [64-bit]\n",
+    "rustfmt": "rustfmt 1.11.0-stable (20ddd01716 2026-11-25)\n",
+    "clippy-driver": "clippy 0.1.100 (20ddd01716 2026-11-25)\n"
+  },
+  "executable_sha256": {
+    "cargo": "f5feea24962b670205ff7e8d9d465e4a2444f8e5b741beb063d3060d09c40f7f",
+    "rustc": "4b5fa0c9e8728ad557ac46724cfeee63b8e5849dd3c3e93f9f21ff32967730df",
+    "rustfmt": "968fcc31a8b74d7305ef2414830a57a3741405631c8db99f40f9aadcfcf6b4b6",
+    "cargo-clippy": "749d4f4dfb15558d52d7d6741b48e2af5c71cb53505ae060b72b27c148d02228",
+    "clippy-driver": "36d53a4245f11f5d126d86e61348bf2caec72d251161025d66b28d272aec4c0d"
+  },
+  "finished_at_utc": "2026-12-04T14:40:06.895547+00:00"
+}

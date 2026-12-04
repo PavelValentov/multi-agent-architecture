@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "status": "passed",
+  "recorded_at_utc": "2026-12-04T14:56:35.060253+00:00",
+  "scope": "exact copies of official toolchain verification and Cargo cache preparation evidence; no source acceptance or runtime-authority claim",
+  "artifacts": [
+    {
+      "original_path": "/workspace/scratch/e95314c68969/dependency-cycle-toolchain-preparation.json",
+      "retained_file": "dependency-cycle-toolchain-preparation.json",
+      "sha256": "10606d0b0e420338bc77e5451636de83d553971002372759a7bb4c934c7eedf3",
+      "bytes": 7271,
+      "bytes_unchanged": true
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/dependency-cycle-cache-preparation.json",
+      "retained_file": "dependency-cycle-cache-preparation.json",
+      "sha256": "88af9f2b6e5077f0413939d0113ce871d6f5c4eb4b32b8a5864922b47b630104",
+      "bytes": 3452,
+      "bytes_unchanged": true
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/dependency-cycle-pin-project-lite-prefetch.json",
+      "retained_file": "dependency-cycle-pin-project-lite-prefetch.json",
+      "sha256": "ae5223fdaf9ae173c735f649a11987cbcd47a10fc72b35bd618c13f6b5c94920",
+      "bytes": 2659,
+      "bytes_unchanged": true
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/dependency-cycle-cache-fetch.log",
+      "retained_file": "dependency-cycle-cache-fetch.txt",
+      "sha256": "43c094d7c3bd7ec08890318e578d7c6f1c83419e1455a5947c3befdf46fb4cb1",
+      "bytes": 12683,
+      "bytes_unchanged": true
+    }
+  ],
+  "log_reference": {
+    "report": "dependency-cycle-cache-preparation.json",
+    "original_path": "/workspace/scratch/e95314c68969/dependency-cycle-cache-fetch.log",
+    "retained_file": "dependency-cycle-cache-fetch.txt",
+    "sha256": "43c094d7c3bd7ec08890318e578d7c6f1c83419e1455a5947c3befdf46fb4cb1",
+    "reason_for_txt_extension": "retain exact log bytes as a trackable evidence artifact without changing repository ignore rules"
+  },
+  "public_disclosure_review": {
+    "content": "official Rust archive identities and installation/version output, public crate versions, source integrity hashes, non-sensitive local paths and environment key names",
+    "proxy_or_credential_values_recorded": false,
+    "url_userinfo_present": false,
+    "container_hostname_present": false,
+    "private_key_marker_present": false,
+    "raw_fetch_log": "reviewed public package-download lines and existing workspace dependency warnings"
+  },
+  "retained_prior_attempt": {
+    "path": "dependency-cycle-environment-copy-attempt-1.json",
+    "sha256": "5b3218d8b4db5456d410150e9f39785cfa15a315b9db6ce4dd9ae8a85842cfa7",
+    "failure": "mapping helper assumed a flat log hash field; corrected to the existing nested log.sha256 field",
+    "copied_artifact_bytes_changed": false,
+    "source_cache_or_native_report_changed": false
+  }
+}

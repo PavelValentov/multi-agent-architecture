@@ -1,0 +1,26 @@
+{
+  "argv": [
+    "git",
+    "-c",
+    "core.fsmonitor=false",
+    "fetch",
+    "--no-write-fetch-head",
+    "origin",
+    "31b8cbe5ac1a390f503522f694f2d41180d099e7"
+  ],
+  "started_at_utc": "2026-12-04T14:55:38.234734+00:00",
+  "elapsed_seconds": 5.026,
+  "exit_code": 0,
+  "managed_transport_environment_inherited": true,
+  "environment_values_not_recorded": true,
+  "stdout": {
+    "path": "source-fetch.stdout",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stderr": {
+    "path": "source-fetch.stderr",
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  }
+}

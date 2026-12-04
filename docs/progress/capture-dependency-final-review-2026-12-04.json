@@ -1,0 +1,328 @@
+{
+  "schema": "capture-dependency-final-architecture-review/v1",
+  "review_date": "2026-12-04",
+  "completed_at_utc": "2026-12-04T15:11:08.067820+00:00",
+  "status": "passed_with_scope_limits",
+  "scope": "Final review of the existing tracked documentation changes and new public dependency/admission documents, terminal hosted-check claims, archive associations, historical preservation and coherent next work. This supplements the frozen source/native peer review.",
+  "reviewer_boundary": "A separately assigned reasoning agent in the same work session and shared filesystem performed this review. It is an engineering/documentation review of public source and retained observations, not external authentication of the measurements, component-owner approval, admitted task execution or release authority.",
+  "reviewed_snapshot": {
+    "checked_at_utc": "2026-12-04T15:11:08.067820+00:00",
+    "architecture_baseline": "002bdb1dcf0feb31e3afc72117e3c25f8a635ac3",
+    "existing_tracked_files_checked": 267,
+    "existing_tracked_files_unchanged": 264,
+    "changed_existing_paths": [
+      "AGENTS.md",
+      "README.md",
+      "ROADMAP.md"
+    ],
+    "all_other_tracked_bytes_and_modes_unchanged": true,
+    "documents": [
+      {
+        "path": "AGENTS.md",
+        "sha256": "3d5f832d704799f7cb3d7e2f1b4e58a98ae8fbc75551840956dfa0d1a9920955",
+        "bytes": 8282
+      },
+      {
+        "path": "README.md",
+        "sha256": "17409a73b795ca990259e69abb02fab72d69e46dbb26cdf0a197dc029fc2d98c",
+        "bytes": 15731
+      },
+      {
+        "path": "ROADMAP.md",
+        "sha256": "5c8ce96b8e6bf8fc21b0e15076d36532d3f97164503b60883fac952d6aafcdef",
+        "bytes": 26068
+      },
+      {
+        "path": "docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md",
+        "sha256": "069fffd1caad61e65cda4c19b5e2cb4713e65a217f0d48d9489c78db2de3a34f",
+        "bytes": 11382
+      },
+      {
+        "path": "docs/integration/capture-dependency-source-review.md",
+        "sha256": "ea2b9f4e91db61995bb095e0e27b9f2d9741454a42d7c9f0a17e715304cde5b3",
+        "bytes": 10598
+      },
+      {
+        "path": "conformance/capture_ci/DEPENDENCY-2026-12-04.md",
+        "sha256": "83e842148147669a56fd6120f620055dab9563be58c6fd8b4eeb44d158b06909",
+        "bytes": 6060
+      },
+      {
+        "path": "conformance/capture_admission/README.md",
+        "sha256": "56e5ed1967acf2e6644d7e933f21dd9b49a1cc0eeafefb47062ff0d7ecbb1408",
+        "bytes": 8417
+      }
+    ],
+    "prior_peer_record": {
+      "path": "conformance/capture_ci/dependency-peer-review-2026-12-04.json",
+      "sha256": "db0bcf95bf4c8d9dc88602550e22bfecf07adb15df5c8400aff06db28f1c2363",
+      "bytes": 17456
+    },
+    "admission": {
+      "measurements": {
+        "parent": {
+          "receipt_sha256": "8aef96f82decc63c12896e92a12b5e63f1cc46966af07e0f684d40e8873256e2",
+          "gate_sha256": "bfcd89d221aa9135862c191a00a516dfdf92e80208919c6b78137df09c9f7941",
+          "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+          "head": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+          "verdict_counts": {
+            "not_measured": 102,
+            "verified": 14
+          },
+          "gate_verdict": "paused_safe",
+          "gate_exit_code": 3,
+          "receipt_bound_and_conformant": true,
+          "gate_digest_matches_car": true,
+          "unmeasured_obligations_overlap": {
+            "canary": 1,
+            "config_schema": 4,
+            "fitness_rules": 4,
+            "shell_behavior": 25,
+            "shell_syntax": 25,
+            "targeted_test": 101,
+            "type_check": 2
+          },
+          "full_suite_group_count": 10,
+          "full_suite_root_group_entities": 92,
+          "no_exemptions_or_disabled_checks": true
+        },
+        "dependency": {
+          "receipt_sha256": "adbae12c8753c3d3626080f9405db6f460f08b3aed304fd7c1b3b7bd515dbbed",
+          "gate_sha256": "df8d53e5049cba857ec0c0067d5fe5ee3a9975f0a3b6fe7b637c014f86730531",
+          "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+          "head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+          "verdict_counts": {
+            "not_measured": 102,
+            "verified": 14
+          },
+          "gate_verdict": "paused_safe",
+          "gate_exit_code": 3,
+          "receipt_bound_and_conformant": true,
+          "gate_digest_matches_car": true,
+          "unmeasured_obligations_overlap": {
+            "canary": 1,
+            "config_schema": 4,
+            "fitness_rules": 4,
+            "shell_behavior": 25,
+            "shell_syntax": 25,
+            "targeted_test": 101,
+            "type_check": 2
+          },
+          "full_suite_group_count": 10,
+          "full_suite_root_group_entities": 92,
+          "no_exemptions_or_disabled_checks": true
+        }
+      },
+      "same_entity_verdict_map": true,
+      "indexes": [
+        {
+          "path": "conformance/capture_admission/parent/artifact-index.json",
+          "sha256": "844cb2978af8c48c0ceab2b8715d7d9c0ae3dff2ccc56f4d595a22d9fa6b2c87",
+          "logical_mappings": 85,
+          "all_retained_bytes_match": true
+        },
+        {
+          "path": "conformance/capture_admission/dependency/artifact-index.json",
+          "sha256": "88419544ae449e3d5d21fa89f69ab5dcec2fcf947656af6d2306d077e7b371e7",
+          "logical_mappings": 88,
+          "all_retained_bytes_match": true
+        },
+        {
+          "path": "conformance/capture_admission/parent/initial-default-run/artifact-index.json",
+          "sha256": "03be73403ebeeb9632a21c73be18ef7303af641050f1cf019007e49ea9c61b4c",
+          "logical_mappings": 92,
+          "all_retained_bytes_match": true
+        }
+      ],
+      "logical_mappings_rehashed": 265,
+      "unique_retained_mapped_paths": 167,
+      "initial_ancestry_refusal_preserved": true,
+      "sufficient_history_replay_still_paused": true,
+      "requirements_record_is_not_a_profile": true
+    },
+    "hosted_ci": {
+      "snapshot": {
+        "path": "conformance/capture_ci/dependency-ci-after-2026-12-04.json",
+        "sha256": "ff888a08c8693add2e8af47f4bd703d5ba9f783807ff3175136146dae4cff9a5",
+        "bytes": 46767
+      },
+      "terminal_counts": {
+        "skipped": 1,
+        "success": 7,
+        "failure": 1
+      },
+      "all_checks_completed": true,
+      "aggregate_ci": "success",
+      "aggregate_admission": "failure",
+      "synthetic_merge": {
+        "sha": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/commit/80a26731d4ab023de3f8b4f593bc92a0366ec590",
+        "parents": [
+          "6df7a605e608c68e031e5d11323b29e70058c4bf",
+          "31b8cbe5ac1a390f503522f694f2d41180d099e7"
+        ],
+        "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+        "equals_reviewed_and_native_candidate_tree": true,
+        "qualification": "All seven non-admission executed checks checked out this synthetic merge; admission checked out the actual PR head. Release-pending was skipped."
+      },
+      "job_checkout_records": [
+        {
+          "job_id": 145131793013,
+          "name": "security-audit / security-audit (rust_cargo)",
+          "conclusion": "success",
+          "checkout_commit": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+          "checkout_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+        },
+        {
+          "job_id": 145131792961,
+          "name": "platform-contract-mock / macos",
+          "conclusion": "success",
+          "checkout_commit": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+          "checkout_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+        },
+        {
+          "job_id": 145131792915,
+          "name": "network-exposure-lint / network-exposure-lint",
+          "conclusion": "success",
+          "checkout_commit": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+          "checkout_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+        },
+        {
+          "job_id": 145131792906,
+          "name": "lint-test",
+          "conclusion": "success",
+          "checkout_commit": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+          "checkout_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+        },
+        {
+          "job_id": 145131792712,
+          "name": "platform-contract-mock / linux",
+          "conclusion": "success",
+          "checkout_commit": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+          "checkout_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+        },
+        {
+          "job_id": 145131792619,
+          "name": "platform-native-negative-controls / macos-xpc-sandbox",
+          "conclusion": "success",
+          "checkout_commit": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+          "checkout_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+        },
+        {
+          "job_id": 145131792194,
+          "name": "changelog",
+          "conclusion": "success",
+          "checkout_commit": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+          "checkout_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+        },
+        {
+          "job_id": 145131789723,
+          "name": "graph-admission / graph-admission",
+          "conclusion": "failure",
+          "checkout_commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+          "checkout_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+        }
+      ],
+      "retained_source_and_native_pins_match": true,
+      "security_command_policy_unchanged_in_record": true,
+      "raw_full_logs_rehashed_by_final_reviewer": false
+    },
+    "data_records": [
+      {
+        "path": "conformance/capture_admission/archive-validation-2026-12-04.json",
+        "sha256": "7a651992b9be3c4506246fcd6ca5d13c39284319604db2cbbba9df2b474605cb",
+        "bytes": 1425
+      },
+      {
+        "path": "conformance/capture_admission/comparison-2026-12-04.json",
+        "sha256": "4600fa5bcd21f89e1f740583f08684e334e90bfc3fdd110af77a648abfafd4e2",
+        "bytes": 3085
+      },
+      {
+        "path": "conformance/capture_admission/profile-requirements-2026-12-04.json",
+        "sha256": "70aa6daae46b34560061baa61513a8815ce4cdab908dd1a4cafc29adf13a6f25",
+        "bytes": 17931
+      },
+      {
+        "path": "conformance/capture_ci/dependency-publication-2026-12-04.json",
+        "sha256": "d448ada2ab686424f534dab48f6178788dcb894e471f41de324e7f7dfbe51525",
+        "bytes": 1234
+      },
+      {
+        "path": "docs/progress/capture-dependency-compatibility-2026-12-04.json",
+        "sha256": "13a73a9daa8be27e5443028c35b013fa991466f9f3e8b60a46684e9b348f0274",
+        "bytes": 55020
+      }
+    ]
+  },
+  "primary_source_spot_checks": [
+    {
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/graph-admission/tools/graph/admit_change.py",
+      "sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21",
+      "checked": "C05 receipt binding permits the measured head inside the gated range. C06 and trailing_record_commits constrain later record paths and do not widen the evidence supplied by the measured receipt."
+    },
+    {
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/workflows/graph-admission-call.yml",
+      "sha256": "6735cdc10fa4035a9e4fe4e6cf2b9c1370555d1002fdc578b3beda878530ea7f",
+      "checked": "The caller describes a non-required dark launch, supplies a pull_request trigger without an edited activity subscription, and does not establish live branch-protection settings."
+    },
+    {
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/workflows/graph-admission.yml",
+      "sha256": "609addba4876fc0ac6aa2c5b25a948eb4f171f730f4a582c860411a688954123",
+      "checked": "The workflow writes the PR body from the bounded saved GITHUB_EVENT_PATH JSON into the gate input file. It resolves the PR event base/head and checks out the PR head for admission."
+    },
+    {
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/commits/80a26731d4ab023de3f8b4f593bc92a0366ec590",
+      "sha": "80a26731d4ab023de3f8b4f593bc92a0366ec590",
+      "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+      "parents": [
+        "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "31b8cbe5ac1a390f503522f694f2d41180d099e7"
+      ],
+      "checked": "The immutable GitHub commit object was read separately during this final review. Its parents and tree match the recorded synthetic merge and the independently reconstructed native candidate."
+    }
+  ],
+  "claims_reviewed": [
+    "Exactly the three expected existing tracked documents change: AGENTS.md, README.md and ROADMAP.md. Every other baseline tracked file retains its exact bytes and mode, including the frozen v1/v2 corpora, profiles, prior results, adverse evidence and governance preamble.",
+    "Current navigation points to the dependency/admission follow-up while the earlier source/CI record stays historical.",
+    "All current dependency/native source identities and the 99-pass/one-ignored local result remain as reviewed in the frozen peer record. This pass does not repeat native execution.",
+    "The terminal hosted snapshot contains nine completed checks: seven successes, one failure and one skip. Aggregate ci success remains separate from graph-admission failure.",
+    "The seven successful executed jobs record the synthetic merge checkout; the admission job records the PR head. Both trees equal the measured candidate. No source-equality claim rests on check association alone.",
+    "The existing cargo audit --deny warnings and cargo deny check advisories licenses policies remain intact. The documented audit success is inferred from the unsuppressed commands in the successful strict-shell step and job, not from a separately captured per-command exit field.",
+    "The audit-tool installer warning is distinguished from the assessed project's successful audit; the text makes no globally warning-free, CVE or exploitability claim.",
+    "RECEIPT_MISSING is the hosted blocking refusal. AUTOMATED_AUTHOR_NOT_ELIGIBLE is retained as an informational admit reason. No release is inferred from the skipped release-pending job.",
+    "Both raw local CAR files have 14 verified and 102 not_measured entity verdicts. Their actual gates bind the exact file digest and source range, remain paused_safe with exit 3, and contain no supplied exemptions or disabled checks.",
+    "Counts of verifier obligations overlap and are not added as unique entities. There are ten full-suite working-directory groups: nine deployable groups plus one root group containing 92 entities, together accounting for 101 full-suite obligations.",
+    "The initial shallow-history ancestry refusal and subsequent paused replay remain explicit. A sufficient-history input repair does not satisfy missing verifier coverage.",
+    "All 265 logical artifact mappings were independently rehashed in this final review. They resolve to 167 unique retained mapped paths; the archive's 175-file disclosure scan has a broader scope and is not claimed as the same count.",
+    "The supplied requirements JSON explicitly is not an active VerifyProfile/v1. The source-supported content-commit/receipt-record sequence is proposed next work; no affirmative admission is claimed.",
+    "Historical reader replays retain four satisfied/exit-0 outcomes and two required refused/exit-2 controls. New producer captures are not admitted through an old finite profile.",
+    "R1.4c remains ACTIVE, and R1.2 agreement, R1.3 current task-run authority, effective-policy provenance, attempt association, result delivery/recovery and owner adoption remain open."
+  ],
+  "resolved_notes": [
+    {
+      "id": "historical-source-navigation",
+      "observation": "The initial README navigation called the older capture-ci-source-review.md current even after adding the new dependency/admission review.",
+      "resolution": "The editor renamed that link to earlier test/CI source review. The final README hash is recorded above."
+    },
+    {
+      "id": "terminal-ci-snapshot",
+      "observation": "The intermediate ROADMAP paragraph retained the older six-success/two-failure/one-skip snapshot during the hosted run.",
+      "resolution": "The final ROADMAP and new progress/integration documents consistently use seven-success/one-failure/one-skip and distinguish aggregate ci success from graph-admission refusal."
+    }
+  ],
+  "findings": [],
+  "not_claimed": [
+    "Independent re-execution of the native suites or re-fetch/re-hash of all eight complete decoded hosted logs by this final reviewer. The source/native peer record and the separately produced terminal hosted record remain the evidence for those steps.",
+    "External authentication of same-session process observations, acceptance of the verifier profile, full-suite/canary completion, or an affirmative change-admission verdict.",
+    "Branch-protection enforcement, a merged producer change, release/deployment, live task authorization or end-to-end task acceptance.",
+    "Completion of the root agent's final required documentation checks, roadmap counter, Python suite and staged-publication coverage. Those checks occur after this review artifact exists and have their own retained validation record."
+  ],
+  "reproduction": {
+    "history": "Read all 267 baseline entries with git ls-tree -r -z at the recorded architecture baseline; recompute each current file's Git blob identity and mode. Require exactly AGENTS.md, README.md and ROADMAP.md to differ.",
+    "documents": "Hash the seven reviewed current Markdown documents exactly; later substantive edits need a new review snapshot.",
+    "admission": "Recompute each raw CAR digest, compare it with its gate digest, independently count entity verdicts and outstanding obligation groups, and resolve every retained artifact-index path within conformance/capture_admission before comparing its byte length and SHA-256.",
+    "hosted_ci": "Recompute the retained CI JSON file hash, count the individual completed check conclusions, compare its eight checkout records and source/native pins, and resolve the synthetic merge commit's immutable parent/tree identity separately.",
+    "native": "Reuse the frozen dependency-peer-review-2026-12-04.json for source/tree/patch/native integrity checks; do not edit it to relabel later evidence."
+  }
+}

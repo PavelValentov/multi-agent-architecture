@@ -1,0 +1,1 @@
+SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 3: directory transition has unresolved execution cwd; line 8: dynamic load/substitution; line 9: dynamic load/substitution

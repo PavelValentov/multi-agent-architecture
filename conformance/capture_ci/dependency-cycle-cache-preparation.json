@@ -1,0 +1,87 @@
+{
+  "version": 1,
+  "status": "passed",
+  "started_at_utc": "2026-12-04T14:41:21.017968+00:00",
+  "source_checkout": "/workspace/scratch/e95314c68969/arcana-agent-system",
+  "cargo_home": "/workspace/scratch/e95314c68969/native-cargo-home",
+  "scope": "locked dependency download and offline availability; no builds or source changes",
+  "source_before": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "tracked_files_verified": 536,
+    "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+    "index_sha256": "0a91d2f26f259d9cb41829ae942dec27f7c24c66ab0addf1349f1bbf711f0f62"
+  },
+  "fetch": {
+    "command": [
+      "/workspace/scratch/e95314c68969/native-rust-1.100.1/bin/cargo",
+      "fetch",
+      "--locked"
+    ],
+    "environment_keys": [
+      "ALL_PROXY",
+      "CARGO_BUILD_JOBS",
+      "CARGO_HOME",
+      "CARGO_TERM_COLOR",
+      "GIT_CONFIG_GLOBAL",
+      "GIT_CONFIG_NOSYSTEM",
+      "GIT_OPTIONAL_LOCKS",
+      "HTTPS_PROXY",
+      "HTTP_PROXY",
+      "LANG",
+      "NO_PROXY",
+      "PATH",
+      "REQUESTS_CA_BUNDLE",
+      "RUSTC",
+      "SSL_CERT_FILE",
+      "all_proxy",
+      "http_proxy",
+      "https_proxy",
+      "no_proxy"
+    ],
+    "exit_code": 0,
+    "log": {
+      "path": "/workspace/scratch/e95314c68969/dependency-cycle-cache-fetch.log",
+      "bytes": 12683,
+      "sha256": "43c094d7c3bd7ec08890318e578d7c6f1c83419e1455a5947c3befdf46fb4cb1"
+    }
+  },
+  "source_after_fetch": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "tracked_files_verified": 536,
+    "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+    "index_sha256": "0a91d2f26f259d9cb41829ae942dec27f7c24c66ab0addf1349f1bbf711f0f62"
+  },
+  "offline": {
+    "command": [
+      "/workspace/scratch/e95314c68969/native-rust-1.100.1/bin/cargo",
+      "fetch",
+      "--locked",
+      "--offline"
+    ],
+    "environment_keys": [
+      "CARGO_BUILD_JOBS",
+      "CARGO_HOME",
+      "CARGO_TERM_COLOR",
+      "GIT_CONFIG_GLOBAL",
+      "GIT_CONFIG_NOSYSTEM",
+      "GIT_OPTIONAL_LOCKS",
+      "LANG",
+      "PATH",
+      "RUSTC"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": "warning: unused workspace dependency `arcana-credential-broker`\n  --> Cargo.toml:34:1\n   |\n34 | arcana-credential-broker = { path = \"crates/credential-broker\", version = \"0.2.0\" }\n   | ^^^^^^^^^^^^^^^^^^^^^^^^\n   |\n   = note: `cargo::unused_workspace_dependencies` is set to `warn` by default\nhelp: consider removing the workspace dependency `arcana-credential-broker`\nwarning: unused workspace dependency `arcana-supervisor`\n  --> Cargo.toml:38:1\n   |\n38 | arcana-supervisor = { path = \"crates/supervisor\", version = \"0.2.0\" }\n   | ^^^^^^^^^^^^^^^^^\n   |\nhelp: consider removing the workspace dependency `arcana-supervisor`\nwarning: workspace (manifest) generated 2 warnings\n"
+  },
+  "source_after_offline": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "tracked_files_verified": 536,
+    "lockfile_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+    "index_sha256": "0a91d2f26f259d9cb41829ae942dec27f7c24c66ab0addf1349f1bbf711f0f62"
+  },
+  "cached_crate_archives": 365,
+  "finished_at_utc": "2026-12-04T14:41:41.430406+00:00"
+}

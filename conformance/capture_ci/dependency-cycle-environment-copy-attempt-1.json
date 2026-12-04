@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "status": "failed",
+  "recorded_at_utc": "2026-12-04T14:56:24.972889+00:00",
+  "scope": "environment evidence artifact-mapping helper only; native measurement remains passed and unchanged",
+  "completed_byte_identical_copies": [
+    {
+      "retained_file": "dependency-cycle-toolchain-preparation.json",
+      "sha256": "10606d0b0e420338bc77e5451636de83d553971002372759a7bb4c934c7eedf3",
+      "bytes": 7271,
+      "bytes_unchanged": true
+    },
+    {
+      "retained_file": "dependency-cycle-cache-preparation.json",
+      "sha256": "88af9f2b6e5077f0413939d0113ce871d6f5c4eb4b32b8a5864922b47b630104",
+      "bytes": 3452,
+      "bytes_unchanged": true
+    },
+    {
+      "retained_file": "dependency-cycle-pin-project-lite-prefetch.json",
+      "sha256": "ae5223fdaf9ae173c735f649a11987cbcd47a10fc72b35bd618c13f6b5c94920",
+      "bytes": 2659,
+      "bytes_unchanged": true
+    },
+    {
+      "retained_file": "dependency-cycle-cache-fetch.txt",
+      "sha256": "43c094d7c3bd7ec08890318e578d7c6f1c83419e1455a5947c3befdf46fb4cb1",
+      "bytes": 12683,
+      "bytes_unchanged": true
+    }
+  ],
+  "failure": "KeyError: 'log_sha256'",
+  "failed_operation": "cache['fetch']['log_sha256'] lookup while constructing the new artifact mapping",
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"<stdin>\", line 28, in <module>\nKeyError: 'log_sha256'\n",
+  "source_cache_and_native_report_mutations": false,
+  "restoration_or_retry": "not yet attempted; copied evidence files preserved"
+}

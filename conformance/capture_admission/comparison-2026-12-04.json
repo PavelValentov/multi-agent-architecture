@@ -1,0 +1,103 @@
+{
+  "schema": "AdmissionDiagnosticComparison/v1",
+  "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "parent_head": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+  "dependency_head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "source_tree": {
+    "parent": "cff79dfd274df8247d07e7fab95c3aa7f3ada0ab",
+    "dependency": "14ec85dfce1965eea09cad5d9f62bcd546086bcb"
+  },
+  "raw_receipts": {
+    "parent": {
+      "path": "parent/car.json",
+      "sha256": "8aef96f82decc63c12896e92a12b5e63f1cc46966af07e0f684d40e8873256e2",
+      "receipt_id": "car-verify-20261204T145538Z-a884e318"
+    },
+    "dependency": {
+      "path": "dependency/car.json",
+      "sha256": "adbae12c8753c3d3626080f9405db6f460f08b3aed304fd7c1b3b7bd515dbbed",
+      "receipt_id": "car-verify-20261204T145710Z-31b8cbe5"
+    }
+  },
+  "producer_receipts_byte_identical": false,
+  "distinct_measurements": true,
+  "verdict_counts": {
+    "parent": {
+      "not_measured": 102,
+      "verified": 14
+    },
+    "dependency": {
+      "not_measured": 102,
+      "verified": 14
+    }
+  },
+  "same_entity_verdict_map": true,
+  "same_required_by_entity": true,
+  "entity_verdict_changes": [],
+  "same_unmeasured_kind_entities": true,
+  "global_fallback": {
+    "parent": {
+      "files": [
+        ".env.example"
+      ],
+      "reason": ".env.example changed \u21d2 every node affected (lockfile / global config / env schema: safe fallback, Bazel/Nx practice)",
+      "triggered": true
+    },
+    "dependency": {
+      "files": [
+        ".env.example",
+        "Cargo.lock"
+      ],
+      "reason": ".env.example, Cargo.lock changed \u21d2 every node affected (lockfile / global config / env schema: safe fallback, Bazel/Nx practice)",
+      "triggered": true
+    }
+  },
+  "added_change_set_paths": [
+    "Cargo.lock"
+  ],
+  "gate": {
+    "parent": {
+      "verdict": "paused_safe",
+      "exit_code": 3,
+      "reason_codes": [
+        "ADMISSION_NOT_ADMITTED",
+        "NOT_MEASURED_WITHOUT_EXEMPTION"
+      ],
+      "receipt_schema_verdict": "conformant",
+      "receipt_bound": true
+    },
+    "dependency": {
+      "verdict": "paused_safe",
+      "exit_code": 3,
+      "reason_codes": [
+        "ADMISSION_NOT_ADMITTED",
+        "NOT_MEASURED_WITHOUT_EXEMPTION"
+      ],
+      "receipt_schema_verdict": "conformant",
+      "receipt_bound": true
+    }
+  },
+  "source_guards": {
+    "parent": {
+      "head": true,
+      "symbolic_ref": true,
+      "status_porcelain_z": true,
+      "index_sha256": true,
+      "index_bytes": true,
+      "tracked_listing_sha256": true,
+      "tracked_entries_sha256": true,
+      "tracked_count": true
+    },
+    "dependency": {
+      "head": true,
+      "symbolic_ref": true,
+      "status_porcelain_z": true,
+      "index_sha256": true,
+      "index_bytes": true,
+      "tracked_listing_sha256": true,
+      "tracked_entries_sha256": true,
+      "tracked_count": true
+    }
+  },
+  "qualification": "The exact dependency commit was measured independently. Identical unresolved obligations do not prove admission, full-suite execution, component acceptance, or task-run authority."
+}

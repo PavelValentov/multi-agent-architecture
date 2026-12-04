@@ -1,0 +1,45 @@
+{
+  "schema": "AdmissionArchiveValidation/v1",
+  "captured_at_utc": "2026-12-04T15:02:42.027260+00:00",
+  "indexes": [
+    {
+      "index": "dependency/artifact-index.json",
+      "logical_artifacts_checked": 88,
+      "all_exact_bytes_match": true
+    },
+    {
+      "index": "parent/artifact-index.json",
+      "logical_artifacts_checked": 85,
+      "all_exact_bytes_match": true
+    },
+    {
+      "index": "parent/initial-default-run/artifact-index.json",
+      "logical_artifacts_checked": 92,
+      "all_exact_bytes_match": true
+    }
+  ],
+  "receipt_identity_and_source_guards": [
+    {
+      "measurement": "parent",
+      "receipt_digest_matches_gate": true,
+      "source_unchanged": true,
+      "public_host_label_applied": true,
+      "head": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+      "gate_verdict": "paused_safe",
+      "gate_exit_code": 3
+    },
+    {
+      "measurement": "dependency",
+      "receipt_digest_matches_gate": true,
+      "source_unchanged": true,
+      "public_host_label_applied": true,
+      "head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+      "gate_verdict": "paused_safe",
+      "gate_exit_code": 3
+    }
+  ],
+  "original_transient_host_value_absent": true,
+  "checked_regular_files": 175,
+  "published_car_documents_rewritten": false,
+  "scope": "Artifact bytes, receipt identity and source guards; no full-suite, canary, live-task or owner-adoption validation is claimed."
+}

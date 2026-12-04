@@ -1,0 +1,90 @@
+{
+  "schema": "AdmissionDocumentationReview/v1",
+  "reviewed_at_utc": "2026-12-04T15:06:48.889204+00:00",
+  "reviewer_role": "Separate agent in the same session; producer of the admission diagnostic evidence, not independent component-owner acceptance.",
+  "reviewed_documents": [
+    {
+      "path": "conformance/capture_admission/README.md",
+      "reviewed_sha256": "56e5ed1967acf2e6644d7e933f21dd9b49a1cc0eeafefb47062ff0d7ecbb1408",
+      "reviewed_bytes": 8417,
+      "sha256_when_record_written": "56e5ed1967acf2e6644d7e933f21dd9b49a1cc0eeafefb47062ff0d7ecbb1408",
+      "same_as_reviewed_snapshot": true
+    },
+    {
+      "path": "docs/integration/capture-dependency-source-review.md",
+      "reviewed_sha256": "3eb134079c65844f612f4e3fbfbf31c9df369a6a95284e02ee8419ac1fc1828f",
+      "reviewed_bytes": 9099,
+      "sha256_when_record_written": "3eb134079c65844f612f4e3fbfbf31c9df369a6a95284e02ee8419ac1fc1828f",
+      "same_as_reviewed_snapshot": true
+    },
+    {
+      "path": "docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md",
+      "reviewed_sha256": "2fe8677ab507fcb73be0c96b657288a91ace0778fbc2e579172a4895bd4ba743",
+      "reviewed_bytes": 8257,
+      "sha256_when_record_written": "2fe8677ab507fcb73be0c96b657288a91ace0778fbc2e579172a4895bd4ba743",
+      "same_as_reviewed_snapshot": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "conformance/capture_admission/parent/car.json",
+      "bytes": 451603,
+      "sha256": "8aef96f82decc63c12896e92a12b5e63f1cc46966af07e0f684d40e8873256e2"
+    },
+    {
+      "path": "conformance/capture_admission/parent/gate.json",
+      "bytes": 7277,
+      "sha256": "bfcd89d221aa9135862c191a00a516dfdf92e80208919c6b78137df09c9f7941"
+    },
+    {
+      "path": "conformance/capture_admission/dependency/car.json",
+      "bytes": 452004,
+      "sha256": "adbae12c8753c3d3626080f9405db6f460f08b3aed304fd7c1b3b7bd515dbbed"
+    },
+    {
+      "path": "conformance/capture_admission/dependency/gate.json",
+      "bytes": 7336,
+      "sha256": "df8d53e5049cba857ec0c0067d5fe5ee3a9975f0a3b6fe7b637c014f86730531"
+    },
+    {
+      "path": "conformance/capture_admission/comparison-2026-12-04.json",
+      "bytes": 3085,
+      "sha256": "4600fa5bcd21f89e1f740583f08684e334e90bfc3fdd110af77a648abfafd4e2"
+    },
+    {
+      "path": "conformance/capture_admission/profile-requirements-2026-12-04.json",
+      "bytes": 17931,
+      "sha256": "70aa6daae46b34560061baa61513a8815ce4cdab908dd1a4cafc29adf13a6f25"
+    },
+    {
+      "path": "conformance/capture_admission/parent/initial-default-run/summary.json",
+      "bytes": 2549,
+      "sha256": "726429ecb5ec55c6976617247968de526d92b66f1783507480b0a489fd257720"
+    },
+    {
+      "path": "conformance/capture_admission/archive-validation-2026-12-04.json",
+      "bytes": 1425,
+      "sha256": "7a651992b9be3c4506246fcd6ca5d13c39284319604db2cbbba9df2b474605cb"
+    }
+  ],
+  "findings": [],
+  "result": "No concrete discrepancy found within the reviewed admission scope.",
+  "checked_claims": [
+    "Both exact ranges use base 6df7a605; parent a884e318 and dependency 31b8cbe5 are separate producer/gate measurements with distinct unchanged receipt bytes.",
+    "Both public producers exit 1 with paused_safe; both local gates exit 3 with paused_safe and conformant, bound receipts: 14 verified, 102 not_measured, 0 failed.",
+    "Only the two local pause codes NOT_MEASURED_WITHOUT_EXEMPTION and ADMISSION_NOT_ADMITTED remain after sufficient-history repair.",
+    "Overlapping obligation counts agree with raw verifier results: 101 full-fallback entities in 10 cwd groups, 2 type_check, 4 config_schema, 4 workflow fitness, 25 shell syntax, 25 shell behavior, 1 canary.",
+    "All 25 raw shell-syntax observations report pinned ShellCheck 0.11.0 unavailable; workflow_native records report pinned actionlint unavailable.",
+    "Root 92 is described as a fallback group and test-coverage evidence is not inferred from cwd. The requirements record is not an active profile.",
+    "Source and index guards, unchanged canonical main plus exact Git export, host-label repeat, and the initial shallow-input failure are distinguished accurately.",
+    "History is described as sufficient for the verified range, with older shallow history remaining; no full-history claim is made.",
+    "GATEORDER-0 wording matches the inspected public gate: content-head membership/ancestry and a separately proved narrow record tail; no affirmative admission is claimed.",
+    "Local paused CAR, hosted missing receipt, branch-protection enforcement and R1.3 task-run authority remain distinct."
+  ],
+  "limits": [
+    "This is a read-only consistency review of the exact document hashes above and retained admission data; existing raw records were not edited.",
+    "Final hosted-CI paragraphs were not yet part of the reviewed snapshot. Subsequent hosted totals, checkout identities and rule polarities require finalization/readback; the known AUTOMATED_AUTHOR_NOT_ELIGIBLE row is informational admit, while RECEIPT_MISSING is refuse.",
+    "Dependency registry, Cargo-native and reader-test claims outside admission scope rely on the separate retained source/native/compatibility reviews and were not independently rerun here.",
+    "Document changes after the recorded hashes are outside this review, even when the same filename is used."
+  ]
+}

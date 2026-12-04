@@ -1,0 +1,130 @@
+{
+ "schema": "AdmissionGateReceipt/v1",
+ "gate_receipt_id": "gate-20261204T144625Z",
+ "captured_at_utc": "2026-12-04T14:46:25Z",
+ "producer": {
+  "tool": "tools/graph/admit_change.py",
+  "version": "1.0.0"
+ },
+ "model": "claude-opus-5",
+ "provisional_until_fable_review": true,
+ "decision_ref": "DEC-AUP-0008",
+ "policy": {
+  "path": "contracts/graph-verified-change/admission-gate.v1.json",
+  "id": "admission-gate.v1",
+  "digest": "sha256:8f82b7878048ceebe7dc25781a5f49030c2e46d76543d94de2af7d0174616bb6"
+ },
+ "repo": {
+  "name": "Arcanada-one/arcana-agent-system",
+  "path": "/workspace/scratch/e95314c68969/arcana-agent-system"
+ },
+ "range": {
+  "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "head": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+  "commits": 1,
+  "files": [
+   {
+    "path": ".env.example",
+    "status": "M"
+   },
+   {
+    "path": "CHANGELOG.md",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/cli.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/learning_trace.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/main.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/run.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/work_item.rs",
+    "status": "M"
+   },
+   {
+    "path": "crates/cli/src/work_item/capture.rs",
+    "status": "A"
+   },
+   {
+    "path": "crates/cli/src/work_item/capture_audit_regression.rs",
+    "status": "A"
+   },
+   {
+    "path": "crates/cli/src/work_item/capture_integration_tests.rs",
+    "status": "A"
+   },
+   {
+    "path": "crates/cli/src/work_item/tests/capture_audit_tests.rs",
+    "status": "A"
+   },
+   {
+    "path": "crates/cli/tests/read_only_output.rs",
+    "status": "A"
+   },
+   {
+    "path": "docs/how-to/run-one-task-unattended.md",
+    "status": "M"
+   },
+   {
+    "path": "docs/how-to/run-work-item-under-kc2-contract.md",
+    "status": "M"
+   }
+  ]
+ },
+ "receipts": [
+  {
+   "path": "/workspace/scratch/e95314c68969/admission-parent-20261204/car.json",
+   "digest": "sha256:797925d33d22ebc27743ea3d720ec65e294e4f9ecb9c3d48ca43850a2ea6eec0",
+   "receipt_id": "car-verify-20261204T144521Z-a884e318",
+   "bound": false,
+   "reason": "receipt base 6df7a605e608 is not an ancestor of a884e3184173"
+  }
+ ],
+ "checks": [
+  {
+   "id": "C05",
+   "code": "RECEIPT_NOT_BOUND_TO_RANGE",
+   "verdict": "refuse",
+   "detail": "car.json: receipt base 6df7a605e608 is not an ancestor of a884e3184173"
+  },
+  {
+   "id": "C03",
+   "code": "RECEIPT_MISSING",
+   "verdict": "refuse",
+   "detail": "no ChangeAdmissionReceipt/v1 bound to 6df7a605e608..a884e3184173 (1 candidate receipt(s) examined)"
+  }
+ ],
+ "work_item_evidence": {
+  "enforcement": "off",
+  "enforcement_source": "caller repository: the evidence ledger lives in the program repository (admission-gate.v1.json → work_item_evidence.enforcement_values.off). Pass --enforcement explicitly to override.",
+  "entries": [],
+  "status": "not_measured"
+ },
+ "automated_author": {
+  "eligible": false,
+  "receipt_path": null,
+  "author_match": {
+   "matched": false,
+   "reason": "no pull_request event payload was supplied to the gate"
+  }
+ },
+ "record_commits": null,
+ "verdict": "refuse",
+ "reason_codes": [
+  "RECEIPT_MISSING",
+  "RECEIPT_NOT_BOUND_TO_RANGE"
+ ],
+ "exit_code": 5,
+ "rule": "«Нет receipt — нет мержа». A change is admitted into a program-owned repository only when a ChangeAdmissionReceipt/v1 exists that is conformant, fresh, bound to exactly this change, whose every affected entity carries a tri-valued verdict, and whose admission verdict is admitted or admitted_with_exemptions. The receipt is evidence attached to the Work Item — never a status, never a checkbox in a pull-request description.",
+ "disabled_checks": []
+}

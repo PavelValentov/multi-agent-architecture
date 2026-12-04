@@ -1,0 +1,64 @@
+{
+  "version": 1,
+  "scope": "fresh public source and proposal readback; no owner acceptance or deployment",
+  "observed_at_utc": "2026-12-04 14:48:56 UTC",
+  "architecture_base": "002bdb1dcf0feb31e3afc72117e3c25f8a635ac3",
+  "rows": [
+    {
+      "source_index": 0,
+      "number": 299,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+      "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    },
+    {
+      "source_index": 1,
+      "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/refs/heads/main",
+      "ref": "refs/heads/main",
+      "object": {
+        "sha": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+        "type": "commit",
+        "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/commits/6df7a605e608c68e031e5d11323b29e70058c4bf"
+      }
+    },
+    {
+      "source_index": 2,
+      "number": 273,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/273",
+      "state": "open",
+      "draft": false,
+      "merged": false,
+      "head": "00778eb61f896c4c93b0636eb34f3998e5a599d3",
+      "base": "ed52641bf7979bab48a6468350b147234f55f2f9",
+      "mergeable": false,
+      "mergeable_state": "dirty"
+    },
+    {
+      "source_index": 3,
+      "number": 298,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/298",
+      "state": "open",
+      "draft": true,
+      "merged": false,
+      "head": "e1240027560ec028439fb974cd7fed5a6ddf7f43",
+      "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "mergeable": true,
+      "mergeable_state": "blocked"
+    },
+    {
+      "source_index": 4,
+      "url": "https://api.github.com/repos/Arcanada-one/knowledge-contract/git/refs/heads/main",
+      "ref": "refs/heads/main",
+      "object": {
+        "sha": "3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d",
+        "type": "commit",
+        "url": "https://api.github.com/repos/Arcanada-one/knowledge-contract/git/commits/3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d"
+      }
+    }
+  ]
+}

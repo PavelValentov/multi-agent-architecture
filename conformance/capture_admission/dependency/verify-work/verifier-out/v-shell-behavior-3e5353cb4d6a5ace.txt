@@ -1,0 +1,1 @@
+SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 12: directory transition has unresolved execution cwd; line 18: directory transition has unresolved execution cwd; line 25: dynamic load/substitution; line 34: dynamic load/substitution; line 81: heredoc data/generation closure not measured; line 97: dynamic load/substitution

@@ -1,0 +1,33 @@
+{
+ "declared_sources": [
+  ".env.example"
+ ],
+ "declared_count": 29,
+ "new": [],
+ "frozen": [],
+ "vendored_not_attributed": [
+  {
+   "owner": "Arcanada-one/arcanada-universal-program",
+   "files": [
+    ".github/graph-admission/tools/graph/admit_change.py",
+    ".github/graph-admission/tools/graph/ci_gate.py",
+    ".github/graph-admission/tools/graph/impact.py",
+    ".github/graph-admission/tools/graph/test_source_input_contract.py",
+    ".github/graph-admission/tools/graph/verify.py"
+   ],
+   "keys": [
+    "AUP_GATE4B_NESTED",
+    "AUP_SKIP_RECEIPT",
+    "CANDIDATE_DEPENDENCY_SETUP",
+    "DATABASE_URL",
+    "GH_TOKEN",
+    "IMPACT_TMP",
+    "MUNERAL_API_KEY",
+    "MUNERAL_BASE_URL",
+    "RUNNER_TEMP",
+    "SOURCE_INPUT_SECRET_SENTINEL"
+   ]
+  }
+ ],
+ "log": []
+}

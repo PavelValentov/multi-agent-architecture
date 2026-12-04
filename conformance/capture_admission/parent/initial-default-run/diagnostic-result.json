@@ -1,0 +1,114 @@
+{
+  "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "head": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+  "commands": [
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/e95314c68969/arcana-agent-system/.github/graph-admission/tools/graph/verify.py",
+        "--repo",
+        "/workspace/scratch/e95314c68969/arcana-agent-system",
+        "--diff",
+        "6df7a605e608c68e031e5d11323b29e70058c4bf..a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+        "--graph",
+        "auto",
+        "--workdir",
+        "/workspace/scratch/e95314c68969/admission-parent-20261204/verify-work",
+        "--out",
+        "/workspace/scratch/e95314c68969/admission-parent-20261204/car.json",
+        "--json"
+      ],
+      "cwd": "/workspace/scratch/e95314c68969/arcana-agent-system",
+      "environment": {
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "GIT_ASKPASS": "/bin/false",
+        "SSH_ASKPASS": "/bin/false"
+      },
+      "started_at_utc": "2026-12-04T14:45:21.061603+00:00",
+      "finished_at_utc": "2026-12-04T14:46:25.037984+00:00",
+      "elapsed_seconds": 63.976,
+      "exit_code": 1,
+      "stdout": {
+        "path": "verify.stdout",
+        "bytes": 450980,
+        "sha256": "5e59f1419258ab977a654dd356f8bf29484c9fd3c1b216a11a22b66047de87e0"
+      },
+      "stderr": {
+        "path": "verify.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/e95314c68969/arcana-agent-system/.github/graph-admission/tools/graph/admit_change.py",
+        "gate",
+        "--repo",
+        "/workspace/scratch/e95314c68969/arcana-agent-system",
+        "--repo-name",
+        "Arcanada-one/arcana-agent-system",
+        "--range",
+        "6df7a605e608c68e031e5d11323b29e70058c4bf..a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+        "--receipt",
+        "/workspace/scratch/e95314c68969/admission-parent-20261204/car.json",
+        "--workdir",
+        "/workspace/scratch/e95314c68969/admission-parent-20261204/gate-work",
+        "--out",
+        "/workspace/scratch/e95314c68969/admission-parent-20261204/gate.json",
+        "--json"
+      ],
+      "cwd": "/workspace/scratch/e95314c68969/arcana-agent-system",
+      "environment": {
+        "PATH": "/usr/local/bin:/usr/bin:/bin",
+        "LANG": "C.UTF-8",
+        "LC_ALL": "C.UTF-8",
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONNOUSERSITE": "1",
+        "GIT_OPTIONAL_LOCKS": "0",
+        "GIT_CONFIG_NOSYSTEM": "1",
+        "GIT_CONFIG_GLOBAL": "/dev/null",
+        "GIT_TERMINAL_PROMPT": "0",
+        "GIT_ASKPASS": "/bin/false",
+        "SSH_ASKPASS": "/bin/false"
+      },
+      "started_at_utc": "2026-12-04T14:46:25.039105+00:00",
+      "finished_at_utc": "2026-12-04T14:46:25.534940+00:00",
+      "elapsed_seconds": 0.496,
+      "exit_code": 5,
+      "stdout": {
+        "path": "gate.stdout",
+        "bytes": 3731,
+        "sha256": "ca8516617c2145c7622aece93d2fac58db5125a508fbff7f25d9eb83732d7d8e"
+      },
+      "stderr": {
+        "path": "gate.stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "source_unchanged": true,
+  "source_comparison": {
+    "head": true,
+    "symbolic_ref": true,
+    "status_porcelain_z": true,
+    "index_sha256": true,
+    "index_bytes": true,
+    "tracked_listing_sha256": true,
+    "tracked_entries_sha256": true,
+    "tracked_count": true
+  },
+  "exception": null,
+  "completed_at_utc": "2026-12-04T14:46:25.574825+00:00"
+}

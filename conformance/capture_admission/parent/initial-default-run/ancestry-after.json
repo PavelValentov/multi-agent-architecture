@@ -1,0 +1,47 @@
+[
+  {
+    "argv": [
+      "git",
+      "rev-parse",
+      "--is-shallow-repository"
+    ],
+    "exit_code": 0,
+    "stdout": "true\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "--is-ancestor",
+      "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "a884e3184173f9a516f37d5fcdf98ad83ef195f6"
+    ],
+    "exit_code": 0,
+    "stdout": "",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "merge-base",
+      "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "a884e3184173f9a516f37d5fcdf98ad83ef195f6"
+    ],
+    "exit_code": 0,
+    "stdout": "6df7a605e608c68e031e5d11323b29e70058c4bf\n",
+    "stderr": ""
+  },
+  {
+    "argv": [
+      "git",
+      "rev-list",
+      "--max-count=6",
+      "--parents",
+      "a884e3184173f9a516f37d5fcdf98ad83ef195f6"
+    ],
+    "exit_code": 0,
+    "stdout": "a884e3184173f9a516f37d5fcdf98ad83ef195f6 ecd871a3ded3af3d77960680a71aaf4a5fe76106\necd871a3ded3af3d77960680a71aaf4a5fe76106 ed52ef7b12c610007b3e7d55d4dabce15ebc154b\ned52ef7b12c610007b3e7d55d4dabce15ebc154b 1e9f36bc4575c1489447be8dbde17dd877fe3865\n1e9f36bc4575c1489447be8dbde17dd877fe3865 6df7a605e608c68e031e5d11323b29e70058c4bf\n6df7a605e608c68e031e5d11323b29e70058c4bf 2c1bf673372832f1099887f5c9c311f9f5ea1bc2\n2c1bf673372832f1099887f5c9c311f9f5ea1bc2 89b93fea85842aa202048aec5404fec291e092cc\n",
+    "stderr": ""
+  }
+]

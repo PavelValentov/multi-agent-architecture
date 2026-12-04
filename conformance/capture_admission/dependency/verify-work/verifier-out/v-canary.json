@@ -1,0 +1,12 @@
+{
+ "sources": [],
+ "verdicts": {
+  "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs": [
+   "not_measured",
+   "INFERRED_BOUNDARY_WITHOUT_CANARY: no canary result lists this entity (matrix P6, observed-edges-and-deploy-gate.v1 rule C1)"
+  ]
+ },
+ "log": [
+  "not_measured code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs  INFERRED_BOUNDARY_WITHOUT_CANARY: no canary result lists this entity (matrix P6, observed-edges-and-deploy-gate.v1 rule C1)"
+ ]
+}

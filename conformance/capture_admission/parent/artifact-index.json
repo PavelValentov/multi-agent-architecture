@@ -1,0 +1,607 @@
+{
+  "schema": "RetainedAdmissionArtifactIndex/v1",
+  "measurement_root": "/workspace/scratch/e95314c68969/admission-parent-public-20261204",
+  "raw_documents_rewritten": false,
+  "path_rule": "retained_path is relative to this index; raw records keep their original measurement paths.",
+  "excluded": [
+    "whole exported checkout",
+    "__pycache__"
+  ],
+  "artifacts": [
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/car.json",
+      "retained_path": "car.json",
+      "bytes": 451603,
+      "sha256": "8aef96f82decc63c12896e92a12b5e63f1cc46966af07e0f684d40e8873256e2",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/diagnostic-result.json",
+      "retained_path": "diagnostic-result.json",
+      "bytes": 4128,
+      "sha256": "e20058ee692d7d887355d19ae05c82c9ad0e913ea41ec92e6834296c202118a8",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/gate-command.json",
+      "retained_path": "gate-command.json",
+      "bytes": 1668,
+      "sha256": "1a15cdddfa69ff7521fe162d9195d551534bff321d12e9e03da80c9baeb31d3c",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/gate.json",
+      "retained_path": "gate.json",
+      "bytes": 7277,
+      "sha256": "bfcd89d221aa9135862c191a00a516dfdf92e80208919c6b78137df09c9f7941",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/gate.stderr",
+      "retained_path": "gate.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/gate.stdout",
+      "retained_path": "gate.stdout.txt",
+      "bytes": 7277,
+      "sha256": "338185926f552fec516b1ffc51d5d0be88d75c67410553e7cc3cc719cae91d11",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/preflight.json",
+      "retained_path": "preflight.json",
+      "bytes": 1986,
+      "sha256": "4bd731e522ecbc03825d5f6fb59106287ff86abd274c8ffea51a5da8faf39fee",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/range-ancestry.json",
+      "retained_path": "range-ancestry.json",
+      "bytes": 307,
+      "sha256": "e0f66e62ace94217b948d44e8590cdc301e1065740542eddae9a72d2b5394280",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/source-after.json",
+      "retained_path": "source-after.json",
+      "bytes": 158295,
+      "sha256": "1a2f0ac4aaabfda5923111d8118341c27a71d79502242c708ba05d174eaea011",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/source-before.json",
+      "retained_path": "source-before.json",
+      "bytes": 158295,
+      "sha256": "cf788dcf3c47afe81cf6aa12dbe0d76c38bb6cb440ff31e16e973260f4293e00",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-command.json",
+      "retained_path": "verify-command.json",
+      "bytes": 1577,
+      "sha256": "44f6a33f544cdfdf53e605f93eb2bee53426ed5ead8df7a6eb543db4dd49c240",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/graph-6df7a605e608.json",
+      "retained_path": "verify-work/verifier-out/graph-6df7a605e608.json",
+      "bytes": 577763,
+      "sha256": "cbbc57e4cbb9409570c666c1c647d5482e2b9106428aa46088b0648b82fc22b7",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/graph-head-a884e3184173.json",
+      "retained_path": "verify-work/verifier-out/graph-head-a884e3184173.json",
+      "bytes": 585551,
+      "sha256": "ec061dca817a6259f68f45e40ffef1bc11e7272b72dccd34b39794f8638dfb43",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-canary.json",
+      "retained_path": "verify-work/verifier-out/v-canary.json",
+      "bytes": 480,
+      "sha256": "d6311d9f1429d564d1fa3db4d537a40f388fa4373f659f01b7969ee00bfb5466",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-config-schema.json",
+      "retained_path": "verify-work/verifier-out/v-config-schema.json",
+      "bytes": 772,
+      "sha256": "956edc0fab4d995e4b379652f12a855d3743387c0ce280b98b159315dc74e23c",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-doc-reference.txt",
+      "retained_path": "verify-work/verifier-out/v-doc-reference.txt",
+      "bytes": 234,
+      "sha256": "4878adb9329dc8202285bb56f89dfcced7d16ea749c16ae49e0a15aeb663b56f",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-fitness.json",
+      "retained_path": "verify-work/verifier-out/v-fitness.json",
+      "bytes": 2903,
+      "sha256": "02e1620614baea8e21cb9d8d84e8960217595e52c16c7713819cfc4daad69d14",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-connectors.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-core.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-credential-broker.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-execution-boundary.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-mcp.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-skills.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-supervisor.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-crates-tools.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-global-fallback-test-root.txt",
+      "retained_path": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt",
+      "bytes": 89,
+      "sha256": "73deff58ae1d6937606c79f4cceee977b51fdaff298da04ed74701e49be2e2f1",
+      "exact_duplicate_of": "verify-work/verifier-out/v-global-fallback-test-crates-cli.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-0877b047ae4e9b4a.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-0877b047ae4e9b4a.txt",
+      "bytes": 356,
+      "sha256": "5f8477b3f970e20c735111db79a535a67874f02b10d978c733672d13e375ccdf",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-09da96d97a06231d.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-09da96d97a06231d.txt",
+      "bytes": 1719,
+      "sha256": "a05724abde2645165df00279ace69575ec5754bf85361fb6b74ef7a6885bc7bc",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-2311c46133b52a7c.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-2311c46133b52a7c.txt",
+      "bytes": 1968,
+      "sha256": "ec7abd1e9423d244608a88bb36c425c28d59d59eb08e79104169f6747f094f65",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-3804b89abb4d3d1a.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-3804b89abb4d3d1a.txt",
+      "bytes": 267,
+      "sha256": "7205ccee9494206373dbe0a0384c01ceb32f1385f7dbe958f0f64abca8cde70e",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-3b6079bcdb25a1ed.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-3b6079bcdb25a1ed.txt",
+      "bytes": 130,
+      "sha256": "371ffbde7644c1a3be8a6973df971b13c2d06c73736754a029d08e05f28e9af0",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-3df29c8998c12928.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-3df29c8998c12928.txt",
+      "bytes": 813,
+      "sha256": "2377d52fd6a53da6538e0633eec28b002a319d593b70c2a5fb8a7efd6e6ab1e3",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-3e5353cb4d6a5ace.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-3e5353cb4d6a5ace.txt",
+      "bytes": 317,
+      "sha256": "0c54324bd7873612489380e12a4bf04aa6e6201e9756d285d1133f164459de89",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-40f4b5b195125a28.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-40f4b5b195125a28.txt",
+      "bytes": 2745,
+      "sha256": "803198f7ceca94905ff17c1d318bffcf9e52915c897dc5c79e51dfe7823ebd2b",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-4185bff290f5d6cf.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-4185bff290f5d6cf.txt",
+      "bytes": 1851,
+      "sha256": "97c51a70f63dbd89ef6ee968610f0c7b0aa3deafc2c7fe2fde0b7853d19e9f62",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-4dc2d7e6367d9e2f.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-4dc2d7e6367d9e2f.txt",
+      "bytes": 236,
+      "sha256": "7f6cbd0dd36ef3b681981351349213164500a808287111a52794c9bdf81585f5",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-5091beecc0751d0f.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-5091beecc0751d0f.txt",
+      "bytes": 566,
+      "sha256": "64f07e3704b32212d99269df0989cd223aa3e5e23c298a1d8b4f31f7fd51fd18",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-5e81ba90d5fd6b05.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-5e81ba90d5fd6b05.txt",
+      "bytes": 889,
+      "sha256": "b305bf6178014b9e47b707816eaf59e5df3e1931f130887419021ee6580abc36",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-6922b301d3f949a6.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-6922b301d3f949a6.txt",
+      "bytes": 4951,
+      "sha256": "492b62fcaf09bcaf9f2f71a23018b0aa28cf7fc088117f1cb64e340a73a52619",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-74e1af58525b8970.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-74e1af58525b8970.txt",
+      "bytes": 545,
+      "sha256": "cd6352a4f0aaaf00743ec5489e3e0038cf77ccee1180bed8974f761a401991be",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-81c6db630c67d554.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-81c6db630c67d554.txt",
+      "bytes": 1560,
+      "sha256": "1a631ab0cc78109dcd6eed2bc1797ca8fe22bc938bb6a847517ad29ec2b86f10",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-8683459c2c8d4ced.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-8683459c2c8d4ced.txt",
+      "bytes": 149,
+      "sha256": "539630bb2e4c4b97bbb616277c900a9571dd56dca898ce5160c3097eaad048b6",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-95a1861186b1ab5c.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-95a1861186b1ab5c.txt",
+      "bytes": 425,
+      "sha256": "445c2b0f53abfccb75117a71cd7111d3b2d5287cf6abc4d019151f30304bba2a",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-95e8f1ee6701987e.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-95e8f1ee6701987e.txt",
+      "bytes": 1441,
+      "sha256": "8653f72ec49a18cb437995740566319d26c72630a7b7e9edd3a33d13aae57dc8",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-98c7f73229ac189d.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-98c7f73229ac189d.txt",
+      "bytes": 671,
+      "sha256": "390643ef9732881785dfa5b5c0e6b97d758db508edd281d9e9c2e5870d89fe91",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-a133600be8525631.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-a133600be8525631.txt",
+      "bytes": 214,
+      "sha256": "7094d8ecf91872c5bdc71b45df41d045cdfbdc0849638996c1749bfe272b0b05",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-c42754c2e7cdbcd9.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-c42754c2e7cdbcd9.txt",
+      "bytes": 1386,
+      "sha256": "f15d313661b1086062810f71411004b2fe16c891caa382e3fbd92dec4e065954",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-c6fff7c5bce210fb.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-c6fff7c5bce210fb.txt",
+      "bytes": 163,
+      "sha256": "72d196a0babe7849c0e80120053e3719ab5d71f59607831b6575be81b7fac81b",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-cac739b33750b564.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-cac739b33750b564.txt",
+      "bytes": 733,
+      "sha256": "530308695ae33cb8d133c1d6d373b69cf0fe17dff23aebb4a6db2b7920c68bbc",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-f507ef6f32d4d229.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-f507ef6f32d4d229.txt",
+      "bytes": 1273,
+      "sha256": "117b3372dbc6ca96b60f81c621c856d5708d3491a966db262a59092c95d70c55",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-behavior-fbc15b1b3fc67d33.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-behavior-fbc15b1b3fc67d33.txt",
+      "bytes": 7226,
+      "sha256": "24f4ecb9dec4eb9d7b6e6a044a5d4e222eb64f4c77fb4df35b1ccf7e79286cc9",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-0877b047ae4e9b4a.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-0877b047ae4e9b4a.txt",
+      "bytes": 5396,
+      "sha256": "0ce196830de28da9ade4968c0745f1326f349d4e87340339cebbadaa96ed0ea8",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-09da96d97a06231d.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-09da96d97a06231d.txt",
+      "bytes": 15558,
+      "sha256": "af5010e59a4585ecc3e4240c3e8ad1036dcd373520080de2a32e95af63a157b3",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-2311c46133b52a7c.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-2311c46133b52a7c.txt",
+      "bytes": 16558,
+      "sha256": "1011a793e1730ddb8e5dc086e6733c28109c885e9c96230e8fca031fdefbce6e",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-3804b89abb4d3d1a.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-3804b89abb4d3d1a.txt",
+      "bytes": 4018,
+      "sha256": "06955428993f2e1c9aabb2f964599f20ac34834198477190f93c5cdad50be223",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-3b6079bcdb25a1ed.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-3b6079bcdb25a1ed.txt",
+      "bytes": 2464,
+      "sha256": "aa92fd27453ff6103ba0caba78205d12ebad53af378b37aa79344ebaf1287c3a",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-3df29c8998c12928.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-3df29c8998c12928.txt",
+      "bytes": 7008,
+      "sha256": "ac8bde8659f59f45f53c471a151f6c4ecd740ab9b2efd06ca89c9a0976493235",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-3e5353cb4d6a5ace.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-3e5353cb4d6a5ace.txt",
+      "bytes": 5087,
+      "sha256": "f6c7b3c7ca6f8526eb00ecfd83cc91a8ef33959ef8b24c95c7789bede6dbcde2",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-40f4b5b195125a28.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-40f4b5b195125a28.txt",
+      "bytes": 20003,
+      "sha256": "28443fe98222904f30e9098557be43fcc07d70ae5e5a817e676c72de768318e9",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-4185bff290f5d6cf.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-4185bff290f5d6cf.txt",
+      "bytes": 11487,
+      "sha256": "1928f83c36e004a4cb0aa5e844ce2ffb96152d6618be3ef576050d80f0a6f657",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-4dc2d7e6367d9e2f.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-4dc2d7e6367d9e2f.txt",
+      "bytes": 6361,
+      "sha256": "684cf846f28ba7cb299dff0d1bfcc2e28707eb69dae4fb24f47a564070795679",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-5091beecc0751d0f.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-5091beecc0751d0f.txt",
+      "bytes": 4266,
+      "sha256": "6cdf2147143314db6671fb7e01c9761d78c1aff88cb667a36bbbd73d38502e66",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-5e81ba90d5fd6b05.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-5e81ba90d5fd6b05.txt",
+      "bytes": 5221,
+      "sha256": "500f6c29b73a403de2cfee3673d95c145128d9aaece8c856e0a534861f12093e",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-6922b301d3f949a6.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-6922b301d3f949a6.txt",
+      "bytes": 22506,
+      "sha256": "012d8ede6bc62e59a0e273e6bb74fc45d208b3b54dfc43d3f4a84485c23f256d",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-74e1af58525b8970.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-74e1af58525b8970.txt",
+      "bytes": 3256,
+      "sha256": "162965a36a325561d49a3eff7a2828bd08e21d2cb8ab6e64f3b5cf1bfd1e100b",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-81c6db630c67d554.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-81c6db630c67d554.txt",
+      "bytes": 18730,
+      "sha256": "869ad7aebc1dda620ddae13cdb4b4a445fe511c21e386bbe3ebe51b6ee88ba99",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-8683459c2c8d4ced.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-8683459c2c8d4ced.txt",
+      "bytes": 6782,
+      "sha256": "e88d9aefd9882ae6fc410983c65133a2cf446152755a8a4932aadc4664442657",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-95a1861186b1ab5c.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-95a1861186b1ab5c.txt",
+      "bytes": 4777,
+      "sha256": "e07d90574b3b172f07734f036f3bbfade26cad7df37c5a36b61cdb5d1eefc175",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-95e8f1ee6701987e.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-95e8f1ee6701987e.txt",
+      "bytes": 13496,
+      "sha256": "240990661b7595e9941c8f66b7220841253f4f7cfc0fcfed6d224ac69197afc3",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-98c7f73229ac189d.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-98c7f73229ac189d.txt",
+      "bytes": 6886,
+      "sha256": "99ba18633023fa64d48d8b7ad24f7c57c147e1d813c5c07aa603637866361dc2",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-a133600be8525631.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-a133600be8525631.txt",
+      "bytes": 3979,
+      "sha256": "0400ce7a9c0fe93e982768f98bb705b5ee7f08572949e412caef1e86865b7bdf",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-c42754c2e7cdbcd9.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-c42754c2e7cdbcd9.txt",
+      "bytes": 12784,
+      "sha256": "b8a4cffcddffe40d4008378b02f0aad623d9419a8a7290fd5db803c4c6f05d86",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-c6fff7c5bce210fb.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-c6fff7c5bce210fb.txt",
+      "bytes": 2984,
+      "sha256": "94f70cb8834dd0c76bd832bbf1a4926538a7e8c4479e54c96aa9697771d13cc8",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-cac739b33750b564.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-cac739b33750b564.txt",
+      "bytes": 5901,
+      "sha256": "9b65bd10a24f4f01c329aa4770109a109d4fca6305630e91269326d8766a06fd",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-f507ef6f32d4d229.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-f507ef6f32d4d229.txt",
+      "bytes": 25873,
+      "sha256": "e1de46baa3afbd9fe7cc8cb98c0282f5685734741bf0bfdbbdab58330b18a03f",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-shell-syntax-fbc15b1b3fc67d33.txt",
+      "retained_path": "verify-work/verifier-out/v-shell-syntax-fbc15b1b3fc67d33.txt",
+      "bytes": 69596,
+      "sha256": "4aa5fc161e4a935f7d2491198976294c4613f674613ac88ae633dea914668e96",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-type-check-uncovered.txt",
+      "retained_path": "verify-work/verifier-out/v-type-check-uncovered.txt",
+      "bytes": 563,
+      "sha256": "5052f476eb7b78c32d6ae80b9f2f0bd706a89a1d98c5ab7dee2989af01c0d30e",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-workflow-config-60a4bd100e640545.txt",
+      "retained_path": "verify-work/verifier-out/v-workflow-config-60a4bd100e640545.txt",
+      "bytes": 490,
+      "sha256": "6b1de33d66228230763d86abdcf8cabae29d05e4d54338181120eb508d025c56",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-workflow-config-87db21a973eed4fe.txt",
+      "retained_path": "verify-work/verifier-out/v-workflow-config-87db21a973eed4fe.txt",
+      "bytes": 1160,
+      "sha256": "cbae6fee84ee273ea8130b04a7b33dca277b5c7cca5470024e83c9b0a1511f07",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-workflow-config-b803fcb7f17ed923.txt",
+      "retained_path": "verify-work/verifier-out/v-workflow-config-b803fcb7f17ed923.txt",
+      "bytes": 1742,
+      "sha256": "8a88aff7ee334deb31b162a582ce67245a6a6820c797ff2c5e6591b7a0fa9496",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify-work/verifier-out/v-workflow-config-dc49cc771602c92b.txt",
+      "retained_path": "verify-work/verifier-out/v-workflow-config-dc49cc771602c92b.txt",
+      "bytes": 6611,
+      "sha256": "6bb89241861ff9d513d923fcecfb943ebc11420fedb88cfbaa1120bfa3c18a64",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify.stderr",
+      "retained_path": "gate.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "exact_duplicate_of": "gate.stderr.txt"
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/admission-parent-public-20261204/verify.stdout",
+      "retained_path": "verify.stdout.txt",
+      "bytes": 451603,
+      "sha256": "f1697363b1554d5bd4d9122758d29f00c285269429daf55f5e968f7d67cdf584",
+      "exact_duplicate_of": null
+    },
+    {
+      "original_path": "/workspace/scratch/e95314c68969/measure-public-admission-20261204.py",
+      "retained_path": "measurement-entrypoint.py",
+      "bytes": 8894,
+      "sha256": "89a9b239db1f633ca9e131a66ad016910755b1cbb9ab9dcb72d133b0e29320fe",
+      "exact_duplicate_of": null
+    }
+  ]
+}

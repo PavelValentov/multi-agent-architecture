@@ -1,0 +1,34 @@
+{
+  "version": 1,
+  "scope": "Publication of tested single-package correction to existing draft PR299, not merge or admission",
+  "started_at_utc": "2026-12-04 14:55:47 UTC",
+  "verified_at_utc": "2026-12-04 14:56:01 UTC",
+  "repository": "Arcanada-one/arcana-agent-system",
+  "branch": "architecture/read-only-output-20261204",
+  "expected_previous_head": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+  "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "parent": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+  "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+  "force": false,
+  "ref_update": {
+    "success": true
+  },
+  "readback_head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "measured_tree_matches": true,
+  "changed_paths": [
+    "Cargo.lock"
+  ],
+  "native_report": {
+    "path": "conformance/capture_ci/results-dependency-2026-12-04.json",
+    "sha256": "31fe19072a08c8357cb7b1214bdd1686221e50b7f24249a7dab01fdbc60e9b86",
+    "status": "passed"
+  },
+  "pull_request": {
+    "number": 299,
+    "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/299",
+    "state": "open",
+    "draft": true,
+    "merged": false
+  },
+  "admission": "measured separately; no affirmative receipt or exemption claimed"
+}

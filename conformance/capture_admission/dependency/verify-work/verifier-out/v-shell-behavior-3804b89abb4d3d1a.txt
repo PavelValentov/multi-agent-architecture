@@ -1,0 +1,1 @@
+SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 3: directory transition has unresolved execution cwd; line 49: dynamic load/substitution; line 50: dynamic load/substitution; line 55: dynamic load/substitution

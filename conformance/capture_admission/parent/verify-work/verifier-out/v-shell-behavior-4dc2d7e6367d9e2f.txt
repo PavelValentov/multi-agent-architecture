@@ -1,0 +1,1 @@
+SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 31: dynamic load/substitution; line 61: multiline/opaque shell statement; line 62: wrapper options/child command unresolved; line 76: dynamic load/substitution; line 91: dynamic load/substitution

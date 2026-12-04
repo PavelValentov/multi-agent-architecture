@@ -1,0 +1,65 @@
+{
+ "rules": {
+  "FR-01": {
+   "name": "no-transport-to-persistence",
+   "rule": "a transport-layer unit (*.controller.ts, *.gateway.ts, *.resolver.ts) must not import a persistence unit (prisma.service*, @prisma/client, *.repository.ts, typeorm)",
+   "severity": "failed",
+   "source": "imports edges of the head graph + the head import statements"
+  },
+  "FR-02": {
+   "name": "no-import-cycles",
+   "rule": "no strongly connected component of size > 1 over value imports (import type / export type excluded) among code units of one deployable",
+   "severity": "failed",
+   "source": "head sources (AST-lite import scan)"
+  },
+  "FR-03": {
+   "name": "module-boundary",
+   "rule": "a unit under src/<a>/ may import from src/<b>/ (a ≠ b) only through the module's exported surface: never another module's *.controller.ts / *.gateway.ts / *.processor.ts",
+   "severity": "failed",
+   "source": "imports edges of the head graph"
+  },
+  "FR-04": {
+   "name": "reuse-marker-resolves",
+   "rule": "a `reuse: @arcanada/<pkg>` marker must name a package declared as a dependency of the containing deployable or present as a workspace package (packages/*), or be registered in the exemption registry",
+   "severity": "failed",
+   "source": "reuse-marker imports edges of the head graph + package.json files at head"
+  },
+  "FR-05": {
+   "name": "deployable-boundary",
+   "rule": "a unit of deployable A must not import a unit of deployable B unless B is a shared package (kind library / shared_package)",
+   "severity": "failed",
+   "source": "imports + deploys_to edges of the head graph"
+  }
+ },
+ "baseline": "(auto-base-freeze: pre-existing findings at base frozen for this run; persist one with --freeze-baseline)",
+ "baseline_status": "valid",
+ "new": [],
+ "frozen": [],
+ "workflow_native": {
+  "code_unit:.github/workflows/ci.yml": {
+   "verdict": "not_measured",
+   "path": ".github/workflows/ci.yml",
+   "source_sha256": "bf7c689a398b73f5c1b9fb5e0452d29b68c7b520f6e2e9c8fb436a72b457033a",
+   "reason": "pinned actionlint binary unavailable"
+  },
+  "code_unit:.github/workflows/graph-admission-call.yml": {
+   "verdict": "not_measured",
+   "path": ".github/workflows/graph-admission-call.yml",
+   "source_sha256": "6735cdc10fa4035a9e4fe4e6cf2b9c1370555d1002fdc578b3beda878530ea7f",
+   "reason": "pinned actionlint binary unavailable"
+  },
+  "code_unit:.github/workflows/graph-admission.yml": {
+   "verdict": "not_measured",
+   "path": ".github/workflows/graph-admission.yml",
+   "source_sha256": "609addba4876fc0ac6aa2c5b25a948eb4f171f730f4a582c860411a688954123",
+   "reason": "pinned actionlint binary unavailable"
+  },
+  "code_unit:.github/workflows/release.yml": {
+   "verdict": "not_measured",
+   "path": ".github/workflows/release.yml",
+   "source_sha256": "af851355b443d784e0c59c6ffaff0e2d5c1f20fede942d68156b0aee01b2f5e3",
+   "reason": "pinned actionlint binary unavailable"
+  }
+ },
+ "log": []
+}

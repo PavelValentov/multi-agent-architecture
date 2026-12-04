@@ -1,0 +1,47 @@
+{
+  "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "head_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+  "forbidden_automatic_build_inputs": [],
+  "tools": {
+    "tools/graph/verify.py": {
+      "git_blob": "4709692a4e329d01f5d0a5ce0026c49823dfcdd5",
+      "sha256": "db0f2ee6ab1704a94890dd1306ac5cd8a463d7dcddfdeac6a92f8a0c680c6265",
+      "matches_pinned_source": true
+    },
+    "tools/graph/admit_change.py": {
+      "git_blob": "64cfc8e1b676bdbb2a036093ceedda0c6c61494b",
+      "sha256": "a1dc5b231314b95be25136d25ef3fa2a5c9f6f21df6be7d2ed643757e8865a21",
+      "matches_pinned_source": true
+    },
+    "tools/graph/build_graph.py": {
+      "git_blob": "db91eee1dff26ef718c214e20faa01fc3b46977c",
+      "sha256": "684b6538e6ae240c1d404d9c784a797e7b92c0381bd6a46fd41eee189f14f452",
+      "matches_pinned_source": true
+    },
+    "BUNDLE.json": {
+      "git_blob": "a51aafc6bf8804ed56953f3ffbd1e02daa45b73f",
+      "sha256": "69f358a70f0c9b408076109f45f0844add39b76b992376a2ad032aa6d241036c",
+      "matches_pinned_source": true
+    }
+  },
+  "profile_supplied": false,
+  "selected_verifiers": [],
+  "producer_host_label": "public-dependency-admission",
+  "measurement_entrypoint_sha256": "89a9b239db1f633ca9e131a66ad016910755b1cbb9ab9dcb72d133b0e29320fe",
+  "measurement_entrypoint_argv": [
+    "/workspace/scratch/e95314c68969/measure-public-admission-20261204.py",
+    "--repo",
+    "/workspace/scratch/e95314c68969/arcana-agent-system",
+    "--output",
+    "/workspace/scratch/e95314c68969/admission-dependency-public-20261204",
+    "--base",
+    "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "--head",
+    "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "--host-label",
+    "public-dependency-admission"
+  ],
+  "credential_environment_inherited": false,
+  "explanation": "Source inspection: different HEAD is git-archived into supplied scratch; no automatic TypeScript/Prisma build inputs or selected/full-test profile."
+}

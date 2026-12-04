@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "status": "passed",
+  "started_at_utc": "2026-12-04T14:43:58.544494+00:00",
+  "official_archive_url": "https://static.crates.io/crates/pin-project-lite/pin-project-lite-0.2.19.crate",
+  "expected_sha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+  "archive_path": "/workspace/scratch/e95314c68969/native-cargo-home/registry/cache/index.crates.io-1949cf8c6b5b557f/pin-project-lite-0.2.19.crate",
+  "builds_executed": false,
+  "source_before": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "status_porcelain": "",
+    "lock_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+    "git_index_sha256": "0a91d2f26f259d9cb41829ae942dec27f7c24c66ab0addf1349f1bbf711f0f62"
+  },
+  "registry_entry": {
+    "name": "pin-project-lite",
+    "vers": "0.2.19",
+    "deps": [
+      {
+        "name": "build-context",
+        "req": "^0.1",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      },
+      {
+        "name": "static_assertions",
+        "req": "^1",
+        "features": [],
+        "optional": false,
+        "default_features": true,
+        "target": null,
+        "kind": "dev"
+      }
+    ],
+    "cksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+    "features": {},
+    "yanked": false,
+    "rust_version": "1.37",
+    "pubtime": "2026-12-02T16:29:14Z"
+  },
+  "registry_cache_file_sha256": "d6020ba2bc14e2cab312e8e408d42fa40747e20dde3a18246bc554f89b8d93dc",
+  "proxy_environment_keys_only": [
+    "HTTP_PROXY",
+    "HTTPS_PROXY",
+    "ALL_PROXY",
+    "http_proxy",
+    "https_proxy",
+    "all_proxy"
+  ],
+  "actual_sha256": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe",
+  "archive_bytes": 33860,
+  "crate_manifest_identity": {
+    "name": "pin-project-lite",
+    "version": "0.2.19",
+    "license": "Apache-2.0 OR MIT",
+    "rust-version": "1.37",
+    "repository": "https://github.com/taiki-e/pin-project-lite"
+  },
+  "crate_vcs_info": {
+    "git": {
+      "sha1": "84b4841c36fc562b54b8c4be8f31d741cf20dc83"
+    },
+    "path_in_vcs": ""
+  },
+  "source_after": {
+    "head": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "status_porcelain": "",
+    "lock_sha256": "d63f8cab3de4b62dd965229fabff06144fc7118319a8bc49b89486ccaf8d795d",
+    "git_index_sha256": "0a91d2f26f259d9cb41829ae942dec27f7c24c66ab0addf1349f1bbf711f0f62"
+  },
+  "cached_crate_archives_after": 366,
+  "finished_at_utc": "2026-12-04T14:44:03.813096+00:00"
+}

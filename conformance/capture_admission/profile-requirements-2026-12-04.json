@@ -1,0 +1,356 @@
+{
+  "schema": "ObservedAdmissionProfileRequirements/v1",
+  "is_verify_profile": false,
+  "profile_created_or_used": false,
+  "based_on_receipt": "dependency/car.json",
+  "source": "https://github.com/Arcanada-one/arcana-agent-system/blob/31b8cbe5ac1a390f503522f694f2d41180d099e7/.github/graph-admission/tools/graph/verify.py",
+  "minimal_profile_input_shape": {
+    "schema": "VerifyProfile/v1",
+    "deployables": "object keyed by the exact profile_deployable_key below",
+    "full_test": "nonempty array of argv strings in each relevant deployable entry",
+    "full_test_timeout_seconds": "integer 1..7200; omitted value defaults to900"
+  },
+  "cwd_rule": "v_global_fallback_test chooses dep=node.path for a deployable_unit and dep=\".\" otherwise, then runs argv with cwd=verified_exec_root/dep. Entity grouping is not a statement of test coverage.",
+  "source_tree_rule": "If requested head is not clean checkout HEAD, the producer runs the head exported by git archive in external workdir; requested head source/tree is recorded in preflight and CAR. Archives contain no Git repository metadata. If execution needs Git metadata, that requirement must be measured on an appropriate exact source checkout rather than silently reusing another tree.",
+  "groups": [
+    {
+      "profile_deployable_key": ".",
+      "execution_cwd": "<verified_exec_root>",
+      "observed_entity_count": 92,
+      "observed_entities": [
+        "code_unit:.github/graph-admission/tools/ci/stage_userpath.py",
+        "code_unit:.github/graph-admission/tools/graph/admit_change.py",
+        "code_unit:.github/graph-admission/tools/graph/build_graph.py",
+        "code_unit:.github/graph-admission/tools/graph/canary_evidence.py",
+        "code_unit:.github/graph-admission/tools/graph/ci_gate.py",
+        "code_unit:.github/graph-admission/tools/graph/ci_selection.py",
+        "code_unit:.github/graph-admission/tools/graph/contract_diff.py",
+        "code_unit:.github/graph-admission/tools/graph/fixture_contracts.py",
+        "code_unit:.github/graph-admission/tools/graph/full_suite_ci.py",
+        "code_unit:.github/graph-admission/tools/graph/impact.py",
+        "code_unit:.github/graph-admission/tools/graph/impact_pair.py",
+        "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+        "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+        "code_unit:.github/graph-admission/tools/graph/metadata_contract_proof.py",
+        "code_unit:.github/graph-admission/tools/graph/native_projection.py",
+        "code_unit:.github/graph-admission/tools/graph/nest_bootstrap.py",
+        "code_unit:.github/graph-admission/tools/graph/nest_fixture_scope.py",
+        "code_unit:.github/graph-admission/tools/graph/origin_association.py",
+        "code_unit:.github/graph-admission/tools/graph/process_observation.py",
+        "code_unit:.github/graph-admission/tools/graph/python_contracts.py",
+        "code_unit:.github/graph-admission/tools/graph/python_search_path.py",
+        "code_unit:.github/graph-admission/tools/graph/readiness_check.py",
+        "code_unit:.github/graph-admission/tools/graph/schema_check.py",
+        "code_unit:.github/graph-admission/tools/graph/selected_dependency.py",
+        "code_unit:.github/graph-admission/tools/graph/selected_dependency_fitness.py",
+        "code_unit:.github/graph-admission/tools/graph/selected_dependency_replay.py",
+        "code_unit:.github/graph-admission/tools/graph/selected_dependency_runner.py",
+        "code_unit:.github/graph-admission/tools/graph/shell_source.py",
+        "code_unit:.github/graph-admission/tools/graph/shell_workflow.py",
+        "code_unit:.github/graph-admission/tools/graph/source_input_contract.py",
+        "code_unit:.github/graph-admission/tools/graph/sshsig.py",
+        "code_unit:.github/graph-admission/tools/graph/test_source_input_contract.py",
+        "code_unit:.github/graph-admission/tools/graph/verify.py",
+        "code_unit:.github/graph-admission/tools/graph/workflow_config.py",
+        "code_unit:.github/workflows/ci.yml",
+        "code_unit:.github/workflows/graph-admission-call.yml",
+        "code_unit:.github/workflows/graph-admission.yml",
+        "code_unit:.github/workflows/release.yml",
+        "code_unit:dev-tools/aup-transition/cutover/__init__.py",
+        "code_unit:dev-tools/aup-transition/cutover/backends.py",
+        "code_unit:dev-tools/aup-transition/cutover/coordinator.py",
+        "code_unit:dev-tools/aup-transition/cutover/drill.py",
+        "code_unit:dev-tools/aup-transition/cutover/gate_oracle.py",
+        "code_unit:dev-tools/aup-transition/cutover/gates.py",
+        "code_unit:dev-tools/aup-transition/data_gate/consume_data_gate.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/__init__.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/coordinator.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/fault_drill.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/oracle.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/scenarios.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/world.py",
+        "code_unit:dev-tools/aup-transition/rebuild/__init__.py",
+        "code_unit:dev-tools/aup-transition/rebuild/backend.py",
+        "code_unit:dev-tools/aup-transition/rebuild/core.py",
+        "code_unit:dev-tools/aup-transition/rebuild/fixtures.py",
+        "code_unit:dev-tools/aup-transition/rebuild/oracle.py",
+        "code_unit:dev-tools/aup-transition/rebuild/package.py",
+        "code_unit:dev-tools/aup-transition/rebuild/rebuild.py",
+        "code_unit:dev-tools/check-binary-name.sh",
+        "code_unit:dev-tools/check-env-declared.py",
+        "code_unit:dev-tools/check-internal-versions.sh",
+        "code_unit:dev-tools/check-workflow-triggers.sh",
+        "code_unit:dev-tools/prose-review/review.py",
+        "code_unit:dev-tools/release-bump-anchor.sh",
+        "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+        "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+        "code_unit:dev-tools/sec0030-ssh-sign-from-fd.py",
+        "code_unit:dev-tools/smoke/arcana-smoke.sh",
+        "code_unit:dev-tools/smoke/fixtures/mc-error.json",
+        "code_unit:dev-tools/smoke/fixtures/mc-success.json",
+        "code_unit:dev-tools/smoke/mc_replay_server.py",
+        "code_unit:dev-tools/tests/arcana-smoke.bats",
+        "code_unit:dev-tools/tests/check-binary-name.bats",
+        "code_unit:dev-tools/tests/check-env-declared.bats",
+        "code_unit:dev-tools/tests/check-internal-versions.bats",
+        "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+        "code_unit:dev-tools/tests/release-bump-anchor.bats",
+        "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+        "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+        "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+        "code_unit:packaging/broker-lifecycle.sh",
+        "code_unit:packaging/macos/one.arcanada.credential-broker.plist",
+        "code_unit:packaging/tests/fixtures/linux-hostile-descendant.py",
+        "code_unit:packaging/tests/fixtures/linux-seqpacket-attestation.py",
+        "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+        "code_unit:packaging/tests/linux-live-attestation.sh",
+        "code_unit:packaging/tests/linux-live-containment.sh",
+        "code_unit:packaging/tests/macos-live-xpc-sandbox.sh"
+      ],
+      "observed_path_prefix_counts": {
+        ".github": 38,
+        "dev-tools": 46,
+        "packaging": 8
+      },
+      "cargo_package_name_from_head_graph": null,
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/cli",
+      "execution_cwd": "<verified_exec_root>/crates/cli",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/cli"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-agent",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/connectors",
+      "execution_cwd": "<verified_exec_root>/crates/connectors",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/connectors"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-connectors",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/core",
+      "execution_cwd": "<verified_exec_root>/crates/core",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/core"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-core",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/credential-broker",
+      "execution_cwd": "<verified_exec_root>/crates/credential-broker",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/credential-broker"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-credential-broker",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/execution-boundary",
+      "execution_cwd": "<verified_exec_root>/crates/execution-boundary",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/execution-boundary"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-execution-boundary",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/mcp",
+      "execution_cwd": "<verified_exec_root>/crates/mcp",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/mcp"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-mcp",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/skills",
+      "execution_cwd": "<verified_exec_root>/crates/skills",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/skills"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-skills",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/supervisor",
+      "execution_cwd": "<verified_exec_root>/crates/supervisor",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/supervisor"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-supervisor",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    },
+    {
+      "profile_deployable_key": "crates/tools",
+      "execution_cwd": "<verified_exec_root>/crates/tools",
+      "observed_entity_count": 1,
+      "observed_entities": [
+        "deployable_unit:crates/tools"
+      ],
+      "observed_path_prefix_counts": {
+        "crates": 1
+      },
+      "cargo_package_name_from_head_graph": "arcana-tools",
+      "declared_full_test_argv": null,
+      "declaration_status": "not supplied in these default-profile measurements"
+    }
+  ],
+  "additional_unresolved_obligations": {
+    "canary": {
+      "count": 1,
+      "entities": [
+        "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs"
+      ]
+    },
+    "config_schema": {
+      "count": 4,
+      "entities": [
+        "code_unit:.github/workflows/ci.yml",
+        "code_unit:.github/workflows/graph-admission-call.yml",
+        "code_unit:.github/workflows/graph-admission.yml",
+        "code_unit:.github/workflows/release.yml"
+      ]
+    },
+    "fitness_rules": {
+      "count": 4,
+      "entities": [
+        "code_unit:.github/workflows/ci.yml",
+        "code_unit:.github/workflows/graph-admission-call.yml",
+        "code_unit:.github/workflows/graph-admission.yml",
+        "code_unit:.github/workflows/release.yml"
+      ]
+    },
+    "shell_behavior": {
+      "count": 25,
+      "entities": [
+        "code_unit:dev-tools/check-binary-name.sh",
+        "code_unit:dev-tools/check-internal-versions.sh",
+        "code_unit:dev-tools/check-workflow-triggers.sh",
+        "code_unit:dev-tools/release-bump-anchor.sh",
+        "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+        "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+        "code_unit:dev-tools/smoke/arcana-smoke.sh",
+        "code_unit:dev-tools/tests/arcana-smoke.bats",
+        "code_unit:dev-tools/tests/check-binary-name.bats",
+        "code_unit:dev-tools/tests/check-env-declared.bats",
+        "code_unit:dev-tools/tests/check-internal-versions.bats",
+        "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+        "code_unit:dev-tools/tests/release-bump-anchor.bats",
+        "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+        "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+        "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+        "code_unit:packaging/broker-lifecycle.sh",
+        "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+        "code_unit:packaging/tests/linux-live-attestation.sh",
+        "code_unit:packaging/tests/linux-live-containment.sh",
+        "code_unit:packaging/tests/macos-live-xpc-sandbox.sh"
+      ]
+    },
+    "shell_syntax": {
+      "count": 25,
+      "entities": [
+        "code_unit:dev-tools/check-binary-name.sh",
+        "code_unit:dev-tools/check-internal-versions.sh",
+        "code_unit:dev-tools/check-workflow-triggers.sh",
+        "code_unit:dev-tools/release-bump-anchor.sh",
+        "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+        "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+        "code_unit:dev-tools/smoke/arcana-smoke.sh",
+        "code_unit:dev-tools/tests/arcana-smoke.bats",
+        "code_unit:dev-tools/tests/check-binary-name.bats",
+        "code_unit:dev-tools/tests/check-env-declared.bats",
+        "code_unit:dev-tools/tests/check-internal-versions.bats",
+        "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+        "code_unit:dev-tools/tests/release-bump-anchor.bats",
+        "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+        "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+        "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+        "code_unit:packaging/broker-lifecycle.sh",
+        "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+        "code_unit:packaging/tests/linux-live-attestation.sh",
+        "code_unit:packaging/tests/linux-live-containment.sh",
+        "code_unit:packaging/tests/macos-live-xpc-sandbox.sh"
+      ]
+    },
+    "type_check": {
+      "count": 2,
+      "entities": [
+        "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+        "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs"
+      ]
+    }
+  },
+  "canary_candidate_source": {
+    "entity": "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs",
+    "available_exact_test": "work_item::capture::audit_tests::selected_capture_is_independent_of_global_log_and_legacy_routing",
+    "scope": "Owned subprocess routing with cleared child environment and PATH forwarding; canary was not run by these diagnostics.",
+    "required_for_a_future_process_canary": [
+      "Exact compiled executable and execution closure hashes bound to measured Git source",
+      "Frozen original plan with independently specified exit and output expectations",
+      "Actual process observation and its unchanged result",
+      "Committed plan/result/source evidence and native canary validation"
+    ],
+    "is_task_run_authority": false
+  },
+  "qualification": "No profile, exemption, unsigned approval, synthetic pass, or canary result is supplied by this requirements record. Passing Rust tests alone does not discharge every listed root, workflow, shell, or JavaScript obligation."
+}

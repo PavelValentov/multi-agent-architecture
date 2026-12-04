@@ -1,0 +1,1368 @@
+{
+  "schema": "ObservedAdmissionObligations/v1",
+  "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "head": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+  "producer_receipt_sha256": "adbae12c8753c3d3626080f9405db6f460f08b3aed304fd7c1b3b7bd515dbbed",
+  "producer_admission": "paused_safe",
+  "gate_verdict": "paused_safe",
+  "gate_exit_code": 3,
+  "gate_reason_codes": [
+    "ADMISSION_NOT_ADMITTED",
+    "NOT_MEASURED_WITHOUT_EXEMPTION"
+  ],
+  "verdict_counts": {
+    "not_measured": 102,
+    "verified": 14
+  },
+  "global_fallback": {
+    "files": [
+      ".env.example",
+      "Cargo.lock"
+    ],
+    "reason": ".env.example, Cargo.lock changed ⇒ every node affected (lockfile / global config / env schema: safe fallback, Bazel/Nx practice)",
+    "triggered": true
+  },
+  "unmeasured_by_kind": {
+    "canary": [
+      "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs"
+    ],
+    "config_schema": [
+      "code_unit:.github/workflows/ci.yml",
+      "code_unit:.github/workflows/graph-admission-call.yml",
+      "code_unit:.github/workflows/graph-admission.yml",
+      "code_unit:.github/workflows/release.yml"
+    ],
+    "fitness_rules": [
+      "code_unit:.github/workflows/ci.yml",
+      "code_unit:.github/workflows/graph-admission-call.yml",
+      "code_unit:.github/workflows/graph-admission.yml",
+      "code_unit:.github/workflows/release.yml"
+    ],
+    "shell_behavior": [
+      "code_unit:dev-tools/check-binary-name.sh",
+      "code_unit:dev-tools/check-internal-versions.sh",
+      "code_unit:dev-tools/check-workflow-triggers.sh",
+      "code_unit:dev-tools/release-bump-anchor.sh",
+      "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+      "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+      "code_unit:dev-tools/smoke/arcana-smoke.sh",
+      "code_unit:dev-tools/tests/arcana-smoke.bats",
+      "code_unit:dev-tools/tests/check-binary-name.bats",
+      "code_unit:dev-tools/tests/check-env-declared.bats",
+      "code_unit:dev-tools/tests/check-internal-versions.bats",
+      "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+      "code_unit:dev-tools/tests/release-bump-anchor.bats",
+      "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+      "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+      "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+      "code_unit:packaging/broker-lifecycle.sh",
+      "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+      "code_unit:packaging/tests/linux-live-attestation.sh",
+      "code_unit:packaging/tests/linux-live-containment.sh",
+      "code_unit:packaging/tests/macos-live-xpc-sandbox.sh"
+    ],
+    "shell_syntax": [
+      "code_unit:dev-tools/check-binary-name.sh",
+      "code_unit:dev-tools/check-internal-versions.sh",
+      "code_unit:dev-tools/check-workflow-triggers.sh",
+      "code_unit:dev-tools/release-bump-anchor.sh",
+      "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+      "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+      "code_unit:dev-tools/smoke/arcana-smoke.sh",
+      "code_unit:dev-tools/tests/arcana-smoke.bats",
+      "code_unit:dev-tools/tests/check-binary-name.bats",
+      "code_unit:dev-tools/tests/check-env-declared.bats",
+      "code_unit:dev-tools/tests/check-internal-versions.bats",
+      "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+      "code_unit:dev-tools/tests/release-bump-anchor.bats",
+      "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+      "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+      "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+      "code_unit:packaging/broker-lifecycle.sh",
+      "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+      "code_unit:packaging/tests/linux-live-attestation.sh",
+      "code_unit:packaging/tests/linux-live-containment.sh",
+      "code_unit:packaging/tests/macos-live-xpc-sandbox.sh"
+    ],
+    "targeted_test": [
+      "code_unit:.github/graph-admission/tools/ci/stage_userpath.py",
+      "code_unit:.github/graph-admission/tools/graph/admit_change.py",
+      "code_unit:.github/graph-admission/tools/graph/build_graph.py",
+      "code_unit:.github/graph-admission/tools/graph/canary_evidence.py",
+      "code_unit:.github/graph-admission/tools/graph/ci_gate.py",
+      "code_unit:.github/graph-admission/tools/graph/ci_selection.py",
+      "code_unit:.github/graph-admission/tools/graph/contract_diff.py",
+      "code_unit:.github/graph-admission/tools/graph/fixture_contracts.py",
+      "code_unit:.github/graph-admission/tools/graph/full_suite_ci.py",
+      "code_unit:.github/graph-admission/tools/graph/impact.py",
+      "code_unit:.github/graph-admission/tools/graph/impact_pair.py",
+      "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+      "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+      "code_unit:.github/graph-admission/tools/graph/metadata_contract_proof.py",
+      "code_unit:.github/graph-admission/tools/graph/native_projection.py",
+      "code_unit:.github/graph-admission/tools/graph/nest_bootstrap.py",
+      "code_unit:.github/graph-admission/tools/graph/nest_fixture_scope.py",
+      "code_unit:.github/graph-admission/tools/graph/origin_association.py",
+      "code_unit:.github/graph-admission/tools/graph/process_observation.py",
+      "code_unit:.github/graph-admission/tools/graph/python_contracts.py",
+      "code_unit:.github/graph-admission/tools/graph/python_search_path.py",
+      "code_unit:.github/graph-admission/tools/graph/readiness_check.py",
+      "code_unit:.github/graph-admission/tools/graph/schema_check.py",
+      "code_unit:.github/graph-admission/tools/graph/selected_dependency.py",
+      "code_unit:.github/graph-admission/tools/graph/selected_dependency_fitness.py",
+      "code_unit:.github/graph-admission/tools/graph/selected_dependency_replay.py",
+      "code_unit:.github/graph-admission/tools/graph/selected_dependency_runner.py",
+      "code_unit:.github/graph-admission/tools/graph/shell_source.py",
+      "code_unit:.github/graph-admission/tools/graph/shell_workflow.py",
+      "code_unit:.github/graph-admission/tools/graph/source_input_contract.py",
+      "code_unit:.github/graph-admission/tools/graph/sshsig.py",
+      "code_unit:.github/graph-admission/tools/graph/test_source_input_contract.py",
+      "code_unit:.github/graph-admission/tools/graph/verify.py",
+      "code_unit:.github/graph-admission/tools/graph/workflow_config.py",
+      "code_unit:.github/workflows/ci.yml",
+      "code_unit:.github/workflows/graph-admission-call.yml",
+      "code_unit:.github/workflows/graph-admission.yml",
+      "code_unit:.github/workflows/release.yml",
+      "code_unit:dev-tools/aup-transition/cutover/__init__.py",
+      "code_unit:dev-tools/aup-transition/cutover/backends.py",
+      "code_unit:dev-tools/aup-transition/cutover/coordinator.py",
+      "code_unit:dev-tools/aup-transition/cutover/drill.py",
+      "code_unit:dev-tools/aup-transition/cutover/gate_oracle.py",
+      "code_unit:dev-tools/aup-transition/cutover/gates.py",
+      "code_unit:dev-tools/aup-transition/data_gate/consume_data_gate.py",
+      "code_unit:dev-tools/aup-transition/fault_drill/__init__.py",
+      "code_unit:dev-tools/aup-transition/fault_drill/coordinator.py",
+      "code_unit:dev-tools/aup-transition/fault_drill/fault_drill.py",
+      "code_unit:dev-tools/aup-transition/fault_drill/oracle.py",
+      "code_unit:dev-tools/aup-transition/fault_drill/scenarios.py",
+      "code_unit:dev-tools/aup-transition/fault_drill/world.py",
+      "code_unit:dev-tools/aup-transition/rebuild/__init__.py",
+      "code_unit:dev-tools/aup-transition/rebuild/backend.py",
+      "code_unit:dev-tools/aup-transition/rebuild/core.py",
+      "code_unit:dev-tools/aup-transition/rebuild/fixtures.py",
+      "code_unit:dev-tools/aup-transition/rebuild/oracle.py",
+      "code_unit:dev-tools/aup-transition/rebuild/package.py",
+      "code_unit:dev-tools/aup-transition/rebuild/rebuild.py",
+      "code_unit:dev-tools/check-binary-name.sh",
+      "code_unit:dev-tools/check-env-declared.py",
+      "code_unit:dev-tools/check-internal-versions.sh",
+      "code_unit:dev-tools/check-workflow-triggers.sh",
+      "code_unit:dev-tools/prose-review/review.py",
+      "code_unit:dev-tools/release-bump-anchor.sh",
+      "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+      "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+      "code_unit:dev-tools/sec0030-ssh-sign-from-fd.py",
+      "code_unit:dev-tools/smoke/arcana-smoke.sh",
+      "code_unit:dev-tools/smoke/fixtures/mc-error.json",
+      "code_unit:dev-tools/smoke/fixtures/mc-success.json",
+      "code_unit:dev-tools/smoke/mc_replay_server.py",
+      "code_unit:dev-tools/tests/arcana-smoke.bats",
+      "code_unit:dev-tools/tests/check-binary-name.bats",
+      "code_unit:dev-tools/tests/check-env-declared.bats",
+      "code_unit:dev-tools/tests/check-internal-versions.bats",
+      "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+      "code_unit:dev-tools/tests/release-bump-anchor.bats",
+      "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+      "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+      "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+      "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+      "code_unit:packaging/broker-lifecycle.sh",
+      "code_unit:packaging/macos/one.arcanada.credential-broker.plist",
+      "code_unit:packaging/tests/fixtures/linux-hostile-descendant.py",
+      "code_unit:packaging/tests/fixtures/linux-seqpacket-attestation.py",
+      "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+      "code_unit:packaging/tests/linux-live-attestation.sh",
+      "code_unit:packaging/tests/linux-live-containment.sh",
+      "code_unit:packaging/tests/macos-live-xpc-sandbox.sh",
+      "deployable_unit:crates/cli",
+      "deployable_unit:crates/connectors",
+      "deployable_unit:crates/core",
+      "deployable_unit:crates/credential-broker",
+      "deployable_unit:crates/execution-boundary",
+      "deployable_unit:crates/mcp",
+      "deployable_unit:crates/skills",
+      "deployable_unit:crates/supervisor",
+      "deployable_unit:crates/tools"
+    ],
+    "type_check": [
+      "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+      "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs"
+    ]
+  },
+  "kind_counts_overlap": true,
+  "canary_required": [
+    "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs"
+  ],
+  "full_suite_groups": [
+    {
+      "verifier_id": "v-global-fallback-test-root",
+      "entities": [
+        "code_unit:.github/graph-admission/tools/ci/stage_userpath.py",
+        "code_unit:.github/graph-admission/tools/graph/admit_change.py",
+        "code_unit:.github/graph-admission/tools/graph/build_graph.py",
+        "code_unit:.github/graph-admission/tools/graph/canary_evidence.py",
+        "code_unit:.github/graph-admission/tools/graph/ci_gate.py",
+        "code_unit:.github/graph-admission/tools/graph/ci_selection.py",
+        "code_unit:.github/graph-admission/tools/graph/contract_diff.py",
+        "code_unit:.github/graph-admission/tools/graph/fixture_contracts.py",
+        "code_unit:.github/graph-admission/tools/graph/full_suite_ci.py",
+        "code_unit:.github/graph-admission/tools/graph/impact.py",
+        "code_unit:.github/graph-admission/tools/graph/impact_pair.py",
+        "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+        "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+        "code_unit:.github/graph-admission/tools/graph/metadata_contract_proof.py",
+        "code_unit:.github/graph-admission/tools/graph/native_projection.py",
+        "code_unit:.github/graph-admission/tools/graph/nest_bootstrap.py",
+        "code_unit:.github/graph-admission/tools/graph/nest_fixture_scope.py",
+        "code_unit:.github/graph-admission/tools/graph/origin_association.py",
+        "code_unit:.github/graph-admission/tools/graph/process_observation.py",
+        "code_unit:.github/graph-admission/tools/graph/python_contracts.py",
+        "code_unit:.github/graph-admission/tools/graph/python_search_path.py",
+        "code_unit:.github/graph-admission/tools/graph/readiness_check.py",
+        "code_unit:.github/graph-admission/tools/graph/schema_check.py",
+        "code_unit:.github/graph-admission/tools/graph/selected_dependency.py",
+        "code_unit:.github/graph-admission/tools/graph/selected_dependency_fitness.py",
+        "code_unit:.github/graph-admission/tools/graph/selected_dependency_replay.py",
+        "code_unit:.github/graph-admission/tools/graph/selected_dependency_runner.py",
+        "code_unit:.github/graph-admission/tools/graph/shell_source.py",
+        "code_unit:.github/graph-admission/tools/graph/shell_workflow.py",
+        "code_unit:.github/graph-admission/tools/graph/source_input_contract.py",
+        "code_unit:.github/graph-admission/tools/graph/sshsig.py",
+        "code_unit:.github/graph-admission/tools/graph/test_source_input_contract.py",
+        "code_unit:.github/graph-admission/tools/graph/verify.py",
+        "code_unit:.github/graph-admission/tools/graph/workflow_config.py",
+        "code_unit:.github/workflows/ci.yml",
+        "code_unit:.github/workflows/graph-admission-call.yml",
+        "code_unit:.github/workflows/graph-admission.yml",
+        "code_unit:.github/workflows/release.yml",
+        "code_unit:dev-tools/aup-transition/cutover/__init__.py",
+        "code_unit:dev-tools/aup-transition/cutover/backends.py",
+        "code_unit:dev-tools/aup-transition/cutover/coordinator.py",
+        "code_unit:dev-tools/aup-transition/cutover/drill.py",
+        "code_unit:dev-tools/aup-transition/cutover/gate_oracle.py",
+        "code_unit:dev-tools/aup-transition/cutover/gates.py",
+        "code_unit:dev-tools/aup-transition/data_gate/consume_data_gate.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/__init__.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/coordinator.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/fault_drill.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/oracle.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/scenarios.py",
+        "code_unit:dev-tools/aup-transition/fault_drill/world.py",
+        "code_unit:dev-tools/aup-transition/rebuild/__init__.py",
+        "code_unit:dev-tools/aup-transition/rebuild/backend.py",
+        "code_unit:dev-tools/aup-transition/rebuild/core.py",
+        "code_unit:dev-tools/aup-transition/rebuild/fixtures.py",
+        "code_unit:dev-tools/aup-transition/rebuild/oracle.py",
+        "code_unit:dev-tools/aup-transition/rebuild/package.py",
+        "code_unit:dev-tools/aup-transition/rebuild/rebuild.py",
+        "code_unit:dev-tools/check-binary-name.sh",
+        "code_unit:dev-tools/check-env-declared.py",
+        "code_unit:dev-tools/check-internal-versions.sh",
+        "code_unit:dev-tools/check-workflow-triggers.sh",
+        "code_unit:dev-tools/prose-review/review.py",
+        "code_unit:dev-tools/release-bump-anchor.sh",
+        "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+        "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+        "code_unit:dev-tools/sec0030-ssh-sign-from-fd.py",
+        "code_unit:dev-tools/smoke/arcana-smoke.sh",
+        "code_unit:dev-tools/smoke/fixtures/mc-error.json",
+        "code_unit:dev-tools/smoke/fixtures/mc-success.json",
+        "code_unit:dev-tools/smoke/mc_replay_server.py",
+        "code_unit:dev-tools/tests/arcana-smoke.bats",
+        "code_unit:dev-tools/tests/check-binary-name.bats",
+        "code_unit:dev-tools/tests/check-env-declared.bats",
+        "code_unit:dev-tools/tests/check-internal-versions.bats",
+        "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+        "code_unit:dev-tools/tests/release-bump-anchor.bats",
+        "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+        "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+        "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+        "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+        "code_unit:packaging/broker-lifecycle.sh",
+        "code_unit:packaging/macos/one.arcanada.credential-broker.plist",
+        "code_unit:packaging/tests/fixtures/linux-hostile-descendant.py",
+        "code_unit:packaging/tests/fixtures/linux-seqpacket-attestation.py",
+        "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+        "code_unit:packaging/tests/linux-live-attestation.sh",
+        "code_unit:packaging/tests/linux-live-containment.sh",
+        "code_unit:packaging/tests/macos-live-xpc-sandbox.sh"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-cli",
+      "entities": [
+        "deployable_unit:crates/cli"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-connectors",
+      "entities": [
+        "deployable_unit:crates/connectors"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-core",
+      "entities": [
+        "deployable_unit:crates/core"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-credential-broker",
+      "entities": [
+        "deployable_unit:crates/credential-broker"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-execution-boundary",
+      "entities": [
+        "deployable_unit:crates/execution-boundary"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-mcp",
+      "entities": [
+        "deployable_unit:crates/mcp"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-skills",
+      "entities": [
+        "deployable_unit:crates/skills"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-supervisor",
+      "entities": [
+        "deployable_unit:crates/supervisor"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    },
+    {
+      "verifier_id": "v-global-fallback-test-crates-tools",
+      "entities": [
+        "deployable_unit:crates/tools"
+      ],
+      "command": "",
+      "exit_code": 127,
+      "timeout_seconds": 900
+    }
+  ],
+  "nonverified_entities": [
+    {
+      "entity": "code_unit:.github/graph-admission/tools/ci/stage_userpath.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/admit_change.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/build_graph.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/canary_evidence.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/ci_gate.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/ci_selection.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/contract_diff.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/fixture_contracts.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/full_suite_ci.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/impact.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/impact_pair.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/inline_nest_harness.cjs",
+      "reason": "v-type-check-uncovered: COVERAGE_GAP: .github/graph-admission/tools/graph/inline_nest_harness.cjs lies in no deployable with a TypeScript project and no tsconfig.json exists in its directory, any directory above it, or the root; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-type-check-uncovered"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/metadata_contract_observer.cjs",
+      "reason": "v-type-check-uncovered: COVERAGE_GAP: .github/graph-admission/tools/graph/metadata_contract_observer.cjs lies in no deployable with a TypeScript project and no tsconfig.json exists in its directory, any directory above it, or the root; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-type-check-uncovered"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/metadata_contract_proof.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/native_projection.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/nest_bootstrap.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/nest_fixture_scope.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/origin_association.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/process_observation.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/python_contracts.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/python_search_path.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/readiness_check.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/schema_check.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/selected_dependency.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/selected_dependency_fitness.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/selected_dependency_replay.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/selected_dependency_runner.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/shell_source.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/shell_workflow.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/source_input_contract.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/sshsig.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/test_source_input_contract.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/verify.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/graph-admission/tools/graph/workflow_config.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/workflows/ci.yml",
+      "reason": "v-workflow-config-b803fcb7f17ed923: workflow shell caller closure not measured: job changelog step 1: command/process substitution closure is unresolved; job lint-test step 9: line 1: wrapper execution scope/options unresolved; job lint-test step 9: line 2: wrapper execution scope/options unresolved; job lint-test step 9: line 3: missing literal helper dev-tools/tests; job network-exposure-lint: reusable/opaque shell context; job platform-isolation step 5: line 1: unsupported loader/interpreter options; job platform-native-negative-controls step 2: command/process substitution closure is unres",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-workflow-config-b803fcb7f17ed923"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/workflows/graph-admission-call.yml",
+      "reason": "v-workflow-config-60a4bd100e640545: workflow shell caller closure not measured: job graph-admission: reusable/opaque shell context; 1 workflow shell-caller uncertainty item(s) remain separate from YAML schema validation and are retained in graph closure evidence; v-fitness: no new fitness violation; workflow actionlint NOT_MEASURED: pinned actionlint binary unavailable; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-workflow-config-60a4bd100e640545"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/workflows/graph-admission.yml",
+      "reason": "v-workflow-config-dc49cc771602c92b: workflow shell caller closure not measured: job graph-admission step 10: checkout root or source-affecting workflow environment unresolved; job graph-admission step 10: heredoc/group/function/brace expansion closure is unresolved; job graph-admission step 11: checkout root or source-affecting workflow environment unresolved; job graph-admission step 11: command/process substitution closure is unresolved; job graph-admission step 12: checkout root or source-affecting workflow environment unresolved; job graph-admission step 12: command/process substitution cl",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-workflow-config-dc49cc771602c92b"
+      ]
+    },
+    {
+      "entity": "code_unit:.github/workflows/release.yml",
+      "reason": "v-workflow-config-87db21a973eed4fe: workflow shell caller closure not measured: job build step 4: opaque input/interpolated workflow source; job preflight step 1: command/process substitution closure is unresolved; job preflight step 3: command/process substitution closure is unresolved; job sign-attest-release step 4: line 3: source-affecting shell environment binding; job sign-attest-release step 6: command/process substitution closure is unresolved; 5 workflow shell-caller uncertainty item(s) remain separate from YAML schema validation and are retained in graph closure evidence; v-fitness: ",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-workflow-config-87db21a973eed4fe"
+      ]
+    },
+    {
+      "entity": "code_unit:crates/cli/src/work_item/tests/capture_audit_tests.rs",
+      "reason": "v-canary: INFERRED_BOUNDARY_WITHOUT_CANARY: no canary result lists this entity (matrix P6, observed-edges-and-deploy-gate.v1 rule C1)",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-canary",
+        "v-config-schema",
+        "v-fitness"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/cutover/__init__.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/cutover/backends.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/cutover/coordinator.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/cutover/drill.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/cutover/gate_oracle.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/cutover/gates.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/data_gate/consume_data_gate.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/fault_drill/__init__.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/fault_drill/coordinator.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/fault_drill/fault_drill.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/fault_drill/oracle.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/fault_drill/scenarios.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/fault_drill/world.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/rebuild/__init__.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/rebuild/backend.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/rebuild/core.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/rebuild/fixtures.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/rebuild/oracle.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/rebuild/package.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/aup-transition/rebuild/rebuild.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/check-binary-name.sh",
+      "reason": "v-shell-syntax-4dc2d7e6367d9e2f: shell syntax/closure: not_measured; v-shell-behavior-4dc2d7e6367d9e2f: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 31: dynamic load/substitution; line 61: multiline/opaque shell statement; line 62: wrapper options/child command unresolved; line 76: dynamic load/substitution; line 91: dynamic load/substitution; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-4dc2d7e6367d9e2f",
+        "v-shell-syntax-4dc2d7e6367d9e2f"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/check-env-declared.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/check-internal-versions.sh",
+      "reason": "v-shell-syntax-95a1861186b1ab5c: shell syntax/closure: not_measured; v-shell-behavior-95a1861186b1ab5c: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 18: directory transition has unresolved execution cwd; line 21: multiline/opaque shell statement; line 24: multiline/opaque shell statement; line 32: dynamic load/substitution; line 34: multiline/opaque shell statement; line 41: dynamic command/alias/eval; line 56: multiline/opaque shell statement; line 58: multiline/opaque shell statement; line 69: multiline/opaque shell statement; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-95a1861186b1ab5c",
+        "v-shell-syntax-95a1861186b1ab5c"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/check-workflow-triggers.sh",
+      "reason": "v-shell-syntax-8683459c2c8d4ced: shell syntax/closure: not_measured; v-shell-behavior-8683459c2c8d4ced: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 27: directory transition has unresolved execution cwd; line 30: heredoc data/generation closure not measured; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-8683459c2c8d4ced",
+        "v-shell-syntax-8683459c2c8d4ced"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/prose-review/review.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/release-bump-anchor.sh",
+      "reason": "v-shell-syntax-3b6079bcdb25a1ed: shell syntax/closure: not_measured; v-shell-behavior-3b6079bcdb25a1ed: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 12: directory transition has unresolved execution cwd; line 33: dynamic load/substitution; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-3b6079bcdb25a1ed",
+        "v-shell-syntax-3b6079bcdb25a1ed"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/sec0030-governance-witness-capture.sh",
+      "reason": "v-shell-syntax-6922b301d3f949a6: shell syntax/closure: not_measured; v-shell-behavior-6922b301d3f949a6: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 100: dynamic command/alias/eval; line 110: multiline/opaque shell statement; line 117: dynamic load/substitution; line 118: multiline/opaque shell statement; line 120: dynamic load/substitution; line 123: multiline/opaque shell statement; line 124: multiline/opaque shell statement; line 125: dynamic command/alias/eval; line 128: dynamic load/substitution; line 134: dynamic load/substitution; line 138: dynamic load/substitution; line 142: multiline/opa",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-6922b301d3f949a6",
+        "v-shell-syntax-6922b301d3f949a6"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/sec0030-governance-witness-verify.sh",
+      "reason": "v-shell-syntax-4185bff290f5d6cf: shell syntax/closure: not_measured; v-shell-behavior-4185bff290f5d6cf: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 105: wrapper options/child command unresolved; line 109: multiline/opaque shell statement; line 110: multiline/opaque shell statement; line 111: multiline/opaque shell statement; line 112: multiline/opaque shell statement; line 113: multiline/opaque shell statement; line 116: multiline/opaque shell statement; line 117: multiline/opaque shell statement; line 118: multiline/opaque shell statement; line 119: multiline/opaque shell statement; line 11: mul",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-4185bff290f5d6cf",
+        "v-shell-syntax-4185bff290f5d6cf"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/sec0030-ssh-sign-from-fd.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/smoke/arcana-smoke.sh",
+      "reason": "v-shell-syntax-f507ef6f32d4d229: shell syntax/closure: not_measured; v-shell-behavior-f507ef6f32d4d229: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 117: multiline/opaque shell statement; line 118: multiline/opaque shell statement; line 174: multiline/opaque shell statement; line 208: Bats skip may omit a required test; line 219: multiline/opaque shell statement; line 220: multiline/opaque shell statement; line 252: directory transition has unresolved execution cwd; line 253: wrapper options/child command unresolved; line 264: directory transition has unresolved execution cwd; line 265: wrapper op",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-f507ef6f32d4d229",
+        "v-shell-syntax-f507ef6f32d4d229"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/smoke/fixtures/mc-error.json",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/smoke/fixtures/mc-success.json",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/smoke/mc_replay_server.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/arcana-smoke.bats",
+      "reason": "v-shell-syntax-3e5353cb4d6a5ace: shell syntax/closure: not_measured; v-shell-behavior-3e5353cb4d6a5ace: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 12: directory transition has unresolved execution cwd; line 18: directory transition has unresolved execution cwd; line 25: dynamic load/substitution; line 34: dynamic load/substitution; line 81: heredoc data/generation closure not measured; line 97: dynamic load/substitution; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-3e5353cb4d6a5ace",
+        "v-shell-syntax-3e5353cb4d6a5ace"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/check-binary-name.bats",
+      "reason": "v-shell-syntax-c42754c2e7cdbcd9: shell syntax/closure: not_measured; v-shell-behavior-c42754c2e7cdbcd9: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; Bats run lacks an immediate unconditional child status assertion; line 10: directory transition has unresolved execution cwd; line 111: dynamic load/substitution; line 112: heredoc data/generation closure not measured; line 11: directory transition has unresolved execution cwd; line 124: dynamic load/substitution; line 129: dynamic load/substitution; line 141: dynamic load/substitution; line",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-c42754c2e7cdbcd9",
+        "v-shell-syntax-c42754c2e7cdbcd9"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/check-env-declared.bats",
+      "reason": "v-shell-syntax-5091beecc0751d0f: shell syntax/closure: not_measured; v-shell-behavior-5091beecc0751d0f: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats run lacks an immediate unconditional child status assertion; line 10: directory transition has unresolved execution cwd; line 14: heredoc data/generation closure not measured; line 18: heredoc data/generation closure not measured; line 31: dynamic command/alias/eval; line 38: dynamic command/alias/eval; line 42: dynamic command/alias/eval; line 48: dynamic command/alias/eval; line 55: dynamic command/alias/eval; line 62: dynamic command/alias/eval; li",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-5091beecc0751d0f",
+        "v-shell-syntax-5091beecc0751d0f"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/check-internal-versions.bats",
+      "reason": "v-shell-syntax-0877b047ae4e9b4a: shell syntax/closure: not_measured; v-shell-behavior-0877b047ae4e9b4a: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 11: directory transition has unresolved execution cwd; line 27: multiline/opaque shell statement; line 29: dynamic load/substitution; line 42: dynamic command/alias/eval; line 79: multiline/opaque shell statement; line 80: dynamic command/alias/eval; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-0877b047ae4e9b4a",
+        "v-shell-syntax-0877b047ae4e9b4a"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/check-workflow-triggers.bats",
+      "reason": "v-shell-syntax-98c7f73229ac189d: shell syntax/closure: not_measured; v-shell-behavior-98c7f73229ac189d: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats run lacks an immediate unconditional child status assertion; line 101: dynamic command/alias/eval; line 108: dynamic command/alias/eval; line 115: dynamic command/alias/eval; line 121: dynamic command/alias/eval; line 129: multiline/opaque shell statement; line 130: dynamic command/alias/eval; line 15: directory transition has unresolved execution cwd; line 27: heredoc data/generation closure not measured; line 51: dynamic command/alias/eval; line 60:",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-98c7f73229ac189d",
+        "v-shell-syntax-98c7f73229ac189d"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/release-bump-anchor.bats",
+      "reason": "v-shell-syntax-3df29c8998c12928: shell syntax/closure: not_measured; v-shell-behavior-3df29c8998c12928: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 100: dynamic load/substitution; line 110: dynamic command/alias/eval; line 14: directory transition has unresolved execution cwd; line 47: dynamic load/substitution; line 49: dynamic command/alias/eval; line 51: dynamic load/substitution; line 58: dynamic load/substitution; line 60: multiline/opaque shell statement; line 61: multiline/opaque shell statement; line 63: dynamic load/substitution; line 65: dynamic command/alias/eval; line 67: dynamic load",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-3df29c8998c12928",
+        "v-shell-syntax-3df29c8998c12928"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/sec0030-governance-witness-capture.bats",
+      "reason": "v-shell-syntax-09da96d97a06231d: shell syntax/closure: not_measured; v-shell-behavior-09da96d97a06231d: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 104: multiline/opaque shell statement; line 114: dynamic command/alias/eval; line 118: multiline/opaque shell statement; line 128: dynamic command/alias/eval; line 138: dynamic load/substitution; line 139: dynamic load/substitution; line 141: multiline/opaque shell statement; line 152: multiline/opaque shell statement; line 153: multiline/opaque shell statement; line 154: multiline/opaq",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-09da96d97a06231d",
+        "v-shell-syntax-09da96d97a06231d"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/sec0030-governance-witness.bats",
+      "reason": "v-shell-syntax-95e8f1ee6701987e: shell syntax/closure: not_measured; v-shell-behavior-95e8f1ee6701987e: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 100: multiline/opaque shell statement; line 101: multiline/opaque shell statement; line 102: multiline/opaque shell statement; line 103: multiline/opaque shell statement; line 104: multiline/opaque shell statement; line 105: wrapper options/child command unresolved; line 117: multiline/opaque shell statement; line 128: dynamic load/substitution; line 129: multiline/opaque shell statement; line 130: dynamic command/alias/eval; line 147: multiline/opaqu",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-95e8f1ee6701987e",
+        "v-shell-syntax-95e8f1ee6701987e"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/sec0030-lifecycle-disable-contract.bats",
+      "reason": "v-shell-syntax-c6fff7c5bce210fb: shell syntax/closure: not_measured; v-shell-behavior-c6fff7c5bce210fb: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 3: directory transition has unresolved execution cwd; line 8: dynamic load/substitution; line 9: dynamic load/substitution; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-c6fff7c5bce210fb",
+        "v-shell-syntax-c6fff7c5bce210fb"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/sec0030-linux-attestation-contract.bats",
+      "reason": "v-shell-syntax-a133600be8525631: shell syntax/closure: not_measured; v-shell-behavior-a133600be8525631: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 3: directory transition has unresolved execution cwd; line 48: heredoc data/generation closure not measured; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-a133600be8525631",
+        "v-shell-syntax-a133600be8525631"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/sec0030-linux-containment-contract.bats",
+      "reason": "v-shell-syntax-74e1af58525b8970: shell syntax/closure: not_measured; v-shell-behavior-74e1af58525b8970: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 10: multiline/opaque shell statement; line 11: multiline/opaque shell statement; line 12: multiline/opaque shell statement; line 13: multiline/opaque shell statement; line 14: multiline/opaque shell statement; line 15: multiline/opaque shell statement; line 16: multiline/opaque shell statement; line 17: multiline/opaque shell statement; line 3: directory transition has unresolved execut",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-74e1af58525b8970",
+        "v-shell-syntax-74e1af58525b8970"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/sec0030-macos-native-contract.bats",
+      "reason": "v-shell-syntax-3804b89abb4d3d1a: shell syntax/closure: not_measured; v-shell-behavior-3804b89abb4d3d1a: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 3: directory transition has unresolved execution cwd; line 49: dynamic load/substitution; line 50: dynamic load/substitution; line 55: dynamic load/substitution; v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-3804b89abb4d3d1a",
+        "v-shell-syntax-3804b89abb4d3d1a"
+      ]
+    },
+    {
+      "entity": "code_unit:dev-tools/tests/sec0030-release-governance.bats",
+      "reason": "v-shell-syntax-cac739b33750b564: shell syntax/closure: not_measured; v-shell-behavior-cac739b33750b564: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: Bats conditional execution membership is not statically resolved; line 25: multiline/opaque shell statement; line 26: multiline/opaque shell statement; line 27: multiline/opaque shell statement; line 28: multiline/opaque shell statement; line 29: multiline/opaque shell statement; line 30: multiline/opaque shell statement; line 3: directory transition has unresolved execution cwd; line 45: multiline/opaque shell statement; line 46: multiline/opaque shell st",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-cac739b33750b564",
+        "v-shell-syntax-cac739b33750b564"
+      ]
+    },
+    {
+      "entity": "code_unit:packaging/broker-lifecycle.sh",
+      "reason": "v-shell-syntax-fbc15b1b3fc67d33: shell syntax/closure: not_measured; v-shell-behavior-fbc15b1b3fc67d33: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 100: dynamic load/substitution; line 104: dynamic load/substitution; line 108: dynamic load/substitution; line 123: dynamic load/substitution; line 135: multiline/opaque shell statement; line 136: multiline/opaque shell statement; line 137: dynamic load/substitution; line 155: multiline/opaque shell statement; line 158: dynamic command/alias/eval; line 163: dynamic load/substitution; line 164: multiline/opaque shell statement; line 180: dynamic load/s",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-fbc15b1b3fc67d33",
+        "v-shell-syntax-fbc15b1b3fc67d33"
+      ]
+    },
+    {
+      "entity": "code_unit:packaging/macos/one.arcanada.credential-broker.plist",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:packaging/tests/fixtures/linux-hostile-descendant.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:packaging/tests/fixtures/linux-seqpacket-attestation.py",
+      "reason": "v-global-fallback-test-root: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root"
+      ]
+    },
+    {
+      "entity": "code_unit:packaging/tests/lifecycle-rehearsal.sh",
+      "reason": "v-shell-syntax-81c6db630c67d554: shell syntax/closure: not_measured; v-shell-behavior-81c6db630c67d554: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 10: dynamic load/substitution; line 136: dynamic load/substitution; line 143: dynamic load/substitution; line 144: dynamic load/substitution; line 146: dynamic load/substitution; line 14: dynamic load/substitution; line 159: dynamic load/substitution; line 173: dynamic load/substitution; line 180: dynamic load/substitution; line 18: dynamic load/substitution; line 190: multiline/opaque shell statement; line 191: multiline/opaque shell statement; line ",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-81c6db630c67d554",
+        "v-shell-syntax-81c6db630c67d554"
+      ]
+    },
+    {
+      "entity": "code_unit:packaging/tests/linux-live-attestation.sh",
+      "reason": "v-shell-syntax-5e81ba90d5fd6b05: shell syntax/closure: not_measured; v-shell-behavior-5e81ba90d5fd6b05: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 13: dynamic load/substitution; line 18: wrapper execution scope/options unresolved; line 20: directory transition has unresolved execution cwd; line 22: dynamic load/substitution; line 33: wrapper execution scope/options unresolved; line 34: multiline/opaque shell statement; line 58: multiline/opaque shell statement; line 59: multiline/opaque shell statement; line 60: multiline/opaque shell statement; line 61: multiline/opaque shell statement; line 62",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-5e81ba90d5fd6b05",
+        "v-shell-syntax-5e81ba90d5fd6b05"
+      ]
+    },
+    {
+      "entity": "code_unit:packaging/tests/linux-live-containment.sh",
+      "reason": "v-shell-syntax-2311c46133b52a7c: shell syntax/closure: not_measured; v-shell-behavior-2311c46133b52a7c: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 113: dynamic load/substitution; line 125: dynamic load/substitution; line 12: dynamic load/substitution; line 153: dynamic load/substitution; line 154: dynamic load/substitution; line 165: wrapper execution scope/options unresolved; line 170: dynamic load/substitution; line 171: dynamic load/substitution; line 172: dynamic load/substitution; line 173: dynamic load/substitution; line 174: dynamic load/substitution; line 175: dynamic load/substitution; ",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-2311c46133b52a7c",
+        "v-shell-syntax-2311c46133b52a7c"
+      ]
+    },
+    {
+      "entity": "code_unit:packaging/tests/macos-live-xpc-sandbox.sh",
+      "reason": "v-shell-syntax-40f4b5b195125a28: shell syntax/closure: not_measured; v-shell-behavior-40f4b5b195125a28: SHELL_DYNAMIC_CLOSURE_NOT_MEASURED: line 100: wrapper options/child command unresolved; line 102: multiline/opaque shell statement; line 103: wrapper options/child command unresolved; line 110: multiline/opaque shell statement; line 111: wrapper options/child command unresolved; line 125: multiline/opaque shell statement; line 127: dynamic command/alias/eval; line 128: multiline/opaque shell statement; line 130: dynamic command/alias/eval; line 134: multiline/opaque shell statement; line 135",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-root",
+        "v-shell-behavior-40f4b5b195125a28",
+        "v-shell-syntax-40f4b5b195125a28"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/cli",
+      "reason": "v-global-fallback-test-crates-cli: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-cli"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/connectors",
+      "reason": "v-global-fallback-test-crates-connectors: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-connectors"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/core",
+      "reason": "v-global-fallback-test-crates-core: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-core"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/credential-broker",
+      "reason": "v-global-fallback-test-crates-credential-broker: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-credential-broker"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/execution-boundary",
+      "reason": "v-global-fallback-test-crates-execution-boundary: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-execution-boundary"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/mcp",
+      "reason": "v-global-fallback-test-crates-mcp: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-mcp"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/skills",
+      "reason": "v-global-fallback-test-crates-skills: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-skills"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/supervisor",
+      "reason": "v-global-fallback-test-crates-supervisor: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-supervisor"
+      ]
+    },
+    {
+      "entity": "deployable_unit:crates/tools",
+      "reason": "v-global-fallback-test-crates-tools: complete fallback suite: not_measured",
+      "verdict": "not_measured",
+      "verifier_ids": [
+        "v-fitness",
+        "v-global-fallback-test-crates-tools"
+      ]
+    }
+  ],
+  "qualification": "Observed default-profile obligations, not fulfilled test declarations, exemptions, or task-run authority."
+}

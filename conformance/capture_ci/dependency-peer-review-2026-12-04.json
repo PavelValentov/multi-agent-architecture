@@ -1,0 +1,420 @@
+{
+  "schema": "capture-dependency-peer-review/v1",
+  "review_date": "2026-12-04",
+  "completed_at_utc": "2026-12-04T14:59:29.368205+00:00",
+  "status": "passed_with_scope_limits",
+  "scope": "Separate-agent review of the dependency source selection, exact lockfile delta, complete candidate manifest/tree/patch, retained native report integrity and dependency/native/reader documentation claims.",
+  "reviewer_boundary": "This reviewer is another reasoning agent in the same ChatGPT work session and shared filesystem. The implementation, preparation and native reports were produced in that session. Source reconstruction and byte/summary checks were performed separately without importing the implementation runner, but this is not an externally authenticated review, an independent runtime measurement, component-owner approval or task acceptance.",
+  "review_operations": {
+    "upstream_worktree_writes": false,
+    "upstream_index_writes": false,
+    "upstream_ref_writes": false,
+    "upstream_cache_writes": false,
+    "native_or_audit_rerun": false,
+    "review_outputs": [
+      "conformance/capture_ci/dependency-source-review-2026-12-04.json",
+      "conformance/capture_ci/dependency-peer-review-2026-12-04.json"
+    ]
+  },
+  "source_and_patch": {
+    "completed_at_utc": "2026-12-04T14:54:49.292757+00:00",
+    "status": "passed",
+    "method": "Read immutable Git objects and retained artifacts. Independently reconstructed Git tree hashes in Python; applied incremental patch hunks in memory; derived expected lock bytes and complete patch. No runner support code imported. No upstream worktree/index/ref writes or native rerun.",
+    "artifacts": {
+      "dependency-manifest.json": {
+        "sha256": "eb49f2440d2bf8ed25fc50fcbe34c5fd84074a75ba5c016c4ab8d31ed8af3645",
+        "bytes": 7527
+      },
+      "dependency-proposal.patch": {
+        "sha256": "023d3fceb2bf9c2d721af49d5a374a0a56656c5167156e6cf413a02815263a0b",
+        "bytes": 132743
+      },
+      "dependency-repair.patch": {
+        "sha256": "cba548b371e4fa8ce9bea361e139fb32648df7fd163bca9dbbe86258958a0b16",
+        "bytes": 609
+      },
+      "dependency-update-preparation-2026-12-04.json": {
+        "sha256": "0c9f43543db5f195702b9686db968f44564886c8c2464b6c1d4aca52cb87ffcd",
+        "bytes": 425021
+      },
+      "dependency-source-review-2026-12-04.json": {
+        "sha256": "228f9478914c817f30b9af590b5c85faafe2b707f577b9e796d2e1e14bd0b4b8",
+        "bytes": 37169
+      }
+    },
+    "base_commit": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "parent_commit": "a884e3184173f9a516f37d5fcdf98ad83ef195f6",
+    "recomputed_base_tree": "73fb41af7e5ae6da1094fd854550e06741a4c799",
+    "recomputed_parent_tree": "cff79dfd274df8247d07e7fab95c3aa7f3ada0ab",
+    "recomputed_candidate_tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+    "candidate_changed_paths_vs_parent": [
+      "Cargo.lock"
+    ],
+    "candidate_changed_paths_vs_main": [
+      ".env.example",
+      "CHANGELOG.md",
+      "Cargo.lock",
+      "crates/cli/src/cli.rs",
+      "crates/cli/src/learning_trace.rs",
+      "crates/cli/src/main.rs",
+      "crates/cli/src/run.rs",
+      "crates/cli/src/work_item.rs",
+      "crates/cli/src/work_item/capture.rs",
+      "crates/cli/src/work_item/capture_audit_regression.rs",
+      "crates/cli/src/work_item/capture_integration_tests.rs",
+      "crates/cli/src/work_item/tests/capture_audit_tests.rs",
+      "crates/cli/tests/read_only_output.rs",
+      "docs/how-to/run-one-task-unattended.md",
+      "docs/how-to/run-work-item-under-kc2-contract.md"
+    ],
+    "candidate_package_delta": [
+      [
+        {
+          "name": "pin-project-lite",
+          "version": "0.2.17",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "a89322df9ebe1c1578d689c92318e070967d1042b512afbe49518723f4e6d5cd"
+        },
+        {
+          "name": "pin-project-lite",
+          "version": "0.2.19",
+          "source": "registry+https://github.com/rust-lang/crates.io-index",
+          "checksum": "f120c8d5021b34abd2f2ffd7ee96687cbcd6c54a3e68d86b6169f4a5cd480ffe"
+        }
+      ]
+    ],
+    "candidate_lock_sha256": "71701b3f419924ea1372f107109f1ba7692942fcb09496c2509e613a5aecbffe",
+    "candidate_lock_git_blob": "44c28245a769f86b5783ca13a78228a6bdd897e8",
+    "registry_raw_lines_verified": 3,
+    "registry_checksum_matches": true,
+    "incremental_patch_applies_in_memory_to_exact_expected_lock": true,
+    "incremental_patch_hunks": 1,
+    "added_lines": 2,
+    "removed_lines": 2,
+    "complete_patch_matches_parent_proposal_plus_lock_delta": true,
+    "manifest_file_checks": [
+      {
+        "path": ".env.example",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "CHANGELOG.md",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "Cargo.lock",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/cli.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/learning_trace.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/main.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/run.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/work_item.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/work_item/capture.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/work_item/capture_audit_regression.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/work_item/capture_integration_tests.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/src/work_item/tests/capture_audit_tests.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "crates/cli/tests/read_only_output.rs",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "docs/how-to/run-one-task-unattended.md",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      },
+      {
+        "path": "docs/how-to/run-work-item-under-kc2-contract.md",
+        "before_and_after_hashes_match": true,
+        "mode_and_size_match": true
+      }
+    ],
+    "unchanged_cargo_manifests": [
+      "Cargo.toml",
+      "crates/cli/Cargo.toml",
+      "crates/connectors/Cargo.toml",
+      "crates/core/Cargo.toml",
+      "crates/credential-broker/Cargo.toml",
+      "crates/execution-boundary/Cargo.toml",
+      "crates/mcp/Cargo.toml",
+      "crates/skills/Cargo.toml",
+      "crates/supervisor/Cargo.toml",
+      "crates/tools/Cargo.toml"
+    ],
+    "preparation_embedded_output_hashes_verified": 65,
+    "preparation_source_before_equals_restored": true,
+    "preparation_all_recorded_commands_exit_zero": true
+  },
+  "content_commit_read": {
+    "observed_at_utc": "2026-12-04T14:55:23Z",
+    "url": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/git/commits/31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "commit": "31b8cbe5ac1a390f503522f694f2d41180d099e7",
+    "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+    "parents": [
+      "a884e3184173f9a516f37d5fcdf98ad83ef195f6"
+    ],
+    "matches_independently_reconstructed_tree": true,
+    "sole_parent_matches_reviewed_source": true,
+    "github_signature_verified": false,
+    "branch_state_checked_by_this_read": false,
+    "limit": "This is a read of the immutable commit object. Branch publication and hosted checks are recorded separately."
+  },
+  "native_report": {
+    "completed_at_utc": "2026-12-04T14:56:44.519680+00:00",
+    "status": "passed",
+    "report_path": "conformance/capture_ci/results-dependency-2026-12-04.json",
+    "report_sha256": "31fe19072a08c8357cb7b1214bdd1686221e50b7f24249a7dab01fdbc60e9b86",
+    "report_bytes": 1028355,
+    "invocation_path": "conformance/capture_ci/dependency-native-invocation-2026-12-04.json",
+    "invocation_sha256": "0906cc626842cb8b50743b53e2255635475a3e6946bc0b43eb72b663bbeccf5f",
+    "invocation_matches_report": true,
+    "retained_utf8_output_or_artifact_hashes_verified": 236,
+    "recorded_commands_checked": 107,
+    "all_recorded_exit_codes_zero": true,
+    "runner_file_hashes_match": {
+      "runner_sha256": "conformance/capture_ci/run.py",
+      "native_runner_sha256": "conformance/capture_audit/run.py",
+      "source_guard_sha256": "conformance/read_only_output/run.py"
+    },
+    "manifest_and_patch_identity_match": true,
+    "phase_reviews": [
+      {
+        "group": "candidate",
+        "phase": "full-audit-capture-proposal",
+        "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+        "owned_file_hashes_match": true,
+        "before_after_checks_equal": true,
+        "original_source_index_restored": true
+      },
+      {
+        "group": "gates",
+        "phase": "spawn-gate-clippy-and-env-declaration",
+        "tree": "14ec85dfce1965eea09cad5d9f62bcd546086bcb",
+        "owned_file_hashes_match": true,
+        "before_after_checks_equal": true,
+        "original_source_index_restored": true
+      }
+    ],
+    "native_test_summary_cross_checked_against_stdout": [
+      {
+        "suite": "read_only_output",
+        "filter": null,
+        "passed": 4,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      {
+        "suite": "run_effect",
+        "filter": null,
+        "passed": 7,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      {
+        "suite": "run_work_item",
+        "filter": null,
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      {
+        "suite": "run_work_item_readiness",
+        "filter": null,
+        "passed": 11,
+        "failed": 0,
+        "ignored": 1,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      {
+        "suite": "docs_truth",
+        "filter": null,
+        "passed": 6,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      {
+        "suite": "prose_claims",
+        "filter": null,
+        "passed": 14,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      {
+        "suite": "printed_output",
+        "filter": null,
+        "passed": 14,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 0
+      },
+      {
+        "suite": "arcana_cli",
+        "filter": "work_item::",
+        "passed": 19,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 174
+      },
+      {
+        "suite": "arcana_cli",
+        "filter": "learning_trace::",
+        "passed": 14,
+        "failed": 0,
+        "ignored": 0,
+        "measured": 0,
+        "filtered_out": 179
+      }
+    ],
+    "spawn_gate_summary_cross_checked_against_stdout": {
+      "passed": 4,
+      "failed": 0,
+      "ignored": 0,
+      "measured": 0,
+      "filtered_out": 0
+    },
+    "total_passed": 99,
+    "total_failed": 0,
+    "total_ignored": 1,
+    "formatting_exit_code": 0,
+    "clippy_exit_code": 0,
+    "clippy_exact_args": [
+      "clippy",
+      "--locked",
+      "--offline",
+      "--workspace",
+      "--all-targets",
+      "--",
+      "-D",
+      "warnings"
+    ],
+    "environment_declaration_exit_code": 0,
+    "rustc": "1.100.1",
+    "cargo": "1.100.1",
+    "cargo_build_jobs": 2,
+    "locked_offline_build_and_clippy": true,
+    "audit_commands_in_report": 0,
+    "claim_boundary": "Review of the retained same-session native report and its byte/command/tree links. No independent native rerun or cargo-audit measurement was performed by this reviewer; hosted CI, authenticated production provenance and owner/task acceptance remain separate."
+  },
+  "documentation": {
+    "reviewed_at_utc": "2026-12-04T14:59:29.368205+00:00",
+    "artifacts": [
+      {
+        "path": "conformance/capture_ci/DEPENDENCY-2026-12-04.md",
+        "sha256": "83e842148147669a56fd6120f620055dab9563be58c6fd8b4eeb44d158b06909",
+        "bytes": 6060
+      },
+      {
+        "path": "docs/integration/capture-dependency-source-review.md",
+        "sha256": "6cdebf642cc9c86ab509226667e618d78e0df6356132c8e84fe8f7338fba7208",
+        "bytes": 9055
+      },
+      {
+        "path": "docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md",
+        "sha256": "b25b089b88f2e7c36097b0e0aec8fced30782b65a200d33d338f919b25fb7f4c",
+        "bytes": 6058
+      },
+      {
+        "path": "docs/progress/capture-dependency-compatibility-2026-12-04.json",
+        "sha256": "13a73a9daa8be27e5443028c35b013fa991466f9f3e8b60a46684e9b348f0274",
+        "bytes": 55020
+      }
+    ],
+    "python_tests": 137,
+    "replay_outcomes": {
+      "satisfied/0": 4,
+      "refused/2": 2
+    },
+    "expected_outcomes_match": true,
+    "reader_and_tests_unchanged_in_compatibility_record": true,
+    "status": "reviewed",
+    "claims_checked": [
+      "The replacement is 0.2.19; both 0.2.17 and 0.2.18 are yanked in the pinned primary source.",
+      "The new patch changes one Cargo.lock package stanza, with two removed/two added lines, and no package manifest or policy/workflow change relative to the reviewed parent.",
+      "Manifest, full patch, incremental patch, old/new lock and complete candidate tree identities match the independently recomputed identities.",
+      "The new native report records 95 selected capture/trace tests plus four spawn tests, zero failures and one existing ignored readiness test, with formatting/Clippy/environment checks and exact source/index restoration.",
+      "The compatibility record has 137 passing Python tests and six expected historical replay outcomes: four satisfied/exit 0 and two refused/exit 2.",
+      "The prose keeps historical profiles and reader agreement separate from the dependency-updated producer, and avoids claiming a local cargo-audit run, full-platform CI, a CVE or accepted task."
+    ],
+    "resolved_notes": [
+      {
+        "id": "negative-control-wording",
+        "earlier_documents": [
+          "conformance/capture_ci/DEPENDENCY-2026-12-04.md",
+          "docs/integration/capture-dependency-source-review.md"
+        ],
+        "observation": "The initial wording that six assessments pass could hide that two are required refusal controls.",
+        "resolution": "The owning editor changed both passages to state four satisfied results with exit 0 and two required refusal controls with exit 2. The reviewed document hashes above identify the corrected snapshots."
+      }
+    ],
+    "remaining_scope": "Admission-producer/gate semantics are separately reviewed by the admission agent. This document review checks the dependency/native/reader claims and their stated boundaries; later hosted-CI or final roadmap edits require their own final diff review."
+  },
+  "findings": [],
+  "reproduction": [
+    "Read the immutable original-main and parent trees with git ls-tree -r -z, then independently compute Git tree-object hashes from their mode/name/object-id entries.",
+    "Read the parent's Cargo.lock Git blob and derive the expected lock by replacing the one named package version and checksum with the pinned registry values. Compare all other bytes and parsed package entries.",
+    "Apply the retained incremental patch hunks in memory, checking every consumed context/deletion line, declared old/new hunk count and resulting bytes. Do not apply it to the active source checkout.",
+    "Rebuild the candidate tree from parent entries plus the independently hashed new lock blob. Check all 15 manifest before/after blobs, SHA-256 values, modes and sizes against immutable source bytes.",
+    "Regenerate the actual original-main-to-parent Git diff with full indexes, binary mode, no renames, no external diff and no text conversion. Add the verified lock delta in path order and compare the complete retained patch bytes.",
+    "Recompute the manifest/patch/preparation/native/invocation file digests, all retained UTF-8 output and artifact digests, exact native input patches, phase source/index links and restoration equality. Parse native stdout summaries independently of the stored test totals."
+  ],
+  "unmeasured_or_separate": [
+    "A new local cargo-audit verdict; no audit command occurs in the reviewed native report.",
+    "Hosted CI checkout identity and security result; see the separate dated hosted-check record.",
+    "Independent provenance or external validation of the session's recorded process observations.",
+    "An affirmative ChangeAdmissionReceipt/v1, component-owner acceptance, R1.2 producer/reader agreement or R1.3 current task-run authority.",
+    "Authenticated real-run policy, attempt binding, result delivery/recovery or production deployment."
+  ]
+}

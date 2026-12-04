@@ -37,6 +37,12 @@
    profiles. Do not retarget those pins or relabel historical capture evidence.
    Distinguish a PR-head check association from the actual Actions checkout
    tree, and a change-admission verdict from branch-protection enforcement.
+   Continue with the [dependency/admission follow-up](docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md)
+   and [measured admission package](conformance/capture_admission/README.md).
+   Preserve prior lockfiles, profiles, raw diagnostics and negative controls.
+   Require sufficient Git history before interpreting an ancestry refusal.
+   A paused receipt is not eligible admission; the gate supports a measured
+   content commit followed by a strictly checked receipt-record tail.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
    Check relevant open implementation proposals and their review decisions
