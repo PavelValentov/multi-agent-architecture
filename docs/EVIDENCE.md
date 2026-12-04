@@ -89,6 +89,19 @@ same revision. The [existing Agent System candidate](integration/pr273-review.md
 adds evidence about one proposed named reader; it does not change this Core
 specification or establish a universal contract representation.
 
+**4 December source refresh:** Knowledge Contract main has advanced to
+[`3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d`](https://github.com/Arcanada-one/knowledge-contract/commit/3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d).
+The [fresh review](integration/capture-acceptance-source-review.md) records the
+two planning/editorial changes and preserves the earlier specification and
+native-test pins. The new
+[Custodium/Code A programme](https://github.com/Arcanada-one/knowledge-contract/blob/3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d/roadmap/custodium-code-a/PROGRAMME.md)
+requires independent expected outcomes, current permissions, complete-chain
+accounting and explicit unknown telemetry. Its five hypotheses, six outputs
+and approximate 5% LLM-participation target are proposed work; target achievement,
+independent validation, production benefit and complete integration remain
+`NOT_MEASURED`. It supplies no new accepted producer/profile or task-run grant
+for this repository's selected scenario.
+
 ## S03
 
 **Source:** [Arcanada Agent System](https://github.com/Arcanada-one/arcana-agent-system/tree/6df7a605e608c68e031e5d11323b29e70058c4bf).
@@ -204,6 +217,20 @@ and change-admission failures remain distinct from the successful code checks.
 The [terminal observation](../conformance/read_only_output/ci-2026-12-04-terminal.json)
 then confirms six successful checks including complete `lint-test`, one skipped
 and two dependency/admission failures. Both snapshots retain their actual scope.
+
+**4 December capture/criteria follow-up:** the
+[local capture reader](../examples/read-only-capture/README.md) now assesses the
+actual retained index, answer, receipt, trace and audit files with the native
+post-retention protected-source observation. The
+[three-case CLI report](../examples/read-only-capture/results-2026-12-04.json)
+records two satisfied read-only assessments and one required refusal for the
+native artifact-expectation `NoEffect` control. Expected output and protected
+bytes derive from the pinned test's pre-execution constants. No Rust execution
+was repeated, and the earlier native evidence is unchanged. Capture identity,
+individual audit events and byte integrity are checked; issuer authentication,
+production intake, effective-policy acceptance, actual CLI delivery and task
+acceptance remain outside this bounded result. See the
+[dated integration result](progress/CAPTURE-ACCEPTANCE-2026-12-04.md).
 
 Supplementary public README snapshots support the component responsibility map:
 [Scrutator](https://github.com/Arcanada-one/scrutator/blob/9e9df91e7241ffb7710100de3df33fd863d49f1e/README.md),

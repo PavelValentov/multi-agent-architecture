@@ -17,18 +17,25 @@ seven original runtime tests retain the actual effect/capability boundary. The s
 records the result assessor and task-identity adoption work. The earlier
 [candidate and identity result](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md)
 retains its own shipped-baseline, unmerged-candidate and local-patch evidence.
+**Latest local result:** the [capture assessor](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md)
+connects exact PR299 capture files, audit events and post-retention protected
+source observations to independent finite criteria. It reads the existing
+native corpus: two read-only captures satisfy the criteria and the native
+`NoEffect` control refuses. All 112 local Python tests pass. This continuation
+does not rerun Rust or admit a live task.
 **Next integration:** R1.2b/R1.2c, resolve the existing candidate's producer/reader
 agreement and upstream admission requirements; R1.3 authority integration and
 adoption of the tested task-identity guard and read-only result handling can
 proceed independently. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
-**Active independent component step:** R1.4c, connect the proposed output capture
-and post-retention protected-input observations to the selected finite criteria.
-The prompt/output component is now published as an unmerged draft. Keep this
-work separate from live task admission, and continue PR273/PR298/PR299 through
+**Active independent component step:** R1.4c, complete the selected task's
+effective-policy and production-intake requirements and reconcile component
+adoption. The prompt/output proposal is an unmerged draft; the bounded local
+capture/criteria bridge is now implemented. Continue PR273/PR298/PR299 through
 their owning component's existing review and CI requirements. The
-[fresh scope and proposal review](docs/integration/read-only-output-plan.md)
-records the prompt, per-capture retention and admission boundaries.
+[fresh source/admission review](docs/integration/capture-acceptance-source-review.md)
+records unchanged runtime heads and the newer Knowledge Contract research
+programme without upgrading proposed targets to measured outcomes.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -62,7 +69,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-2026-12-04.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-capture-2026-12-04.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 
@@ -115,9 +122,11 @@ attempts. Its producer/profile eligibility remains unaccepted. The work-item
 prompt still asks for a file; the owning runtime must reconcile that prompt,
 effective capability policy and exact output capture before this scenario runs.
 This describes shipped main. [PR299](https://github.com/Arcanada-one/arcana-agent-system/pull/299)
-now supplies a measured prompt/output proposal; effective task policy, criterion
-integration and owner adoption remain open. See
-[the acceptance review](docs/integration/read-only-acceptance.md).
+now supplies a measured prompt/output proposal. The
+[local capture reader](examples/read-only-capture/README.md) connects its retained
+native corpus to finite criteria; effective task policy, production intake and
+owner adoption remain open. See [the acceptance review](docs/integration/read-only-acceptance.md)
+and [current bounded result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md).
 
 The local inspector is preparation for this run. It does not replace an actual
 task, authority provider or acceptance path.
@@ -167,7 +176,7 @@ build verification before claiming that CLI compatibility.
 | --- | --- | --- | --- |
 | R1.4a | Characterize native completion, capability enforcement, protected sources and retained output | ACCEPTED as component evidence | [Eleven native controls and seven original tests](conformance/read_only/README.md); actual driver/cascade/tools/audit with a scripted connector; no task grant or admitted work item |
 | R1.4b | Apply deterministic finite criteria to the retained component evidence | ACCEPTED as a local finite diagnostic | [Assessor and retained results](examples/read-only-acceptance/README.md): 24 focused regressions and eleven recorded-native assessments (2 satisfied, 8 refused, 1 unmeasured); task acceptance, authority, preventive enforcement and semantic correctness remain unassessed |
-| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — tested prompt/output proposal published; actual task execution BLOCKED by R1.2/R1.3 | [PR299 and native evidence](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md): 73 passed, one ignored, formatting passed; effective policy, criterion integration and owner adoption remain open |
+| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — tested prompt/output proposal and local capture/criteria bridge; actual task execution BLOCKED by R1.2/R1.3 | [PR299 native evidence](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md) and [retained-capture assessment](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md); effective policy, production intake and owner adoption remain open |
 
 A `satisfied` local criterion assessment is not an accepted Arcanada task. The
 assessor consumes caller-supplied evidence and does not authenticate its issuer,
@@ -181,13 +190,24 @@ The offline [candidate projection checker](scripts/check_candidate_projection.py
 demonstrates byte/projection equivalence and disagreement on synthetic inputs.
 The [2 December result](docs/progress/RESEARCH-2026-12-02.md) recorded
 [20 candidate tests](tests/test_candidate_projection.py) and 39 core-inspector
-tests: 59 passing component tests. The current suite has **96 passing tests**:
+tests: 59 passing component tests. The current suite has **112 passing tests**:
 the previous 67 inspector, projection and runner-guard regressions, plus
-24 finite-assessor controls and five roadmap-accounting controls. The eleven recorded-native assessments are a
-separate check with two satisfied, eight refused and one unmeasured result.
+24 finite-assessor controls, five roadmap-accounting controls and
+[16 retained-capture groups](tests/test_read_only_capture.py). The eleven earlier
+recorded-native assessments remain a separate check with two satisfied, eight
+refused and one unmeasured result. The [new capture replay](examples/read-only-capture/results-2026-12-04.json)
+separately records two satisfied and one refused result against actual retained
+files and independent fixture criteria, without a new native execution.
 These are authored regression tests with shared-session peer review,
 not independent owner acceptance. Keep this count separate from the native
 upstream suites and actual CLI observations in the latest result.
+
+For R1.4c, continue from the [bounded capture result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md).
+Production intake needs a declared producer profile and authenticated provenance,
+an independently collected audit/protected-source scope, and delivery/recovery
+evidence. The selected task also needs accepted effective-policy derivation and
+component adoption. Do not make a generic production reader by merely removing
+the current source-profile checks or inferring admission from a local index.
 
 The [native consumer harness](conformance/native_reader/README.md) runs a separate
 component check against the actual upstream Rust library. Its corpus preserves
@@ -215,9 +235,12 @@ source before resuming; a newer implementation may change the dependency.
 
 **Known dependency:** Agent System
 `6df7a605e608c68e031e5d11323b29e70058c4bf` ships an unavailable contract-bound
-task-run authority provider. Knowledge Contract
+task-run authority provider. Knowledge Contract's specification pin
 `54c0a2279304f9f388aab80b309ee5df1162b330` does not define a universal full-contract
-wire format. See [the integration boundaries](docs/ARCANADA.md).
+wire format. Its newer planning head `3ffa7991b9f8c58ff5f6794e92b3ea69132b8c0d`
+does not change that inspected specification or supply accepted task-run
+authority. See [the integration boundaries](docs/ARCANADA.md) and
+[source refresh](docs/integration/capture-acceptance-source-review.md).
 
 Matching a hash or providing a synthetic grant does not close R1.3. Repeating a
 digest and a policy in a new manifest does not close R1.2 without an established

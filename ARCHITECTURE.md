@@ -305,6 +305,15 @@ protected inputs again after the complete retention sequence. The
 [prompt/output review](docs/integration/read-only-output-plan.md) applies these
 requirements to the existing receipt and trace schemas without redefining them.
 
+Select a specific capture using its index bytes and local identifier. Task names,
+timestamps and legacy trace identifiers can repeat; even an identical receipt
+does not identify a unique answer. Reconcile individual audit invocations with
+the trace and receipt, rather than relying only on aggregate counts. Fix the
+result oracle independently of the observed answer. The
+[capture criteria example](examples/read-only-capture/README.md) applies these
+rules to the retained native experiment while leaving provenance and task
+acceptance unassessed.
+
 Record lessons as candidates with source runs, applicability, negative cases and
 proposed changes. Adopt them through the existing knowledge or software change
 process. A useful strategy need not become a universal rule, and one successful

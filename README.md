@@ -22,7 +22,9 @@ five stages accepted**. `python3 scripts/check_roadmap.py` derives these counts
 from the declarations; an active component proposal leaves its integration gate
 open.
 
-Start with the [prompt/output implementation and native result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md),
+Start with the [retained-capture criteria result](docs/progress/CAPTURE-ACCEPTANCE-2026-12-04.md),
+the [fresh source/admission review](docs/integration/capture-acceptance-source-review.md),
+the [prompt/output implementation and native result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md),
 the [prompt/output scope and proposal review](docs/integration/read-only-output-plan.md),
 the [read-only acceptance and adoption follow-up](docs/progress/READ-ONLY-ACCEPTANCE-2026-12-03.md),
 the [candidate and task-identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md),
@@ -91,6 +93,8 @@ replace that state. The April study is preserved through
 | [Read-only integration requirements](docs/integration/read-only-acceptance.md) | Prompt, effective capabilities, measurement scope and evidence-sink boundaries |
 | [Prompt/output component scope](docs/integration/read-only-output-plan.md) | Fresh proposal overlap, exact per-capture retention, unchanged receipt schemas and remaining admission gates |
 | [Native prompt/output proposal](conformance/read_only_output/README.md) | Published PR299, exact tested tree, 73 passing native tests, retained failures and open admission gates |
+| [Retained-capture criteria](examples/read-only-capture/README.md) | Direct assessment of exact capture files, audit events and post-retention protected sources against independent fixture criteria |
+| [Capture source/admission refresh](docs/integration/capture-acceptance-source-review.md) | Unchanged runtime proposals, current admission gaps and the newer proposed Custodium research programme |
 | [Producer/reader agreement draft](docs/integration/producer-reader-agreement.md) | Concrete R1.2 design, public evidence and remaining acceptance gates |
 | [Runtime conformance](docs/integration/runtime-conformance.md) | Actual consumer, authority, read-only, receipt and effect-measurement gaps; owning-component work |
 | [Research decisions](docs/research/ROADMAP-CLOSURE.md) | R0–R4 decisions, fault-injection recipes, reuse controls and remaining empirical questions |
@@ -156,6 +160,7 @@ Run with Python 3.10 or later, without third-party dependencies:
 
 ```bash
 python3 scripts/check_docs.py
+python3 scripts/check_roadmap.py
 python3 -m unittest discover -s tests -v
 git diff --check
 ```
@@ -173,8 +178,12 @@ pinned component paths and retain their exact scope. The
 [read-only native probe](conformance/read_only/README.md) uses the real runtime
 with a scripted model connector, and the
 [result assessor](examples/read-only-acceptance/README.md) evaluates its retained
-evidence against separately declared finite criteria. None runs an accepted live
-Arcanada task. No CI
+evidence against separately declared finite criteria. The
+[capture assessor](examples/read-only-capture/README.md) applies those criteria
+to the actual fixed PR299 capture files and their retained native observations.
+It distinguishes captures sharing a task and trace ID, reconciles individual
+audit invocations and keeps missing evidence unmeasured. None runs an accepted
+live Arcanada task. No CI
 runner or production service is provisioned by these changes.
 
 ## Contributing and licensing

@@ -32,6 +32,15 @@ remeasured; the linked result records CI and admission gates separately. The
 proposal is unmerged and does not change the shipped-main or authority
 observations below.
 
+**Capture-assessment source refresh, 4 December 2026:** the
+[latest public review](integration/capture-acceptance-source-review.md) confirms
+unchanged Agent System main and PR299 capture source, while Knowledge Contract
+has added its proposed Custodium/Code A research programme. Those planning
+changes do not alter the measured runtime profile or establish adoption. The
+[capture criteria example](../examples/read-only-capture/README.md) connects
+existing retained runtime artifacts to independently selected finite criteria;
+its local assessment does not authenticate an issuer or supply task authority.
+
 The reference architecture uses existing Arcanada responsibilities to connect work, knowledge, execution and evidence. A service name on a diagram does not establish that an adapter exists, that its profiles agree, or that the combined path has run successfully.
 
 ## 1. Responsibilities and evidence status

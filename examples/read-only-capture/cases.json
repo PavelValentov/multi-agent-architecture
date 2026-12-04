@@ -1,0 +1,118 @@
+{
+  "cases": [
+    {
+      "artifacts": {
+        "capture-index.json": {
+          "bytes": 1235,
+          "sha256": "9f068a5af8df810fee0b99f96f21f8b795ddfeaa61c2743949e8e2ac78e56854"
+        },
+        "final-output.txt": {
+          "bytes": 76,
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765"
+        },
+        "learning-trace.json": {
+          "bytes": 1867,
+          "sha256": "417363051d2bec15e7f54b5a04135050e9b5c1252aefd3cd3997d26c8796dedc"
+        },
+        "readiness-receipt.json": {
+          "bytes": 1626,
+          "sha256": "72f0a5e80ea7ae730db3b76dd67ad24b2707f8a74abcc707eeca64812ad7042f"
+        }
+      },
+      "audit": {
+        "bytes": 734,
+        "sha256": "9bb4a662d7d9470940f8925cdc4d5e81de56328e7a4800fc4b028da203aaf8f6"
+      },
+      "audit_file": "audit/first.jsonl",
+      "capture_dir": "retained/first",
+      "capture_id": "capture-18eddfb546cd758d-b82-0",
+      "criteria": "criteria-first.json",
+      "expected_status": "satisfied",
+      "id": "first"
+    },
+    {
+      "artifacts": {
+        "capture-index.json": {
+          "bytes": 1235,
+          "sha256": "826c34426497d0f030c4e920904ee070aade805f7e39e261c62cd125fa0903ea"
+        },
+        "final-output.txt": {
+          "bytes": 60,
+          "sha256": "fda1bbc13164c34121d756a30c8323c9b1317867224a943d5fb7857705e11d1b"
+        },
+        "learning-trace.json": {
+          "bytes": 1867,
+          "sha256": "8e87ce639d775526d3057f6fd7713148d190352be78290551ee74d28ec131465"
+        },
+        "readiness-receipt.json": {
+          "bytes": 1626,
+          "sha256": "72f0a5e80ea7ae730db3b76dd67ad24b2707f8a74abcc707eeca64812ad7042f"
+        }
+      },
+      "audit": {
+        "bytes": 735,
+        "sha256": "d9cc53756901964e44c4a57fe71ba119493fac8d857125228773e8b68b03ce0d"
+      },
+      "audit_file": "audit/second.jsonl",
+      "capture_dir": "retained/second",
+      "capture_id": "capture-18eddfb547e20867-b82-1",
+      "criteria": "criteria-second.json",
+      "expected_status": "satisfied",
+      "id": "second"
+    },
+    {
+      "artifacts": {
+        "capture-index.json": {
+          "bytes": 1235,
+          "sha256": "8f71e79dcb59763d8b5de9eb8eb065da07185522085960389fd82ced3659d9dd"
+        },
+        "final-output.txt": {
+          "bytes": 76,
+          "sha256": "f183b4f23a78b43dc1e3b65edac3aff718a7a0b8357ea1115a963e34f9ef3765"
+        },
+        "learning-trace.json": {
+          "bytes": 1884,
+          "sha256": "6bce301d98d17e01595c12412a9af332c21c8b0d5a8ca08df6c4e25d563485a3"
+        },
+        "readiness-receipt.json": {
+          "bytes": 1625,
+          "sha256": "48994b71c39ee37f964b7a8a8167f14bf2403298e2166a01715cbf09ef294257"
+        }
+      },
+      "audit": {
+        "bytes": 734,
+        "sha256": "2f7d6c7b3ee2cf76bdfff74f4b3ee55efe108fe57eebe98049575df750482409"
+      },
+      "audit_file": "audit/artefact-negative.jsonl",
+      "capture_dir": "retained/artefact-negative",
+      "capture_id": "capture-18eddfb54812c3a2-b82-2",
+      "criteria": "criteria-first.json",
+      "expected_status": "refused",
+      "id": "artefact-negative"
+    }
+  ],
+  "manifest": {
+    "path": "conformance/read_only_output/manifest.json",
+    "sha256": "545a20a31749556d07117ff41191636f0fc4e7388e144dc62aa8e4e821cb9e11"
+  },
+  "native_report": {
+    "path": "conformance/read_only_output/results-2026-12-04-ci-fix.json",
+    "sha256": "81791427c6823094bf98482f7322baa5ee8b8fcd1a44fc8da5dcd35401601c4b"
+  },
+  "oracle_source": {
+    "constants": [
+      "FIRST",
+      "SECOND",
+      "SEED"
+    ],
+    "scope": "Expected output/protected values recomputed from the pinned pre-execution source literals, not adopted from observed output.",
+    "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/ed52ef7b12c610007b3e7d55d4dabce15ebc154b/crates/cli/src/work_item/capture_integration_tests.rs"
+  },
+  "producer_profile": {
+    "base_revision": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "proposal_commit": "ed52ef7b12c610007b3e7d55d4dabce15ebc154b",
+    "proposed_tree": "8531535495dcda0cd430c118ee318395d2fe5445"
+  },
+  "scope": "Exact byte materialization of previously recorded native synthetic captures; not a fresh runtime execution or authenticated production intake.",
+  "version": 1
+}

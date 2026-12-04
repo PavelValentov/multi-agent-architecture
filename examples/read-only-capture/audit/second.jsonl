@@ -1,0 +1,4 @@
+{"fields":{"model":"synthetic-capture-model","prompt_utf16":63,"system_prompt_utf16":4970,"turn":1},"kind":"dispatch","phase":"run","ts":"2026-12-03T22:43:16.079236011Z","version":2}
+{"decision":"Allowed","input_hash":"cb5a955a5220a350","invocation_id":1,"layer":"cascade","phase":"decision","reason_hash":null,"tool":"read","ts":"2026-12-03T22:43:16.079839426Z","version":2}
+{"bytes_written":null,"invocation_id":1,"outcome":"success","output_hash":"2e34ede19353785c","phase":"result","tool":"read","ts":"2026-12-03T22:43:16.080057442Z","version":2}
+{"fields":{"model":"synthetic-capture-model","prompt_utf16":222,"system_prompt_utf16":4970,"turn":2},"kind":"dispatch","phase":"run","ts":"2026-12-03T22:43:16.080193705Z","version":2}

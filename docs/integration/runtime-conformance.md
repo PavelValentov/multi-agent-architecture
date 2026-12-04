@@ -423,9 +423,39 @@ CLI still refuses at unavailable authority. The private persistence seam is
 exercised separately with absent/blank and failure controls. These observations
 close neither producer/profile agreement nor the actual admitted-task gate.
 
-The complete measured tree is published, not merged. Continue by connecting
-the capture and post-retention observations to explicit task criteria, then
-reconcile this proposal with the existing reader/identity candidates and the
-owning component's adoption requirements. [The retained corpus](../../conformance/read_only_output/README.md)
+The complete measured tree is published, not merged. The bounded connection
+to explicit criteria is recorded below; effective policy, production intake and
+reconciliation with the reader/identity candidates remain owning-component
+work. [The retained corpus](../../conformance/read_only_output/README.md)
 names exact source, executable and report identities and provides reproduction
 instructions.
+
+## 12. Finite criteria over actual capture files
+
+The [capture assessor](../../examples/read-only-capture/README.md) reads the
+four fixed retained files, the explicitly selected audit bytes and the existing
+native report. It does not rerun Rust. The two successful native captures share
+task, timestamp and legacy trace identities, including identical receipt bytes;
+selection therefore joins a unique capture ID and exact index bytes to the
+native observation and its retained raw output.
+
+Artifact hashes, native outcomes, receipt/trace context and per-invocation audit
+events must agree. Native snapshot completeness is derived only under the
+pinned implementation's digest/null semantics. Protected-source observations
+must name the after-retention scope; a pre-retention snapshot cannot replace
+them. Expected answers and protected bytes come from separately declared
+pre-execution test literals. Known violations take precedence over missing or
+unsupported evidence; unexecuted checks cannot be reported as satisfied.
+
+The index remains a local correlation record. A final sync failure can leave
+it present. The supported successful native test observes component capture
+completion, without proving an admitted CLI exit, crash durability or trusted
+issuer. The reader does not follow historical paths from the captured records.
+
+The [dated result](../progress/CAPTURE-ACCEPTANCE-2026-12-04.md) records CLI
+assessments and regression evidence separately from the earlier native tests.
+This is a bounded reader of the published corpus, not arbitrary production
+intake. The [source/admission refresh](capture-acceptance-source-review.md)
+retains the open producer, authority, policy and adoption gates. The newer
+Custodium programme informs independent evaluation and full-chain accounting;
+its proposed targets supply no measured production result or authority grant.

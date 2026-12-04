@@ -1,0 +1,78 @@
+{
+  "schema": "LearningTraceCandidate/v1",
+  "recorded_at": "2026-12-04T00:00:00Z",
+  "produced_by": "synthetic-capture-control",
+  "task_id": "synthetic-retention-task",
+  "trace_id": "synthetic-retention-task@2026-12-04T00:00:00Z",
+  "worktree_sha": null,
+  "contract": {
+    "digest": "sha256:071ce82f9b4d43ca0ed6ed71d2f679506e1a306a04299a478e8b52a98b18143c",
+    "source": "file",
+    "origin": "/tmp/.tmpc95tOr/contract.json",
+    "verified_against_live_endpoint": false,
+    "source_is_argana": false,
+    "kc2_revision": null,
+    "kc2_snapshot": null,
+    "allowlist": [
+      "read"
+    ],
+    "allowlist_source": "contract"
+  },
+  "capability_set": [
+    "read"
+  ],
+  "capability_witness": {
+    "driver_set": [
+      "read"
+    ],
+    "agrees": true
+  },
+  "steps": [
+    {
+      "seq": 1,
+      "invocation_id": 1,
+      "tool": "read",
+      "decision": "Allowed",
+      "layer": "cascade",
+      "outcome": "success",
+      "input_hash": "cb5a955a5220a350",
+      "output_hash": "2e34ede19353785c",
+      "admitted_by_contract": true
+    }
+  ],
+  "outcome": {
+    "completed": false,
+    "reason": "NoEffect",
+    "detail": null,
+    "turns": 2,
+    "executed": 1,
+    "attempted": 1,
+    "denied": 0,
+    "negative": true,
+    "negative_reason": "run_did_not_complete"
+  },
+  "cost": {
+    "calls": 2,
+    "tokens_in": 2,
+    "tokens_out": 2,
+    "cost_usd_micros": 0,
+    "selected_models": [
+      "synthetic-capture-model",
+      "synthetic-capture-model"
+    ]
+  },
+  "receipt": {
+    "path": "/tmp/.tmpYqcVqF/capture-18eddfb54812c3a2-b82-2/readiness-receipt.json",
+    "digest": "sha256:48994b71c39ee37f964b7a8a8167f14bf2403298e2166a01715cbf09ef294257"
+  },
+  "verification": {
+    "state": "not_measured",
+    "verdicts": []
+  },
+  "audit": {
+    "path": "/tmp/.tmpXMALkC/audit.log",
+    "from_byte": 0,
+    "records_read": 4,
+    "slice_unbounded": false
+  }
+}

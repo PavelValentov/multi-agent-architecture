@@ -18,6 +18,10 @@
    before changing per-run result retention.
    Read the [published prompt/output component result](docs/progress/READ-ONLY-OUTPUT-2026-12-04.md)
    and its retained failed attempts before extending capture or claiming adoption.
+   For capture assessment, read the [fresh source/admission review](docs/integration/capture-acceptance-source-review.md)
+   and [retained capture criteria](examples/read-only-capture/README.md). Preserve
+   the distinction between a local corpus assessment and authenticated production
+   intake; do not infer a successful CLI exit from a capture index alone.
 4. For ecosystem claims, inspect the relevant public source and revision named
    in [ARCANADA.md](docs/ARCANADA.md). Do not assume source code is deployed.
    Check relevant open implementation proposals and their review decisions

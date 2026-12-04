@@ -2,3 +2,7 @@
 # Added source whitespace is checked with git apply --whitespace=error-all.
 conformance/task_identity/adoption/upstream-adoption.patch whitespace=-blank-at-eol
 conformance/read_only_output/upstream-proposal.patch whitespace=-blank-at-eol
+# Preserve the exact synthetic answer bytes, including two trailing spaces.
+# The capture reader checks these artifacts against independent output hashes.
+examples/read-only-capture/retained/first/final-output.txt whitespace=-blank-at-eol
+examples/read-only-capture/retained/artefact-negative/final-output.txt whitespace=-blank-at-eol
