@@ -8,6 +8,8 @@ on:
       - "docs/progress/r2-postgres-adverse-characterization-2026-12-06.json"
       - "docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md"
       - "docs/progress/r2-reopen-old-attempt-2026-12-06.json"
+      - "docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md"
+      - "docs/progress/r2-restart-late-result-2026-12-06.json"
   workflow_dispatch:
 
 permissions:
@@ -41,7 +43,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Arcanada-one/muneral
-          ref: 286228679600ff662ee911c0d3df075a6529fbed
+          ref: 0db2a488d95c42ead8d4ddffbfb8b2329e0af945
           persist-credentials: false
 
       - name: Enable pinned pnpm
@@ -71,10 +73,11 @@ jobs:
       - name: Run exact R2.4 PostgreSQL characterizations
         run: >-
           pnpm --filter @muneral/api exec node scripts/run-jest-isolated.mjs
-          --min-test-files 2
+          --min-test-files 3
           --runTestsByPath
           test/r2-cross-plane-cancelled-result.postgres.spec.ts
           test/r2-cross-plane-reopen-old-attempt.postgres.spec.ts
+          test/r2-cross-plane-restart-late-result.postgres.spec.ts
         env:
           NODE_OPTIONS: --experimental-vm-modules
           DATABASE_URL: postgresql://test:test@localhost:5432/muneral_test
