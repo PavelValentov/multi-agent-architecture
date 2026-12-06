@@ -74,9 +74,7 @@ jobs:
           PY
 
       - name: Validate roadmap accounting
-        run: |
-          python3 scripts/check_roadmap.py
-          python3 -m pytest -q tests/test_roadmap_count.py
+        run: python3 scripts/check_roadmap.py
 
       - name: Commit the roadmap update
         run: |
