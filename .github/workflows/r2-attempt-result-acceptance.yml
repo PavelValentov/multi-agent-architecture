@@ -1,0 +1,49 @@
+name: R2 attempt-bound result acceptance
+
+on:
+  pull_request:
+    paths:
+      - "examples/r2-attempt-result-acceptance/**"
+      - ".github/workflows/r2-attempt-result-acceptance.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "examples/r2-attempt-result-acceptance/**"
+      - ".github/workflows/r2-attempt-result-acceptance.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r2-attempt-result-acceptance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  probe:
+    name: Python ${{ matrix.python-version }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version:
+          - "3.11"
+          - "3.14"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Run dependency-free regression suite
+        run: >-
+          python -m unittest discover
+          -s examples/r2-attempt-result-acceptance
+          -p 'test_*.py'
+          -v
