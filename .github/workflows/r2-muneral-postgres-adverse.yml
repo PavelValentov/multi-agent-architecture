@@ -1,0 +1,77 @@
+name: R2 Muneral PostgreSQL adverse characterization
+
+on:
+  pull_request:
+    paths:
+      - ".github/workflows/r2-muneral-postgres-adverse.yml"
+      - "docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md"
+      - "docs/progress/r2-postgres-adverse-characterization-2026-12-06.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: r2-muneral-postgres-adverse-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  postgres-adverse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: test
+          POSTGRES_PASSWORD: test
+          POSTGRES_DB: muneral_test
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+
+    steps:
+      - name: Check out exact Muneral candidate
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Arcanada-one/muneral
+          ref: d2808e6a85ddb4e7b26416cb49b6e47602aae08b
+          persist-credentials: false
+
+      - name: Set up Node
+        uses: actions/setup-node@820762786026740c76f36085b0efc47a31fe5020 # v7.0.0
+        with:
+          node-version: 26.13.0
+          cache: pnpm
+
+      - name: Enable pinned pnpm
+        run: |
+          COREPACK_HOME="${RUNNER_TEMP}/corepack-bin"
+          mkdir -p "${COREPACK_HOME}"
+          corepack enable --install-directory "${COREPACK_HOME}"
+          echo "${COREPACK_HOME}" >> "${GITHUB_PATH}"
+
+      - name: Install frozen dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build shared types
+        run: pnpm --filter @muneral/types build
+
+      - name: Generate Prisma client
+        run: pnpm exec prisma generate
+        env:
+          DATABASE_URL: postgresql://test:test@localhost:5432/muneral_test
+
+      - name: Run exact R2.4 PostgreSQL characterizations
+        run: >-
+          pnpm --filter @muneral/api exec node scripts/run-jest-isolated.mjs
+          --min-test-files 1
+          --runTestsByPath test/r2-cross-plane-cancelled-result.postgres.spec.ts
+        env:
+          NODE_OPTIONS: --experimental-vm-modules
+          DATABASE_URL: postgresql://test:test@localhost:5432/muneral_test
+          MUN0021_PG_BASE_URL: postgresql://test:test@localhost:5432/muneral_test
