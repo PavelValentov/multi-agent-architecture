@@ -1,0 +1,159 @@
+{
+  "schemaVersion": "multi-agent-architecture.r2-restart-late-result.v1",
+  "recordedAt": "2026-12-06T03:49:20Z",
+  "roadmapItem": "R2.4",
+  "status": "adverse_current_behaviour_confirmed",
+  "acceptance": false,
+  "productionDeployment": false,
+  "repositories": {
+    "architecture": {
+      "repository": "PavelValentov/multi-agent-architecture",
+      "pullRequest": 7,
+      "verifierHeadBeforeReport": "5617703b5081c33aaf295a5a19d03ca41c5584dd"
+    },
+    "muneral": {
+      "repository": "Arcanada-one/muneral",
+      "base": "facb6b89f3a8fda7560aff8af42b077d777d90ea",
+      "pullRequest": 491,
+      "testedHead": "0db2a488d95c42ead8d4ddffbfb8b2329e0af945"
+    }
+  },
+  "githubActions": {
+    "runId": 47605045888,
+    "jobId": 145941638574,
+    "conclusion": "success",
+    "url": "https://github.com/PavelValentov/multi-agent-architecture/actions/runs/47605045888",
+    "permissions": {
+      "contents": "read",
+      "metadata": "read"
+    }
+  },
+  "environment": {
+    "runner": "GitHub-hosted Ubuntu 26.04.1",
+    "postgres": "16.16 (postgres:16)",
+    "node": "26.13.0",
+    "pnpm": "11.5.2",
+    "prisma": "7.10.1"
+  },
+  "command": "pnpm --filter @muneral/api exec node scripts/run-jest-isolated.mjs --min-test-files 3 --runTestsByPath test/r2-cross-plane-cancelled-result.postgres.spec.ts test/r2-cross-plane-reopen-old-attempt.postgres.spec.ts test/r2-cross-plane-restart-late-result.postgres.spec.ts",
+  "results": {
+    "discoveredTestFiles": 3,
+    "suitesPassed": 3,
+    "suitesFailed": 0,
+    "testsPassed": 6,
+    "testsFailed": 0,
+    "files": [
+      {
+        "path": "apps/api/test/r2-cross-plane-cancelled-result.postgres.spec.ts",
+        "testsPassed": 4,
+        "testsFailed": 0,
+        "reportedTimeSeconds": 7.504,
+        "cases": [
+          "in_progress cancellation recorder failure admits late result",
+          "todo cancellation recorder failure admits late result",
+          "review cancellation recorder failure admits late result",
+          "blocked cancellation recorder failure admits late result"
+        ]
+      },
+      {
+        "path": "apps/api/test/r2-cross-plane-reopen-old-attempt.postgres.spec.ts",
+        "testsPassed": 1,
+        "testsFailed": 0,
+        "reportedTimeSeconds": 6.193,
+        "cases": [
+          "cancel then reopen reuses pre-cancellation attempt and accepts its old result"
+        ]
+      },
+      {
+        "path": "apps/api/test/r2-cross-plane-restart-late-result.postgres.spec.ts",
+        "testsPassed": 1,
+        "testsFailed": 0,
+        "reportedTimeSeconds": 6.414,
+        "cases": [
+          "pre-cancellation result accepted after original Prisma client and all process-local services are reconstructed"
+        ]
+      }
+    ]
+  },
+  "productionSeams": [
+    "TasksService.updateStatus",
+    "ExecutionAuthorityService.executeCommand",
+    "ResultAuthorityService.commitOwnedResult",
+    "Prisma/PostgreSQL migrations and constraints"
+  ],
+  "controlledBoundary": {
+    "operation": "post-commit task execution recorder response for cancellation",
+    "value": {
+      "verdict": "failed",
+      "reason": "controlled post-commit cancellation recorder failure"
+    }
+  },
+  "restartBoundary": {
+    "originalPrismaDisconnected": true,
+    "originalProcessLocalServicesDiscarded": true,
+    "newPrismaCreated": true,
+    "newExecutionAuthorityCreated": true,
+    "newResultAuthorityCreated": true,
+    "durableDatabaseReused": true
+  },
+  "observedBeforeRestart": {
+    "taskStatus": "cancelled",
+    "currentAttempt": "pre-cancellation attempt",
+    "oldAttemptStatus": "running"
+  },
+  "observedAfterRestartBeforeResult": {
+    "taskStatus": "cancelled",
+    "currentAttempt": "pre-cancellation attempt",
+    "oldAttemptStatus": "running",
+    "oldBindingStillUsable": true
+  },
+  "observedAfterOldResultCommit": {
+    "taskStatus": "cancelled",
+    "currentAttempt": null,
+    "oldAttemptStatus": "succeeded",
+    "resultNodesAdded": 1,
+    "committedResultReferencesAdded": 1,
+    "completionTransitionsAdded": 1,
+    "completionOutboxFactsAdded": 1
+  },
+  "cleanup": {
+    "disposableDatabasesCreated": 3,
+    "disposableDatabasesDropped": 3,
+    "sharedOrProductionDatabaseTouched": false
+  },
+  "warnings": [
+    "Prisma 7.10.1 emitted its existing Node support warning for repository-pinned Node 26.13.0.",
+    "ts-jest emitted existing TS151002 isolatedModules warnings.",
+    "Neither warning prevented client generation or the three target suites."
+  ],
+  "requiredFixedOutcome": {
+    "cancellationOrSupersessionDurable": true,
+    "restartRestoresRefusal": true,
+    "oldAttemptNotCurrentAfterRestart": true,
+    "oldAttemptNotExecutableAfterRestart": true,
+    "oldResultTypedRefusal": true,
+    "oldResultDurableCompletionEffects": 0,
+    "repeatedRestartsPreserveRefusal": true
+  },
+  "remainingAcceptanceControls": [
+    "atomic cancellation-versus-result winner",
+    "all six adverse scenarios inverted to typed zero-effect refusal",
+    "shared task revision or execution epoch",
+    "changed requirements/contract/target/recipient/arguments invalidate old attempt",
+    "revocation and expiry rechecked at commit",
+    "exact replay side-effect-free",
+    "conflicting result or idempotency identity refused"
+  ],
+  "counts": {
+    "workItems": {
+      "done": 14,
+      "remaining": 21,
+      "total": 35
+    },
+    "stages": {
+      "done": 1,
+      "remaining": 4,
+      "total": 5
+    }
+  }
+}
