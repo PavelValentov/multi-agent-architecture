@@ -57,15 +57,18 @@ existing review and CI requirements. The
 records the unchanged shipped main and remaining policy/admission gates. The
 Knowledge Contract programme remains proposed; its targets are not measured
 outcomes of this component work.
-**Latest R2 adverse runtime result:** the [four-projection PostgreSQL characterization](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md)
-and the [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md)
+**Latest R2 adverse runtime result:** the [four-projection PostgreSQL characterization](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md),
+[cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md)
+and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md)
 exercise production `TasksService.updateStatus`, `TaskExecutionRecorderService`,
 `ExecutionAuthorityService` and `ResultAuthorityService` on disposable PostgreSQL
-16. Five adverse scenarios pass: all four running, queued and paused projections
-accept a late result after cancellation-recorder failure, and reopened work reuses
-the pre-cancellation attempt and accepts its old result. These are integrated
-adverse observations, not a repair or R2.4 acceptance; the owner fix and inverse
-race, restart, revocation and changed-input controls remain open.
+16. Six adverse scenarios pass: all four running, queued and paused projections
+accept a late result after cancellation-recorder failure, reopened work reuses the
+pre-cancellation attempt, and complete reconstruction of the database client and
+authority services restores the stale attempt and still accepts its old result.
+These are integrated adverse observations, not a repair or R2.4 acceptance; the
+owner fix and inverse race, revocation, changed-input and repeated-restart controls
+remain open.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -109,7 +112,7 @@ done/remaining work-item and stage counts.
 | --- | --- | --- | --- |
 | R0 | Published reference architecture and progress tracker | ACCEPTED | Baseline commit, [review](docs/REVIEW-2026-12-01.md), [sources](docs/EVIDENCE.md), this tracker; document review |
 | R1 | One complete authorized read-only task through existing components | BLOCKED — source review and native component work are preparatory evidence | [Candidate and identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md); R1.2b/R1.3 remain open; integrated-runtime evidence is required |
-| R2 | Recovery and revocation for the same task path | PLANNED — design complete; cancellation and reopen-epoch defects reproduced independently | [Fault recipes](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes), [four-projection PostgreSQL result](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md) and [cancel → reopen result](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md); owner repair, inverse acceptance, restart, expiry and stale-input observations remain required |
+| R2 | Recovery and revocation for the same task path | PLANNED — design complete; cancellation, reopen-epoch and restart-persistence defects reproduced independently | [Fault recipes](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes), [four-projection PostgreSQL result](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen result](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence result](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md); owner repair, inverse acceptance, expiry and stale-input observations remain required |
 | R3 | Bounded parallel work with demonstrated benefit | PLANNED — test design complete | [Concurrency recipes](docs/research/ROADMAP-CLOSURE.md#6-r25-and-r3-concurrency-recipes); actual ownership, reservations, dependencies and one-worker comparison |
 | R4 | Evaluated method reuse, adaptive execution and governed learning | PLANNED — decision procedure complete | [Reuse procedure](docs/research/ROADMAP-CLOSURE.md#7-r4-reuse-and-fallback-decision-procedure); comparative outcomes and adoption remain unmeasured |
 
@@ -304,7 +307,7 @@ mapping to the verified content. Continue independent preparation while blocked.
 - [ ] R2.1: Restart and recover the same task and outstanding-operation identities.
 - [ ] R2.2: Expire or revoke authority after planning; reject subsequent dispatch.
 - [ ] R2.3: Detect changed requirements, contract content, target or approved arguments.
-- [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md) and [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) reproduce the current unsafe acceptance and reuse of the pre-cancellation attempt; the owner repair, inverse acceptance and restart tests remain open.
+- [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md) reproduce the current unsafe acceptance, reuse of the pre-cancellation attempt and survival of stale authority after complete service reconstruction; the owner repair, inverse acceptance and repeated-restart tests remain open.
 - [ ] R2.5: Exhaust concurrent reservations without starting unreserved work.
 - [ ] R2.6: In a separately scoped mutation pilot, reconcile a lost acknowledgement without duplicate effects.
 
