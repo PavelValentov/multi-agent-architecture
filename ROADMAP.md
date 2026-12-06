@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Updated: 5 December 2026.** This is the progress tracker.
+**Updated: 6 December 2026.** This is the progress tracker.
 [EVOLUTION.md](EVOLUTION.md) retains the design rationale and stage exit conditions.
 
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
@@ -57,6 +57,13 @@ existing review and CI requirements. The
 records the unchanged shipped main and remaining policy/admission gates. The
 Knowledge Contract programme remains proposed; its targets are not measured
 outcomes of this component work.
+**Latest R2 adverse runtime result:** the [PostgreSQL characterization](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md)
+executes production `TasksService.updateStatus`, `ExecutionAuthorityService`
+and `ResultAuthorityService` on disposable PostgreSQL 16. All four running,
+queued and paused task projections reproduce late-result acceptance after the
+post-commit recorder reports failure. This is an integrated adverse observation,
+not a repair or R2.4 acceptance; the owner fix and inverse race, restart,
+revocation and changed-input controls remain open.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -100,7 +107,7 @@ done/remaining work-item and stage counts.
 | --- | --- | --- | --- |
 | R0 | Published reference architecture and progress tracker | ACCEPTED | Baseline commit, [review](docs/REVIEW-2026-12-01.md), [sources](docs/EVIDENCE.md), this tracker; document review |
 | R1 | One complete authorized read-only task through existing components | BLOCKED — source review and native component work are preparatory evidence | [Candidate and identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md); R1.2b/R1.3 remain open; integrated-runtime evidence is required |
-| R2 | Recovery and revocation for the same task path | PLANNED — test design complete | [Fault recipes](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes); actual restart, expiry, cancellation and stale-input observations remain required |
+| R2 | Recovery and revocation for the same task path | PLANNED — design complete; cancellation defect reproduced independently | [Fault recipes](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes) and [PostgreSQL adverse characterization](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md); owner repair, inverse acceptance, restart, expiry and stale-input observations remain required |
 | R3 | Bounded parallel work with demonstrated benefit | PLANNED — test design complete | [Concurrency recipes](docs/research/ROADMAP-CLOSURE.md#6-r25-and-r3-concurrency-recipes); actual ownership, reservations, dependencies and one-worker comparison |
 | R4 | Evaluated method reuse, adaptive execution and governed learning | PLANNED — decision procedure complete | [Reuse procedure](docs/research/ROADMAP-CLOSURE.md#7-r4-reuse-and-fallback-decision-procedure); comparative outcomes and adoption remain unmeasured |
 
@@ -295,7 +302,7 @@ mapping to the verified content. Continue independent preparation while blocked.
 - [ ] R2.1: Restart and recover the same task and outstanding-operation identities.
 - [ ] R2.2: Expire or revoke authority after planning; reject subsequent dispatch.
 - [ ] R2.3: Detect changed requirements, contract content, target or approved arguments.
-- [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation.
+- [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-case PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md) reproduces the current unsafe acceptance; the owner repair and inverse acceptance tests remain open.
 - [ ] R2.5: Exhaust concurrent reservations without starting unreserved work.
 - [ ] R2.6: In a separately scoped mutation pilot, reconcile a lost acknowledgement without duplicate effects.
 
