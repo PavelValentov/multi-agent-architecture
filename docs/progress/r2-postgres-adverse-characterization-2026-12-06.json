@@ -1,0 +1,110 @@
+{
+  "schema": "multi-agent-architecture-r2-postgres-adverse-characterization-v1",
+  "recorded_at": "2026-12-06T03:11:45Z",
+  "roadmap_items": [
+    "R2.2",
+    "R2.3",
+    "R2.4"
+  ],
+  "status": "adverse_current_behavior_confirmed",
+  "acceptance_effect": "none",
+  "architecture_repository": "PavelValentov/multi-agent-architecture",
+  "architecture_pull_request": "https://github.com/PavelValentov/multi-agent-architecture/pull/3",
+  "verifier_workflow_head": "5e99880f9e1258205ff175f219492084fed88703",
+  "verifier_workflow_run": {
+    "id": 47601901734,
+    "url": "https://github.com/PavelValentov/multi-agent-architecture/actions/runs/47601901734",
+    "job_id": 145931782463,
+    "conclusion": "success"
+  },
+  "subject_repository": "Arcanada-one/muneral",
+  "subject_base": "facb6b89f3a8fda7560aff8af42b077d777d90ea",
+  "subject_pull_request": "https://github.com/Arcanada-one/muneral/pull/491",
+  "subject_head": "d2808e6a85ddb4e7b26416cb49b6e47602aae08b",
+  "subject_file": "apps/api/test/r2-cross-plane-cancelled-result.postgres.spec.ts",
+  "production_seams_exercised": [
+    "TasksService.updateStatus",
+    "ExecutionAuthorityService",
+    "ResultAuthorityService.commitOwnedResult",
+    "Prisma PostgreSQL relations and migrations"
+  ],
+  "environment": {
+    "runner": "GitHub hosted Ubuntu 26.04.1",
+    "postgres_image": "postgres:16",
+    "postgres_version_observed": "16.16",
+    "node": "26.13.0",
+    "pnpm": "11.5.2",
+    "prisma": "7.10.1"
+  },
+  "command": "pnpm --filter @muneral/api exec node scripts/run-jest-isolated.mjs --min-test-files 1 --runTestsByPath test/r2-cross-plane-cancelled-result.postgres.spec.ts",
+  "result": {
+    "test_suites_passed": 1,
+    "test_suites_total": 1,
+    "tests_passed": 4,
+    "tests_total": 4,
+    "jest_reported_seconds": 7.727,
+    "disposable_database_dropped": true,
+    "shared_or_production_database_touched": false
+  },
+  "scenarios": [
+    {
+      "pre_cancel_task_status": "in_progress",
+      "work_class": "running",
+      "current_adverse_outcome": "late result committed after cancellation"
+    },
+    {
+      "pre_cancel_task_status": "todo",
+      "work_class": "queued projection with running attempt",
+      "current_adverse_outcome": "late result committed after cancellation"
+    },
+    {
+      "pre_cancel_task_status": "review",
+      "work_class": "paused projection with running attempt",
+      "current_adverse_outcome": "late result committed after cancellation"
+    },
+    {
+      "pre_cancel_task_status": "blocked",
+      "work_class": "paused projection with running attempt",
+      "current_adverse_outcome": "late result committed after cancellation"
+    }
+  ],
+  "observed_cross_plane_state_before_result": {
+    "task_status": "cancelled",
+    "execution_current_attempt": "original attempt",
+    "attempt_status": "running",
+    "recorder_result": "failed after task transaction commit"
+  },
+  "observed_cross_plane_state_after_result": {
+    "task_status": "cancelled",
+    "execution_current_attempt": null,
+    "attempt_status": "succeeded",
+    "committed_result_refs": 1,
+    "result_nodes": 1,
+    "new_execution_transitions": 1,
+    "new_outbox_events": 1
+  },
+  "required_fixed_outcome": {
+    "result": "typed binding refusal",
+    "task_status": "cancelled",
+    "old_attempt": "cancelled or permanently superseded",
+    "new_result_refs": 0,
+    "new_result_nodes": 0,
+    "new_execution_transitions": 0,
+    "new_outbox_events": 0
+  },
+  "limitations": [
+    "This proves current adverse behavior, not a production fix.",
+    "The test branch is a draft red/green handoff and must not be merged unchanged as accepted behavior.",
+    "Concurrent winner selection, reopen/restart, changed-condition and revoked-authority PostgreSQL falsifiers remain required on the owner candidate.",
+    "The test injects a controlled failed TaskExecutionRecorderService outcome while exercising the real status and result services and real PostgreSQL relations.",
+    "The hosted install emitted Prisma's Node-version support warning for Node 26.13.0, but generation and the target suite completed successfully."
+  ],
+  "roadmap_counts": {
+    "work_items_done": 14,
+    "work_items_remaining": 21,
+    "work_items_total": 35,
+    "stages_done": 1,
+    "stages_remaining": 4,
+    "stages_total": 5
+  }
+}
