@@ -149,8 +149,9 @@ The final cycle package is mirrored outside GitHub in two Drive locations:
 - Primary Google Drive: `Multi-Agent Architecture/2026-12-08 R2.3-R2.4 autonomous cycle`.
 - Veritas Drive: `research/multi-agent-architecture/2026-12-08-r2.3-r2.4-autonomous-cycle`.
 
-The package contains this report, the machine record, the PostgreSQL test, the
-independent verifier workflow, a roadmap snapshot, a README and SHA-256 checksums.
+The package contains this report, the machine record, a dated roadmap-state
+snapshot, exact repository pointers for the PostgreSQL test and independent
+verifier workflow, a README and SHA-256 checksums.
 
 ## Limits and roadmap effect
 
