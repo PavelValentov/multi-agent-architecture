@@ -10,6 +10,8 @@ on:
       - "docs/progress/r2-reopen-old-attempt-2026-12-06.json"
       - "docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md"
       - "docs/progress/r2-restart-late-result-2026-12-06.json"
+      - "docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md"
+      - "docs/progress/r2-contract-rebind-late-result-2026-12-08.json"
   workflow_dispatch:
 
 permissions:
@@ -43,7 +45,7 @@ jobs:
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: Arcanada-one/muneral
-          ref: 0db2a488d95c42ead8d4ddffbfb8b2329e0af945
+          ref: f8a3357c6ba0e2bbd031034eab285642fb1ee81c
           persist-credentials: false
 
       - name: Enable pinned pnpm
@@ -70,14 +72,15 @@ jobs:
         env:
           DATABASE_URL: postgresql://test:test@localhost:5432/muneral_test
 
-      - name: Run exact R2.4 PostgreSQL characterizations
+      - name: Run exact R2.3-R2.4 PostgreSQL characterizations
         run: >-
           pnpm --filter @muneral/api exec node scripts/run-jest-isolated.mjs
-          --min-test-files 3
+          --min-test-files 4
           --runTestsByPath
           test/r2-cross-plane-cancelled-result.postgres.spec.ts
           test/r2-cross-plane-reopen-old-attempt.postgres.spec.ts
           test/r2-cross-plane-restart-late-result.postgres.spec.ts
+          test/r2-contract-rebind-late-result.postgres.spec.ts
         env:
           NODE_OPTIONS: --experimental-vm-modules
           DATABASE_URL: postgresql://test:test@localhost:5432/muneral_test
