@@ -1,0 +1,130 @@
+{
+  "schemaVersion": 1,
+  "recordedAt": "2026-12-08T20:05:55Z",
+  "roadmapItems": [
+    "R2.3",
+    "R2.4"
+  ],
+  "classification": "integrated_runtime_adverse_observation",
+  "acceptance": false,
+  "repairImplemented": false,
+  "productionDeployment": false,
+  "repositories": {
+    "architecture": {
+      "name": "PavelValentov/multi-agent-architecture",
+      "baseCommit": "bae45dd4ae5618b5e568e43f575ab8ce6f6a26bf",
+      "verifierCommit": "8794808b86aa7770db5c6dfed7a7708f35c05719",
+      "pullRequest": "https://github.com/PavelValentov/multi-agent-architecture/pull/9"
+    },
+    "muneral": {
+      "name": "Arcanada-one/muneral",
+      "pullRequest": "https://github.com/Arcanada-one/muneral/pull/491",
+      "testedHead": "f8a3357c6ba0e2bbd031034eab285642fb1ee81c",
+      "testFile": "apps/api/test/r2-contract-rebind-late-result.postgres.spec.ts",
+      "currentMainAtInspection": "58861a4f1c4c8ef5a8ea97a67de19b14e2758fcd",
+      "baseOfTestBranch": "facb6b89f3a8fda7560aff8af42b077d777d90ea",
+      "relevantFilesChangedBetweenBaseAndCurrentMain": false
+    }
+  },
+  "githubActions": {
+    "runId": 48149524168,
+    "runUrl": "https://github.com/PavelValentov/multi-agent-architecture/actions/runs/48149524168",
+    "jobId": 147772557784,
+    "jobName": "postgres-adverse",
+    "conclusion": "success",
+    "testFilesDiscovered": 4,
+    "minimumTestFiles": 4,
+    "suites": [
+      {
+        "file": "test/r2-cross-plane-cancelled-result.postgres.spec.ts",
+        "testsPassed": 4,
+        "testsTotal": 4,
+        "timeSeconds": 5.008
+      },
+      {
+        "file": "test/r2-cross-plane-reopen-old-attempt.postgres.spec.ts",
+        "testsPassed": 1,
+        "testsTotal": 1,
+        "timeSeconds": 4.095
+      },
+      {
+        "file": "test/r2-cross-plane-restart-late-result.postgres.spec.ts",
+        "testsPassed": 1,
+        "testsTotal": 1,
+        "timeSeconds": 4.058
+      },
+      {
+        "file": "test/r2-contract-rebind-late-result.postgres.spec.ts",
+        "testsPassed": 1,
+        "testsTotal": 1,
+        "timeSeconds": 3.936
+      }
+    ],
+    "testsPassed": 7,
+    "testsTotal": 7
+  },
+  "environment": {
+    "runner": "GitHub-hosted",
+    "os": "Ubuntu 26.04.1",
+    "postgresql": "16.16",
+    "postgresImage": "postgres:16",
+    "node": "26.13.0",
+    "pnpm": "11.5.2",
+    "prisma": "7.10.1"
+  },
+  "newScenario": {
+    "name": "contract_rebind_late_result",
+    "productionServices": [
+      "TaskContractBindingService.bind",
+      "ExecutionAuthorityService.executeCommand",
+      "ResultAuthorityService.commitOwnedResult"
+    ],
+    "initialTaskContract": "OLD_CONTRACT",
+    "currentTaskContractAtResultCommit": "NEW_CONTRACT",
+    "attemptBeforeCommit": "running_and_current",
+    "observedOutcome": {
+      "resultAccepted": true,
+      "attemptAfterCommit": "succeeded",
+      "currentAttemptAfterCommit": null,
+      "resultNodesAdded": 1,
+      "committedResultReferencesAdded": 1,
+      "completionTransitionsAdded": 1,
+      "completionOutboxFactsAdded": 1,
+      "taskContractAfterCommit": "NEW_CONTRACT"
+    }
+  },
+  "cleanup": {
+    "disposableDatabasePerSuite": true,
+    "allMigrationsApplied": true,
+    "databasesDropped": true,
+    "sharedDatabaseTouched": false,
+    "productionDatabaseTouched": false
+  },
+  "requiredInverseOutcome": {
+    "typedRefusal": [
+      "stale_contract",
+      "stale_binding",
+      "stale_execution_epoch"
+    ],
+    "taskRetainsNewContract": true,
+    "oldAttempt": "cancelled_or_permanently_superseded",
+    "newResultNodes": 0,
+    "newCommittedResultReferencesOrReceipts": 0,
+    "newCompletionTransitions": 0,
+    "newCompletionOutboxFacts": 0
+  },
+  "coordination": {
+    "supersededTask": 12051,
+    "activeTask": 12325,
+    "activeAssignee": "devs-claude",
+    "collectiveMessage": 12345
+  },
+  "roadmapCounts": {
+    "workItemsDone": 14,
+    "workItemsRemaining": 21,
+    "workItemsTotal": 35,
+    "stagesDone": 1,
+    "stagesRemaining": 4,
+    "stagesTotal": 5
+  }
+}
