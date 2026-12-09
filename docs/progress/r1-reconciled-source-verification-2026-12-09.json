@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "classification": "independent_pinned_source_comparison",
+  "observed_date": "2026-12-09",
+  "published_main": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+  "candidate_commits": [
+    "07eaa9cf32c056093b1b91c44d77c67abf51daf1",
+    "790895304288a1d3341592ef0b9b73886a860556"
+  ],
+  "candidate_tree": "0e0e04319372828e05cdbeaadb215efd7fd25fd7",
+  "ahead_of_main": 2,
+  "behind_main": 0,
+  "changed_file_count": 4,
+  "files": [
+    {
+      "path": "CHANGELOG.md",
+      "base_blob": "d0dfaac158164fa708717ace6a059ae6d4ecc515",
+      "expected_candidate_blob": "735490fda34ccdcebb06571c0992135842a5ce05",
+      "actual_candidate_blob": "735490fda34ccdcebb06571c0992135842a5ce05",
+      "candidate_sha256": "5761743db147eee7878965e5588fff432299be042868c56b26cdb965739df6f4",
+      "byte_equal": true,
+      "hunks": [
+        {
+          "hunk": 1,
+          "old_context_matches": 1
+        }
+      ]
+    },
+    {
+      "path": "crates/cli/src/work_item.rs",
+      "base_blob": "a18a651645cdab13d42bd2bcea31f5e65aa6ddc0",
+      "expected_candidate_blob": "b5cb82917d8bbb578f04c530e71289bbeb3be381",
+      "actual_candidate_blob": "b5cb82917d8bbb578f04c530e71289bbeb3be381",
+      "candidate_sha256": "66934370ddc2ec34ab7bfa768d667596fba06f95fc03ef23bcd60cc61e6cfb26",
+      "byte_equal": true,
+      "hunks": [
+        {
+          "hunk": 1,
+          "old_context_matches": 1
+        }
+      ]
+    },
+    {
+      "path": "crates/cli/tests/run_work_item.rs",
+      "base_blob": "0e51c6d9da45be0c66b54950f36e9968448ffcc8",
+      "expected_candidate_blob": "82657adb68ff318856cd296da9ffd1c4f6e38268",
+      "actual_candidate_blob": "82657adb68ff318856cd296da9ffd1c4f6e38268",
+      "candidate_sha256": "27009d9c3c2b07cf0cc43456e531fcbc20e130b83f4b061e86df865a1765d65e",
+      "byte_equal": true,
+      "hunks": [
+        {
+          "hunk": 1,
+          "old_context_matches": 1
+        }
+      ]
+    },
+    {
+      "path": ".github/workflows/release.yml",
+      "base_blob": "802bc3b7baddfe69074798ae9469327012b0613e",
+      "expected_candidate_blob": "afdceb2b11863328ec1dda823b3a8ace3e3c554c",
+      "actual_candidate_blob": "afdceb2b11863328ec1dda823b3a8ace3e3c554c",
+      "candidate_sha256": "38c90cd22b3285734af87481496e7fbccb9dcb915f5df10472e78624a5756cb2",
+      "byte_equal": true,
+      "hunks": [
+        {
+          "hunk": 1,
+          "old_context_matches": 1
+        }
+      ]
+    }
+  ],
+  "preserved": {
+    "current_cargo_lock_blob": "f2996dab73d69be6280cfe569e23387d152dfd20",
+    "current_ci_workflow_unchanged": true,
+    "december_8_release_deferral": true
+  },
+  "candidate_github_check_runs": 0,
+  "required_contexts": [
+    "lint-test",
+    "security-audit / security-audit (rust_cargo)",
+    "network-exposure-lint / network-exposure-lint",
+    "platform-contract-mock / linux",
+    "platform-contract-mock / macos",
+    "platform-native-negative-controls / macos-xpc-sandbox"
+  ],
+  "native_results": {
+    "classification": "owning_engineer_report",
+    "focused_tests": {
+      "passed": 18,
+      "failed": 0,
+      "ignored": 1
+    },
+    "fmt": "PASS_REPORTED",
+    "release_bash_controls": "4_PASS_REPORTED",
+    "shellcheck": "PASS_REPORTED",
+    "actionlint": "NOT_MEASURED",
+    "current_clippy": "NOT_MEASURED",
+    "raw_full_logs_or_binary_manifest_independently_reviewed": false,
+    "retained_owner_report_sha256": "f44501e6228e912d51cfb103d0a9c4160ee76a98b147e6578f65cc54984fd7ee"
+  },
+  "limits": {
+    "source_comparison_passed": true,
+    "product_executed_by_reviewer": false,
+    "branch_advanced_to_candidate": false,
+    "statement": "Expected proposal bytes were computed only in memory and compared to fetched Git objects. This verifies source correspondence, not execution of native tests or acceptance by main.",
+    "product_source_written_by_reviewer": false,
+    "remote_delivery_or_release_accepted": false
+  }
+}

@@ -6,7 +6,7 @@
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
 **Completed here:** the reference design, public-consumer review, hardened local
 diagnostics, and concrete research/acceptance procedures through R4.
-**Latest native result:** the [explicit-profile follow-up](docs/progress/CAPTURE-PROFILE-2026-12-04.md)
+**Latest retained capture-profile result:** the [explicit-profile follow-up](docs/progress/CAPTURE-PROFILE-2026-12-04.md)
 executes all ten declared caller groups and publishes a source-bound audit
 canary in draft PR299. At record commit `e09c52ba`, eight of nine Cargo package
 groups and all **88 Bats tests** pass. The broker group and root lifecycle
@@ -27,7 +27,7 @@ for each v1/v2 profile. Reader code, source pins and old corpora remain unchange
 new producer observations do not acquire admission through an older finite profile.
 The [repository validation](docs/progress/capture-profile-validation-2026-12-04.json)
 records the current Python and documentation checks.
-**Current upstream CI:** the [terminal record-head snapshot](conformance/capture_profile/ci-after-2026-12-04.json)
+**Latest retained PR299 CI snapshot:** the [terminal record-head snapshot](conformance/capture_profile/ci-after-2026-12-04.json)
 records **seven successful, one failed and one skipped check**. The aggregate
 `ci` workflow passes: security audit, lint/test and both platform jobs succeed
 on the record candidate's exact tree. The separate graph-admission workflow
@@ -35,12 +35,19 @@ still refuses with `RECEIPT_MISSING`. The newly measured full-profile receipt
 is `refused`; the earlier default-profile `paused_safe` diagnostics retain
 their original scope. Neither is supplied as affirmative admission. See the
 [current source/admission review](docs/integration/capture-profile-source-review.md).
-**Next integration:** first advance the [two bounded owning-component fixes](docs/progress/R1-SMALL-FIXES-2026-12-09.md):
-adopt the existing PR298 task-identity guard on the current Agent System main,
-then verify the retained release-note rejection correction independently. Their
-source contexts match; current-lock native checks and owner acceptance remain
-pending. R1.2b/R1.2c producer/reader agreement and upstream admission, R1.3
-authority integration, and read-only result handling remain separate obligations. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
+**Latest owning-component result (reported):** the [reconciled R1 candidate](docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md)
+contains the existing PR298 identity guard and the release-note rejection fix.
+Independent comparison confirms the exact four-file change and current lock
+preservation. The owning engineer reports 18 focused native tests passing, one
+existing ignored test, successful formatting, ShellCheck and four Bash controls;
+actionlint is unmeasured. The two candidate commits `07eaa9cf` and `79089530`
+are retrievable by SHA, but remote Agent System main remains `0f4efbff`.
+**Next integration:** resolve the existing delivery-rule/configuration mismatch
+through the authorized configuration owner, then publish the reconciled
+candidate from the canonical checkout. Six required pre-push contexts currently
+reject that publication; old main/PR checks do not validate the new candidate.
+R1.2b/R1.2c producer/reader agreement and upstream admission, R1.3 authority
+integration, and read-only result handling remain separate obligations. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
 **Active independent component step:** R1.4c, complete the selected task's
 effective-policy and production-intake requirements and reconcile component
@@ -72,9 +79,10 @@ The [9 December source and acceptance review](docs/progress/R2-REPAIR-READINESS-
 confirms that the inspected main has no relevant service/schema repair and
 specifies monotonic invalidation, including contract A → B → A. That additional
 case and the repaired inverse controls have not been executed. The
-[later same-day source check](docs/progress/R1-SMALL-FIXES-2026-12-09.md#r2-remains-blocked-on-a-product-repair)
-pins Muneral main at `f4c56a15`: the intervening CI-only change does not add the
-required service/schema repair.
+[latest same-day follow-up](docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md#r2-intake-is-confirmed-repair-remains-pending)
+confirms active-owner intake and pins Muneral main at `d9f11db5`. Its additional
+CI-only change does not add the required service/schema repair. Native task
+reconciliation, a repair SHA and inverse-test results remain pending.
 These are integrated adverse observations, not R2.3/R2.4 acceptance. The repair,
 cross-plane races, expiry/revocation, changed inputs and repeated recovery
 remain open.
@@ -111,7 +119,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-integration-2026-12-09.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-reconciled-2026-12-09.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 

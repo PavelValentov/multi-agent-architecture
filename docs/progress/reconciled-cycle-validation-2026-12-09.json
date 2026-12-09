@@ -1,0 +1,32 @@
+{
+  "classification": "bounded_document_and_source_inspection",
+  "base_commit": "b020a1eb9d4039c5b3e163c1a04485e01b051959",
+  "checks": {
+    "pinned_roadmap_counter": {
+      "result": "PASS",
+      "script_blob": "cbd4cc7931537c9017e0cb92f09b16281f409e35",
+      "method": "unchanged count_roadmap function executed in memory"
+    },
+    "changed_document_target_existence": {
+      "result": "PASS",
+      "links_checked": 80,
+      "complete_base_tree": true
+    },
+    "anchors_into_changed_documents": {
+      "result": "PASS",
+      "anchors_checked": 1
+    },
+    "balanced_fences": "PASS",
+    "json_parse": "PASS",
+    "whitespace_and_conflict_markers": "PASS",
+    "candidate_source_comparison": "4 complete file bodies byte-equal to retained intended proposals"
+  },
+  "not_run_by_reviewer": [
+    "full repository documentation checker",
+    "full Python unittest suite",
+    "canonical git diff --check",
+    "native product suites"
+  ],
+  "native_execution_evidence": "owning engineer report, separately classified in source verification",
+  "limits": "Source and document inspection do not establish remote branch acceptance, compiled artifact identity or deployed behavior."
+}

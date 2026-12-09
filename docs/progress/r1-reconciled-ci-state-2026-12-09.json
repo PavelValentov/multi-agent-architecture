@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "classification": "github_metadata_inspection",
+  "source_urls": {
+    "branch": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/branches/main",
+    "candidate_checks": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/commits/790895304288a1d3341592ef0b9b73886a860556/check-runs",
+    "candidate_runs": "https://api.github.com/repos/Arcanada-one/arcana-agent-system/actions/runs?head_sha=790895304288a1d3341592ef0b9b73886a860556&per_page=100"
+  },
+  "main": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+  "protection": {
+    "enabled": true,
+    "required_status_checks": {
+      "enforcement_level": "everyone",
+      "contexts": [
+        "lint-test",
+        "security-audit / security-audit (rust_cargo)",
+        "network-exposure-lint / network-exposure-lint",
+        "platform-contract-mock / linux",
+        "platform-contract-mock / macos",
+        "platform-native-negative-controls / macos-xpc-sandbox"
+      ],
+      "checks": [
+        {
+          "context": "lint-test",
+          "app_id": 15368
+        },
+        {
+          "context": "security-audit / security-audit (rust_cargo)",
+          "app_id": 15368
+        },
+        {
+          "context": "network-exposure-lint / network-exposure-lint",
+          "app_id": 15368
+        },
+        {
+          "context": "platform-contract-mock / linux",
+          "app_id": 15368
+        },
+        {
+          "context": "platform-contract-mock / macos",
+          "app_id": 15368
+        },
+        {
+          "context": "platform-native-negative-controls / macos-xpc-sandbox",
+          "app_id": 15368
+        }
+      ]
+    }
+  },
+  "full_administrative_protection_response": "UNAVAILABLE_TO_REVIEW_CONNECTOR",
+  "candidate": {
+    "commit": "790895304288a1d3341592ef0b9b73886a860556",
+    "check_runs": 0,
+    "actions_runs": 0,
+    "first_commit_check_runs": 0,
+    "branch_update_accepted": false
+  },
+  "historical_runs": [
+    {
+      "id": 47203873836,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/47203873836",
+      "head_sha": "e1240027560ec028439fb974cd7fed5a6ddf7f43",
+      "event": "pull_request",
+      "status": "completed",
+      "conclusion": "failure",
+      "created_at": "2026-12-03T21:10:58Z",
+      "updated_at": "2026-12-03T21:21:28Z"
+    },
+    {
+      "id": 48133170281,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/48133170281",
+      "head_sha": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-08T18:41:12Z",
+      "updated_at": "2026-12-08T18:51:29Z"
+    }
+  ],
+  "required_context_comparison": [
+    {
+      "context": "lint-test",
+      "pr298_run_conclusion": "success",
+      "main_run_conclusion": "success",
+      "candidate": "NO_CHECK"
+    },
+    {
+      "context": "security-audit / security-audit (rust_cargo)",
+      "pr298_run_conclusion": "failure",
+      "main_run_conclusion": "success",
+      "candidate": "NO_CHECK"
+    },
+    {
+      "context": "network-exposure-lint / network-exposure-lint",
+      "pr298_run_conclusion": "success",
+      "main_run_conclusion": "success",
+      "candidate": "NO_CHECK"
+    },
+    {
+      "context": "platform-contract-mock / linux",
+      "pr298_run_conclusion": "success",
+      "main_run_conclusion": "success",
+      "candidate": "NO_CHECK"
+    },
+    {
+      "context": "platform-contract-mock / macos",
+      "pr298_run_conclusion": "success",
+      "main_run_conclusion": "success",
+      "candidate": "NO_CHECK"
+    },
+    {
+      "context": "platform-native-negative-controls / macos-xpc-sandbox",
+      "pr298_run_conclusion": "success",
+      "main_run_conclusion": "success",
+      "candidate": "NO_CHECK"
+    }
+  ],
+  "pr_to_candidate_history": {
+    "status": "diverged",
+    "ahead_by": 4,
+    "behind_by": 1,
+    "merge_base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+    "fast_forward_from_old_pr_head": false
+  },
+  "limits": "Run head associations and metadata are not independently re-audited Actions checkout/build trees. Old head results do not validate the candidate. No status or protection was modified by this review."
+}
