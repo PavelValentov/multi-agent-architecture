@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Updated: 6 December 2026.** This is the progress tracker.
+**Updated: 9 December 2026.** This is the progress tracker.
 [EVOLUTION.md](EVOLUTION.md) retains the design rationale and stage exit conditions.
 
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
@@ -58,16 +58,20 @@ records the unchanged shipped main and remaining policy/admission gates. The
 Knowledge Contract programme remains proposed; its targets are not measured
 outcomes of this component work.
 **Latest R2 adverse runtime result:** the [four-projection PostgreSQL characterization](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md),
-[cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md)
-and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md)
-exercise production `TasksService.updateStatus`, `TaskExecutionRecorderService`,
-`ExecutionAuthorityService` and `ResultAuthorityService` on disposable PostgreSQL
-16. Six adverse scenarios pass: all four running, queued and paused projections
-accept a late result after cancellation-recorder failure, reopened work reuses the
-pre-cancellation attempt, and complete reconstruction of the database client and
-authority services restores the stale attempt and still accepts its old result.
-These are integrated adverse observations, not a repair or R2.4 acceptance; the
-owner fix and inverse race, revocation, changed-input and repeated-restart controls
+[cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md),
+[service-reconstruction follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md)
+and [contract-rebinding follow-up](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md)
+retain seven passing adverse cases on disposable PostgreSQL 16. The four
+cancellation projections accept late results after recorder failure, reopen
+reuses the old attempt, reconstruction of Prisma and authority-service objects
+restores stale authority, and changing the contract leaves an old attempt able
+to commit. The reconstruction test is not an OS or database crash test.
+The [9 December source and acceptance review](docs/progress/R2-REPAIR-READINESS-2026-12-09.md)
+confirms that the inspected main has no relevant service/schema repair and
+specifies monotonic invalidation, including contract A → B → A. That additional
+case and the repaired inverse controls have not been executed.
+These are integrated adverse observations, not R2.3/R2.4 acceptance. The repair,
+cross-plane races, expiry/revocation, changed inputs and repeated recovery
 remain open.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
@@ -112,7 +116,7 @@ done/remaining work-item and stage counts.
 | --- | --- | --- | --- |
 | R0 | Published reference architecture and progress tracker | ACCEPTED | Baseline commit, [review](docs/REVIEW-2026-12-01.md), [sources](docs/EVIDENCE.md), this tracker; document review |
 | R1 | One complete authorized read-only task through existing components | BLOCKED — source review and native component work are preparatory evidence | [Candidate and identity follow-up](docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md); R1.2b/R1.3 remain open; integrated-runtime evidence is required |
-| R2 | Recovery and revocation for the same task path | PLANNED — design complete; cancellation, reopen-epoch and restart-persistence defects reproduced independently | [Fault recipes](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes), [four-projection PostgreSQL result](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen result](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence result](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md); owner repair, inverse acceptance, expiry and stale-input observations remain required |
+| R2 | Recovery and revocation for the same task path | PLANNED — design complete; cancellation, reopen, reconstruction and contract-rebinding defects reproduced independently | [Fault recipes](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes), [four-projection PostgreSQL result](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen result](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence result](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md), [contract-rebinding result](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md) and [repair acceptance review](docs/progress/R2-REPAIR-READINESS-2026-12-09.md); owner repair and inverse acceptance remain required |
 | R3 | Bounded parallel work with demonstrated benefit | PLANNED — test design complete | [Concurrency recipes](docs/research/ROADMAP-CLOSURE.md#6-r25-and-r3-concurrency-recipes); actual ownership, reservations, dependencies and one-worker comparison |
 | R4 | Evaluated method reuse, adaptive execution and governed learning | PLANNED — decision procedure complete | [Reuse procedure](docs/research/ROADMAP-CLOSURE.md#7-r4-reuse-and-fallback-decision-procedure); comparative outcomes and adoption remain unmeasured |
 
@@ -306,7 +310,7 @@ mapping to the verified content. Continue independent preparation while blocked.
 - [x] R2.0: Specify [fault locations, positive controls and acceptance observations](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes); design review only.
 - [ ] R2.1: Restart and recover the same task and outstanding-operation identities.
 - [ ] R2.2: Expire or revoke authority after planning; reject subsequent dispatch.
-- [ ] R2.3: Detect changed requirements, contract content, target or approved arguments.
+- [ ] R2.3: Detect changed requirements, contract content, target or approved arguments. The [contract-rebinding PostgreSQL result](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md) reproduces stale acceptance after a real contract-pointer change. The [repair criteria](docs/progress/R2-REPAIR-READINESS-2026-12-09.md#repair-acceptance-matrix) also require monotonic invalidation through A → B → A; repaired outcomes remain unmeasured.
 - [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md) reproduce the current unsafe acceptance, reuse of the pre-cancellation attempt and survival of stale authority after complete service reconstruction; the owner repair, inverse acceptance and repeated-restart tests remain open.
 - [ ] R2.5: Exhaust concurrent reservations without starting unreserved work.
 - [ ] R2.6: In a separately scoped mutation pilot, reconcile a lost acknowledgement without duplicate effects.

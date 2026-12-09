@@ -1,0 +1,109 @@
+{
+  "recordedAt": "2026-12-09T11:31:14Z",
+  "classification": "source_inspection_and_document_review",
+  "runtimeRerun": false,
+  "repairAcceptance": false,
+  "productionDeployment": false,
+  "architecture": {
+    "baseCommit": "bae45dd4ae5618b5e568e43f575ab8ce6f6a26bf",
+    "legacyEvidenceHead": "ee85cbfa8fc617a936f77a8f5c8aa7f2989927e8",
+    "reusedWorkflowBlob": "eea9c1cdb3d79d672ed601b219fdb5aabe717bba"
+  },
+  "muneral": {
+    "testedHead": "f8a3357c6ba0e2bbd031034eab285642fb1ee81c",
+    "base": "facb6b89f3a8fda7560aff8af42b077d777d90ea",
+    "head": "3496e4a464844ae2915716c975336beeeaa4ba8f",
+    "status": "ahead",
+    "total_commits": 7,
+    "files": [
+      {
+        "filename": ".github/workflows/ci.yml",
+        "sha": "3fefa069c0cad3258215e452fefb8127ba33f4d1",
+        "status": "modified"
+      },
+      {
+        "filename": "README.md",
+        "sha": "2dafd9663d94d39d3b1208d1bc397d80f57b21af",
+        "status": "modified"
+      },
+      {
+        "filename": "apps/api/scripts/run-jest-isolated.mjs",
+        "sha": "0c457eeadcf0f4517d414c684b92ce87a2c022bb",
+        "status": "modified"
+      },
+      {
+        "filename": "apps/api/scripts/run-jest-isolated.test.mjs",
+        "sha": "fc853f2d4bd861327c8483a9dcf14a6929c42d56",
+        "status": "modified"
+      },
+      {
+        "filename": "apps/api/test/migration.postgres.spec.ts",
+        "sha": "cb37fdb4356db488eff77a35a28163227bb3ee35",
+        "status": "modified"
+      },
+      {
+        "filename": "apps/web/lib/auth/oidc-config.ts",
+        "sha": "055958e2c5222f333f7e85cb082e75844b5c1e92",
+        "status": "modified"
+      },
+      {
+        "filename": "scripts/ci/tested_tree.py",
+        "sha": "ff33b06ccef01d771fbb160b091ecbecb3a01989",
+        "status": "modified"
+      }
+    ],
+    "source_url": "https://github.com/Arcanada-one/muneral/compare/facb6b89f3a8fda7560aff8af42b077d777d90ea...3496e4a464844ae2915716c975336beeeaa4ba8f",
+    "relevantServiceOrSchemaChanges": false,
+    "runnerChanged": true
+  },
+  "retainedRuntime": {
+    "date": "2026-12-08",
+    "testFiles": 4,
+    "testCases": 7,
+    "meaning": "unsafe_acceptance_reproduced",
+    "runs": [
+      {
+        "runId": 48149524168,
+        "jobId": 147772557784,
+        "conclusion": "success"
+      },
+      {
+        "runId": 48150512703,
+        "jobId": 147776069306,
+        "conclusion": "success"
+      }
+    ],
+    "reconstructionScope": "Prisma_client_and_service_objects_recreated_against_same_database"
+  },
+  "additionalRepairControls": {
+    "measurement": "NOT_MEASURED",
+    "cases": [
+      "cross_plane_cancel_result_race",
+      "inverse_recorder_failure",
+      "new_attempt_positive_control_after_reopen",
+      "contract_ABA_monotonic_invalidation",
+      "approved_arguments_target_recipient_change",
+      "authority_revocation_and_expiry_at_commit",
+      "exact_replay_after_invalidation_and_collision",
+      "repeated_recovery_and_migration_all_writers"
+    ],
+    "replayQualification": "Returning a previously committed identical receipt is not a new acceptance; preserve no-duplicate-effects replay."
+  },
+  "daybreak": {
+    "setup": "BLOCKED_REPOSITORY_NOT_VISIBLE",
+    "githubConnected": true,
+    "applicationOpened": true,
+    "scanLaunched": false,
+    "scanRunId": null,
+    "findings": "NOT_MEASURED"
+  },
+  "deliveryRecord": "r2-cycle-delivery-2026-12-09.json",
+  "roadmapCounts": {
+    "workItemsDone": 14,
+    "workItemsRemaining": 21,
+    "workItemsTotal": 35,
+    "stagesDone": 1,
+    "stagesRemaining": 4,
+    "stagesTotal": 5
+  }
+}
