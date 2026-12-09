@@ -35,10 +35,12 @@ still refuses with `RECEIPT_MISSING`. The newly measured full-profile receipt
 is `refused`; the earlier default-profile `paused_safe` diagnostics retain
 their original scope. Neither is supplied as affirmative admission. See the
 [current source/admission review](docs/integration/capture-profile-source-review.md).
-**Next integration:** R1.2b/R1.2c, resolve the existing candidate's producer/reader
-agreement and upstream admission requirements; R1.3 authority integration and
-adoption of the tested task-identity guard and read-only result handling can
-proceed independently. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
+**Next integration:** first advance the [two bounded owning-component fixes](docs/progress/R1-SMALL-FIXES-2026-12-09.md):
+adopt the existing PR298 task-identity guard on the current Agent System main,
+then verify the retained release-note rejection correction independently. Their
+source contexts match; current-lock native checks and owner acceptance remain
+pending. R1.2b/R1.2c producer/reader agreement and upstream admission, R1.3
+authority integration, and read-only result handling remain separate obligations. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
 **Active independent component step:** R1.4c, complete the selected task's
 effective-policy and production-intake requirements and reconcile component
@@ -69,7 +71,10 @@ to commit. The reconstruction test is not an OS or database crash test.
 The [9 December source and acceptance review](docs/progress/R2-REPAIR-READINESS-2026-12-09.md)
 confirms that the inspected main has no relevant service/schema repair and
 specifies monotonic invalidation, including contract A → B → A. That additional
-case and the repaired inverse controls have not been executed.
+case and the repaired inverse controls have not been executed. The
+[later same-day source check](docs/progress/R1-SMALL-FIXES-2026-12-09.md#r2-remains-blocked-on-a-product-repair)
+pins Muneral main at `f4c56a15`: the intervening CI-only change does not add the
+required service/schema repair.
 These are integrated adverse observations, not R2.3/R2.4 acceptance. The repair,
 cross-plane races, expiry/revocation, changed inputs and repeated recovery
 remain open.
@@ -106,7 +111,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-capture-profile-2026-12-04.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-integration-2026-12-09.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 

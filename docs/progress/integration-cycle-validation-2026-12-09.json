@@ -1,0 +1,31 @@
+{
+  "classification": "bounded_document_and_source_inspection",
+  "base_commit": "21868a46132c9012e798865fe5546fdb0bae1123",
+  "checks": {
+    "pinned_roadmap_counter": {
+      "result": "PASS",
+      "script_blob": "cbd4cc7931537c9017e0cb92f09b16281f409e35",
+      "execution": "count_roadmap function from unchanged pinned source, in memory"
+    },
+    "changed_documents_relative_target_existence": {
+      "result": "PASS",
+      "links_checked": 78,
+      "base_tree_complete": true
+    },
+    "changed_documents_balanced_fences": {
+      "result": "PASS",
+      "fences": 2
+    },
+    "changed_text_whitespace_and_conflict_markers": "PASS",
+    "json_parse": "PASS",
+    "selected_source_hunk_contexts": "4 of 4 unique matches"
+  },
+  "not_run": [
+    "full repository scripts/check_docs.py",
+    "full Python unittest suite",
+    "git diff --check in canonical checkout",
+    "native product suites",
+    "product integration or release"
+  ],
+  "limits": "Bounded document/source inspection only; no substitute for canonical repository CI or owning-component native verification."
+}

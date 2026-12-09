@@ -1,0 +1,101 @@
+{
+  "schema_version": 1,
+  "classification": "source_context_inspection_only",
+  "observed_date": "2026-12-09",
+  "agent_system_main": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+  "pr298_head": "e1240027560ec028439fb974cd7fed5a6ddf7f43",
+  "pr298_base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+  "pr298_files": [
+    {
+      "path": "CHANGELOG.md",
+      "current_blob": "d0dfaac158164fa708717ace6a059ae6d4ecc515",
+      "hunks": [
+        {
+          "hunk": 1,
+          "old_context_matches": 1,
+          "current_first_line": 36,
+          "old_context_sha256": "070830cca358d6033b8e7fb0ae1361d720dacd7b2c53be0dcdee4352748aa36b"
+        }
+      ]
+    },
+    {
+      "path": "crates/cli/src/work_item.rs",
+      "current_blob": "a18a651645cdab13d42bd2bcea31f5e65aa6ddc0",
+      "hunks": [
+        {
+          "hunk": 1,
+          "old_context_matches": 1,
+          "current_first_line": 92,
+          "old_context_sha256": "138846f929258b1f97d425db3f4a13447490379cca944d2b249a3e3a5315ee5f"
+        }
+      ]
+    },
+    {
+      "path": "crates/cli/tests/run_work_item.rs",
+      "current_blob": "0e51c6d9da45be0c66b54950f36e9968448ffcc8",
+      "hunks": [
+        {
+          "hunk": 1,
+          "old_context_matches": 1,
+          "current_first_line": 47,
+          "old_context_sha256": "b846d0cbd4b65b00c1b461ecdf8757732445607c9e092dd9660dd3a96033ab04"
+        }
+      ]
+    }
+  ],
+  "release_guard": {
+    "path": ".github/workflows/release.yml",
+    "current_blob": "802bc3b7baddfe69074798ae9469327012b0613e",
+    "retained_patch_blob": "216aa2b9a019defe60d3fb8c9e5e39c57bfcce7c",
+    "retained_patch_sha256": "63d8de5de8072885e3fac0d54277038b57763218e7a681f9313d460750db6b40",
+    "selected_patch_sha256": "7038abd692a4a67c831a9f19e526f6c5d9be948fd01ed880db6c979ca6abf6d2",
+    "hunks": [
+      {
+        "hunk": 1,
+        "old_context_matches": 1,
+        "current_first_line": 185,
+        "old_context_sha256": "34fa40f4c06174fb9bcb08b08cf4e5e656657d6684a8933fc99cd8a2950629dd"
+      }
+    ],
+    "excluded_patch_paths": [
+      "dev-tools/smoke/arcana-smoke.sh",
+      "dev-tools/tests/sec0030-governance-witness-capture.bats",
+      "dev-tools/tests/sec0030-macos-native-contract.bats"
+    ]
+  },
+  "verification_limits": {
+    "product_source_written": false,
+    "patch_applied": false,
+    "native_tests": "NOT_MEASURED",
+    "current_main_integration": "NOT_MEASURED",
+    "whole_change_admission": "NOT_MEASURED",
+    "meaning": "Each old-context hunk has exactly one occurrence in the fetched current-main file; this does not execute or apply the changes."
+  },
+  "retained_identity_patch": {
+    "path": "conformance/task_identity/adoption/upstream-adoption.patch",
+    "blob": "401b66904f388bbabddea576fa96532791c10a01",
+    "sha256": "b6677ecaf8cb60ac4250ca3c268a3246402dc16a7046efc6ca88aaea72ebbc20",
+    "historical_native_result": "18 passed, 1 ignored; formatting passed; targeted Clippy failed; no current-lock native rerun"
+  },
+  "source_differences": {
+    "agent_system": {
+      "base": "6df7a605e608c68e031e5d11323b29e70058c4bf",
+      "head": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+      "ahead_by": 2,
+      "changed_files": [
+        ".github/workflows/ci.yml",
+        "CHANGELOG.md",
+        "Cargo.lock"
+      ]
+    },
+    "muneral": {
+      "base": "3496e4a464844ae2915716c975336beeeaa4ba8f",
+      "head": "f4c56a15a052ca2a66437da969b3080a4bbd008c",
+      "ahead_by": 1,
+      "changed_files": [
+        ".github/workflows/ci.yml",
+        "scripts/ci/tested_tree.py"
+      ]
+    }
+  }
+}

@@ -1,0 +1,485 @@
+{
+  "aggregate_rows": [
+    {
+      "id": "R1.2",
+      "line": 182,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED for acceptance; design ready"
+    },
+    {
+      "id": "R1.3",
+      "line": 183,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED at inspected source; implementation requirements prepared"
+    }
+  ],
+  "by_stage": {
+    "R0": {
+      "by_status": {
+        "ACCEPTED": 4,
+        "ACTIVE": 0,
+        "BLOCKED": 0,
+        "PLANNED": 0,
+        "READY": 0
+      },
+      "done": 4,
+      "done_ids": [
+        "R0.1",
+        "R0.2",
+        "R0.3",
+        "R0.4"
+      ],
+      "remaining": 0,
+      "remaining_ids": [],
+      "total": 4
+    },
+    "R1": {
+      "by_status": {
+        "ACCEPTED": 7,
+        "ACTIVE": 1,
+        "BLOCKED": 4,
+        "PLANNED": 0,
+        "READY": 0
+      },
+      "done": 7,
+      "done_ids": [
+        "R1.1",
+        "R1.1a",
+        "R1.2a",
+        "R1.2c.1",
+        "R1.3a",
+        "R1.4a",
+        "R1.4b"
+      ],
+      "remaining": 5,
+      "remaining_ids": [
+        "R1.4",
+        "R1.2b",
+        "R1.2c",
+        "R1.3b",
+        "R1.4c"
+      ],
+      "total": 12
+    },
+    "R2": {
+      "by_status": {
+        "ACCEPTED": 1,
+        "ACTIVE": 0,
+        "BLOCKED": 0,
+        "PLANNED": 6,
+        "READY": 0
+      },
+      "done": 1,
+      "done_ids": [
+        "R2.0"
+      ],
+      "remaining": 6,
+      "remaining_ids": [
+        "R2.1",
+        "R2.2",
+        "R2.3",
+        "R2.4",
+        "R2.5",
+        "R2.6"
+      ],
+      "total": 7
+    },
+    "R3": {
+      "by_status": {
+        "ACCEPTED": 1,
+        "ACTIVE": 0,
+        "BLOCKED": 0,
+        "PLANNED": 5,
+        "READY": 0
+      },
+      "done": 1,
+      "done_ids": [
+        "R3.0"
+      ],
+      "remaining": 5,
+      "remaining_ids": [
+        "R3.1",
+        "R3.2",
+        "R3.3",
+        "R3.4",
+        "R3.5"
+      ],
+      "total": 6
+    },
+    "R4": {
+      "by_status": {
+        "ACCEPTED": 1,
+        "ACTIVE": 0,
+        "BLOCKED": 0,
+        "PLANNED": 5,
+        "READY": 0
+      },
+      "done": 1,
+      "done_ids": [
+        "R4.0"
+      ],
+      "remaining": 5,
+      "remaining_ids": [
+        "R4.1",
+        "R4.2",
+        "R4.3",
+        "R4.4",
+        "R4.5"
+      ],
+      "total": 6
+    }
+  },
+  "counting_rule": {
+    "done": "declared ACCEPTED status or checked checkbox only",
+    "excluded_aggregate_rows": [
+      "R1.2",
+      "R1.3"
+    ],
+    "excluded_stage_rows": [
+      "R0",
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "independent_obligations": [
+      "R1.4",
+      "R1.2c",
+      "R1.2c.1"
+    ],
+    "limits": "Counts do not weight effort, infer stage acceptance or turn component evidence into an accepted task.",
+    "unit": "explicit deliverable ID, counted once"
+  },
+  "items": [
+    {
+      "id": "R0",
+      "line": 122,
+      "status": "ACCEPTED",
+      "status_text": "ACCEPTED"
+    },
+    {
+      "id": "R1",
+      "line": 123,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED \u2014 source review and native component work are preparatory evidence"
+    },
+    {
+      "id": "R2",
+      "line": 124,
+      "status": "PLANNED",
+      "status_text": "PLANNED \u2014 design complete; cancellation, reopen, reconstruction and contract-rebinding defects reproduced independently"
+    },
+    {
+      "id": "R3",
+      "line": 125,
+      "status": "PLANNED",
+      "status_text": "PLANNED \u2014 test design complete"
+    },
+    {
+      "id": "R4",
+      "line": 126,
+      "status": "PLANNED",
+      "status_text": "PLANNED \u2014 decision procedure complete"
+    },
+    {
+      "id": "R0.1",
+      "line": 130,
+      "status": "ACCEPTED",
+      "status_text": "[x]"
+    },
+    {
+      "id": "R0.2",
+      "line": 131,
+      "status": "ACCEPTED",
+      "status_text": "[x]"
+    },
+    {
+      "id": "R0.3",
+      "line": 132,
+      "status": "ACCEPTED",
+      "status_text": "[x]"
+    },
+    {
+      "id": "R0.4",
+      "line": 133,
+      "status": "ACCEPTED",
+      "status_text": "[x]"
+    },
+    {
+      "id": "R1.1",
+      "line": 180,
+      "status": "ACCEPTED",
+      "status_text": "ACCEPTED"
+    },
+    {
+      "id": "R1.1a",
+      "line": 181,
+      "status": "ACCEPTED",
+      "status_text": "ACCEPTED"
+    },
+    {
+      "id": "R1.2",
+      "line": 182,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED for acceptance; design ready"
+    },
+    {
+      "id": "R1.3",
+      "line": 183,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED at inspected source; implementation requirements prepared"
+    },
+    {
+      "id": "R1.4",
+      "line": 184,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED by R1.2/R1.3"
+    },
+    {
+      "id": "R1.2a",
+      "line": 190,
+      "status": "ACCEPTED",
+      "status_text": "ACCEPTED as a design draft"
+    },
+    {
+      "id": "R1.2b",
+      "line": 191,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED on accepted pair evidence; synthetic preflight verified"
+    },
+    {
+      "id": "R1.2c",
+      "line": 192,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED by R1.2b and upstream admission; implementation candidate exists"
+    },
+    {
+      "id": "R1.2c.1",
+      "line": 193,
+      "status": "ACCEPTED",
+      "status_text": "ACCEPTED as bounded candidate assessment"
+    },
+    {
+      "id": "R1.3a",
+      "line": 207,
+      "status": "ACCEPTED",
+      "status_text": "ACCEPTED as bounded repair/adoption evidence; upstream review remains open"
+    },
+    {
+      "id": "R1.3b",
+      "line": 208,
+      "status": "BLOCKED",
+      "status_text": "BLOCKED on actual provider and owning composition"
+    },
+    {
+      "id": "R1.4a",
+      "line": 221,
+      "status": "ACCEPTED",
+      "status_text": "ACCEPTED as component evidence"
+    },
+    {
+      "id": "R1.4b",
+      "line": 222,
+      "status": "ACCEPTED",
+      "status_text": "ACCEPTED as a local finite diagnostic"
+    },
+    {
+      "id": "R1.4c",
+      "line": 223,
+      "status": "ACTIVE",
+      "status_text": "ACTIVE \u2014 explicit profile measured; committed canary verified; whole-change admission refused; finite v1/v2 readers preserved; actual task execution BLOCKED by R1.2/R1.3"
+    },
+    {
+      "id": "R2.0",
+      "line": 315,
+      "status": "ACCEPTED",
+      "status_text": "[x]"
+    },
+    {
+      "id": "R2.1",
+      "line": 316,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R2.2",
+      "line": 317,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R2.3",
+      "line": 318,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R2.4",
+      "line": 319,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R2.5",
+      "line": 320,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R2.6",
+      "line": 321,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R3.0",
+      "line": 329,
+      "status": "ACCEPTED",
+      "status_text": "[x]"
+    },
+    {
+      "id": "R3.1",
+      "line": 330,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R3.2",
+      "line": 331,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R3.3",
+      "line": 332,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R3.4",
+      "line": 333,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R3.5",
+      "line": 334,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R4.0",
+      "line": 352,
+      "status": "ACCEPTED",
+      "status_text": "[x]"
+    },
+    {
+      "id": "R4.1",
+      "line": 353,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R4.2",
+      "line": 354,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R4.3",
+      "line": 355,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R4.4",
+      "line": 356,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    },
+    {
+      "id": "R4.5",
+      "line": 357,
+      "status": "PLANNED",
+      "status_text": "[ ]"
+    }
+  ],
+  "source": {
+    "bytes": 30274,
+    "file": "ROADMAP.md",
+    "sha256": "ef5e0df47f7861710abd7ccd7cf02db3a6a343fbf9376824a3d927c096a0757a"
+  },
+  "stages": {
+    "by_status": {
+      "ACCEPTED": 1,
+      "ACTIVE": 0,
+      "BLOCKED": 1,
+      "PLANNED": 3,
+      "READY": 0
+    },
+    "done": 1,
+    "done_ids": [
+      "R0"
+    ],
+    "remaining": 4,
+    "remaining_ids": [
+      "R1",
+      "R2",
+      "R3",
+      "R4"
+    ],
+    "total": 5
+  },
+  "version": 1,
+  "work_items": {
+    "by_status": {
+      "ACCEPTED": 14,
+      "ACTIVE": 1,
+      "BLOCKED": 4,
+      "PLANNED": 16,
+      "READY": 0
+    },
+    "done": 14,
+    "done_ids": [
+      "R0.1",
+      "R0.2",
+      "R0.3",
+      "R0.4",
+      "R1.1",
+      "R1.1a",
+      "R1.2a",
+      "R1.2c.1",
+      "R1.3a",
+      "R1.4a",
+      "R1.4b",
+      "R2.0",
+      "R3.0",
+      "R4.0"
+    ],
+    "remaining": 21,
+    "remaining_ids": [
+      "R1.4",
+      "R1.2b",
+      "R1.2c",
+      "R1.3b",
+      "R1.4c",
+      "R2.1",
+      "R2.2",
+      "R2.3",
+      "R2.4",
+      "R2.5",
+      "R2.6",
+      "R3.1",
+      "R3.2",
+      "R3.3",
+      "R3.4",
+      "R3.5",
+      "R4.1",
+      "R4.2",
+      "R4.3",
+      "R4.4",
+      "R4.5"
+    ],
+    "total": 35
+  }
+}
