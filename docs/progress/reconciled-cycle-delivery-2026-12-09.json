@@ -1,0 +1,109 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-09 15:47:09 UTC",
+  "classification": "verified_artifact_delivery_only",
+  "repository": "PavelValentov/multi-agent-architecture",
+  "evidence_commit": "23b05f58d063a22ba555568982382828faa5ab01",
+  "evidence_tree": "7b42bbf45d1e50388fcfe5e35192b2f6ee93251f",
+  "source_files_read_back": [
+    {
+      "path": "ROADMAP.md",
+      "match": true,
+      "blob": "b990b030e2c3605ab05a164daefad15ea7866a67"
+    },
+    {
+      "path": "docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md",
+      "match": true,
+      "blob": "cea1faab93464d414ce313f14fd71a32a0f219e6"
+    },
+    {
+      "path": "docs/progress/r1-reconciled-source-verification-2026-12-09.json",
+      "match": true,
+      "blob": "81b0b3ecc0c43e9dc2acccef64a3d6f6eebfc71d"
+    },
+    {
+      "path": "docs/progress/r1-reconciled-ci-state-2026-12-09.json",
+      "match": true,
+      "blob": "a001d363206283beeadfe45c7b917282e072919b"
+    },
+    {
+      "path": "docs/progress/roadmap-count-reconciled-2026-12-09.json",
+      "match": true,
+      "blob": "780c7b0e25e9884f98e8616469e09189cad6598e"
+    },
+    {
+      "path": "docs/progress/reconciled-cycle-validation-2026-12-09.json",
+      "match": true,
+      "blob": "363862a6f10afacb2ecc5351b4de595cc6c73d94"
+    }
+  ],
+  "archive": {
+    "name": "Multi-Agent-Reconciled-2026-12-09-3.zip",
+    "bytes": 29216,
+    "members": 16,
+    "sha256": "d592d3e030fb8f276ba3cf07d0e4d2885301385ab4c9a10591ae641f811605f3",
+    "md5": "060f80a0e7eaecc44d4840b2025594ab",
+    "payload_manifest_verified": true
+  },
+  "destinations": [
+    {
+      "name": "Primary Google Drive",
+      "verified_core_files": 4,
+      "sha256_md5_size_parent_name_readback": "PASS",
+      "sharing_changed": false
+    },
+    {
+      "name": "Veritas Google Drive",
+      "verified_core_files": 4,
+      "sha256_md5_size_parent_name_readback": "PASS",
+      "sharing_changed": false
+    }
+  ],
+  "core_files": [
+    {
+      "name": "Multi-Agent-Reconciled-2026-12-09-3.zip",
+      "bytes": 29216,
+      "sha256": "d592d3e030fb8f276ba3cf07d0e4d2885301385ab4c9a10591ae641f811605f3"
+    },
+    {
+      "name": "SUMMARY-RU.md",
+      "bytes": 7678,
+      "sha256": "78e288f90aaaf5f3092f9306840a9899bc79e3997a7b0bb17c230c65bcad9eb7"
+    },
+    {
+      "name": "REPORT.md",
+      "bytes": 10839,
+      "sha256": "08bbe317cd164075348ab84b62bcad86d4b091b02508dc9354051659601e08b0"
+    },
+    {
+      "name": "SHA256SUMS-reconciled-2026-12-09-3.txt",
+      "bytes": 262,
+      "sha256": "0c345c852123d961567862c27fd903d776ac88f59ee6180dbe97c126ca6c833f"
+    }
+  ],
+  "status_at_last_source_check": {
+    "checked_at": "2026-12-09T15:45:12Z",
+    "agent_system_main": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+    "reconciled_candidate": "790895304288a1d3341592ef0b9b73886a860556",
+    "candidate_source_comparison": "4_FILE_BODIES_BYTE_EQUAL",
+    "native_checks": "OWNING_ENGINEER_REPORTED",
+    "remote_publication": "BLOCKED_GH006",
+    "r2_owner_intake": "CONFIRMED",
+    "r2_repair_and_native_task_readback": "PENDING",
+    "daybreak": "BLOCKED_TARGET_NOT_VISIBLE",
+    "new_scan_created": false
+  },
+  "roadmap": {
+    "work_items": {
+      "done": 14,
+      "remaining": 21,
+      "total": 35
+    },
+    "stages": {
+      "done": 1,
+      "remaining": 4,
+      "total": 5
+    }
+  },
+  "limits": "Provider storage verification, candidate source identity and owner-reported component results are distinct. Destination URLs and private coordination references are retained in the private final delivery sidecar."
+}
