@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "scope": "Public source and workflow metadata review; no product execution",
+  "architecture_base": "758805d3cd6d60ddd9c304969575069851efc735",
+  "agent_system": {
+    "main": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+    "main_tree": "0e6a0b4c00cef76aaa5b7499ffb69ae862fc52d1",
+    "candidate": "790895304288a1d3341592ef0b9b73886a860556",
+    "candidate_tree": "0e0e04319372828e05cdbeaadb215efd7fd25fd7",
+    "candidate_check_runs": 0,
+    "candidate_actions_runs": 0,
+    "observed_at_utc": "2026-12-09T17:04:44Z",
+    "main_updated": false,
+    "automatic_candidate_push_ci": "NOT_MEASURED",
+    "full_delivery_migration": "NOT_MEASURED",
+    "release_created_by_this_review": false,
+    "release_inventory_status": "NOT_MEASURED"
+  },
+  "workflow_sources": [
+    {
+      "repo": "Arcanada-one/arcana-agent-system",
+      "ref": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+      "path": ".github/workflows/ci.yml",
+      "blob": "cd175a0a6d993e7079fe5998cc7c13d91fcbec0f",
+      "locations": {
+        "triggers": "3-16",
+        "hosted_lint_test": "25-49",
+        "package_rehearsal": "39-49",
+        "hosted_platforms": "63-90",
+        "pr_dispatch_changelog": "128-140",
+        "release_pending_and_defer": "198-230"
+      },
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/0f4efbff2ad6829fb81e482dc055a6602226060e/.github/workflows/ci.yml"
+    },
+    {
+      "repo": "Arcanada-one/arcana-agent-system",
+      "ref": "790895304288a1d3341592ef0b9b73886a860556",
+      "path": ".github/workflows/release.yml",
+      "blob": "afdceb2b11863328ec1dda823b3a8ace3e3c554c",
+      "locations": {
+        "tag_trigger": "3-6",
+        "protected_checks": "44-70",
+        "merged_pr_predicate": "71-79",
+        "build_and_payload": "81-158",
+        "sign_attest_release": "160-262"
+      },
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/790895304288a1d3341592ef0b9b73886a860556/.github/workflows/release.yml"
+    },
+    {
+      "repo": "Arcanada-one/arcana-agent-system",
+      "ref": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+      "path": "README.md",
+      "blob": "33b9c375d958db67cccfeca445dfb47f30f6c473",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/0f4efbff2ad6829fb81e482dc055a6602226060e/README.md"
+    },
+    {
+      "repo": "Arcanada-one/arcana-agent-system",
+      "ref": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+      "path": "docs/how-to/deployment.md",
+      "blob": "b73b8d4d6daa7c92111d51552fd8504a2b77419c",
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/blob/0f4efbff2ad6829fb81e482dc055a6602226060e/docs/how-to/deployment.md"
+    }
+  ],
+  "workflow_findings": [
+    {
+      "fact": "CI push trigger includes main. It also declares pull_request, schedule and workflow_dispatch.",
+      "implication": "After real accepted main publication through the authorized trigger-capable route, observe the automatic push run associated with the accepted SHA. A scheduled old-main or PR-associated run is not that evidence."
+    },
+    {
+      "fact": "lint-test runs on ubuntu-24.04 and calls cargo publish --workspace --dry-run. ci.yml has no upload-artifact step.",
+      "implication": "If that command completes in the actual accepted-head run, describe package rehearsal only. Do not claim a retained binary package or published release from it."
+    },
+    {
+      "fact": "The changelog job is conditional on pull_request or workflow_dispatch, so it is skipped on push; release-pending runs on non-PR events with GRACE_DAYS180.",
+      "implication": "Do not summarize aggregate CI success as every job having executed. Preserve the existing deferral; no tag is required for the present source integration."
+    },
+    {
+      "fact": "release.yml triggers only push v* tags; it builds Linux/macOS CLI and credential-broker packages, then signs/attests and publishes GitHub Release.",
+      "implication": "The ordinary accepted main push does not invoke this package publication path. No new release/tag should be created just to demonstrate R1 guard integration."
+    },
+    {
+      "fact": "Candidate release.yml still requires exactly one closed/merged PR whose base is main and merge_commit_sha equals GITHUB_SHA.",
+      "implication": "This is a remaining future-release incompatibility with main-only development. It does not block the ordinary main push because the release workflow is tag-only. Route as a separate scoped owner migration before any future release; do not fabricate PR mapping or expand the current batch without its integrator."
+    },
+    {
+      "fact": "README describes an interactive CLI, but source packages a credential broker and deployment.md documents installed service activation, verification and rollback.",
+      "implication": "It is not justified to label the entire repository nondeployable. For this bounded CLI/read-guard plus release-note change, record the real source integration and applicable package observation. A claim of full policy migration or broker deployment needs its own actual delivery/activation evidence; unavailable deployment is NOT_MEASURED."
+    }
+  ],
+  "muneral": {
+    "main": {
+      "repository": "Arcanada-one/muneral",
+      "previous": "d9f11db5a9b47d47ef503a89471f107c91cd6aa9",
+      "observed": "48b5be6a7f51d5503147d835a59eb19e0a8490c6",
+      "commit_timestamp": "2026-12-09T16:44:19Z",
+      "compare_status": "ahead",
+      "commits_ahead": 1,
+      "changed_files": [
+        {
+          "path": ".github/workflows/ci.yml",
+          "status": "modified",
+          "additions": 9,
+          "deletions": 3
+        },
+        {
+          "path": "scripts/ci/tested_tree.py",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 1
+        }
+      ],
+      "service_schema_repair_in_delta": false,
+      "compare_url": "https://github.com/Arcanada-one/muneral/compare/d9f11db5a9b47d47ef503a89471f107c91cd6aa9...48b5be6a7f51d5503147d835a59eb19e0a8490c6"
+    },
+    "adverse_proposal": {
+      "pr": 491,
+      "state": "open",
+      "draft": true,
+      "head": "f8a3357c6ba0e2bbd031034eab285642fb1ee81c",
+      "updated_at": "2026-12-08T20:04:02Z",
+      "scope": "Seven retained passing adverse cases show unsafe acceptance, not repaired inverse acceptance."
+    },
+    "ci": {
+      "run_id": 48352842334,
+      "event": "push",
+      "head_sha": "48b5be6a7f51d5503147d835a59eb19e0a8490c6",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T16:44:25Z",
+      "updated_at": "2026-12-09T16:49:27Z",
+      "url": "https://github.com/Arcanada-one/muneral/actions/runs/48352842334",
+      "jobs": [
+        {
+          "id": 148477853453,
+          "name": "tested-tree",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-09T16:44:28Z",
+          "completed_at": "2026-12-09T16:44:37Z"
+        },
+        {
+          "id": 148477854244,
+          "name": "network-exposure / network-exposure-lint",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-09T16:44:28Z",
+          "completed_at": "2026-12-09T16:44:40Z"
+        },
+        {
+          "id": 148477854341,
+          "name": "preflight-caller-contract",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-09T16:44:27Z",
+          "completed_at": "2026-12-09T16:44:37Z"
+        },
+        {
+          "id": 148477854402,
+          "name": "secrets-gate",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-09T16:44:27Z",
+          "completed_at": "2026-12-09T16:44:36Z"
+        },
+        {
+          "id": 148477856994,
+          "name": "graph-admission-setup",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-09T16:44:26Z",
+          "completed_at": "2026-12-09T16:44:26Z"
+        },
+        {
+          "id": 148478006098,
+          "name": "static-and-web-checks",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-09T16:44:39Z",
+          "completed_at": "2026-12-09T16:45:40Z"
+        },
+        {
+          "id": 148478006110,
+          "name": "lint-and-test",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-09T16:44:39Z",
+          "completed_at": "2026-12-09T16:48:15Z"
+        },
+        {
+          "id": 148480786957,
+          "name": "deploy-readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-09T16:48:17Z",
+          "completed_at": "2026-12-09T16:48:23Z"
+        },
+        {
+          "id": 148480790590,
+          "name": "graph-admission",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-09T16:48:15Z",
+          "completed_at": "2026-12-09T16:48:15Z"
+        },
+        {
+          "id": 148480882745,
+          "name": "deploy",
+          "status": "completed",
+          "conclusion": "success",
+          "started_at": "2026-12-09T16:48:25Z",
+          "completed_at": "2026-12-09T16:49:27Z"
+        },
+        {
+          "id": 148481700018,
+          "name": "notify-deploy-failure",
+          "status": "completed",
+          "conclusion": "skipped",
+          "started_at": "2026-12-09T16:49:27Z",
+          "completed_at": "2026-12-09T16:49:27Z"
+        }
+      ],
+      "limitations": [
+        "Job metadata and step conclusions were read; raw logs and actual checkout tree were not audited.",
+        "Deploy steps report health, canary and semantic aggregate readback success; served SHA was not independently measured.",
+        "General CI/deploy success does not establish an R2 repair or execute new inverse/ABA/race acceptance controls."
+      ]
+    },
+    "acceptance_still_open": [
+      "durable non-reused execution epoch",
+      "atomic invalidation/result acceptance",
+      "contract A-B-A stale-attempt refusal",
+      "identical committed receipt replay without duplicate effects",
+      "positive control and no late completion effects",
+      "reconstruction/repeated recovery persistence"
+    ]
+  },
+  "limits": [
+    "No native test suite executed by this reviewer.",
+    "R1 native results remain separately attributed owner reports.",
+    "R2 successful general workflow is not repaired inverse acceptance.",
+    "No private operational identifiers or administration-form snapshots are included in this public file."
+  ]
+}

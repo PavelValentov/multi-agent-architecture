@@ -42,6 +42,12 @@ preservation. The owning engineer reports 18 focused native tests passing, one
 existing ignored test, successful formatting, ShellCheck and four Bash controls;
 actionlint is unmeasured. The two candidate commits `07eaa9cf` and `79089530`
 are retrievable by SHA, but remote Agent System main remains `0f4efbff`.
+**Latest delivery-route follow-up:** the [source and workflow review](docs/progress/DELIVERY-ROUTE-2026-12-09.md)
+separates direct-main publication, automatic CI and package release. Current CI
+runs on main pushes and performs a package dry run; release remains tag-only.
+The release preflight still expects a merged PR for the tagged SHA, a separate
+future-release migration. No product main update or full delivery migration is
+claimed from that source review.
 **Next integration:** resolve the existing delivery-rule/configuration mismatch
 through the authorized configuration owner, then publish the reconciled
 candidate from the canonical checkout. Six required pre-push contexts currently
@@ -60,8 +66,11 @@ remain necessary for whole-change admission. The
 [bounded owner handoff](conformance/capture_profile/nonrust/next-actions.json)
 names the uncovered JavaScript project, shell/workflow closure and signed-bundle
 requirements. Existing reader profiles keep their original scope. Continue
-PR273/PR298/PR299 through their owning component's
-existing review and CI requirements. The
+from the existing PR273/PR298/PR299 proposals and preserve their recorded review
+and CI evidence. Their owning component reconciles selected changes into its
+canonical `main` batch, runs focused checks for the changed behavior, and
+records the actual source/package outcome. Close superseded proposals only
+after their source disposition is recorded. The
 [fresh audit/policy review](docs/integration/capture-audit-plan.md)
 records the unchanged shipped main and remaining policy/admission gates. The
 Knowledge Contract programme remains proposed; its targets are not measured
@@ -79,10 +88,12 @@ The [9 December source and acceptance review](docs/progress/R2-REPAIR-READINESS-
 confirms that the inspected main has no relevant service/schema repair and
 specifies monotonic invalidation, including contract A → B → A. That additional
 case and the repaired inverse controls have not been executed. The
-[latest same-day follow-up](docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md#r2-intake-is-confirmed-repair-remains-pending)
-confirms active-owner intake and pins Muneral main at `d9f11db5`. Its additional
-CI-only change does not add the required service/schema repair. Native task
-reconciliation, a repair SHA and inverse-test results remain pending.
+[owner-intake follow-up](docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md#r2-intake-is-confirmed-repair-remains-pending)
+confirms the active integrator. The [latest source and CI review](docs/progress/DELIVERY-ROUTE-2026-12-09.md#r2-restored-general-pipeline-repair-still-pending)
+pins Muneral main at `48b5be6a`: its next CI-only change has a successful general
+push/deploy workflow, but adds no service/schema repair. The existing repair
+intake has been continued with the owner. Native task reconciliation, a repair
+SHA and inverse-test results remain pending.
 These are integrated adverse observations, not R2.3/R2.4 acceptance. The repair,
 cross-plane races, expiry/revocation, changed inputs and repeated recovery
 remain open.
@@ -119,7 +130,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-reconciled-2026-12-09.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-delivery-route-2026-12-09.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 

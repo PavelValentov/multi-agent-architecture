@@ -1,0 +1,506 @@
+{
+  "version": 1,
+  "architecture_base": "758805d3cd6d60ddd9c304969575069851efc735",
+  "checks": {
+    "all_json_parsed": true,
+    "markdown_fences_closed": true,
+    "no_trailing_whitespace": true,
+    "no_conflict_markers": true,
+    "relative_link_targets_checked": 79,
+    "relative_link_targets_pass": true,
+    "new_fragment_targets_checked": true,
+    "roadmap_statuses_and_qualifications_unchanged": true,
+    "roadmap_counter": {
+      "work_done": 14,
+      "work_remaining": 21,
+      "stage_done": 1,
+      "stage_remaining": 4
+    },
+    "checker_blob_verified": "cbd4cc7931537c9017e0cb92f09b16281f409e35"
+  },
+  "relative_links": [
+    {
+      "from": "ROADMAP.md",
+      "target": "EVOLUTION.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/CAPTURE-PROFILE-2026-12-04.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/CAPTURE-DEPENDENCY-2026-12-04.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/CAPTURE-V2-2026-12-04.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/capture-profile-compatibility-2026-12-04.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/capture-profile-validation-2026-12-04.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/capture_profile/ci-after-2026-12-04.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/capture-profile-source-review.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/DELIVERY-ROUTE-2026-12-09.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/runtime-conformance.md",
+      "fragment": "6-minimum-owning-component-changes-and-evidence",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/capture_profile/nonrust/next-actions.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/capture-audit-plan.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-REPAIR-READINESS-2026-12-09.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md",
+      "fragment": "r2-intake-is-confirmed-repair-remains-pending",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/DELIVERY-ROUTE-2026-12-09.md",
+      "fragment": "r2-restored-general-pipeline-repair-still-pending",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/roadmap-count-delivery-route-2026-12-09.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/REVIEW-2026-12-01.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/EVIDENCE.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/CANDIDATE-AND-IDENTITY-2026-12-03.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/research/ROADMAP-CLOSURE.md",
+      "fragment": "5-r2-recovery-and-revocation-recipes",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-REPAIR-READINESS-2026-12-09.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/research/ROADMAP-CLOSURE.md",
+      "fragment": "6-r25-and-r3-concurrency-recipes",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/research/ROADMAP-CLOSURE.md",
+      "fragment": "7-r4-reuse-and-fallback-decision-procedure",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/research/ROADMAP-CLOSURE.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/read_only/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "examples/read-only-capture/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "examples/capture-owned-audit/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/read-only-acceptance.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/CAPTURE-V2-2026-12-04.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R1.1-2026-12-01.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/NATIVE-READER-2026-12-03.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/producer-reader-agreement.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/RESEARCH-2026-12-02.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/pr273-review.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/pr273_candidate/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/task_identity/adoption/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/read_only/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "examples/read-only-acceptance/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/CAPTURE-PROFILE-2026-12-04.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/capture-profile-source-review.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/capture_profile/nonrust/next-actions.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "scripts/check_candidate_projection.py",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/RESEARCH-2026-12-02.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "tests/test_candidate_projection.py",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "tests/test_read_only_capture.py",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "tests/test_capture_owned_audit.py",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "examples/read-only-capture/results-2026-12-04.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "examples/capture-owned-audit/results-2026-12-04.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/CAPTURE-PROFILE-2026-12-04.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/capture-profile-source-review.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/capture_profile/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/capture_profile/nonrust/next-actions.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "conformance/native_reader/README.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/pr273-review.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/ARCANADA.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/integration/capture-acceptance-source-review.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/research/ROADMAP-CLOSURE.md",
+      "fragment": "5-r2-recovery-and-revocation-recipes",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-REPAIR-READINESS-2026-12-09.md",
+      "fragment": "repair-acceptance-matrix",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/research/ROADMAP-CLOSURE.md",
+      "fragment": "6-r25-and-r3-concurrency-recipes",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/research/ROADMAP-CLOSURE.md",
+      "fragment": "7-r4-reuse-and-fallback-decision-procedure",
+      "exists": true
+    },
+    {
+      "from": "ROADMAP.md",
+      "target": "docs/EVALUATION.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "docs/progress/DELIVERY-ROUTE-2026-12-09.md",
+      "target": "docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "docs/progress/DELIVERY-ROUTE-2026-12-09.md",
+      "target": "docs/progress/R2-REPAIR-READINESS-2026-12-09.md",
+      "fragment": "repair-acceptance-matrix",
+      "exists": true
+    },
+    {
+      "from": "docs/progress/DELIVERY-ROUTE-2026-12-09.md",
+      "target": "docs/progress/delivery-route-source-state-2026-12-09.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "docs/progress/DELIVERY-ROUTE-2026-12-09.md",
+      "target": "docs/progress/delivery-route-validation-2026-12-09.json",
+      "fragment": null,
+      "exists": true
+    },
+    {
+      "from": "docs/progress/DELIVERY-ROUTE-2026-12-09.md",
+      "target": "docs/progress/roadmap-count-delivery-route-2026-12-09.json",
+      "fragment": null,
+      "exists": true
+    }
+  ],
+  "not_run": [
+    "full scripts/check_docs.py",
+    "python unittest suite",
+    "canonical git diff --check",
+    "product native test suite",
+    "new workflow dispatch",
+    "product deployment"
+  ],
+  "method": "Focused off-host documentation validation of API-bound content and repository tree; no source checkout/copy created."
+}
