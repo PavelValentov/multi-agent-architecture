@@ -1,0 +1,100 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-09T14:48:58Z",
+  "classification": "verified_artifact_delivery_only",
+  "repository": "PavelValentov/multi-agent-architecture",
+  "evidence_commit": "e6dda1609015c3f197b62cdc009ec05242031331",
+  "evidence_tree": "e38795a97811b8fedbcad7c4f7fcb233ae074384",
+  "evidence_files_read_back": [
+    {
+      "path": "ROADMAP.md",
+      "match": true,
+      "blob": "81bd32c0ae171027ea71a31399b89f922d27377f"
+    },
+    {
+      "path": "docs/progress/R1-SMALL-FIXES-2026-12-09.md",
+      "match": true,
+      "blob": "46a35f023ede1edf85d45a7cebdd2fec30610320"
+    },
+    {
+      "path": "docs/progress/r1-small-fixes-source-context-2026-12-09.json",
+      "match": true,
+      "blob": "53a444e694c5592d24e6debe94c670870be58df2"
+    },
+    {
+      "path": "docs/progress/roadmap-count-integration-2026-12-09.json",
+      "match": true,
+      "blob": "1697e31446326f7489e650e42f1cae25106a6990"
+    },
+    {
+      "path": "docs/progress/integration-cycle-validation-2026-12-09.json",
+      "match": true,
+      "blob": "66498a22b278989cc9075110f0d802700e89e92f"
+    }
+  ],
+  "archive": {
+    "name": "Multi-Agent-Integration-2026-12-09-2.zip",
+    "bytes": 25514,
+    "members": 15,
+    "sha256": "884624f54c84cf563306b5609453e5d6fe2cf79eb097d296f5c2ae53e53d690b",
+    "md5": "41cc14b64d86f33e08184c5d96492bc0",
+    "payload_manifest_verified": true
+  },
+  "destinations": [
+    {
+      "name": "Primary Google Drive",
+      "core_files": 4,
+      "sha256_md5_size_parent_readback": "PASS",
+      "sharing_changed": false
+    },
+    {
+      "name": "Veritas Google Drive",
+      "core_files": 4,
+      "sha256_md5_size_parent_readback": "PASS",
+      "sharing_changed": false
+    }
+  ],
+  "core_files": [
+    {
+      "name": "Multi-Agent-Integration-2026-12-09-2.zip",
+      "bytes": 25514,
+      "sha256": "884624f54c84cf563306b5609453e5d6fe2cf79eb097d296f5c2ae53e53d690b"
+    },
+    {
+      "name": "SUMMARY-RU.md",
+      "bytes": 7116,
+      "sha256": "40fff41bcd4992b833e4813f3d2ac27a0570ce4be5bdfad55ad609763c03636c"
+    },
+    {
+      "name": "REPORT.md",
+      "bytes": 8974,
+      "sha256": "5ff855a49e69cc968657477fcf64da8544e2cd9cd6ba1e83128997a6191524c7"
+    },
+    {
+      "name": "SHA256SUMS-integration-2026-12-09-2.txt",
+      "bytes": 263,
+      "sha256": "29289b2e168433e46254854ca3eda2ff49b25278b79a078d6a00e6f5b00f0b38"
+    }
+  ],
+  "private_receipt": "Destination URLs, provider file IDs and engineering-message references remain in the private delivery packet.",
+  "status": {
+    "product_integration": "PENDING",
+    "native_current_main_verification": "NOT_MEASURED",
+    "r2_owner_acceptance_and_repair_sha": "PENDING",
+    "daybreak_repository_access": "BLOCKED",
+    "new_scan_created": false
+  },
+  "roadmap": {
+    "work_items": {
+      "done": 14,
+      "remaining": 21,
+      "total": 35
+    },
+    "stages": {
+      "done": 1,
+      "remaining": 4,
+      "total": 5
+    }
+  },
+  "limits": "Artifact storage and source-context matches are not product acceptance. A separate final private receipt can add delivery links without changing this immutable archive."
+}
