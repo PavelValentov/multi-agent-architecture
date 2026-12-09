@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "scope": "Public source, CI raw-log, live-health and acceptance-matrix audit; no product code modified or executed by reviewer",
+  "observed_at_utc": "2026-12-09T20:00:00Z",
+  "architecture_base": "9282bc5fba1b0c3f7685b5264f182d2a9398ca8a",
+  "muneral": {
+    "repository": "Arcanada-one/muneral",
+    "previous_pinned_main": "48b5be6a7f51d5503147d835a59eb19e0a8490c6",
+    "repair_commit": {
+      "sha": "43c72ad42c08caee06dcc5564dc3957a952f2129",
+      "tree": "b3fb1219e2bcb16b147ec29a249c8e87fa6e9768",
+      "committed_at_utc": "2026-12-09T17:28:42Z",
+      "changed_files": 20,
+      "ci_run_id": 48362151055,
+      "ci_conclusion": "failure",
+      "ci_failure_reason": "3 failures in test/mutation-evidence.spec.ts (stale assembly mutation evidence); deploy skipped; 34/34 PostgreSQL result-authority tests passed"
+    },
+    "current_main": {
+      "sha": "7346b30dce125442d7075608e4cf0e5a3d8747dd",
+      "committed_at_utc": "2026-12-09T19:35:34Z",
+      "changed_files": [
+        "apps/api/src/execution-authority/task-execution-recorder.service.ts",
+        "apps/api/test/assembly/mutation-results.json",
+        "apps/api/test/task-execution-recorder.service.spec.ts"
+      ],
+      "compare_url": "https://github.com/Arcanada-one/muneral/compare/48b5be6a7f51d5503147d835a59eb19e0a8490c6...7346b30dce125442d7075608e4cf0e5a3d8747dd"
+    },
+    "ci_and_deploy": {
+      "run_id": 48387769667,
+      "url": "https://github.com/Arcanada-one/muneral/actions/runs/48387769667",
+      "event": "push",
+      "head_sha": "7346b30dce125442d7075608e4cf0e5a3d8747dd",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-09T19:35:50Z",
+      "updated_at": "2026-12-09T19:41:04Z",
+      "jobs": [
+        { "id": 148602833954, "name": "secrets-gate", "conclusion": "success" },
+        { "id": 148602834620, "name": "preflight-caller-contract", "conclusion": "success" },
+        { "id": 148602834738, "name": "network-exposure / network-exposure-lint", "conclusion": "success" },
+        { "id": 148602834942, "name": "tested-tree", "conclusion": "success" },
+        { "id": 148602836604, "name": "graph-admission-setup", "conclusion": "skipped" },
+        { "id": 148602989994, "name": "lint-and-test", "conclusion": "success" },
+        { "id": 148602990020, "name": "static-and-web-checks", "conclusion": "success" },
+        { "id": 148605645373, "name": "deploy-readiness", "conclusion": "success" },
+        { "id": 148605647970, "name": "graph-admission", "conclusion": "skipped" },
+        { "id": 148605735341, "name": "deploy", "conclusion": "success" },
+        { "id": 148606502077, "name": "notify-deploy-failure", "conclusion": "skipped" }
+      ],
+      "raw_log_verified": true,
+      "jest_suites_passed": 130,
+      "jest_suites_failed": 0,
+      "selected_suites": {
+        "test/result-authority.postgres.spec.ts": "19/19 PASS",
+        "test/result-authority-r2-epoch.postgres.spec.ts": "15/15 PASS",
+        "test/mutation-evidence.spec.ts": "34/34 PASS",
+        "test/result-authority.contract.spec.ts": "71/71 PASS",
+        "test/result-authority.migration.spec.ts": "33/33 PASS",
+        "test/task-execution-recorder.service.spec.ts": "13/13 PASS"
+      },
+      "deploy_observations": {
+        "migration_applied": "20261209173000_add_execution_epoch_authority",
+        "deploy_health_at_utc": "2026-12-09T19:40:55.3513986Z",
+        "deploy_health_version": "0.4.6",
+        "deploy_health_sha": "7346b30dce125442d7075608e4cf0e5a3d8747dd",
+        "semantic_aggregate_readback_integrity_ok": true,
+        "semantic_aggregate_readback_failures": 0,
+        "canary_exit_code": 3,
+        "canary_note": "some entities not_measured (warning, zero failed entities)"
+      }
+    },
+    "independent_live_health_observation": {
+      "status": "ok",
+      "version": "0.4.6",
+      "build_sha": "7346b30dce125442d7075608e4cf0e5a3d8747dd",
+      "build_source": "MUNERAL_BUILD_SHA",
+      "matches_current_main": true
+    },
+    "remaining_acceptance_gaps": [
+      {
+        "id": "r2-gap-post-lock-expiry",
+        "file": "apps/api/src/result-authority/result-authority.service.ts",
+        "lines": "328-358",
+        "summary": "clock.now() and binding.expiresAt are evaluated before SELECT ... FROM public.tasks FOR UPDATE; lock-wait across an expiry boundary is not rechecked post-lock."
+      },
+      {
+        "id": "r2-gap-revocation-reopen-test",
+        "file": "apps/api/test/result-authority-r2-epoch.postgres.spec.ts",
+        "lines": "555-574",
+        "summary": "Case 5b title promises a fresh reopened attempt after revocation, but body only asserts stale-attempt refusal and performs no reopen or positive commit."
+      },
+      {
+        "id": "r2-gap-reconstruction-revocation-expiry",
+        "file": "apps/api/test/result-authority-r2-epoch.postgres.spec.ts",
+        "lines": "615-634",
+        "summary": "Case 7 title mentions cancellation and revocation, but body tests repeated reconstruction after cancellation only (no revocation, expiry or OS/DB crash recovery)."
+      },
+      {
+        "id": "r2-gap-unconditional-update-status",
+        "file": "apps/api/src/tasks/tasks.service.ts",
+        "lines": "1086-1094",
+        "summary": "When expectedExecutionEpoch is omitted, updateStatus performs an unconditional tx.task.update, allowing a concurrent cancel after a winning result commit to overwrite status to cancelled."
+      }
+    ]
+  },
+  "agent_system": {
+    "repository": "Arcanada-one/arcana-agent-system",
+    "main": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+    "branch_protection_weakened": false,
+    "required_status_checks_count": 6,
+    "enforce_admins": true,
+    "pr302": {
+      "number": 302,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/pull/302",
+      "state": "open",
+      "base_sha": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+      "head_sha": "790895304288a1d3341592ef0b9b73886a860556",
+      "head_tree": "0e0e04319372828e05cdbeaadb215efd7fd25fd7",
+      "mergeable": true,
+      "mergeable_state": "blocked",
+      "ci_run": {
+        "id": 48388924761,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/48388924761",
+        "status": "completed",
+        "conclusion": "failure",
+        "created_at": "2026-12-09T19:41:45Z",
+        "updated_at": "2026-12-09T19:56:47Z",
+        "jobs": [
+          { "id": 148606998468, "name": "lint-test", "conclusion": "success" },
+          { "id": 148606998099, "name": "network-exposure-lint / network-exposure-lint", "conclusion": "success" },
+          { "id": 148607004307, "name": "platform-contract-mock / linux", "conclusion": "success" },
+          { "id": 148606998805, "name": "changelog", "conclusion": "success" },
+          { "id": 148607002032, "name": "release-pending", "conclusion": "skipped" },
+          { "id": 148607013019, "name": "security-audit / security-audit (rust_cargo)", "conclusion": "failure" },
+          { "id": 148606998436, "name": "platform-contract-mock / macos", "conclusion": "cancelled" },
+          { "id": 148606998508, "name": "platform-native-negative-controls / macos-xpc-sandbox", "conclusion": "cancelled" }
+        ],
+        "security_audit_diagnosis": {
+          "denied_warnings": 3,
+          "yanked_crates": ["serde 1.0.229", "serde_core 1.0.229", "serde_derive 1.0.229"],
+          "available_non_yanked_version": "1.0.230",
+          "available_since_utc": "2026-12-08T22:29:31.624491Z",
+          "cargo_lock_unchanged_from_main": true,
+          "cve_reported": false
+        },
+        "macos_cancellation_note": "Both macos-15 jobs completed as cancelled with zero executed steps at 19:56:47Z."
+      },
+      "graph_admission_run": {
+        "id": 48388923409,
+        "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/48388923409",
+        "conclusion": "failure",
+        "reason_codes": ["AUTOMATED_AUTHOR_NOT_ELIGIBLE", "RECEIPT_MISSING"],
+        "required_by_branch_protection": false
+      }
+    }
+  },
+  "daybreak": {
+    "status": "incomplete",
+    "scan_launched": false,
+    "blocker": "Target repository remains absent from the connected Daybreak repository list."
+  },
+  "limits": [
+    "No product code was edited or executed locally by this reviewer.",
+    "Muneral R2 repair deployment and CI results do not close the four audited acceptance gaps or the combined R1+R2 task path.",
+    "No private hostnames, local host paths, mailbox message IDs, native task UUIDs or Drive identifiers are included in this public record."
+  ]
+}

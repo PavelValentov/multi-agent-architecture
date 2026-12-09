@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "architecture_base": "9282bc5fba1b0c3f7685b5264f182d2a9398ca8a",
+  "recorded_at_utc": "2026-12-09T20:04:00Z",
+  "checks": {
+    "check_docs_py": "PASS: 73 Markdown files, 975 local links, 8 Mermaid blocks",
+    "unittest_discover": "Ran 137 tests in 2.462s OK",
+    "git_diff_check": "PASS (0 issues)",
+    "all_json_parsed": true,
+    "privacy_scan_clean": true,
+    "roadmap_counter": {
+      "work_done": 14,
+      "work_remaining": 21,
+      "work_total": 35,
+      "stage_done": 1,
+      "stage_remaining": 4,
+      "stage_total": 5,
+      "roadmap_sha256": "ad314538bde005ba39d5e78ba91c5194868026068ea8f61a3310cec5c0c172fd"
+    }
+  },
+  "not_run": [
+    "product native test suite",
+    "new workflow dispatch",
+    "product deployment"
+  ],
+  "method": "Full local execution of scripts/check_docs.py, scripts/check_roadmap.py, python3 -m unittest discover -s tests, and git diff --check on staged public architecture files."
+}

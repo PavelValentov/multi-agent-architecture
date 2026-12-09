@@ -46,14 +46,20 @@ are retrievable by SHA, but remote Agent System main remains `0f4efbff`.
 separates direct-main publication, automatic CI and package release. Current CI
 runs on main pushes and performs a package dry run; release remains tag-only.
 The release preflight still expects a merged PR for the tagged SHA, a separate
-future-release migration. No product main update or full delivery migration is
-claimed from that source review.
-**Next integration:** resolve the existing delivery-rule/configuration mismatch
-through the authorized configuration owner, then publish the reconciled
-candidate from the canonical checkout. Six required pre-push contexts currently
-reject that publication; old main/PR checks do not validate the new candidate.
-R1.2b/R1.2c producer/reader agreement and upstream admission, R1.3 authority
-integration, and read-only result handling remain separate obligations. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
+future-release migration. In the subsequent [R2 deployment and R1 PR302 audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md),
+the unchanged R1 candidate `79089530` was opened as
+[PR302](https://github.com/Arcanada-one/arcana-agent-system/pull/302) without
+weakening branch protection on `main`. Its CI run `48388924761` passed
+`lint-test`, `network-exposure-lint`, `platform-contract-mock / linux` and
+`changelog`, but failed `security-audit (rust_cargo)` on three newly yanked
+`serde` `1.0.229` crates in the unchanged `Cargo.lock`, while both required
+`macos-15` jobs were cancelled with zero executed steps.
+**Next integration:** update the yanked `serde` `1.0.229` lock entries in the
+owning component (non-yanked `1.0.230` is available), pass all six required
+checks including `macos-15`, and merge PR302 into `main` (which remains
+`0f4efbff`). R1.2b/R1.2c producer/reader agreement and upstream admission,
+R1.3 authority integration, and read-only result handling remain separate
+obligations. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
 **Active independent component step:** R1.4c, complete the selected task's
 effective-policy and production-intake requirements and reconcile component
@@ -89,14 +95,20 @@ confirms that the inspected main has no relevant service/schema repair and
 specifies monotonic invalidation, including contract A → B → A. That additional
 case and the repaired inverse controls have not been executed. The
 [owner-intake follow-up](docs/progress/R1-RECONCILED-CANDIDATE-2026-12-09.md#r2-intake-is-confirmed-repair-remains-pending)
-confirms the active integrator. The [latest source and CI review](docs/progress/DELIVERY-ROUTE-2026-12-09.md#r2-restored-general-pipeline-repair-still-pending)
-pins Muneral main at `48b5be6a`: its next CI-only change has a successful general
-push/deploy workflow, but adds no service/schema repair. The existing repair
-intake has been continued with the owner. Native task reconciliation, a repair
-SHA and inverse-test results remain pending.
-These are integrated adverse observations, not R2.3/R2.4 acceptance. The repair,
-cross-plane races, expiry/revocation, changed inputs and repeated recovery
-remain open.
+confirms the active integrator. The [latest deployed R2 audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md#r2-repair-landed-ci-passed-and-deployment-verified)
+records the owner's landed execution-epoch repair (`43c72ad4`) and retry-key /
+mutation-evidence follow-up (`7346b30d`) on Muneral `main`: CI & Deploy run
+`48387769667` succeeded (130 passed Jest suites including 19 baseline and 15 R2
+PostgreSQL proofs plus 34/34 mutation-evidence checks), migration
+`20261209173000_add_execution_epoch_authority` applied, semantic aggregate
+readback reported `integrityOk: true`, and live `/health` serves `0.4.6` at
+`7346b30d`. An independent audit of the source and test bodies identifies four
+remaining bounded gaps (pre-lock expiry clock sampling, missing fresh reopen in
+revocation case 5b, cancellation-only reconstruction in case 7, and
+unconditional `updateStatus` without `expectedExecutionEpoch`), and the
+combined R1+R2 task path remains open while R1 is blocked.
+R2.2, R2.3 and R2.4 therefore remain open pending closure of those four gaps
+and integrated end-to-end verification.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -130,7 +142,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-delivery-route-2026-12-09.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-r2-deployed-2026-12-09.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 
@@ -334,8 +346,8 @@ mapping to the verified content. Continue independent preparation while blocked.
 - [x] R2.0: Specify [fault locations, positive controls and acceptance observations](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes); design review only.
 - [ ] R2.1: Restart and recover the same task and outstanding-operation identities.
 - [ ] R2.2: Expire or revoke authority after planning; reject subsequent dispatch.
-- [ ] R2.3: Detect changed requirements, contract content, target or approved arguments. The [contract-rebinding PostgreSQL result](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md) reproduces stale acceptance after a real contract-pointer change. The [repair criteria](docs/progress/R2-REPAIR-READINESS-2026-12-09.md#repair-acceptance-matrix) also require monotonic invalidation through A → B → A; repaired outcomes remain unmeasured.
-- [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md) reproduce the current unsafe acceptance, reuse of the pre-cancellation attempt and survival of stale authority after complete service reconstruction; the owner repair, inverse acceptance and repeated-restart tests remain open.
+- [ ] R2.3: Detect changed requirements, contract content, target or approved arguments. The [contract-rebinding PostgreSQL result](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md) reproduces stale acceptance after a real contract-pointer change. Muneral `7346b30d` in the [R2 deployment audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md) now deploys monotonic execution-epoch invalidation with passing PostgreSQL proofs for A → B → A and condition/metadata/assignee updates; full acceptance remains open pending the remaining four audited boundary gaps and combined R1+R2 task execution.
+- [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md) retain the original adverse observations. Muneral `7346b30d` in the [R2 deployment audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md) deploys passing PostgreSQL inverse proofs for all four cancellation projections, cancel → reopen, concurrent expected-epoch race and cancellation reconstruction; acceptance remains open pending unconditional-cancel, revocation/expiry reconstruction and integrated task-path verification.
 - [ ] R2.5: Exhaust concurrent reservations without starting unreserved work.
 - [ ] R2.6: In a separately scoped mutation pilot, reconcile a lost acknowledgement without duplicate effects.
 
