@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "repository": "Arcanada-one/muneral",
+  "source_revision": "7346b30dce125442d7075608e4cf0e5a3d8747dd",
+  "migration_id": "20261209173000_add_execution_epoch_authority",
+  "ci_conclusion": "success",
+  "postgresql_isolated_harness": true,
+  "open_gaps": [
+    {
+      "id": "r2-gap-post-lock-expiry",
+      "boundary": "revocation_and_expiry",
+      "summary": "Expiry clock is sampled before acquiring the task row lock; lock-wait across expiry is not rechecked post-lock."
+    },
+    {
+      "id": "r2-gap-revocation-reopen-test",
+      "boundary": "revocation_and_expiry",
+      "summary": "Revocation case 5b asserts stale-attempt refusal only and does not execute a fresh reopened positive commit."
+    },
+    {
+      "id": "r2-gap-reconstruction-revocation-expiry",
+      "boundary": "repeated_reconstruction_and_recovery",
+      "summary": "Repeated reconstruction case 7 verifies cancellation only and does not cover revocation or expiry."
+    },
+    {
+      "id": "r2-gap-unconditional-update-status",
+      "boundary": "cancellation_vs_result_write",
+      "summary": "Omitting expectedExecutionEpoch executes an unconditional task status update that can overwrite a winning result commit."
+    }
+  ],
+  "boundaries": {
+    "cancellation_vs_result_write": {
+      "both_winner_orderings_proven": true,
+      "concurrent_race_proven": true,
+      "typed_conflict_on_loser": true,
+      "zero_partial_completion_writes": true,
+      "unconditional_status_overwrite_guarded": false
+    },
+    "recorder_failure": {
+      "covered_projections": [
+        "in_progress",
+        "todo",
+        "review",
+        "blocked"
+      ],
+      "refused_late_result_with_failing_recorder": true,
+      "zero_new_completion_effects": true
+    },
+    "cancel_then_reopen": {
+      "fresh_attempt_and_higher_epoch": true,
+      "stale_attempt_refused_zero_effects": true,
+      "fresh_attempt_positive_commit": true
+    },
+    "contract_and_condition_change": {
+      "contract_pointer_change_invalidates": true,
+      "condition_metadata_assignee_updates_invalidate": true,
+      "zero_new_completion_effects_on_refusal": true
+    },
+    "contract_aba_monotonic": {
+      "monotonic_epoch_advances_on_aba": true,
+      "stale_attempt_refused_after_return_to_a": true,
+      "zero_new_completion_effects_on_refusal": true
+    },
+    "revocation_and_expiry": {
+      "declared_clock_boundary_proven": true,
+      "expiry_rechecked_post_lock": false,
+      "revocation_refuses_stale_zero_effects": true,
+      "revocation_fresh_reopen_positive_commit": false
+    },
+    "exact_retry_and_collision": {
+      "exact_replay_after_invalidation_returns_original_receipt": true,
+      "replay_emits_zero_duplicate_effects": true,
+      "altered_payload_typed_collision": true
+    },
+    "repeated_reconstruction_and_recovery": {
+      "reconstruction_cycles_observed": 2,
+      "survives_after_cancellation": true,
+      "survives_after_revocation": false,
+      "survives_after_expiry": false,
+      "zero_new_completion_effects_on_refusal": true,
+      "claims_os_or_db_crash_recovery_from_object_recreation": false
+    },
+    "migration_and_all_writers": {
+      "epoch_decrease_rejected_by_db": true,
+      "revocations_append_only_enforced": true,
+      "idempotent_retry_preserves_epoch": true,
+      "retry_idempotency_key_episode_scoped": true
+    }
+  }
+}

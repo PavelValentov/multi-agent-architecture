@@ -1,0 +1,28 @@
+{
+  "status": "refused",
+  "exit_code": 2,
+  "evidence_integrity_status": "satisfied",
+  "boundary_statuses": {
+    "cancel_then_reopen": "satisfied",
+    "cancellation_vs_result_write": "refused",
+    "contract_aba_monotonic": "satisfied",
+    "contract_and_condition_change": "satisfied",
+    "exact_retry_and_collision": "satisfied",
+    "migration_and_all_writers": "satisfied",
+    "recorder_failure": "satisfied",
+    "repeated_reconstruction_and_recovery": "refused",
+    "revocation_and_expiry": "refused"
+  },
+  "summary": {
+    "boundaries_total": 9,
+    "boundaries_satisfied": 6,
+    "boundaries_refused": 3,
+    "boundaries_unmeasured": 0,
+    "open_gap_ids": [
+      "r2-gap-post-lock-expiry",
+      "r2-gap-reconstruction-revocation-expiry",
+      "r2-gap-revocation-reopen-test",
+      "r2-gap-unconditional-update-status"
+    ]
+  }
+}

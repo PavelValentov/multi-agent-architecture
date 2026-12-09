@@ -1,0 +1,15 @@
+{
+  "version": 1,
+  "matrix_source": "docs/progress/R2-REPAIR-READINESS-2026-12-09.md#repair-acceptance-matrix",
+  "repository": "Arcanada-one/muneral",
+  "required_cancellation_projections": [
+    "in_progress",
+    "todo",
+    "review",
+    "blocked"
+  ],
+  "min_reconstruction_cycles": 2,
+  "require_isolated_postgresql": true,
+  "require_zero_new_completion_effects": true,
+  "expected_source_revision": null
+}
