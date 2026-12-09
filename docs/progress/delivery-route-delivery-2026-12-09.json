@@ -1,0 +1,82 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-09 17:20:22 UTC",
+  "source_publication": {
+    "repository": "PavelValentov/multi-agent-architecture",
+    "commit": "2869ba6257455ec9ebffd68670d1b742be4e5405",
+    "tree": "ab672806795c88d2c76203767c40be777bea3a60",
+    "files": [
+      {
+        "path": "ROADMAP.md",
+        "expected_commit": "2869ba6257455ec9ebffd68670d1b742be4e5405",
+        "sha": "e3df3ef4ee78ae3442495c1357ce7b853a5e9b4e",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/DELIVERY-ROUTE-2026-12-09.md",
+        "expected_commit": "2869ba6257455ec9ebffd68670d1b742be4e5405",
+        "sha": "53b0851dd7113d85a53d269a1004b13683dc700f",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/delivery-route-source-state-2026-12-09.json",
+        "expected_commit": "2869ba6257455ec9ebffd68670d1b742be4e5405",
+        "sha": "66b85f652d02205517e9fd74326715da751add76",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/roadmap-count-delivery-route-2026-12-09.json",
+        "expected_commit": "2869ba6257455ec9ebffd68670d1b742be4e5405",
+        "sha": "20f66034636ba9d6bd79f02b88897fc20138a966",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/delivery-route-validation-2026-12-09.json",
+        "expected_commit": "2869ba6257455ec9ebffd68670d1b742be4e5405",
+        "sha": "3c6df2126589e69483857dcb57fc6ed9707f0dbd",
+        "bytes_equal": true
+      }
+    ]
+  },
+  "immutable_artifact": {
+    "name": "Multi-Agent-Delivery-Route-2026-12-09-4.zip",
+    "bytes": 34891,
+    "sha256": "bc82f3d532b9abe71b131ddc4a40165282f4d43a5dd0697e6c6316b3f1abc074",
+    "md5": "10cefb6ca42d097db1c9a80e53503559",
+    "members": 18,
+    "payloads": 17,
+    "zip_and_payload_hashes_verified": true
+  },
+  "mirrors": {
+    "destinations": [
+      "Primary Google Drive",
+      "Veritas"
+    ],
+    "files_per_destination": 4,
+    "total_copies": 8,
+    "provider_sha256_md5_size_name_parent_verified": true,
+    "verification_time_utc": "2026-12-09 17:18:53 UTC"
+  },
+  "product_state": {
+    "agent_system_main": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+    "candidate": "790895304288a1d3341592ef0b9b73886a860556",
+    "candidate_accepted_on_main": false,
+    "prepush_required_contexts": 6,
+    "muneral_main": "48b5be6a7f51d5503147d835a59eb19e0a8490c6",
+    "new_r2_repair_observed": false,
+    "observed_at_utc": "2026-12-09 17:20:22 UTC"
+  },
+  "counts": {
+    "work_done": 14,
+    "work_remaining": 21,
+    "work_total": 35,
+    "stages_done": 1,
+    "stages_remaining": 4,
+    "stages_total": 5
+  },
+  "limits": [
+    "This is artifact-delivery evidence, not product or task acceptance.",
+    "The immutable packet is unchanged after upload. Any later outcome is recorded separately.",
+    "Private coordination and administrative interface observations are not reproduced in this public receipt."
+  ]
+}
