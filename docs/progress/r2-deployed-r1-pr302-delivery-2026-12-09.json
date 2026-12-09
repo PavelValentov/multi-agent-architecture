@@ -1,0 +1,85 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-09T20:06:00Z",
+  "source_publication": {
+    "repository": "PavelValentov/multi-agent-architecture",
+    "commit": "e42fd5a5724722f5f4ae9b69e97fb7cad76c8ae4",
+    "tree": "ec2e75148a3181db5b8942a29bba6ed11e1871ea",
+    "files": [
+      {
+        "path": "ROADMAP.md",
+        "expected_commit": "e42fd5a5724722f5f4ae9b69e97fb7cad76c8ae4",
+        "sha": "cb240a204475eb3462a8463d559df3143c42825b",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md",
+        "expected_commit": "e42fd5a5724722f5f4ae9b69e97fb7cad76c8ae4",
+        "sha": "d21559146e6a106d704b761271746a7621383d11",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/r2-deployed-r1-pr302-source-state-2026-12-09.json",
+        "expected_commit": "e42fd5a5724722f5f4ae9b69e97fb7cad76c8ae4",
+        "sha": "c071cddaae2b886af794d285edeb28e74d488ec1",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/roadmap-count-r2-deployed-2026-12-09.json",
+        "expected_commit": "e42fd5a5724722f5f4ae9b69e97fb7cad76c8ae4",
+        "sha": "d44fcddb2acd383d3f7dd1695e73adddedd28211",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/r2-deployed-r1-pr302-validation-2026-12-09.json",
+        "expected_commit": "e42fd5a5724722f5f4ae9b69e97fb7cad76c8ae4",
+        "sha": "18fbee11aaf4827f902fc3956b48ff2032fa22f8",
+        "bytes_equal": true
+      }
+    ]
+  },
+  "immutable_artifact": {
+    "name": "Multi-Agent-R2-Deployed-R1-PR302-2026-12-09-5.zip",
+    "bytes": 27740,
+    "sha256": "90e688e4594313cc3770f3e2317e87a56b4195c2e287d60354c57de1f73cf678",
+    "md5": "8e8de6c0c5b7351a2dfde6a0209c2a4d",
+    "members": 8,
+    "payloads": 7,
+    "zip_and_payload_hashes_verified": true
+  },
+  "mirrors": {
+    "destinations": [
+      "Primary Google Drive",
+      "Veritas"
+    ],
+    "files_per_destination": 4,
+    "total_copies": 8,
+    "downloaded_byte_readback_sha256_md5_size_parent_verified": true,
+    "verification_time_utc": "2026-12-09T20:06:00Z"
+  },
+  "product_state": {
+    "agent_system_main": "0f4efbff2ad6829fb81e482dc055a6602226060e",
+    "agent_system_pr302_head": "790895304288a1d3341592ef0b9b73886a860556",
+    "agent_system_pr302_ci_run": 48388924761,
+    "agent_system_pr302_ci_conclusion": "failure",
+    "branch_protection_weakened": false,
+    "muneral_main": "7346b30dce125442d7075608e4cf0e5a3d8747dd",
+    "muneral_ci_run": 48387769667,
+    "muneral_ci_conclusion": "success",
+    "muneral_live_served_sha": "7346b30dce125442d7075608e4cf0e5a3d8747dd",
+    "muneral_remaining_acceptance_gaps": 4
+  },
+  "counts": {
+    "work_done": 14,
+    "work_remaining": 21,
+    "work_total": 35,
+    "stages_done": 1,
+    "stages_remaining": 4,
+    "stages_total": 5
+  },
+  "limits": [
+    "This is artifact-delivery evidence, not product or task acceptance.",
+    "The immutable packet is unchanged after upload. Any later outcome is recorded separately.",
+    "Private Drive identifiers, hostnames, canonical host paths and mailbox references are omitted from this public receipt."
+  ]
+}
