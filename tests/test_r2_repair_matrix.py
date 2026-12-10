@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SCRIPT = ROOT / "scripts/assess_r2_repair_matrix.py"
 EXAMPLES = ROOT / "examples/r2-repair-acceptance"
 SOURCE_STATE = ROOT / "docs/progress/r2-deployed-r1-pr302-source-state-2026-12-09.json"
+SOURCE_STATE_DFD4A7EF = ROOT / "docs/progress/r1-r2-cycle6-source-state-2026-12-10.json"
 
 SPEC = importlib.util.spec_from_file_location("r2_repair_matrix", SCRIPT)
 assessor = importlib.util.module_from_spec(SPEC)
@@ -96,6 +97,40 @@ class R2RepairMatrixTests(unittest.TestCase):
         self.assertEqual(report["production_acceptance"], "not_assessed")
         # Summary prose from open_gaps is not echoed verbatim.
         self.assertNotIn("Omitting expectedExecutionEpoch", proc.stdout)
+
+    def test_audited_dfd4a7ef_fixture_satisfies_all_nine_boundaries_without_authorizing_promotion(self):
+        expected = load_json(EXAMPLES / "expected-dfd4a7ef-verdict.json")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                "--criteria",
+                str(EXAMPLES / "criteria.json"),
+                "--observation",
+                str(EXAMPLES / "muneral-dfd4a7ef-audit.json"),
+                "--source-state",
+                str(SOURCE_STATE_DFD4A7EF),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, expected["exit_code"])
+        report = json.loads(proc.stdout)
+        self.assertEqual(report["status"], expected["status"])
+        self.assertEqual(report["evidence_integrity"]["status"], expected["evidence_integrity_status"])
+        self.assertTrue(report["evidence_integrity"]["source_state_checked"])
+        self.assertEqual(
+            {name: data["status"] for name, data in report["boundaries"].items()},
+            expected["boundary_statuses"],
+        )
+        self.assertEqual(report["summary"], expected["summary"])
+        self.assertIs(report["roadmap_promotion_authorized"], False)
+        self.assertEqual(report["roadmap_promotion_authorized"], expected["roadmap_promotion_authorized"])
+        self.assertFalse(report["raw_content_emitted"])
+        self.assertEqual(report["integrated_r1_r2_task_path"], "not_assessed")
+        self.assertEqual(report["os_db_crash_recovery"], "not_assessed")
+        self.assertEqual(report["production_acceptance"], "not_assessed")
 
     def test_synthetic_complete_repair_satisfies_component_matrix_only(self):
         report = assessor.assess(self.observation, self.criteria)

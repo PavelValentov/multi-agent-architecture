@@ -1,0 +1,24 @@
+{
+  "status": "satisfied",
+  "exit_code": 0,
+  "evidence_integrity_status": "satisfied",
+  "roadmap_promotion_authorized": false,
+  "boundary_statuses": {
+    "cancel_then_reopen": "satisfied",
+    "cancellation_vs_result_write": "satisfied",
+    "contract_aba_monotonic": "satisfied",
+    "contract_and_condition_change": "satisfied",
+    "exact_retry_and_collision": "satisfied",
+    "migration_and_all_writers": "satisfied",
+    "recorder_failure": "satisfied",
+    "repeated_reconstruction_and_recovery": "satisfied",
+    "revocation_and_expiry": "satisfied"
+  },
+  "summary": {
+    "boundaries_total": 9,
+    "boundaries_satisfied": 9,
+    "boundaries_refused": 0,
+    "boundaries_unmeasured": 0,
+    "open_gap_ids": []
+  }
+}

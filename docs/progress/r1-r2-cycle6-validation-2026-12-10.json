@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "architecture_base": "5ae78ea2a197e2105d1a0174751f0a0dd440a913",
+  "recorded_at_utc": "2026-12-10T13:36:00Z",
+  "checks": {
+    "check_docs_py": "PASS: 75 Markdown files, 995 local links, 8 Mermaid blocks",
+    "unittest_discover_tests": "Ran 152 tests OK",
+    "unittest_discover_r2_probe": "Ran 19 tests OK",
+    "assess_r2_repair_matrix_dfd4a7ef": {
+      "exit_code": 0,
+      "status": "satisfied",
+      "boundaries_satisfied": 9,
+      "boundaries_total": 9,
+      "open_gap_ids": [],
+      "source_state_checked": true,
+      "roadmap_promotion_authorized": false
+    },
+    "git_diff_check": "PASS (0 issues)",
+    "all_json_parsed": true,
+    "privacy_scan_clean": true,
+    "roadmap_counter": {
+      "work_done": 14,
+      "work_remaining": 21,
+      "work_total": 35,
+      "stage_done": 1,
+      "stage_remaining": 4,
+      "stage_total": 5,
+      "roadmap_sha256": "5dda041aa767bf55d8028f4a20f1360a69ed62950789fd8f4d08890589061732"
+    }
+  },
+  "not_run": [
+    "product native test suite",
+    "new workflow dispatch",
+    "product deployment"
+  ],
+  "method": "Full local execution of scripts/check_docs.py, scripts/check_roadmap.py, python3 -m unittest discover -s tests, python3 -m unittest discover -s examples/r2-attempt-result-acceptance -p 'test_*.py', scripts/assess_r2_repair_matrix.py with source-state cross-check, regex privacy scan and git diff --check on staged public architecture files."
+}

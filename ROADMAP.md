@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Updated: 9 December 2026.** This is the progress tracker.
+**Updated: 10 December 2026.** This is the progress tracker.
 [EVOLUTION.md](EVOLUTION.md) retains the design rationale and stage exit conditions.
 
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
@@ -53,13 +53,24 @@ weakening branch protection on `main`. Its CI run `48388924761` passed
 `lint-test`, `network-exposure-lint`, `platform-contract-mock / linux` and
 `changelog`, but failed `security-audit (rust_cargo)` on three newly yanked
 `serde` `1.0.229` crates in the unchanged `Cargo.lock`, while both required
-`macos-15` jobs were cancelled with zero executed steps.
-**Next integration:** update the yanked `serde` `1.0.229` lock entries in the
-owning component (non-yanked `1.0.230` is available), pass all six required
-checks including `macos-15`, and merge PR302 into `main` (which remains
-`0f4efbff`). R1.2b/R1.2c producer/reader agreement and upstream admission,
-R1.3 authority integration, and read-only result handling remain separate
-obligations. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
+`macos-15` jobs were cancelled with zero executed steps. In the
+[10 December Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md),
+Agent System `main` advanced five commits from `0f4efbff` to `4754e7ec`,
+landing the reconciled PR #298 R1.3a task-row identity guard (`07eaa9cf`), the
+release-notes guard (`79089530`), the `serde 1.0.230` lockfile fix
+(`2e970392`) and the KCLIVE-11 `first-A` admission-to-session transfer seam
+(`5a2510b5`, test-helper split `4754e7ec`). Both PR #298 (with recorded source
+disposition) and PR #302 (temporary branch deleted) are closed, and push CI run
+`48446201492` passed all 7 of 7 runnable jobs including both `macos-15` suites,
+`security-audit (rust_cargo)` and `cargo publish --workspace --dry-run`.
+**Next integration:** reconcile R1.2b/R1.2c producer/reader agreement and
+[PR #273](https://github.com/Arcanada-one/arcana-agent-system/pull/273),
+replace `UnavailableContractAuthority` in shipping `work_item::run_async` with
+a live authenticated authority provider for R1.3b over the landed `first-A`
+seam, and reconcile read-only prompt, output retention and effective tool
+allowlist from draft
+[PR #299](https://github.com/Arcanada-one/arcana-agent-system/pull/299) onto
+`main` (`4754e7ec`). The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
 **Active independent component step:** R1.4c, complete the selected task's
 effective-policy and production-intake requirements and reconcile component
@@ -106,9 +117,18 @@ readback reported `integrityOk: true`, and live `/health` serves `0.4.6` at
 remaining bounded gaps (pre-lock expiry clock sampling, missing fresh reopen in
 revocation case 5b, cancellation-only reconstruction in case 7, and
 unconditional `updateStatus` without `expectedExecutionEpoch`), and the
-combined R1+R2 task path remains open while R1 is blocked.
-R2.2, R2.3 and R2.4 therefore remain open pending closure of those four gaps
-and integrated end-to-end verification.
+combined R1+R2 task path remains open while R1 is blocked. In the
+[10 December Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef),
+Muneral `main` advanced to `dfd4a7ef`, closing all four prior gaps in source
+and disposable PostgreSQL 16 proofs (`CI & Deploy` run `48407781905` `success`,
+133 passed Jest suites including 19 baseline and 17 R2 PostgreSQL proofs plus
+34/34 mutation-evidence checks, semantic aggregate readback `integrityOk: true`,
+and live `/health` serving `0.4.6` at `dfd4a7ef`). The offline
+[R2 repair acceptance-matrix assessor](examples/r2-repair-acceptance/README.md)
+now evaluates `dfd4a7ef` as `satisfied` across all 9/9 component boundaries
+with 0 open gaps (exit code `0`) while keeping `roadmap_promotion_authorized`
+`false`. R2.2, R2.3 and R2.4 therefore remain open pending integrated R1+R2
+task-path verification.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -142,7 +162,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-r2-deployed-2026-12-09.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-cycle6-2026-12-10.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 
@@ -235,7 +255,7 @@ KC policy location. Continue from that candidate and its published review holds.
 
 | ID | Deliverable | Status | Evidence or prerequisite |
 | --- | --- | --- | --- |
-| R1.3a | Characterize task-row identity and propose the tested guard upstream | ACCEPTED as bounded repair/adoption evidence; upstream review remains open | [Draft PR #298](https://github.com/Arcanada-one/arcana-agent-system/pull/298) and [native adoption evidence](conformance/task_identity/adoption/README.md): new regression fails before the guard; 18 tests pass with it, one remains ignored; formatting passes, Clippy fails in unchanged dependency code; no merge or admitted task |
+| R1.3a | Characterize task-row identity and propose the tested guard upstream | ACCEPTED as bounded repair/adoption evidence; guard landed on upstream `main` (`07eaa9cf`, CI green at `4754e7ec`) | [PR #298 disposition](https://github.com/Arcanada-one/arcana-agent-system/pull/298), [native adoption evidence](conformance/task_identity/adoption/README.md) and [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r1-direct-main-landing-green-ci-and-remaining-gates): guard reconciled onto `main` (`07eaa9cf`), PR #298 closed with recorded disposition, push CI `48446201492` passed 7/7 runnable jobs; live authority provider (R1.3b) and admitted task execution remain open |
 | R1.3b | Integrate the authenticated task-run provider | BLOCKED on actual provider and owning composition | Subject/issuer/audience/lineage bindings, trusted verification and current-generation evidence; task identity, readiness and contract integrity remain separate checks |
 
 The unchanged full CLI also fails to build on its declared Rust 1.88 minimum
@@ -345,9 +365,9 @@ mapping to the verified content. Continue independent preparation while blocked.
 
 - [x] R2.0: Specify [fault locations, positive controls and acceptance observations](docs/research/ROADMAP-CLOSURE.md#5-r2-recovery-and-revocation-recipes); design review only.
 - [ ] R2.1: Restart and recover the same task and outstanding-operation identities.
-- [ ] R2.2: Expire or revoke authority after planning; reject subsequent dispatch.
-- [ ] R2.3: Detect changed requirements, contract content, target or approved arguments. The [contract-rebinding PostgreSQL result](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md) reproduces stale acceptance after a real contract-pointer change. Muneral `7346b30d` in the [R2 deployment audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md) now deploys monotonic execution-epoch invalidation with passing PostgreSQL proofs for A → B → A and condition/metadata/assignee updates; full acceptance remains open pending the remaining four audited boundary gaps and combined R1+R2 task execution.
-- [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md) retain the original adverse observations. Muneral `7346b30d` in the [R2 deployment audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md) deploys passing PostgreSQL inverse proofs for all four cancellation projections, cancel → reopen, concurrent expected-epoch race and cancellation reconstruction; acceptance remains open pending unconditional-cancel, revocation/expiry reconstruction and integrated task-path verification.
+- [ ] R2.2: Expire or revoke authority after planning; reject subsequent dispatch. Muneral `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) closes post-lock expiry (`5c`), revocation reopen positive control (`5b`) and revocation/expiry reconstruction (`7`), satisfying the Muneral component matrix boundary; full acceptance remains open pending integrated R1+R2 task execution and adapter-side pre-effect rejection.
+- [ ] R2.3: Detect changed requirements, contract content, target or approved arguments. The [contract-rebinding PostgreSQL result](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md) reproduces stale acceptance after a real contract-pointer change. Muneral `7346b30d` in the [R2 deployment audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md) and `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) satisfy the Muneral component matrix with passing PostgreSQL proofs for A → B → A and condition/metadata/assignee updates; full acceptance remains open pending combined R1+R2 task execution and adapter-side pre-effect checks.
+- [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md) retain the original adverse observations. Muneral `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) closes the unconditional-cancel guard (`2d`) and revocation/expiry reconstruction (`7`), satisfying all 9/9 Muneral component repair matrix boundaries; acceptance remains open pending integrated R1+R2 task-path verification and runtime queued/running/paused dispatch cancellation.
 - [ ] R2.5: Exhaust concurrent reservations without starting unreserved work.
 - [ ] R2.6: In a separately scoped mutation pilot, reconcile a lost acknowledgement without duplicate effects.
 
