@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-10T13:47:26Z",
+  "source_publication": {
+    "repository": "PavelValentov/multi-agent-architecture",
+    "commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+    "tree": "e0a3d5928de7227be4c5873816190aadedc4562d",
+    "parent": "5ae78ea2a197e2105d1a0174751f0a0dd440a913",
+    "files": [
+      {
+        "path": "ROADMAP.md",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "77f0c6c7c8161f09fbac19603d258e7712264492",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r2-repair-acceptance/README.md",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "7065e286340adc664ad8799cdcbc09df1c95f41e",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r2-repair-acceptance/muneral-dfd4a7ef-audit.json",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "36e465058937b97f95842f470e4c103910047a2f",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r2-repair-acceptance/expected-dfd4a7ef-verdict.json",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "75efd30d43f66be6bbec5af0e9cfbb9306146d35",
+        "bytes_equal": true
+      },
+      {
+        "path": "tests/test_r2_repair_matrix.py",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "040c0b49e42a898e9e3d5f14bbb08aa8c19745a7",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "7cef5c8fd44ad5a6a8987dcbf1e2991a6a8bec56",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/r1-r2-cycle6-source-state-2026-12-10.json",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "7e4b93435b643b84b02496d2dbc863a37273a8db",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/roadmap-count-cycle6-2026-12-10.json",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "66a78f097a73e246e52e260eedfa2555844fb188",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/r1-r2-cycle6-validation-2026-12-10.json",
+        "expected_commit": "da2fdbc539137a4cc257ce9fee5fde507269b8bb",
+        "sha": "b1b870866ee295a2c10e7d933f25483cbe108ccb",
+        "bytes_equal": true
+      }
+    ]
+  },
+  "immutable_artifact": {
+    "name": "Multi-Agent-Cycle6-R1-R2-2026-12-10.zip",
+    "bytes": 30407,
+    "sha256": "5bcf21c221b397976663a8248138f2d42b87f7909180cd002c58a559fac27684",
+    "md5": "42d66aeb0bb5054e5596cbe7415c8fb1",
+    "members": 9,
+    "payloads": 8,
+    "zip_and_payload_hashes_verified": true
+  },
+  "mirrors": {
+    "destinations": [
+      "Primary Google Drive",
+      "Veritas"
+    ],
+    "folder_label": "2026-12-10 R1 landed and R2 matrix satisfied",
+    "files_per_destination": 4,
+    "total_copies": 8,
+    "downloaded_byte_readback_sha256_md5_size_parent_verified": true,
+    "verification_time_utc": "2026-12-10T13:47:26Z"
+  },
+  "product_state": {
+    "agent_system_main": "4754e7ece48644bdd532f130dea05bf12921f6cd",
+    "agent_system_ci_run": 48446201492,
+    "agent_system_ci_conclusion": "success",
+    "agent_system_pr298_state": "closed",
+    "agent_system_pr302_state": "closed",
+    "muneral_main": "dfd4a7effe5870cae7ade6249669d45ce71551fd",
+    "muneral_ci_run": 48407781905,
+    "muneral_ci_conclusion": "success",
+    "muneral_live_served_sha": "dfd4a7effe5870cae7ade6249669d45ce71551fd",
+    "muneral_r2_matrix_status": "satisfied",
+    "muneral_r2_matrix_boundaries_satisfied": 9,
+    "muneral_remaining_acceptance_gaps": 0,
+    "roadmap_promotion_authorized": false
+  },
+  "counts": {
+    "work_done": 14,
+    "work_remaining": 21,
+    "work_total": 35,
+    "stages_done": 1,
+    "stages_remaining": 4,
+    "stages_total": 5
+  },
+  "limits": [
+    "This is artifact-delivery evidence, not product or task acceptance.",
+    "The immutable packet is unchanged after upload. Any later outcome is recorded separately.",
+    "Component-level satisfaction of all nine Muneral R2 repair matrix boundaries does not authorize promoting R2.2, R2.3, R2.4 or stage R2 without integrated R1+R2 execution.",
+    "Private Drive identifiers, hostnames, canonical host paths, native task UUIDs and mailbox references are omitted from this public receipt."
+  ]
+}
