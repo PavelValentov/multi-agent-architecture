@@ -1,0 +1,101 @@
+{
+  "version": 1,
+  "scenario_id": "r25-r33-reference-ledger-v1",
+  "ledger_implementation": "in_memory_reference_ledger_v1",
+  "currency_unit": "usd_micros",
+  "execution_mode": "in_memory_reference",
+  "proof_classes": {
+    "concurrent_reservation_exhaustion": {
+      "workers_competing": 2,
+      "requested_per_worker": 600,
+      "authorized_limit": 1000,
+      "barrier_synchronized": true,
+      "reservations_committed": 1,
+      "reservations_refused": 1,
+      "unreserved_work_started": 0,
+      "final_ledger_state": {
+        "authorized_limit": 1000,
+        "child_allocated": 0,
+        "settled_spend": 0,
+        "reserved_exposure": 600,
+        "unresolved_exposure": 0
+      }
+    },
+    "lifecycle_completion_duplicate_timeout_cancel_recovery": {
+      "completion_settled_and_unused_released": true,
+      "duplicate_settlement_idempotent": true,
+      "duplicate_settlement_extra_charge": 0,
+      "post_lock_expiry_enforced": true,
+      "post_lock_timeout_preserves_in_flight_exposure": true,
+      "cancel_releases_unstarted_and_preserves_in_flight": true,
+      "recovery_preserves_ledger_and_receipts": true,
+      "expected_settled_spend": 220,
+      "final_ledger_state": {
+        "authorized_limit": 1000,
+        "child_allocated": 0,
+        "settled_spend": 220,
+        "reserved_exposure": 0,
+        "unresolved_exposure": 300
+      }
+    },
+    "single_counted_child_allocation": {
+      "parent_authorized_limit": 1000,
+      "child_allocation_amount": 400,
+      "child_settled_spend": 250,
+      "parent_direct_settled_spend": 300,
+      "parent_state": {
+        "authorized_limit": 1000,
+        "child_allocated": 400,
+        "settled_spend": 300,
+        "reserved_exposure": 0,
+        "unresolved_exposure": 0
+      },
+      "child_state": {
+        "authorized_limit": 400,
+        "child_allocated": 0,
+        "settled_spend": 250,
+        "reserved_exposure": 0,
+        "unresolved_exposure": 0
+      },
+      "child_draws_only_from_child_headroom": true,
+      "over_allocation_refused": true
+    },
+    "conservative_unknown_charge_exposure": {
+      "reserved_upper_bound": 500,
+      "provider_cap_enforced": false,
+      "outcome_ambiguous": true,
+      "pre_reconciliation_state": {
+        "authorized_limit": 1000,
+        "child_allocated": 0,
+        "settled_spend": 0,
+        "reserved_exposure": 0,
+        "unresolved_exposure": 500
+      },
+      "premature_release_blocked": true,
+      "reconciled_confirmed_spend": 420,
+      "post_reconciliation_state": {
+        "authorized_limit": 1000,
+        "child_allocated": 0,
+        "settled_spend": 420,
+        "reserved_exposure": 0,
+        "unresolved_exposure": 0
+      }
+    },
+    "lost_settlement_ack_with_active_peer": {
+      "worker_a_reserved_amount": 400,
+      "worker_a_actual_spend": 300,
+      "worker_b_active_reserved_amount": 500,
+      "ack_loss_injected": true,
+      "reconciliation_replay_count": 2,
+      "replay_returned_original_receipt": true,
+      "worker_b_reservation_intact": true,
+      "final_ledger_state": {
+        "authorized_limit": 1000,
+        "child_allocated": 0,
+        "settled_spend": 300,
+        "reserved_exposure": 500,
+        "unresolved_exposure": 0
+      }
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "procedure_source": "docs/research/ROADMAP-CLOSURE.md#7-r4-reuse-and-fallback-decision-procedure",
+  "require_scrutator_first": true,
+  "require_unique_eligible_candidate": true,
+  "require_retrieval_failure_distinct_from_cache_miss": true,
+  "forbid_cached_candidate_authority": true,
+  "require_pinned_revisions": true,
+  "require_accepted_evidence": true,
+  "require_effect_subset": true,
+  "require_all_reference_expectations_match": true
+}

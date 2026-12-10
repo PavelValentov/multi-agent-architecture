@@ -1,0 +1,138 @@
+{
+  "version": 1,
+  "scope": "Public source, CI job verification, and offline R2.5/R3/R4 conformance-tool snapshot; no product code modified or executed locally by reviewer",
+  "observed_at_utc": "2026-12-10T16:10:00Z",
+  "architecture_base": "b7188347dcad0976a7342c8591b7acdad267a2d4",
+  "agent_system": {
+    "repository": "Arcanada-one/arcana-agent-system",
+    "previous_pinned_main": "4754e7ece48644bdd532f130dea05bf12921f6cd",
+    "current_main": {
+      "sha": "91c751428476ea66d99cab27d853bc17cae490f9",
+      "tree": "ae3e9d6eb8f6a565d872d9f97d00f3157843b0cc",
+      "parent": "4754e7ece48644bdd532f130dea05bf12921f6cd",
+      "committed_at_utc": "2026-12-10T15:12:12Z",
+      "summary": "feat(cli): reconcile R1.4c read-only output capture onto main (PR #299)",
+      "changed_files_count": 14,
+      "changed_files": [
+        ".env.example",
+        "CHANGELOG.md",
+        "crates/cli/src/cli.rs",
+        "crates/cli/src/learning_trace.rs",
+        "crates/cli/src/main.rs",
+        "crates/cli/src/run.rs",
+        "crates/cli/src/work_item.rs",
+        "crates/cli/src/work_item/capture.rs",
+        "crates/cli/src/work_item/capture_audit_regression.rs",
+        "crates/cli/src/work_item/capture_integration_tests.rs",
+        "crates/cli/src/work_item/tests/capture_audit_tests.rs",
+        "crates/cli/tests/read_only_output.rs",
+        "docs/how-to/run-one-task-unattended.md",
+        "docs/how-to/run-work-item-under-kc2-contract.md"
+      ],
+      "compare_url": "https://github.com/Arcanada-one/arcana-agent-system/compare/4754e7ece48644bdd532f130dea05bf12921f6cd...91c751428476ea66d99cab27d853bc17cae490f9"
+    },
+    "ci_run": {
+      "id": 48577302357,
+      "url": "https://github.com/Arcanada-one/arcana-agent-system/actions/runs/48577302357",
+      "event": "push",
+      "head_sha": "91c751428476ea66d99cab27d853bc17cae490f9",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T15:12:17Z",
+      "updated_at": "2026-12-10T15:37:45Z",
+      "runnable_jobs_passed": 7,
+      "jobs_skipped": 1,
+      "native_tests_passed": 332,
+      "native_tests_ignored": 1,
+      "jobs": [
+        { "id": 149273078990, "name": "lint-test", "conclusion": "success" },
+        { "id": 149273167983, "name": "security-audit / security-audit (rust_cargo)", "conclusion": "success" },
+        { "id": 149273148161, "name": "network-exposure-lint / network-exposure-lint", "conclusion": "success" },
+        { "id": 149273203825, "name": "platform-contract-mock / linux", "conclusion": "success" },
+        { "id": 149273076542, "name": "platform-contract-mock / macos", "conclusion": "success" },
+        { "id": 149273079958, "name": "platform-native-negative-controls / macos-xpc-sandbox", "conclusion": "success" },
+        { "id": 149273080577, "name": "release-pending", "conclusion": "success" },
+        { "id": 149273156604, "name": "changelog", "conclusion": "skipped" }
+      ]
+    },
+    "pr_dispositions": {
+      "pr299": {
+        "number": 299,
+        "state": "closed",
+        "merged": false,
+        "closed_at_utc": "2026-12-10T15:38:25Z",
+        "source_disposition_recorded": true,
+        "landed_commit": "91c751428476ea66d99cab27d853bc17cae490f9",
+        "separate_open_obligations": "four-file non-Rust capture-audit repair, JavaScript compiler coverage, shell/workflow closure, signed-bundle intake and Unix-socket host verification"
+      },
+      "pr273": {
+        "number": 273,
+        "state": "open",
+        "draft": false,
+        "status": "unmerged; awaits canonical producer schema/vectors replacing obsolete unmerged upstream producer pin and reconciliation onto main"
+      }
+    },
+    "remaining_r1_blockers": [
+      "R1.2b/R1.2c: obsolete unmerged upstream producer pin awaits canonical schema, producer-generated vectors, protected body.tools.allow mapping and PR #273 reconciliation onto main",
+      "R1.3b: missing published authenticated task-run authority verification interface with generation, lineage and revocation producer semantics replacing UnavailableContractAuthority in shipping work_item::run_async",
+      "R1.4c: four-file non-Rust capture-audit obligations remain separate from Rust CLI landing 91c75142",
+      "R1.4: integrated positive and adverse execution of the selected read-only scenario remains blocked by R1.2b/R1.2c and R1.3b"
+    ]
+  },
+  "muneral": {
+    "repository": "Arcanada-one/muneral",
+    "current_main": {
+      "sha": "dfd4a7effe5870cae7ade6249669d45ce71551fd",
+      "r2_component_matrix_status": "satisfied",
+      "r2_boundaries_satisfied": 9,
+      "remaining_r2_acceptance_gaps": 0
+    },
+    "r25_reservation_ledger_design": {
+      "target_backend": "postgresql_16",
+      "status": "architecture_signed_off_offline_reference_verifier_added",
+      "live_execution": "not_assessed"
+    }
+  },
+  "offline_conformance_tools": {
+    "r25_r3_reservations": {
+      "script": "scripts/assess_r25_reservations.py",
+      "readme": "examples/r25-reservations/README.md",
+      "criteria": "examples/r25-reservations/criteria.json",
+      "fixture": "examples/r25-reservations/reference-scenarios.json",
+      "tests": "tests/test_r25_reservations.py",
+      "unit_tests_passed": 17,
+      "proof_classes_satisfied": 5,
+      "proof_classes_total": 5,
+      "r31_two_subtask_spec_included": true,
+      "r31_spec_qualification": "design_reference_only_not_live_acceptance",
+      "roadmap_promotion_authorized": false,
+      "not_assessed": [
+        "live_postgresql_16_execution",
+        "integrated_r1_r2_r3_runtime",
+        "os_db_crash_recovery"
+      ]
+    },
+    "r4_reuse_decision": {
+      "script": "scripts/assess_r4_reuse.py",
+      "readme": "examples/r4-reuse-decision/README.md",
+      "criteria": "examples/r4-reuse-decision/criteria.json",
+      "fixture": "examples/r4-reuse-decision/reference-cases.json",
+      "tests": "tests/test_r4_reuse.py",
+      "unit_tests_passed": 13,
+      "reference_cases_satisfied": 13,
+      "reference_cases_total": 13,
+      "cached_candidate_supplies_authority": false,
+      "roadmap_promotion_authorized": false,
+      "not_assessed": [
+        "live_scrutator_retrieval",
+        "comparative_900_trial_workload",
+        "production_adoption"
+      ]
+    }
+  },
+  "limits": [
+    "No product code was edited or executed locally by this reviewer.",
+    "Offline reference conformance tools do not execute live PostgreSQL 16, live Scrutator retrieval, integrated R1/R2/R3 runtimes, OS/DB crash recovery or comparative 900-trial workloads, and do not authorize roadmap promotion.",
+    "No private hostnames, local host paths, internal mailbox paths or message IDs, internal role names, native task UUIDs, email addresses or Drive identifiers are included in this public record."
+  ]
+}

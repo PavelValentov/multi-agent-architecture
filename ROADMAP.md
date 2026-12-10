@@ -62,20 +62,27 @@ release-notes guard (`79089530`), the `serde 1.0.230` lockfile fix
 (`5a2510b5`, test-helper split `4754e7ec`). Both PR #298 (with recorded source
 disposition) and PR #302 (temporary branch deleted) are closed, and push CI run
 `48446201492` passed all 7 of 7 runnable jobs including both `macos-15` suites,
-`security-audit (rust_cargo)` and `cargo publish --workspace --dry-run`.
-**Next integration:** reconcile R1.2b/R1.2c producer/reader agreement and
+`security-audit (rust_cargo)` and `cargo publish --workspace --dry-run`. In the
+subsequent [10 December Cycle 7 audit](docs/progress/R14C-LANDED-AND-R25-R4-CONFORMANCE-2026-12-10.md),
+Agent System `main` advanced one 14-file commit to `91c75142` (tree `ae3e9d6e`),
+reconciling the R1.4c read-only output capture and audit regressions from draft
+[PR #299](https://github.com/Arcanada-one/arcana-agent-system/pull/299) onto
+`main`; push CI run `48577302357` passed all 7 of 7 runnable jobs (332 native
+tests passing, 1 ignored) and PR #299 closed with recorded source disposition
+while the separate four-file non-Rust capture-audit obligations remain open.
+**Next integration:** resolve R1.2b/R1.2c canonical producer schema/vectors
+replacing the obsolete unmerged upstream producer pin and reconcile
 [PR #273](https://github.com/Arcanada-one/arcana-agent-system/pull/273),
 replace `UnavailableContractAuthority` in shipping `work_item::run_async` with
-a live authenticated authority provider for R1.3b over the landed `first-A`
-seam, and reconcile read-only prompt, output retention and effective tool
-allowlist from draft
-[PR #299](https://github.com/Arcanada-one/arcana-agent-system/pull/299) onto
-`main` (`4754e7ec`). The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
+a live authenticated authority verification provider for R1.3b over the landed
+`first-A` seam, and close the remaining non-Rust capture-audit obligations
+separate from the `91c75142` Rust CLI landing. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
-**Active independent component step:** R1.4c, complete the selected task's
-effective-policy and production-intake requirements and reconcile component
-adoption. The prompt/output and isolated-audit producer changes remain an
-unmerged draft; both pinned v1 and explicit v2 finite criteria profiles are
+**Active independent component step:** R1.4c Rust CLI read-only output capture
+reconciled onto `main` at `91c75142` (PR #299 closed with source disposition;
+push CI `48577302357` green); remaining non-Rust capture-audit obligations,
+effective policy, production intake and R1.2/R1.3 execution blockers remain
+open. Both pinned v1 and explicit v2 finite criteria profiles are
 implemented. The identified PR299 test integration defects and yanked dependency
 are corrected on separately measured trees. An actual committed canary now
 closes its listed audit obligation; source/checker repairs and a qualified host
@@ -162,7 +169,7 @@ Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-cycle6-2026-12-10.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-cycle7-2026-12-10.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 
@@ -271,7 +278,7 @@ build verification before claiming that CLI compatibility.
 | --- | --- | --- | --- |
 | R1.4a | Characterize native completion, capability enforcement, protected sources and retained output | ACCEPTED as component evidence | [Eleven native controls and seven original tests](conformance/read_only/README.md); actual driver/cascade/tools/audit with a scripted connector; no task grant or admitted work item |
 | R1.4b | Apply deterministic finite criteria to the retained component evidence | ACCEPTED as a local finite diagnostic | [Assessor and retained results](examples/read-only-acceptance/README.md): 24 focused regressions and eleven recorded-native assessments (2 satisfied, 8 refused, 1 unmeasured); task acceptance, authority, preventive enforcement and semantic correctness remain unassessed |
-| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — explicit profile measured; committed canary verified; whole-change admission refused; finite v1/v2 readers preserved; actual task execution BLOCKED by R1.2/R1.3 | [Profile/canary result](docs/progress/CAPTURE-PROFILE-2026-12-04.md), [current component gates](docs/integration/capture-profile-source-review.md) and [bounded repair handoff](conformance/capture_profile/nonrust/next-actions.json); effective policy, production intake and owner adoption remain open |
+| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — Rust CLI capture landed on `main` (`91c75142`, PR #299 closed, CI `48577302357` green); non-Rust capture-audit obligations and effective policy remain open; actual task execution BLOCKED by R1.2/R1.3 | [Cycle 7 landing audit](docs/progress/R14C-LANDED-AND-R25-R4-CONFORMANCE-2026-12-10.md), [profile/canary result](docs/progress/CAPTURE-PROFILE-2026-12-04.md), [current component gates](docs/integration/capture-profile-source-review.md) and [bounded repair handoff](conformance/capture_profile/nonrust/next-actions.json); non-Rust audit, effective policy and production intake remain open |
 
 A `satisfied` local criterion assessment is not an accepted Arcanada task. The
 assessor consumes caller-supplied evidence and does not authenticate its issuer,
@@ -368,7 +375,7 @@ mapping to the verified content. Continue independent preparation while blocked.
 - [ ] R2.2: Expire or revoke authority after planning; reject subsequent dispatch. Muneral `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) closes post-lock expiry (`5c`), revocation reopen positive control (`5b`) and revocation/expiry reconstruction (`7`), satisfying the Muneral component matrix boundary; full acceptance remains open pending integrated R1+R2 task execution and adapter-side pre-effect rejection.
 - [ ] R2.3: Detect changed requirements, contract content, target or approved arguments. The [contract-rebinding PostgreSQL result](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md) reproduces stale acceptance after a real contract-pointer change. Muneral `7346b30d` in the [R2 deployment audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md) and `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) satisfy the Muneral component matrix with passing PostgreSQL proofs for A → B → A and condition/metadata/assignee updates; full acceptance remains open pending combined R1+R2 task execution and adapter-side pre-effect checks.
 - [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md) retain the original adverse observations. Muneral `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) closes the unconditional-cancel guard (`2d`) and revocation/expiry reconstruction (`7`), satisfying all 9/9 Muneral component repair matrix boundaries; acceptance remains open pending integrated R1+R2 task-path verification and runtime queued/running/paused dispatch cancellation.
-- [ ] R2.5: Exhaust concurrent reservations without starting unreserved work.
+- [ ] R2.5: Exhaust concurrent reservations without starting unreserved work. An offline reference reservation-ledger conformance verifier and five-class fixture are available in [examples/r25-reservations/README.md](examples/r25-reservations/README.md) (`roadmap_promotion_authorized: false`); live PostgreSQL 16 execution and integrated runtime proof remain open.
 - [ ] R2.6: In a separately scoped mutation pilot, reconcile a lost acknowledgement without duplicate effects.
 
 Report the effect classes actually exercised. Read-only recovery does not certify
@@ -378,7 +385,7 @@ effects merely to satisfy a checklist.
 ## R3 — Bounded parallel execution
 
 - [x] R3.0: Specify [competing reservations, stale-writer/ABA and dependency controls](docs/research/ROADMAP-CLOSURE.md#6-r25-and-r3-concurrency-recipes); design review only.
-- [ ] R3.1: Choose two separable subtasks and declare resources and dependencies.
+- [ ] R3.1: Choose two separable subtasks and declare resources and dependencies. A design/reference two-subtask, resource and dependency specification for the selected read-only scenario is recorded in [examples/r25-reservations/README.md](examples/r25-reservations/README.md#r31-two-subtask-resource-and-dependency-declaration); live multi-worker execution and acceptance remain open.
 - [ ] R3.2: Reject stale ownership at the actual write boundary through fencing or conditional writes.
 - [ ] R3.3: Reserve and settle a shared allocation without spending the same capacity twice.
 - [ ] R3.4: Preserve dependency failure, cancellation and late-result behavior.
@@ -401,7 +408,7 @@ integration or made a new prerequisite for the first R1 path. A cached candidate
 does not supply authority. Generated code requires review before shared reuse.
 
 - [x] R4.0: Specify [eligibility, scoped uniqueness, invalidation and fallback controls](docs/research/ROADMAP-CLOSURE.md#7-r4-reuse-and-fallback-decision-procedure); design review only.
-- [ ] R4.1: Register candidate eligibility, reuse/fallback rules and a capable baseline.
+- [ ] R4.1: Register candidate eligibility, reuse/fallback rules and a capable baseline. An offline Scrutator-first reuse-eligibility and fallback decision evaluator with a 13-case reference corpus is available in [examples/r4-reuse-decision/README.md](examples/r4-reuse-decision/README.md) (`roadmap_promotion_authorized: false`); live Scrutator retrieval, capable baseline registration and comparative trials remain open.
 - [ ] R4.2: Measure correct reuse, false eligibility, fallback causes, generation avoided and accepted-outcome quality/cost.
 - [ ] R4.3: Evaluate Code Mode for useful compositions, including nested effects and limits.
 - [ ] R4.4: Evaluate adaptive teams and handoff formats after the simpler strategies.

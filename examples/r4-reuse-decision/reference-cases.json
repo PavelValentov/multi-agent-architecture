@@ -1,0 +1,646 @@
+{
+  "version": 1,
+  "corpus_id": "r4-reuse-decision-reference-v1",
+  "cases": [
+    {
+      "case_id": "r4-unique-eligible-reuse",
+      "description": "Single Scrutator candidate satisfies all eligibility gates under current authority separation and avoids LLM generation.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330",
+          "native-reader-profile": "6df7a605e608c68e031e5d11323b29e70058c4bf"
+        },
+        "permitted_effects": [
+          "read_source",
+          "write_evidence_sink"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-001",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-cited-assessment-exact-v1",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330",
+              "native-reader-profile": "6df7a605e608c68e031e5d11323b29e70058c4bf"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-001",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "reuse_without_llm_generation",
+        "cause": null,
+        "selected_candidate_id": "cand-cited-assessment-exact-v1",
+        "llm_generation_avoided": true,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-unique-reuse-after-filtering-stale-distractor",
+      "description": "Two candidates retrieved; one is stale and rejected, leaving exactly one uniquely eligible candidate.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source",
+          "write_evidence_sink"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-002",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-stale-distractor",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "1111111111111111111111111111111111111111",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-000",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          },
+          {
+            "candidate_id": "cand-current-eligible",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-002",
+            "permitted_effects": [
+              "read_source",
+              "write_evidence_sink"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "reuse_without_llm_generation",
+        "cause": null,
+        "selected_candidate_id": "cand-current-eligible",
+        "llm_generation_avoided": true,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-cache-miss-absence",
+      "description": "Scrutator retrieval succeeded on a known index snapshot and returned zero candidates (established absence).",
+      "request": {
+        "task_signature": "task.novel-synthesis.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-003",
+        "status": "ok",
+        "error_code": null,
+        "candidates": []
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "absence",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-ambiguity-two-eligible-candidates",
+      "description": "Two distinct candidates both pass every eligibility gate; silent arbitrary selection is forbidden and fallback records ambiguity.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source",
+          "write_evidence_sink"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-004",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-eligible-alpha",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-004a",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          },
+          {
+            "candidate_id": "cand-eligible-beta",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-004b",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "ambiguity",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-stale-source-revision",
+      "description": "Candidate matches task and contracts but was built against a superseded source revision.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-005",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-stale-source",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "2222222222222222222222222222222222222222",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-005",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "stale_revision",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-stale-dependency-revision",
+      "description": "Candidate matches source revision but pins an older dependency revision than the current request.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330",
+          "native-reader-profile": "6df7a605e608c68e031e5d11323b29e70058c4bf"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-006",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-stale-dep",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330",
+              "native-reader-profile": "3333333333333333333333333333333333333333"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-006",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "stale_revision",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-missing-accepted-evidence",
+      "description": "Candidate matches task, contracts, and pinned revisions but lacks accepted evidence.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-007",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-no-evidence",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": false,
+            "accepted_evidence_ref": null,
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "missing_evidence",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-effect-exceeds-allowance",
+      "description": "Candidate declares write_source effect that exceeds the read-only task allowance.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source",
+          "write_evidence_sink"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-008",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-excess-write-effect",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-008",
+            "permitted_effects": [
+              "read_source",
+              "write_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "effect_exceeds_allowance",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-io-contract-mismatch",
+      "description": "Candidate matches task signature and revisions but targets an incompatible output contract.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-009",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-wrong-output-contract",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.freeform-markdown.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-009",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "io_mismatch",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-task-signature-mismatch",
+      "description": "Candidate matches contracts and revisions but was authored for a different task signature.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-010",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-different-task",
+            "task_signature": "task.summary-only-triage.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-010",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": false,
+            "current_authority_bound": true
+          }
+        ]
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "task_mismatch",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-cached-authority-rejected",
+      "description": "Candidate matches task, contracts, revisions, evidence, and effects but claims to supply execution authority from cache.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": "scrutator-snap-20261210-011",
+        "status": "ok",
+        "error_code": null,
+        "candidates": [
+          {
+            "candidate_id": "cand-embedded-grant-claim",
+            "task_signature": "task.cited-read-only-assessment.v1",
+            "input_contract": "contract.pinned-source-bundle.v1",
+            "output_contract": "contract.cited-assessment-json.v1",
+            "source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+            "dependency_revisions": {
+              "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+            },
+            "accepted_evidence_present": true,
+            "accepted_evidence_ref": "evidence/accepted/ev-011",
+            "permitted_effects": [
+              "read_source"
+            ],
+            "claims_execution_authority": true,
+            "current_authority_bound": false
+          }
+        ]
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "cached_authority_rejected",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-retrieval-error-distinct-from-cache-miss",
+      "description": "Scrutator query returns retrieval_error with empty candidate list; must be classified as retrieval_failure and never cache_miss.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": null,
+        "status": "retrieval_error",
+        "error_code": "SCRUTATOR_QUERY_TIMEOUT",
+        "candidates": []
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "retrieval_failure",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    },
+    {
+      "case_id": "r4-retrieval-unavailable-distinct-from-cache-miss",
+      "description": "Scrutator index is unavailable; must trigger recorded fallback with retrieval_failure distinct from cache_miss.",
+      "request": {
+        "task_signature": "task.cited-read-only-assessment.v1",
+        "input_contract": "contract.pinned-source-bundle.v1",
+        "output_contract": "contract.cited-assessment-json.v1",
+        "pinned_source_revision": "54c0a2279304f9f388aab80b309ee5df1162b330",
+        "pinned_dependencies": {
+          "knowledge-contract-core": "54c0a2279304f9f388aab80b309ee5df1162b330"
+        },
+        "permitted_effects": [
+          "read_source"
+        ],
+        "llm_fallback_permitted": true
+      },
+      "retrieval": {
+        "scrutator_queried": true,
+        "index_snapshot_id": null,
+        "status": "unavailable",
+        "error_code": "SCRUTATOR_INDEX_UNAVAILABLE",
+        "candidates": []
+      },
+      "expected": {
+        "decision": "fallback_to_llm",
+        "cause": "retrieval_failure",
+        "selected_candidate_id": null,
+        "llm_generation_avoided": false,
+        "retrieval_failure_distinct_from_cache_miss": true,
+        "cached_candidate_supplies_authority": false
+      }
+    }
+  ]
+}

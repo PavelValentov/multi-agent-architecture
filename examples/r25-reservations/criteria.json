@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "spec_source": "docs/research/ROADMAP-CLOSURE.md#6-r25-and-r3-concurrency-recipes",
+  "currency_unit": "usd_micros",
+  "require_strict_integer_minor_units": true,
+  "require_post_lock_expiry_check": true,
+  "require_single_counted_child_allocation": true,
+  "require_conservative_unresolved_exposure": true,
+  "require_idempotent_lost_ack_replay": true,
+  "require_zero_unreserved_work": true,
+  "min_concurrent_exhaustion_workers": 2,
+  "required_proof_classes": [
+    "concurrent_reservation_exhaustion",
+    "lifecycle_completion_duplicate_timeout_cancel_recovery",
+    "single_counted_child_allocation",
+    "conservative_unknown_charge_exposure",
+    "lost_settlement_ack_with_active_peer"
+  ]
+}

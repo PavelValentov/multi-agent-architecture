@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "architecture_base": "b7188347dcad0976a7342c8591b7acdad267a2d4",
+  "recorded_at_utc": "2026-12-10T16:09:06Z",
+  "checks": {
+    "check_docs_py": "PASS: 78 Markdown files, 1038 local links, 8 Mermaid blocks",
+    "unittest_discover_tests": "Ran 182 tests OK",
+    "unittest_discover_r2_probe": "Ran 19 tests OK",
+    "assess_r25_reservations": {
+      "exit_code": 0,
+      "status": "satisfied",
+      "proof_classes_satisfied": 5,
+      "proof_classes_total": 5,
+      "roadmap_promotion_authorized": false,
+      "not_assessed": [
+        "live_postgresql_16_execution",
+        "integrated_r1_r2_r3_runtime",
+        "os_db_crash_recovery"
+      ]
+    },
+    "assess_r4_reuse": {
+      "exit_code": 0,
+      "status": "satisfied",
+      "cases_total": 13,
+      "correct_reuse_count": 2,
+      "false_eligibility_refusals": 8,
+      "retrieval_failure_count": 2,
+      "cache_miss_count": 1,
+      "retrieval_failure_misclassified_as_cache_miss": 0,
+      "cached_candidate_supplies_authority": false,
+      "roadmap_promotion_authorized": false,
+      "not_assessed": [
+        "live_scrutator_retrieval",
+        "comparative_900_trial_workload",
+        "production_adoption"
+      ]
+    },
+    "git_diff_check": "PASS (0 issues)",
+    "all_json_parsed": true,
+    "privacy_scan_clean": true,
+    "roadmap_counter": {
+      "work_done": 14,
+      "work_remaining": 21,
+      "work_total": 35,
+      "stage_done": 1,
+      "stage_remaining": 4,
+      "stage_total": 5,
+      "roadmap_sha256": "870de295f32c9b31bd44363589caed9c17803f375c3e74dd30c2afb55f358472"
+    }
+  },
+  "not_run": [
+    "live PostgreSQL 16 reservation execution",
+    "live Scrutator retrieval and 900-trial comparative workload",
+    "integrated R1/R2/R3 task runtime execution",
+    "OS or database crash recovery"
+  ],
+  "method": "Full local execution of scripts/check_docs.py, scripts/check_roadmap.py, python3 -m unittest discover -s tests, python3 -m unittest discover -s examples/r2-attempt-result-acceptance -p 'test_*.py', scripts/assess_r25_reservations.py, scripts/assess_r4_reuse.py, regex privacy scan and git diff --check on all 15 staged public architecture files."
+}
