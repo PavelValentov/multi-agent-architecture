@@ -1,0 +1,149 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-10T16:13:36Z",
+  "source_publication": {
+    "repository": "PavelValentov/multi-agent-architecture",
+    "commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+    "tree": "da665eb6d805ba83221251edf2316cb84c775535",
+    "parent": "b7188347dcad0976a7342c8591b7acdad267a2d4",
+    "files": [
+      {
+        "path": "ROADMAP.md",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "b4a61b8090665284b015401f285ca6be9d2eb0a2",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/R14C-LANDED-AND-R25-R4-CONFORMANCE-2026-12-10.md",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "158ef6d7699f47106260723379d1ece39ddc8cd8",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/r14c-cycle7-source-state-2026-12-10.json",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "4d0a490df37d131a36c3c0678c6fc6ca32ce1fbe",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/roadmap-count-cycle7-2026-12-10.json",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "e35452db055f5bd451c827409c12fd3ed4b70d93",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/r14c-cycle7-validation-2026-12-10.json",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "d71aadb4db207a56c0d30ed3338747df3b643d86",
+        "bytes_equal": true
+      },
+      {
+        "path": "scripts/assess_r25_reservations.py",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "e06c2b522c2face056e84e218a1a8ab80a228efd",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r25-reservations/README.md",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "9866abf969e4d8a34c4c2af108b89f2940e3aa68",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r25-reservations/criteria.json",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "5bcdd0dbdf84b22eb599f8e81164c5bb7caacd97",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r25-reservations/reference-scenarios.json",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "363ebd58e81ec17b5aef7f3afced4721b0d2b3ef",
+        "bytes_equal": true
+      },
+      {
+        "path": "tests/test_r25_reservations.py",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "db724edf863beef963ba0861653e3cb1ce5bb1c8",
+        "bytes_equal": true
+      },
+      {
+        "path": "scripts/assess_r4_reuse.py",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "917d636c3e11608bc802e87f720fb5904640eda8",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r4-reuse-decision/README.md",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "705c0d682db4de83886e45d80ac87865a438d6cc",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r4-reuse-decision/criteria.json",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "9eefe6ab7ae0e7dcf065fd7c2f7bdd011b862964",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r4-reuse-decision/reference-cases.json",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "4ac0dd25479735e4d021f8063951232c23833734",
+        "bytes_equal": true
+      },
+      {
+        "path": "tests/test_r4_reuse.py",
+        "expected_commit": "c5d55836f98516facb2c553ada5b4bee93880df0",
+        "sha": "3fc4739e717e47ff817cbfc2a70d779bff18215f",
+        "bytes_equal": true
+      }
+    ]
+  },
+  "immutable_artifact": {
+    "name": "Multi-Agent-Cycle7-R14c-R25-R4-2026-12-10.zip",
+    "bytes": 30657,
+    "sha256": "f7925e769145c82c8407e79673ef4005514151c2302a87ecd3dcc68c260489a3",
+    "md5": "60a2fdf0d07958f23a41202e5fbe9f68",
+    "members": 11,
+    "payloads": 10,
+    "zip_and_payload_hashes_verified": true
+  },
+  "mirrors": {
+    "destinations": [
+      "Primary Google Drive",
+      "Veritas"
+    ],
+    "folder_label": "2026-12-10 R1.4c landed and R2.5-R4 conformance",
+    "files_per_destination": 4,
+    "total_copies": 8,
+    "downloaded_byte_readback_sha256_md5_size_parent_verified": true,
+    "verification_time_utc": "2026-12-10T16:13:36Z"
+  },
+  "product_state": {
+    "agent_system_main": "91c751428476ea66d99cab27d853bc17cae490f9",
+    "agent_system_tree": "ae3e9d6eb8f6a565d872d9f97d00f3157843b0cc",
+    "agent_system_ci_run": 48577302357,
+    "agent_system_ci_conclusion": "success",
+    "agent_system_pr299_state": "closed",
+    "muneral_main": "dfd4a7effe5870cae7ade6249669d45ce71551fd",
+    "r25_offline_verifier_status": "satisfied",
+    "r25_proof_classes_satisfied": 5,
+    "r4_offline_evaluator_status": "satisfied",
+    "r4_reference_cases_satisfied": 13,
+    "roadmap_promotion_authorized": false
+  },
+  "counts": {
+    "work_done": 14,
+    "work_remaining": 21,
+    "work_total": 35,
+    "stages_done": 1,
+    "stages_remaining": 4,
+    "stages_total": 5
+  },
+  "limits": [
+    "This is artifact-delivery evidence, not product or task acceptance.",
+    "The immutable packet is unchanged after upload. Any later outcome is recorded separately.",
+    "Offline R2.5/R3 and R4 conformance results do not execute live PostgreSQL 16, live Scrutator retrieval, integrated R1/R2/R3 runtimes, OS/DB crash recovery or comparative 900-trial workloads, and do not authorize roadmap promotion.",
+    "Private Drive identifiers, hostnames, canonical host paths, internal mailbox references, internal role names, native task UUIDs and email addresses are omitted from this public receipt."
+  ]
+}
