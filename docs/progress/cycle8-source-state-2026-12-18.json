@@ -1,0 +1,187 @@
+{
+  "version": 1,
+  "scope": "Public source, CI/deploy verification, and offline conformance audit snapshot for Cycle 8; no upstream product code modified or executed locally by reviewer",
+  "observed_at_utc": "2026-12-18T15:30:00Z",
+  "architecture_base": "d64df04f",
+  "agent_system": {
+    "repository": "Arcanada-one/arcana-agent-system",
+    "previous_pinned_main": "91c751428476ea66d99cab27d853bc17cae490f9",
+    "milestones": {
+      "r12c_strict_reader_reconciled": {
+        "sha": "0979d1637d666009787224f24ef40607e252cd6b",
+        "tree": "5833ffa3c6f95c6c4059292ef38dd55a722153f2",
+        "committed_at_utc": "2026-12-11T11:32:18Z",
+        "pr273_closed_unmerged_with_disposition": true,
+        "reader_vectors_passed": 44,
+        "producer_vectors_skipped": 24
+      },
+      "r13b_composition_root_wired": {
+        "sha": "b3d275e793bdb978c5947ec3eb6d7d49a5eabfef",
+        "tree": "965096db2ae75b793a6e707022faa5792820c6bb",
+        "committed_at_utc": "2026-12-17T03:13:16Z",
+        "replaces_unavailable_contract_authority": true
+      },
+      "capture_v3_authority_snapshot": {
+        "sha": "930510704117b25e6ee1ad3c8728e96450507d6d",
+        "tree": "ade5e27e5b133c0970a6dc0f3551a82ae389595f",
+        "committed_at_utc": "2026-12-17T09:11:54Z"
+      }
+    },
+    "current_main": {
+      "sha": "a3948ef1f637ec5098b8262cbbd33201b51a4545",
+      "tree": "bef3754d14e864d691e4095d8dd3c0e74cc3d2f6",
+      "committed_at_utc": "2026-12-17T23:12:54Z",
+      "summary": "fix(cli): refuse free-text reasons and malformed times in the observation export",
+      "msrv": "1.95"
+    },
+    "ci_runs": [
+      {
+        "id": 50180815482,
+        "event": "push",
+        "head_sha": "a3948ef1f637ec5098b8262cbbd33201b51a4545",
+        "conclusion": "success",
+        "runnable_jobs_passed": 5,
+        "jobs_skipped": 1,
+        "native_tests_passed": 1293,
+        "native_tests_failed": 0,
+        "native_tests_ignored": 7,
+        "cargo_publish_dry_run_passed": true,
+        "msrv_1_95_verified": true,
+        "macos_native_ci": "not_measured"
+      },
+      {
+        "id": 50299816141,
+        "event": "schedule",
+        "head_sha": "a3948ef1f637ec5098b8262cbbd33201b51a4545",
+        "conclusion": "success",
+        "runnable_jobs_passed": 5,
+        "jobs_skipped": 1,
+        "macos_native_ci": "not_measured"
+      }
+    ],
+    "r13b_bounded_residual": [
+      "live active revocation probe returning 403 CONTRACT_REVOKED through TaskRunAuthorityClient remains not_measured",
+      "HTTP issuance endpoint remains open (CLI mint helper only)"
+    ]
+  },
+  "auth_provider": {
+    "repository": "Arcanada-one/auth-arcana",
+    "r13b_verify_commit": {
+      "sha": "b991a07331777be81fc03357b9cbe7c465327246",
+      "tree": "67e325ff764eb0ebc0c66115621646a2e362f62f",
+      "committed_at_utc": "2026-12-16T08:41:45Z",
+      "migration": "0011_task_run_authority",
+      "push_ci_run_id": 49806180656,
+      "push_ci_conclusion": "success",
+      "deploy_run_id": 49808533171,
+      "deploy_conclusion": "success",
+      "deployed_at_utc": "2026-12-16T13:31:51Z",
+      "live_health_status": 200,
+      "live_version": "0.3.0"
+    }
+  },
+  "knowledge_contract": {
+    "repository": "Arcanada-one/knowledge-contract",
+    "r12b_member_profile_commit": {
+      "sha": "b9c23893b5c577ba81936a4adf4b5ac7be217357",
+      "tree": "01b7e9bb5f0330e0593b1bd5ff415b8a2ff346ba",
+      "committed_at_utc": "2026-12-10T22:42:24Z",
+      "profile": "arcanada-kc2-tools/v1",
+      "vectors_total": 68,
+      "live_non_empty_allow_policy_admitted": false
+    }
+  },
+  "muneral": {
+    "repository": "Arcanada-one/muneral",
+    "previous_pinned_main": "dfd4a7effe5870cae7ade6249669d45ce71551fd",
+    "r25_deployed_commit": {
+      "sha": "5668399a72de11b4b06ae5821e9e9652e9f424a5",
+      "committed_at_utc": "2026-12-11T08:48:02Z",
+      "summary": "feat(budget-ledger): durable budget reservation ledger (R2.5, C334)",
+      "changed_files_count": 7,
+      "additions": 2260,
+      "deletions": 0,
+      "migration": "20261211120000_add_budget_reservation_ledger",
+      "http_or_runtime_wiring_present": false
+    },
+    "ci_deploy_run": {
+      "id": 48748121537,
+      "url": "https://github.com/Arcanada-one/muneral/actions/runs/48748121537",
+      "head_sha": "5668399a72de11b4b06ae5821e9e9652e9f424a5",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-11T08:48:10Z",
+      "updated_at": "2026-12-11T08:55:48Z",
+      "duration_seconds": 458,
+      "runnable_jobs_passed": 8,
+      "jobs_skipped": 3,
+      "jest_suites_passed": 134,
+      "jest_suites_failed": 0,
+      "jest_tests_passed": 2127,
+      "budget_ledger_pg16_tests_passed": 12,
+      "r2_epoch_pg16_tests_passed": 17,
+      "result_authority_baseline_pg16_tests_passed": 19,
+      "mutation_evidence_tests_passed": 34,
+      "post_deploy_canary": {
+        "verified": 77,
+        "not_measured": 2,
+        "failed": 0
+      },
+      "semantic_aggregate_readback": {
+        "schema": "muneral-semantic-readback-v1",
+        "transaction_read_only": true,
+        "integrity_failures_total": 0,
+        "integrity_ok": true,
+        "includes_budget_tables": false
+      },
+      "live_health": {
+        "status": "ok",
+        "version": "0.4.6",
+        "build_sha": "5668399a72de11b4b06ae5821e9e9652e9f424a5",
+        "reverified_utc": "2026-12-18T15:27:00Z"
+      }
+    },
+    "current_main": {
+      "sha": "92c672cc7eef3f91b963f71c572b97047bc89b03",
+      "tree": "84866e4107b818609f16e6f342a0d2926c94833a",
+      "committed_at_utc": "2026-12-17T15:18:03Z",
+      "commits_after_5668399a": 5,
+      "apps_code_changes_after_5668399a": false,
+      "cancelled_ci_deploy_runs_after_5668399a": [
+        49908331881,
+        49966743318,
+        50063703105,
+        50086484548
+      ]
+    },
+    "r25_component_audit": {
+      "fixture": "examples/r25-reservations/muneral-5668399a-audit.json",
+      "expected_verdict": "examples/r25-reservations/expected-5668399a-verdict.json",
+      "proof_classes_satisfied": 5,
+      "proof_classes_total": 5,
+      "roadmap_promotion_authorized": false,
+      "remaining_limits": [
+        "no HTTP controller or runtime worker wiring yet",
+        "no explicit dispatched status separating pre-dispatch vs in-flight release()",
+        "no ledger reconciliation path for confirmed uncapped overruns exceeding reserved_amount",
+        "semantic aggregate readback does not yet include budget_* table counts",
+        "integrated multi-worker exhaustion and OS/DB crash recovery remain not_measured"
+      ]
+    }
+  },
+  "roadmap_changes": {
+    "promoted_items": ["R1.3b"],
+    "work_items_done": 15,
+    "work_items_remaining": 20,
+    "work_items_total": 35,
+    "stages_done": 1,
+    "stages_remaining": 4,
+    "stages_total": 5
+  },
+  "limits": [
+    "No upstream product code was edited or executed locally by this reviewer.",
+    "R1.3b acceptance retains an explicit bounded residual for live active revocation (403 CONTRACT_REVOKED) and HTTP issuance; aggregate R1.3 stays BLOCKED.",
+    "R2.5 satisfies all five component proof classes on disposable PostgreSQL 16 and deployed schema, but stays open pending runtime wiring and integrated multi-worker proof.",
+    "No private hostnames, local filesystem paths, internal mailbox paths or IDs, internal role names, native task UUIDs, email addresses or Drive identifiers are included in this public record."
+  ]
+}

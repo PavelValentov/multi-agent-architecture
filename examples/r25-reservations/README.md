@@ -24,6 +24,46 @@ python3 scripts/assess_r25_reservations.py \
   --observation examples/r25-reservations/reference-scenarios.json
 ```
 
+Evaluate the audited Muneral `5668399a` PostgreSQL 16 component-harness record
+(`satisfied`, exit code `0`, while preserving `roadmap_promotion_authorized: false`
+and keeping integrated runtime and OS/DB crash recovery `not_assessed`):
+
+```bash
+python3 scripts/assess_r25_reservations.py \
+  --criteria examples/r25-reservations/criteria.json \
+  --observation examples/r25-reservations/muneral-5668399a-audit.json
+```
+
+The expected deterministic CLI output for the `5668399a` audit record is
+retained in
+[expected-5668399a-verdict.json](expected-5668399a-verdict.json)
+and corresponds to the 12 disposable PostgreSQL 16 component tests recorded in
+the
+[18 December Cycle 8 audit](../../docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md#r25-durable-budget-reservation-ledger-at-muneral-5668399a).
+
+## Audited Muneral `5668399a` component limits
+
+Although [muneral-5668399a-audit.json](muneral-5668399a-audit.json) satisfies
+all five component proof classes against [criteria.json](criteria.json), four
+bounded engineering limits remain open outside the component-harness verdict:
+
+1. **No HTTP or runtime wiring yet:** `BudgetLedgerService` is a service module
+   and additive PostgreSQL migration with no NestJS controller or runtime worker
+   caller wired yet.
+2. **No explicit `dispatched` state separating pre-dispatch vs in-flight `release()`:**
+   `budget_reservations.status` uses
+   `reserved | settled | released | expired | unresolved`. Pre-dispatch
+   cancellation via `release()` relies on caller discipline not to invoke
+   `release()` on an already-dispatched `reserved` row; in-flight ambiguity
+   must transition through `markUnresolved()` or lease expiry.
+3. **Uncapped confirmed overrun reconciliation:** `settle()` and the DB `CHECK`
+   constraint refuse `settled_amount > reserved_amount` with zero writes, so a
+   confirmed overrun above `reserved_amount` on an uncapped provider cannot yet
+   be reconciled through the ledger API without a follow-up policy path.
+4. **Semantic aggregate readback coverage:** the post-deploy semantic aggregate
+   readback verifies execution-authority integrity (`integrityOk: true`) but
+   does not yet include `budget_*` table counts or invariants.
+
 Exit codes match `scripts/assess_r2_repair_matrix.py`:
 
 - `0`: evidence integrity and all five reservation-ledger proof classes are `satisfied`.

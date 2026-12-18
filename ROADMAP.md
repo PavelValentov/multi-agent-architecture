@@ -1,6 +1,6 @@
 # Implementation roadmap
 
-**Updated: 10 December 2026.** This is the progress tracker.
+**Updated: 18 December 2026.** This is the progress tracker.
 [EVOLUTION.md](EVOLUTION.md) retains the design rationale and stage exit conditions.
 
 **Current stage:** R1, blocked at the actual producer/reader and task-authority gates.
@@ -70,13 +70,31 @@ reconciling the R1.4c read-only output capture and audit regressions from draft
 `main`; push CI run `48577302357` passed all 7 of 7 runnable jobs (332 native
 tests passing, 1 ignored) and PR #299 closed with recorded source disposition
 while the separate four-file non-Rust capture-audit obligations remain open.
-**Next integration:** resolve R1.2b/R1.2c canonical producer schema/vectors
-replacing the obsolete unmerged upstream producer pin and reconcile
-[PR #273](https://github.com/Arcanada-one/arcana-agent-system/pull/273),
-replace `UnavailableContractAuthority` in shipping `work_item::run_async` with
-a live authenticated authority verification provider for R1.3b over the landed
-`first-A` seam, and close the remaining non-Rust capture-audit obligations
-separate from the `91c75142` Rust CLI landing. The [component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
+**Latest Cycle 8 audit:** in the
+[18 December Cycle 8 audit](docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md),
+the authenticated task-run authority provider landed and deployed live at Auth
+`b991a073` (migration `0011_task_run_authority`, deploy `49808533171`, live
+`/health` `200`) and shipping Agent System wired it into `arcana run --work-item`
+at `b3d275e7` through `a3948ef1` (push CI `50180815482` and schedule CI
+`50299816141` passed 5/5 runnable jobs with `1,293` passing native tests, MSRV
+`1.95` and `cargo publish --workspace --dry-run`; macOS native CI remains
+unmeasured), promoting **R1.3b to `ACCEPTED`** with an explicit bounded residual
+(live active `403 CONTRACT_REVOKED` probe and HTTP issuance remain unmeasured,
+so aggregate `R1.3` stays `BLOCKED`). Knowledge Contract published
+`arcanada-kc2-tools/v1` with 68 vectors at `b9c23893` and Agent System
+reconciled the member-only strict reader onto `main` at `0979d163` while
+closing PR #273 unmerged with disposition (`44/44` reader vectors passing),
+leaving `R1.2b`/`R1.2c` `BLOCKED` pending an admitted live protected policy
+source and live KC2 endpoint verification. Capture v3 authority snapshots
+(`93051070`) and the atomic `observation/v1` exporter (`a3948ef1`) landed on
+`main` with two live authorized runs, keeping `R1.4c` `ACTIVE` and `R1.4`
+`BLOCKED`.
+**Next integration:** record one live active revocation (`403 CONTRACT_REVOKED`)
+negative control to close aggregate `R1.3`, admit a live protected policy source
+and live KC2 endpoint binding for `R1.2b`/`R1.2c`, close `R1.4c` isolated
+snapshot (`--cwd`), rendered web checks and non-Rust obligations, and execute
+the selected read-only scenario with fresh-session recovery for `R1.4`. The
+[component work package](docs/integration/runtime-conformance.md#6-minimum-owning-component-changes-and-evidence)
 names the changes and observations required.
 **Active independent component step:** R1.4c Rust CLI read-only output capture
 reconciled onto `main` at `91c75142` (PR #299 closed with source disposition;
@@ -135,7 +153,22 @@ and live `/health` serving `0.4.6` at `dfd4a7ef`). The offline
 now evaluates `dfd4a7ef` as `satisfied` across all 9/9 component boundaries
 with 0 open gaps (exit code `0`) while keeping `roadmap_promotion_authorized`
 `false`. R2.2, R2.3 and R2.4 therefore remain open pending integrated R1+R2
-task-path verification.
+task-path verification. In the
+[18 December Cycle 8 audit](docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md#r25-durable-budget-reservation-ledger-at-muneral-5668399a),
+Muneral `main` landed the additive PostgreSQL 16 budget reservation ledger at
+`5668399a` (`CI & Deploy` run `48748121537` `success`, `134/134` passed Jest
+suites / `2,127` passing tests including `12/12` `budget-ledger.postgres.spec.ts`,
+`17/17` R2 epoch, `19/19` baseline and `34/34` mutation-evidence checks,
+migration `20261211120000_add_budget_reservation_ledger` applied, semantic
+aggregate readback `integrityOk: true`, and live `/health` serving `0.4.6` at
+`5668399a`; five subsequent docs/CI-only commits through `92c672cc` had
+cancelled push runs `49908331881`–`50086484548`). The offline R2.5 conformance
+assessor evaluates
+[muneral-5668399a-audit.json](examples/r25-reservations/muneral-5668399a-audit.json)
+as `satisfied` across all 5/5 proof classes with `roadmap_promotion_authorized: false`;
+`R2.5` remains open pending HTTP/runtime wiring, explicit `dispatched` state and
+uncapped-overrun reconciliation closure, `budget_*` readback coverage and
+integrated multi-worker execution.
 **Design baseline:** [d95fcc8](https://github.com/PavelValentov/multi-agent-architecture/commit/d95fcc828192ca5948f21ee98f9e0d135ff80a9f).
 
 ## Status and evidence
@@ -162,14 +195,14 @@ Keep R1.2c separate from R1.2c.1: reviewing a candidate does not complete its
 integration and adoption. Only a declared `ACCEPTED` status or checked checkbox
 counts as done; `ACTIVE`, `READY`, `BLOCKED` and `PLANNED` remain open.
 
-**Current count: 14 done, 21 remaining, 35 total work items.**
+**Current count: 15 done, 20 remaining, 35 total work items.**
 **Stage count: 1 done, 4 remaining, 5 total stages.**
 These counts do not weight effort or infer stage acceptance from child items.
 Do not add artificial preparation items to inflate the completed count.
 
 Run `python3 scripts/check_roadmap.py` after status changes. Its `--json` output
 records the source hash, every counted ID and each status qualification; the
-[dated count](docs/progress/roadmap-count-cycle7-2026-12-10.json) is derived evidence,
+[dated count](docs/progress/roadmap-count-cycle8-2026-12-18.json) is derived evidence,
 not a second status registry. End every work-session report with the current
 done/remaining work-item and stage counts.
 
@@ -238,16 +271,16 @@ task, authority provider or acceptance path.
 | R1.1 | Source-pinned read-only contract binding inspector | ACCEPTED | [Source inspection, 39 local tests and captured CLI reports](docs/progress/R1.1-2026-12-01.md); policy/projection limits remain visible |
 | R1.1a | Native consumer characterization on retained synthetic vectors | ACCEPTED | [3 December result](docs/progress/NATIVE-READER-2026-12-03.md): 12 upstream tests and 40 raw cases against the actual pinned core; original lockfile/compiler/features, exact input/output evidence and measured Python-domain differences |
 | R1.2 | Actual producer/reader agreement for content, projection and enforcement policy | BLOCKED for acceptance; design ready | Named representation and revisions; consumed inputs bound to verified content; altered inputs and unknown mandatory semantics rejected |
-| R1.3 | Purpose-correct task-run authority and readiness integration | BLOCKED at inspected source; implementation requirements prepared | Authenticated provider and composition root, subject/issuer bindings and current-generation evidence; permitted and revoked/invalid attempts; readiness remains separate |
-| R1.4 | Execute, accept and restore the selected task | BLOCKED by R1.2/R1.3 | Actual task/requirement/contract/principal/attempt/operation identities, tool receipts, exact accepted result and fresh-session recovery |
+| R1.3 | Purpose-correct task-run authority and readiness integration | BLOCKED pending live active revocation probe; R1.3b live provider wired and accepted | Authenticated provider and composition root landed at `b991a073` and `b3d275e7`–`a3948ef1`; aggregate `R1.3` stays `BLOCKED` pending one live active `403 CONTRACT_REVOKED` probe and HTTP issuance route; readiness remains separate |
+| R1.4 | Execute, accept and restore the selected task | BLOCKED by R1.2/R1.3 | Live authorized runs executed on legacy `--contract-file` route; actual selected read-only scenario under strict `R1.2b`/`R1.2c` + live KC2, isolated snapshot, acceptance and fresh-session recovery remain open |
 
 ### R1.2 work items
 
 | ID | Deliverable | Status | Evidence or prerequisite |
 | --- | --- | --- | --- |
 | R1.2a | Concrete agreement design using existing representations | ACCEPTED as a design draft | [Proposal, public source map and acceptance vectors](docs/integration/producer-reader-agreement.md); document/source review, not accepted cross-component agreement |
-| R1.2b | Confirm producer/reader pair, canonicalizer, projection transformation and protected policy source | BLOCKED on accepted pair evidence; synthetic preflight verified | [Current diagnostic result](docs/progress/RESEARCH-2026-12-02.md), plus publishable producer-generated vectors, protected policy mapping and owner compatibility decision |
-| R1.2c | Integrate the agreed binding in the owning components and pass native conformance | BLOCKED by R1.2b and upstream admission; implementation candidate exists | [PR273](docs/integration/pr273-review.md) supplies a strict reader. Its native checks are bounded candidate evidence; actual producer/persisted-source/HTTP agreement and owner acceptance remain required |
+| R1.2b | Confirm producer/reader pair, canonicalizer, projection transformation and protected policy source | BLOCKED on live protected policy admission; public member-only profile and 68 vectors landed at `knowledge-contract@b9c23893` | [Cycle 8 audit](docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md#r12b-r12c-and-r14c-strict-member-only-reader-capture-v3-and-remaining-r1-blockers) and [2 December diagnostic](docs/progress/RESEARCH-2026-12-02.md); live non-empty `allow` policy emission and owner-pinned full-body/manifest schemas remain open |
+| R1.2c | Integrate the agreed binding in the owning components and pass native conformance | BLOCKED by R1.2b and live KC2 endpoint binding; member-only strict reader landed on `main` at `0979d163` | [Cycle 8 audit](docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md#r12b-r12c-and-r14c-strict-member-only-reader-capture-v3-and-remaining-r1-blockers) and [PR #273 review](docs/integration/pr273-review.md): PR #273 closed unmerged with disposition, 44/44 reader vectors pass; live KC2 endpoint verification and non-synthetic policy remain required |
 | R1.2c.1 | Review and execute the existing exact candidate before proposing another reader | ACCEPTED as bounded candidate assessment | [Native evidence](conformance/pr273_candidate/README.md): 125 core and seven CLI tests; original lockfile, strict positive/adverse controls, declared parity limits and separate 40-case legacy replay |
 
 The draft identifies a precise canonicalizer in a published KC diagnostic
@@ -263,7 +296,7 @@ KC policy location. Continue from that candidate and its published review holds.
 | ID | Deliverable | Status | Evidence or prerequisite |
 | --- | --- | --- | --- |
 | R1.3a | Characterize task-row identity and propose the tested guard upstream | ACCEPTED as bounded repair/adoption evidence; guard landed on upstream `main` (`07eaa9cf`, CI green at `4754e7ec`) | [PR #298 disposition](https://github.com/Arcanada-one/arcana-agent-system/pull/298), [native adoption evidence](conformance/task_identity/adoption/README.md) and [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r1-direct-main-landing-green-ci-and-remaining-gates): guard reconciled onto `main` (`07eaa9cf`), PR #298 closed with recorded disposition, push CI `48446201492` passed 7/7 runnable jobs; live authority provider (R1.3b) and admitted task execution remain open |
-| R1.3b | Integrate the authenticated task-run provider | BLOCKED on actual provider and owning composition | Subject/issuer/audience/lineage bindings, trusted verification and current-generation evidence; task identity, readiness and contract integrity remain separate checks |
+| R1.3b | Integrate the authenticated task-run provider | ACCEPTED with bounded residual; live provider deployed (`auth-arcana@b991a073`, deploy `49808533171`) and wired into shipping `work_item` (`arcana-agent-system@b3d275e7`–`a3948ef1`, CI `50180815482` green) | [Cycle 8 audit](docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md#r13b-live-authenticated-task-run-authority-provider-and-composition-root-wiring): EdDSA verify route live with migration `0011`, `1,293` passing native tests, MSRV `1.95` and `cargo publish --workspace --dry-run` green, positive/mismatch/expired controls and two live runs persisted in Capture v3; bounded residual: live active `403 CONTRACT_REVOKED` probe and HTTP issuance route remain unmeasured, keeping aggregate `R1.3` `BLOCKED` |
 
 The unchanged full CLI also fails to build on its declared Rust 1.88 minimum
 in the measured Linux x86-64 environment;
@@ -278,7 +311,7 @@ build verification before claiming that CLI compatibility.
 | --- | --- | --- | --- |
 | R1.4a | Characterize native completion, capability enforcement, protected sources and retained output | ACCEPTED as component evidence | [Eleven native controls and seven original tests](conformance/read_only/README.md); actual driver/cascade/tools/audit with a scripted connector; no task grant or admitted work item |
 | R1.4b | Apply deterministic finite criteria to the retained component evidence | ACCEPTED as a local finite diagnostic | [Assessor and retained results](examples/read-only-acceptance/README.md): 24 focused regressions and eleven recorded-native assessments (2 satisfied, 8 refused, 1 unmeasured); task acceptance, authority, preventive enforcement and semantic correctness remain unassessed |
-| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — Rust CLI capture landed on `main` (`91c75142`, PR #299 closed, CI `48577302357` green); non-Rust capture-audit obligations and effective policy remain open; actual task execution BLOCKED by R1.2/R1.3 | [Cycle 7 landing audit](docs/progress/R14C-LANDED-AND-R25-R4-CONFORMANCE-2026-12-10.md), [profile/canary result](docs/progress/CAPTURE-PROFILE-2026-12-04.md), [current component gates](docs/integration/capture-profile-source-review.md) and [bounded repair handoff](conformance/capture_profile/nonrust/next-actions.json); non-Rust audit, effective policy and production intake remain open |
+| R1.4c | Integrate the selected prompt, effective policy, evidence sink and result acceptance | ACTIVE — Rust CLI capture (`91c75142`), Capture v3 (`93051070`) and atomic `observation/v1` exporter (`a3948ef1`) landed on `main` (CI `50180815482` green); isolated `--cwd` snapshot, rendered web checks, strict policy, non-Rust obligations and macOS CI remain open; actual task execution BLOCKED by R1.2/R1.3 | [Cycle 8 audit](docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md#r12b-r12c-and-r14c-strict-member-only-reader-capture-v3-and-remaining-r1-blockers), [Cycle 7 landing audit](docs/progress/R14C-LANDED-AND-R25-R4-CONFORMANCE-2026-12-10.md), [profile/canary result](docs/progress/CAPTURE-PROFILE-2026-12-04.md), [current component gates](docs/integration/capture-profile-source-review.md) and [bounded repair handoff](conformance/capture_profile/nonrust/next-actions.json) |
 
 A `satisfied` local criterion assessment is not an accepted Arcanada task. The
 assessor consumes caller-supplied evidence and does not authenticate its issuer,
@@ -375,7 +408,7 @@ mapping to the verified content. Continue independent preparation while blocked.
 - [ ] R2.2: Expire or revoke authority after planning; reject subsequent dispatch. Muneral `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) closes post-lock expiry (`5c`), revocation reopen positive control (`5b`) and revocation/expiry reconstruction (`7`), satisfying the Muneral component matrix boundary; full acceptance remains open pending integrated R1+R2 task execution and adapter-side pre-effect rejection.
 - [ ] R2.3: Detect changed requirements, contract content, target or approved arguments. The [contract-rebinding PostgreSQL result](docs/progress/R2-CONTRACT-REBIND-LATE-RESULT-2026-12-08.md) reproduces stale acceptance after a real contract-pointer change. Muneral `7346b30d` in the [R2 deployment audit](docs/progress/R2-DEPLOYED-AND-R1-PR302-2026-12-09.md) and `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) satisfy the Muneral component matrix with passing PostgreSQL proofs for A → B → A and condition/metadata/assignee updates; full acceptance remains open pending combined R1+R2 task execution and adapter-side pre-effect checks.
 - [ ] R2.4: Cancel queued, running and paused work; reject late acceptance after cancellation. The [four-projection PostgreSQL observation](docs/progress/R2-POSTGRES-ADVERSE-CHARACTERIZATION-2026-12-06.md), [cancel → reopen follow-up](docs/progress/R2-REOPEN-OLD-ATTEMPT-2026-12-06.md) and [restart-persistence follow-up](docs/progress/R2-RESTART-LATE-RESULT-2026-12-06.md) retain the original adverse observations. Muneral `dfd4a7ef` in the [Cycle 6 audit](docs/progress/R1-LANDED-AND-R2-MATRIX-SATISFIED-2026-12-10.md#r2-all-four-prior-gaps-closed-and-matrix-satisfied-at-dfd4a7ef) closes the unconditional-cancel guard (`2d`) and revocation/expiry reconstruction (`7`), satisfying all 9/9 Muneral component repair matrix boundaries; acceptance remains open pending integrated R1+R2 task-path verification and runtime queued/running/paused dispatch cancellation.
-- [ ] R2.5: Exhaust concurrent reservations without starting unreserved work. An offline reference reservation-ledger conformance verifier and five-class fixture are available in [examples/r25-reservations/README.md](examples/r25-reservations/README.md) (`roadmap_promotion_authorized: false`); live PostgreSQL 16 execution and integrated runtime proof remain open.
+- [ ] R2.5: Exhaust concurrent reservations without starting unreserved work. Muneral `5668399a` in the [Cycle 8 audit](docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md#r25-durable-budget-reservation-ledger-at-muneral-5668399a) lands and deploys the additive PostgreSQL 16 budget reservation ledger (`CI & Deploy` `48748121537` `success`, `12/12` disposable PG16 proofs passing, live `/health` `0.4.6` at `5668399a`), and [muneral-5668399a-audit.json](examples/r25-reservations/muneral-5668399a-audit.json) satisfies all 5/5 component proof classes in [examples/r25-reservations/README.md](examples/r25-reservations/README.md) (`roadmap_promotion_authorized: false`); acceptance remains open pending HTTP/runtime wiring, explicit `dispatched`-state and uncapped-overrun reconciliation closure, `budget_*` readback counters, restoring non-cancelled push deploys after `5668399a`, and integrated multi-worker execution.
 - [ ] R2.6: In a separately scoped mutation pilot, reconcile a lost acknowledgement without duplicate effects.
 
 Report the effect classes actually exercised. Read-only recovery does not certify

@@ -431,6 +431,41 @@ class ReservationAssessorTests(unittest.TestCase):
             ],
         )
 
+    def test_cli_audited_muneral_5668399a_fixture_matches_expected_verdict(self):
+        expected = load_json(EXAMPLES / "expected-5668399a-verdict.json")
+        proc = subprocess.run(
+            [
+                sys.executable,
+                str(SCRIPT),
+                "--criteria",
+                str(EXAMPLES / "criteria.json"),
+                "--observation",
+                str(EXAMPLES / "muneral-5668399a-audit.json"),
+            ],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        self.assertEqual(proc.returncode, 0)
+        report = json.loads(proc.stdout)
+        self.assertEqual(report, expected)
+        self.assertEqual(report["status"], "satisfied")
+        self.assertEqual(report["execution_mode"], "component_harness")
+        self.assertEqual(report["ledger_implementation"], "muneral-budget-ledger-service-5668399a")
+        self.assertEqual(report["summary"]["proof_classes_satisfied"], 5)
+        self.assertEqual(report["summary"]["proof_classes_refused"], 0)
+        self.assertEqual(report["summary"]["proof_classes_unmeasured"], 0)
+        self.assertIs(report["roadmap_promotion_authorized"], False)
+        self.assertEqual(
+            report["not_assessed"],
+            [
+                "live_postgresql_16_execution",
+                "integrated_r1_r2_r3_runtime",
+                "os_db_crash_recovery",
+            ],
+        )
+
+    def test_cli_negative_and_input_hardening_exit_codes(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
 

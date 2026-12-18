@@ -1,0 +1,72 @@
+{
+  "check": "r25-r33-reservation-ledger-conformance",
+  "evidence_integrity": {
+    "currency_unit": "usd_micros",
+    "refusals": [],
+    "status": "satisfied",
+    "unmeasured": []
+  },
+  "evidence_origin": "caller-supplied observation bundle; live runtime and provenance are not independently authenticated",
+  "execution_mode": "component_harness",
+  "inputs": {
+    "criteria_sha256": "8ac4f006f7ba9140ad42d024d706e51a340d8a687b3bcdceedcf1ce5ac335571",
+    "observation_sha256": "1b4c05d8d7df748a66b9ef0ce4ece8b5c3e84ecd6acc1a8c82ebc9f99d80f383"
+  },
+  "ledger_implementation": "muneral-budget-ledger-service-5668399a",
+  "not_assessed": [
+    "live_postgresql_16_execution",
+    "integrated_r1_r2_r3_runtime",
+    "os_db_crash_recovery"
+  ],
+  "proof_classes": {
+    "concurrent_reservation_exhaustion": {
+      "refusals": [],
+      "reservations_committed": 1,
+      "reservations_refused": 1,
+      "status": "satisfied",
+      "unmeasured": [],
+      "unreserved_work_started": 0,
+      "workers_competing": 2
+    },
+    "conservative_unknown_charge_exposure": {
+      "provider_cap_enforced": false,
+      "reconciled_confirmed_spend": 45,
+      "refusals": [],
+      "reserved_upper_bound": 50,
+      "status": "satisfied",
+      "unmeasured": []
+    },
+    "lifecycle_completion_duplicate_timeout_cancel_recovery": {
+      "duplicate_settlement_extra_charge": 0,
+      "refusals": [],
+      "status": "satisfied",
+      "unmeasured": []
+    },
+    "lost_settlement_ack_with_active_peer": {
+      "reconciliation_replay_count": 4,
+      "refusals": [],
+      "status": "satisfied",
+      "unmeasured": []
+    },
+    "single_counted_child_allocation": {
+      "child_allocation_amount": 400,
+      "parent_authorized_limit": 1000,
+      "refusals": [],
+      "status": "satisfied",
+      "unmeasured": []
+    }
+  },
+  "raw_content_emitted": false,
+  "roadmap_promotion_authorized": false,
+  "scenario_id": "muneral-5668399a-r25-pg16-audit-v1",
+  "scope": "offline deterministic R2.5/R3.3 reference reservation-ledger conformance check only",
+  "spec_source": "docs/research/ROADMAP-CLOSURE.md#6-r25-and-r3-concurrency-recipes",
+  "status": "satisfied",
+  "summary": {
+    "proof_classes_refused": 0,
+    "proof_classes_satisfied": 5,
+    "proof_classes_total": 5,
+    "proof_classes_unmeasured": 0
+  },
+  "version": 1
+}

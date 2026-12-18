@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "architecture_base": "d64df04f",
+  "recorded_at_utc": "2026-12-18T15:40:00Z",
+  "checks": {
+    "check_docs_py": "PASS: 79 Markdown files, 1060 local links, 8 Mermaid blocks",
+    "unittest_discover_tests": "Ran 184 tests OK",
+    "unittest_discover_r2_probe": "Ran 19 tests OK",
+    "assess_r2_repair_matrix": {
+      "exit_code": 0,
+      "status": "satisfied",
+      "source_revision": "dfd4a7effe5870cae7ade6249669d45ce71551fd",
+      "boundaries_satisfied": 9,
+      "boundaries_total": 9,
+      "roadmap_promotion_authorized": false
+    },
+    "assess_r25_reservations_reference": {
+      "exit_code": 0,
+      "status": "satisfied",
+      "proof_classes_satisfied": 5,
+      "proof_classes_total": 5,
+      "roadmap_promotion_authorized": false,
+      "not_assessed": [
+        "live_postgresql_16_execution",
+        "integrated_r1_r2_r3_runtime",
+        "os_db_crash_recovery"
+      ]
+    },
+    "assess_r25_reservations_muneral_5668399a": {
+      "exit_code": 0,
+      "status": "satisfied",
+      "execution_mode": "component_harness",
+      "ledger_implementation": "muneral-budget-ledger-service-5668399a",
+      "proof_classes_satisfied": 5,
+      "proof_classes_total": 5,
+      "roadmap_promotion_authorized": false,
+      "not_assessed": [
+        "live_postgresql_16_execution",
+        "integrated_r1_r2_r3_runtime",
+        "os_db_crash_recovery"
+      ]
+    },
+    "assess_r4_reuse": {
+      "exit_code": 0,
+      "status": "satisfied",
+      "cases_total": 13,
+      "correct_reuse_count": 2,
+      "false_eligibility_refusals": 8,
+      "retrieval_failure_count": 2,
+      "cache_miss_count": 1,
+      "retrieval_failure_misclassified_as_cache_miss": 0,
+      "cached_candidate_supplies_authority": false,
+      "roadmap_promotion_authorized": false,
+      "not_assessed": [
+        "live_scrutator_retrieval",
+        "comparative_900_trial_workload",
+        "production_adoption"
+      ]
+    },
+    "git_diff_check": "PASS (0 issues)",
+    "all_json_parsed": true,
+    "privacy_scan_clean": true,
+    "roadmap_counter": {
+      "work_done": 15,
+      "work_remaining": 20,
+      "work_total": 35,
+      "stage_done": 1,
+      "stage_remaining": 4,
+      "stage_total": 5,
+      "roadmap_sha256": "f0daffb510e59f730a373daefb6f682dd0abf41429c3c68285f0b3d98cf90d0d"
+    }
+  },
+  "not_run": [
+    "live PostgreSQL 16 execution by this offline assessor",
+    "live active revocation probe (403 CONTRACT_REVOKED)",
+    "live Scrutator retrieval and 900-trial comparative workload",
+    "integrated R1/R2/R3 task runtime execution",
+    "OS or database crash recovery"
+  ],
+  "method": "Full local execution of scripts/check_docs.py, scripts/check_roadmap.py, python3 -m unittest discover -s tests, python3 -m unittest discover -s examples/r2-attempt-result-acceptance -p 'test_*.py', scripts/assess_r2_repair_matrix.py, scripts/assess_r25_reservations.py (reference and Muneral 5668399a fixtures), scripts/assess_r4_reuse.py, regex privacy scan and git diff --check on all Cycle 8 modified and added files."
+}
