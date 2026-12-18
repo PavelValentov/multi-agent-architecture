@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "recorded_at_utc": "2026-12-18T15:48:54Z",
+  "source_publication": {
+    "repository": "PavelValentov/multi-agent-architecture",
+    "commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+    "tree": "2fdce959abdc2f774e260dec90fbb1fa97c4f56d",
+    "parent": "d64df04fadd682ff7be1e5f2bf46c5f5f4ad4400",
+    "files": [
+      {
+        "path": "ROADMAP.md",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "cfc9d04c645fb1836f13f8804227582bfd8f7db3",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/R13B-ACCEPTED-AND-R25-DEPLOYED-2026-12-18.md",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "b67e572c2ef7043c6201abf329091eacf32c8c0c",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/cycle8-source-state-2026-12-18.json",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "b749d5382ce1a8adf4f1cc1bab9c6620337eeaca",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/roadmap-count-cycle8-2026-12-18.json",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "70ef9bce41d8f6c2055e43fa35e44234a626e0ed",
+        "bytes_equal": true
+      },
+      {
+        "path": "docs/progress/cycle8-validation-2026-12-18.json",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "f967ac16fbf5926342fc633ff5390ce548cdee84",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r25-reservations/README.md",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "9fb66cf33be53aaa349386ac01a986d1e4432182",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r25-reservations/muneral-5668399a-audit.json",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "a2eed29f97c8b851dcf701a82298b4bd9916b140",
+        "bytes_equal": true
+      },
+      {
+        "path": "examples/r25-reservations/expected-5668399a-verdict.json",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "0583e85e0b91fda9127e8c39fe463c5b11023c2d",
+        "bytes_equal": true
+      },
+      {
+        "path": "tests/test_r25_reservations.py",
+        "expected_commit": "f7929b53ec42685d755fe925b391ea6ee4c99211",
+        "sha": "b49e02a7ef4f61a91a8699ccce0eca08aaddd400",
+        "bytes_equal": true
+      }
+    ]
+  },
+  "immutable_artifact": {
+    "name": "Multi-Agent-Cycle8-R13b-R25-2026-12-18.zip",
+    "bytes": 32184,
+    "sha256": "148467b27781ad1a540bd3cae59e980018e70b2da0a10886df59f5127fd49d19",
+    "md5": "30d6b535cf292f1765196a0a2678ec7e",
+    "members": 9,
+    "payloads": 8,
+    "zip_and_payload_hashes_verified": true
+  },
+  "mirrors": {
+    "destinations": [
+      "Primary Google Drive",
+      "Veritas"
+    ],
+    "folder_label": "2026-12-18 R1.3b accepted and R2.5 live audit",
+    "files_per_destination": 5,
+    "total_copies": 10,
+    "downloaded_byte_readback_sha256_md5_size_parent_verified": true,
+    "verification_time_utc": "2026-12-18T15:48:27Z"
+  },
+  "product_state": {
+    "auth_provider_r13b_commit": "b991a07331777be81fc03357b9cbe7c465327246",
+    "auth_provider_deploy_run": 49808533171,
+    "auth_provider_live_health_status": 200,
+    "agent_system_r12c_commit": "0979d1637d666009787224f24ef40607e252cd6b",
+    "agent_system_r13b_wired_commit": "b3d275e793bdb978c5947ec3eb6d7d49a5eabfef",
+    "agent_system_main": "a3948ef1f637ec5098b8262cbbd33201b51a4545",
+    "agent_system_ci_runs": [
+      50180815482,
+      50299816141
+    ],
+    "agent_system_ci_conclusion": "success",
+    "agent_system_pr273_state": "closed",
+    "knowledge_contract_r12b_commit": "b9c23893b5c577ba81936a4adf4b5ac7be217357",
+    "muneral_r25_deployed_commit": "5668399a72de11b4b06ae5821e9e9652e9f424a5",
+    "muneral_ci_deploy_run": 48748121537,
+    "muneral_ci_deploy_conclusion": "success",
+    "muneral_r25_pg16_tests_passed": 12,
+    "muneral_main": "92c672cc7eef3f91b963f71c572b97047bc89b03",
+    "r25_audited_verdict_status": "satisfied",
+    "r25_proof_classes_satisfied": 5,
+    "r25_roadmap_promotion_authorized": false,
+    "r13b_promoted_to_accepted_with_bounded_residual": true
+  },
+  "counts": {
+    "work_done": 15,
+    "work_remaining": 20,
+    "work_total": 35,
+    "stages_done": 1,
+    "stages_remaining": 4,
+    "stages_total": 5
+  },
+  "limits": [
+    "This is artifact-delivery evidence, not product or task acceptance.",
+    "The immutable packet is unchanged after upload. Any later outcome is recorded separately.",
+    "R1.3b acceptance retains an explicit bounded residual for live active revocation (403 CONTRACT_REVOKED) and HTTP issuance; aggregate R1.3 stays BLOCKED.",
+    "Muneral 5668399a satisfies all five R2.5 component proof classes on disposable PostgreSQL 16 and deployed schema, but R2.5 stays open pending HTTP/runtime wiring and integrated multi-worker execution.",
+    "Private Drive identifiers, hostnames, canonical host paths, internal mailbox references, internal role names, native task UUIDs and email addresses are omitted from this public receipt."
+  ]
+}
